@@ -16,6 +16,8 @@ import argparse, glob, json, os, shutil, subprocess, sys, tempfile
 import cv2, numpy as np
 import cfg
 
+# the settings of the final re-scorer; rel_model2.py reads them when it is imported
+os.environ.update(REL_STAGEEMB="1", REL_CVCROP="1", REL_CASC="avg_first", REL_DATA="rel_data_pipe")
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOPO = os.path.join(cfg.RELEASE, "topology_verified", "code"); sys.path.insert(0, TOPO)
 import topo, build_connectivity as bc                                      # noqa: E402
@@ -34,6 +36,8 @@ def text_items(raw):
 def run_ocr(image, name):
     """PP-OCRv5 as in task 3 (ocr5_pages.py), in the Python that has paddleocr."""
     tmp = tempfile.mkdtemp(); shutil.copy(image, f"{tmp}/{name}.png"); out = tempfile.mkdtemp()
+    stale = f"{cfg.WORK}/ocr_cand/{name}.json"                 # ocr5_pages.py skips a page it has read before
+    if os.path.exists(stale): os.remove(stale)
     env = dict(os.environ, IMG_DIR=tmp, PNID_CONFIG=_write_cfg({"ocr_raw": out}))
     subprocess.run([C.get("ocr_python", sys.executable), os.path.join(HERE, "ocr5_pages.py"), "0", "1", C.get("ocr_device", "gpu:0")], env=env, check=True)
     return json.load(open(f"{out}/{name}.json"))
@@ -95,7 +99,6 @@ def symbol_boxes(image, g, text_raw, prob, dev):
     nB = len(B)
     z = {"B": np.asarray(B, float).reshape(-1, 4), "V": V, "crops": crops, "y": np.zeros(nB, np.float32), "tgt": np.zeros((nB, 4), np.float32),
          "has": np.zeros(nB, np.float32), "L": L, "ly": np.full(len(L), -1, np.float32), "TX": TX, "G": np.zeros((0, 4)), "WH": np.array([W, H])}
-    os.environ.update(REL_STAGEEMB="1", REL_CVCROP="1", REL_CASC="avg_first")
     outs = []
     for k in range(5):
         model = M2.PRT2().to(dev); model.load_state_dict(torch.load(f"{cfg.WORK}/rel_runs/{TAG}_fold{k}.pt", map_location=dev))

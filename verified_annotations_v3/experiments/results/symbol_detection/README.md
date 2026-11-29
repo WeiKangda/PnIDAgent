@@ -13,6 +13,8 @@ Run on 2 x RTX 3090, 29 November 2026.
 | `test_predictions_base.json` | 25 test | 0.742 | 0.708 | 0.704 | 1183 | 414 | 585 |
 | `oof_predictions_rescorer.json` | 40 training, out of fold | 0.887 | 0.740 | 0.789 | 1312 | 161 | 413 |
 | `oof_predictions_base.json` | 40 training | 0.589 | 0.693 | 0.623 | 1234 | 796 | 491 |
+| `test_predictions_finetuned.json` (task 2) | 25 test | 0.803 | 0.708 | 0.728 | 1179 | 276 | 589 |
+| `oof_predictions_finetuned.json` (task 2) | 40 training, out of fold | 0.648 | 0.684 | 0.647 | 1226 | 647 | 499 |
 
 For comparison, the published predictions of the earlier labels (`verified_annotations/symbol_detection/results/test_predictions_new_method.json`)
 score F1 0.849 (TP 1375, FP 115, FN 393) against this release.
@@ -73,6 +75,16 @@ Seeds: Ultralytics training with its default `seed=0, deterministic=True`; the p
 
 Environment: Python 3.9.25, PyTorch 2.5.1 + CUDA 12.1, Ultralytics 8.4.51, OpenCV 4.13.0, NumPy 2.0.2, NVIDIA driver
 580.196.07; PP-OCRv5 through PaddleOCR 3.7.0 / PaddlePaddle 3.2.0 (separate environment).
+
+## Task 2: the base detector fine-tuned on the training pages
+
+`test_predictions_finetuned.json`: soup5 fine-tuned on the 40 training pages (`finetune.py`: the pages scaled by
+1280 / 3300 and cut into 1280 px tiles, used 3 times, with 200 replay tiles from each of 4 of soup5's own training sets;
+20 epochs, SGD, lr 0.001, seed 0; 33 min), predicted like the base detector (score >= 0.50).
+`oof_predictions_finetuned.json`: each training page from the model fine-tuned on the other 3 folds of
+`detectors_4folds.json` (31 to 33 min each). Commands: `python finetune.py tiles`, then for k = A, F0..F3
+`python finetune.py build <k> <k>`, `python finetune.py train <k> 0`; `python finetune.py predict A 0 B`,
+`python finetune.py predict F<k> 0 F<k>`; `python export_finetune.py`.
 
 ## Pipe probability maps
 
