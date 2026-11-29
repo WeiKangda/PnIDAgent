@@ -1,0 +1,64 @@
+# Code of the experiments
+
+The pipeline of the paper (symbol detection with the relational re-scorer, pipe U-Net, PP-OCRv5 text, graph assembly)
+and the scripts that produced every result in [`../results/`](../results/). No script contains an absolute path: the
+paths are in `config.json` (copy [`config.example.json`](config.example.json); relative paths are relative to the config
+file), read by [`cfg.py`](cfg.py). Set `PNID_CONFIG` to use another config file.
+
+## Environment
+
+- Python 3.9, PyTorch 2.5.1 with CUDA 12.1, torchvision, Ultralytics 8.4.51, OpenCV 4.13, NumPy 2.0, Pillow, scikit-learn
+  (`pip install torch==2.5.1 torchvision ultralytics==8.4.51 opencv-python numpy pillow scikit-learn`).
+- PP-OCRv5: PaddleOCR 3.7.0 with PaddlePaddle 3.2.0 (GPU) in a separate environment; give its Python as `ocr_python`.
+- Run on 2 x RTX 3090 (24 GB). Every training job fits on one card.
+
+## Weights
+
+Release assets of this repository (`v3-experiments` release); put them where `config.json` points:
+
+| Asset | What | Config key / place |
+|---|---|---|
+| `soup5.pt` | base detector (YOLO11x weight average) | `soup5_weights` |
+| `crop_encoder_pretrained.pt` | crop encoder pretrained without labels | `crop_encoder_weights` |
+| `tile_{A,F0,F1,F2,F3}.pt` | tile detectors (all training pages, 4 folds) | `WORK/runs/tile_<k>/weights/last.pt` |
+| `big_{A,F0,F1,F2,F3}.pt` | large-equipment detectors | `WORK/runs/detect/runs/big_<k>/weights/last.pt` |
+| `unet_{A1,A2}.pt` | pipe U-Nets (2 folds) | `WORK/pipe_seg/` |
+| `rescorer_fold{0..4}.pt`, `rescorer_eval.json` | relational re-scorers and their selection | `WORK/rel_runs/v3_prt2cv_se_fold<k>.pt`, `v3_prt2cv_se_eval.json` |
+| `classifier_train_pages.pt` | symbol classifier on the training pages (node categories) | `classifier_weights` |
+| `finetuned_{A,F0,F1,F2,F3}.pt` | base detector fine-tuned on the training pages (task 2) | `WORK/runs/ft_<k>/weights/last.pt` |
+| `pipe_probability_maps.zip` | U-Net pipe probability of the 65 pages (task 1) | - |
+
+## Entry point
+
+```
+python pipeline.py --image page.png --out DIR [--gpu 0]
+```
+
+runs every model on one page image and writes `DIR/<page>/text.json`, `lines.json`, `symbols.json`, `graph.json` and
+`graph_llm.json` (formats in [`../results/pipeline/README.md`](../results/pipeline/README.md)): PP-OCRv5 text; U-Net pipe
+probability (mean of the two fold models) and the horizontal and vertical pipe segments on it; candidates from the 7
+views (base detector on the page, scaled by 1.25 and 0.8, flipped left-right and up-down; tile and large-equipment
+detectors trained on all training pages), re-scored by the 5 fold re-scorers (mean, each with its left-right flip) and
+selected with the selection chosen on the training pages; the graph of `topology_verified/code/topo.build`; node
+categories from the classifier and captions from the text.
+
+## Commands of each result
+
+| Result | Commands |
+|---|---|
+| Task 1 | see [`../results/symbol_detection/README.md`](../results/symbol_detection/README.md) (`big_data.py`, `tiles.py`, `folds4.py`, `train_tile.py`, `train_big.py`, `pipe_seg.py`, `phase2.sh`, `rel_model2.py`, `export_detection.py`) |
+| Task 2 | `python finetune.py tiles`; `python finetune.py build <k> <k>` and `python finetune.py train <k> <gpu>` for k = A, F0..F3; `python finetune.py predict A <gpu> B`, `python finetune.py predict F<k> <gpu> F<k>`; `python export_finetune.py` |
+| Task 3 | `python ocr5_pages.py 0 1 gpu:0` in the PaddleOCR environment (`raw/`); `text/` is its conversion (see [`../results/text_ocr/README.md`](../results/text_ocr/README.md)) |
+| Task 4 | `python pipeline.py --test-pages --out ../results/pipeline` |
+| Classifier for the node categories | `python ../../../symbol_classifier/build_cache.py --out CACHE`, `python train_classifier_train_pages.py --cache CACHE --save WORK/classifier_train_pages.pt` |
+| Scores | `python ../eval/score.py ...` (see [`../eval/README.md`](../eval/README.md)) |
+
+`run_jobs.sh <gpu> "<cmd>" ...` runs a list of commands on one GPU and logs their times to `WORK/logs/jobs.log`.
+
+## Files
+
+The detection code is the code of `verified_annotations/symbol_detection/code/` (branch `verified-annotations`) with
+the paths moved to `cfg.py`, the labels and folds of this release, and the pipe layer `gt_lines/` (solid and dashed)
+instead of the annotated lines. New here: `cfg.py`, `big_data.py` (the large-equipment data, rebuilt from its rule),
+`finetune.py`, `export_detection.py`, `export_finetune.py`, `pipeline.py`, `train_classifier_train_pages.py`,
+`run_jobs.sh`, `phase2.sh`, `phase2b.sh`.

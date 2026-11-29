@@ -145,7 +145,7 @@ def train_fold(k, dev, tag, flags):
     Z = {n: load(n) for n in tr + te + sp["B_test"]}
     model = PRT(d=int(os.environ.get("REL_D", 256)), L=int(os.environ.get("REL_L", 4)), use_line="noline" not in flags, use_text="notext" not in flags, use_cnn="nocnn" not in flags, use_det="det" in flags).to(dev)
     if "wpre" in flags:  # init crop encoder from the appearance network pretrained with large-scale weak supervision on P&IDs (pretrain_cnn.py, no human annotations, same for all folds)
-        sd = torch.load(cfg.crop_encoder(os.environ.get('REL_PRE'))), map_location=dev); sd = {kk: v for kk, v in sd.items() if not kk.startswith("fc.")}
+        sd = torch.load(cfg.crop_encoder(os.environ.get('REL_PRE')), map_location=dev); sd = {kk: v for kk, v in sd.items() if not kk.startswith("fc.")}
         print("Weakly supervised pretrained encoder:", model.cnn.load_state_dict(sd, strict=False), flush=True)
     elif "pre" in flags:   # init crop encoder from this fold's pretrained crop CNN (crop_cnn.py train K<k>)
         sd = torch.load(f"{cfg.WORK}/cnn_K{k}.pt", map_location=dev); sd = {kk: v for kk, v in sd.items() if not kk.startswith("fc.")}

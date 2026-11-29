@@ -1,0 +1,84 @@
+# Task 1: the symbol detector retrained on this release
+
+Every component that uses labels of the training pages was retrained on the 40 `A_train` pages of this release
+(`labels/` for the symbols, [`../../gt_lines/`](../../gt_lines/) for the pipes), with the folds of
+[`../../folds/`](../../folds/). The code is [`../../code/`](../../code/) (paths in `config.json`, see its `README.md`).
+Run on 2 x RTX 3090, 29 November 2026.
+
+## Results (scored with `eval/score.py`)
+
+| Predictions | Pages | P | R | F1 | TP | FP | FN |
+|---|---|---|---|---|---|---|---|
+| `test_predictions_rescorer.json` | 25 test | 0.943 | 0.809 | **0.861** | 1426 | 78 | 342 |
+| `test_predictions_base.json` | 25 test | 0.742 | 0.708 | 0.704 | 1183 | 414 | 585 |
+| `oof_predictions_rescorer.json` | 40 training, out of fold | 0.887 | 0.740 | 0.789 | 1312 | 161 | 413 |
+| `oof_predictions_base.json` | 40 training | 0.589 | 0.693 | 0.623 | 1234 | 796 | 491 |
+
+For comparison, the published predictions of the earlier labels (`verified_annotations/symbol_detection/results/test_predictions_new_method.json`)
+score F1 0.849 (TP 1375, FP 115, FN 393) against this release.
+
+Candidate coverage on the test pages ([`coverage.json`](coverage.json)): a reference box is covered when a candidate has
+IoU >= 0.5 with it. Base detector alone 0.831 (macro over pages; 0.812 of all boxes), all 7 views 0.942 (0.934).
+
+The selection of the re-scorer, chosen on the training pages (out of fold) by `rel_model2.py eval`: score >= 0.10, then
+a box is dropped if it overlaps a higher-scored kept box with IoU >= 0.3, or if one of the two covers >= 80% of the other.
+
+## Files
+
+| File | Content |
+|---|---|
+| `test_predictions_rescorer.json` | the 25 test pages: mean of the 5 fold re-scorers, each with its left-right flip |
+| `test_predictions_base.json` | the base detector (soup5) alone, score >= 0.50 |
+| `oof_predictions_rescorer.json` | the 40 training pages, each from the fold re-scorer that did not see it (`rescorer_5folds.json`) |
+| `oof_predictions_base.json` | the base detector on the 40 training pages, score >= 0.50 (it never saw a human label of these pages) |
+| `candidates/<page>.json` | the merged candidate pool of every page: `{"views": [7 names], "boxes": [[x0, y0, x1, y1, s1..s7], ...]}`; a view's score is 0 when it did not propose the box |
+| `coverage.json` | candidate coverage on the test pages |
+
+The 7 views: the base detector on the page (`base`), scaled by 1.25 and 0.8, flipped left-right and up-down; the
+large-equipment detector (`large_equipment`) and the tile detector (`tile`). For a training page the last two come from
+the fold model that did not see it (`detectors_4folds.json`); for a test page from the model trained on all 40 pages.
+
+## What was retrained, and what was reused
+
+| Component | Labels | Here |
+|---|---|---|
+| Base detector soup5, views 1-5 | pseudo labels only, no human label of the 65 pages | not retrained; its predictions are the same as before (the page images are unchanged) |
+| Crop encoder pretraining | none (pseudo-labeled datasets) | not retrained (`cnn_weakpre.pt`) |
+| Tile detector | human symbol boxes | retrained: 4 folds + all 40 pages |
+| Large-equipment detector | human symbol boxes (longer side >= 150 px) | retrained: 4 folds + all 40 pages |
+| Pipe U-Net | human pipe lines | retrained on `gt_lines/` (solid and dashed), 2 folds |
+| Relational re-scorer | human symbol boxes and pipe lines | retrained, 5 folds, with the new U-Net's pipe context and the text of task 3 |
+
+## Commands
+
+From `experiments/code/` (each training command is listed with its wall time on one RTX 3090):
+
+```
+python big_data.py                       # large-equipment data: A pages without A[::8], boxes with longer side >= 150 px
+python tiles.py && python folds4.py      # tile data (all A pages and the 4 folds), large-equipment fold data
+python train_tile.py A 0                 # 37 min (40 epochs, from soup5)
+python train_tile.py F0 0                # 24 min;  F1 28 min, F2 30 min, F3 32 min
+python train_big.py 0 A                  # 4 min (150 epochs, YOLO11s);  F0..F3 3 min each
+python pipe_seg.py train A1 0            # 6 min;  A2 6 min
+bash phase2.sh                           # fold predictions of the detectors, the 7-view pool, pipe maps, re-scorer data (about 3 min)
+REL_STAGEEMB=1 REL_CVCROP=1 REL_DATA=rel_data_pipe REL_CASC=avg_first python rel_model2.py fold <k> 0 v3_prt2cv_se wpre stages=2   # k = 0..4, 8 min each
+REL_STAGEEMB=1 REL_CVCROP=1 REL_DATA=rel_data_pipe REL_CASC=avg_first python rel_model2.py eval v3_prt2cv_se
+python export_detection.py v3_prt2cv_se  # the files of this folder
+```
+
+`run_jobs.sh` runs such a list on one GPU and logs the times; `phase2.sh` / `phase2b.sh` are the exact sequence used.
+
+Seeds: Ultralytics training with its default `seed=0, deterministic=True`; the pipe U-Net `random.seed(0)`,
+`torch.manual_seed(0)`; re-scorer fold k with seed k (`REL_SEED=0`).
+
+Environment: Python 3.9.25, PyTorch 2.5.1 + CUDA 12.1, Ultralytics 8.4.51, OpenCV 4.13.0, NumPy 2.0.2, NVIDIA driver
+580.196.07; PP-OCRv5 through PaddleOCR 3.7.0 / PaddlePaddle 3.2.0 (separate environment).
+
+## Pipe probability maps
+
+`pipe_probability_maps.zip` (release asset): the U-Net pipe probability of every page as an 8-bit PNG of the page size,
+non-zero only on ink (gray < 160); training pages from the fold model that did not see them, test pages the mean of the
+two. Pipe segments extracted from them (`structure.segments`) score on the test pages P 0.801, R 0.692, F1 0.710 against
+`gt_lines/` (`eval/score.py lines`); rule-based extraction without the U-Net scores P 0.310, R 0.750, F1 0.369.
+On three test pages drawn with very thin lines (AFW, CCWS and ESW of APR1400) the U-Net marks almost no pipe ink (as did
+the model of the earlier labels), which lowers the line and graph scores of the whole pipeline.
