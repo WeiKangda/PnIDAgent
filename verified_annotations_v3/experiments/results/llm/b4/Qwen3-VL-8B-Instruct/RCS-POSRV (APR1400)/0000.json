@@ -1,0 +1,114 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\n      \"id\": 0,\n      \"text\": \"Figure 19.1.1-4 Simplified Diagram - POSRVs and Discharge Path to IRWST\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 1,\n      \"text\": \"INCONTAINMENT REFUELING\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 2,\n      \"text\": \"WATER STORAGE TANK (IRWST)\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 3,\n      \"text\": \"TO S/G COMPARTMENT\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 4,\n      \"text\": \"TO S/G COMPARTMENT\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 5,\n      \"text\": \"APR1400 DCD TIER 2\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 6,\n      \"text\": \"SAMPLING SYSTEM\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 7,\n      \"text\": \"AUX. SPRAY LINE\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 8,\n      \"text\": \"PRESSURIZER\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 9,\n      \"text\": \"SPARGERS\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 10,\n      \"text\": \"RG SYSTEM\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 11,\n      \"text\": \"105C\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 12,\n      \"text\": \"391A\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 13,\n      \"text\": \"19.1.1-1803\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 14,\n      \"text\": \"PRIMARY\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 15,\n      \"text\": \"COLD LEG\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 16,\n      \"text\": \"COLD LEG\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 17,\n      \"text\": \"LOOP2A\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 18,\n      \"text\": \"392A01,\",\n      \"rot\": \"90\"\n    },\n    {\n      \"id\": 19,\n      \"text\": \"LOOP2B\",\n      \"rot\": \"90\"\n    }\n  ]\n}\n```",
+   "tokens_in": 1784,
+   "tokens_out": 650,
+   "seconds": 26.2
+  }
+ ],
+ "parsed": [
+  {
+   "id": 0,
+   "text": "Figure 19.1.1-4 Simplified Diagram - POSRVs and Discharge Path to IRWST",
+   "rot": "180"
+  },
+  {
+   "id": 1,
+   "text": "INCONTAINMENT REFUELING",
+   "rot": "90"
+  },
+  {
+   "id": 2,
+   "text": "WATER STORAGE TANK (IRWST)",
+   "rot": "90"
+  },
+  {
+   "id": 3,
+   "text": "TO S/G COMPARTMENT",
+   "rot": "90"
+  },
+  {
+   "id": 4,
+   "text": "TO S/G COMPARTMENT",
+   "rot": "90"
+  },
+  {
+   "id": 5,
+   "text": "APR1400 DCD TIER 2",
+   "rot": "90"
+  },
+  {
+   "id": 6,
+   "text": "SAMPLING SYSTEM",
+   "rot": "90"
+  },
+  {
+   "id": 7,
+   "text": "AUX. SPRAY LINE",
+   "rot": "90"
+  },
+  {
+   "id": 8,
+   "text": "PRESSURIZER",
+   "rot": "90"
+  },
+  {
+   "id": 9,
+   "text": "SPARGERS",
+   "rot": "90"
+  },
+  {
+   "id": 10,
+   "text": "RG SYSTEM",
+   "rot": "90"
+  },
+  {
+   "id": 11,
+   "text": "105C",
+   "rot": "180"
+  },
+  {
+   "id": 12,
+   "text": "391A",
+   "rot": "180"
+  },
+  {
+   "id": 13,
+   "text": "19.1.1-1803",
+   "rot": "180"
+  },
+  {
+   "id": 14,
+   "text": "PRIMARY",
+   "rot": "90"
+  },
+  {
+   "id": 15,
+   "text": "COLD LEG",
+   "rot": "90"
+  },
+  {
+   "id": 16,
+   "text": "COLD LEG",
+   "rot": "90"
+  },
+  {
+   "id": 17,
+   "text": "LOOP2A",
+   "rot": "90"
+  },
+  {
+   "id": 18,
+   "text": "392A01,",
+   "rot": "90"
+  },
+  {
+   "id": 19,
+   "text": "LOOP2B",
+   "rot": "90"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "prompt": "You classify symbols of a nuclear plant P&ID (piping and instrumentation diagram). For each symbol there are two images, in order: a close crop with the symbol box drawn in red, then a wider crop around it (the same box in red) showing its tag and letters such as M, LO, LC, FO or FC. A valve together with its actuator and its tag circle is one box.\nClasses (name: definition):\n- VLV_GATE: Gate valve / generic two-way valve (plain bowtie)\n- VLV_GLOBE: Globe valve (bowtie with a dot at the waist)\n- VLV_BUTTERFLY: Butterfly valve\n- VLV_BALL: Ball valve\n- VLV_PLUG: Plug valve\n- VLV_NEEDLE: Needle valve\n- VLV_DIAPHRAGM: Diaphragm valve\n- VLV_ANGLE: Angle valve\n- VLV_3WAY: Three-way / four-way valve\n- VLV_CHECK: Check valve (swing, tilting disc, non-return)\n- VLV_STOP_CHECK: Stop-check valve (check valve with a stem, manual or powered)\n- VLV_SAFETY_RELIEF: Spring safety or relief valve (the symbol does not tell safety from relief; the tag does)\n- VLV_PILOT_RELIEF: Pilot-operated safety relief valve and its pilot (POSRV, PORV)\n- VLV_VACUUM_BREAKER: Vacuum breaker / vacuum relief valve\n- VLV_REGULATOR: Self-actuated pressure regulator\n- DAMPER_MOTOR: Motor-operated damper (any system)\n- DAMPER_PNEUMATIC: Pneumatic (air) operated damper (any system)\n- DAMPER_EH: Electro-hydraulic operated damper (any system)\n- DAMPER_NO_OPERATOR: Damper with no operator drawn (parallel blade, gravity, fire damper, ...)\n- RUPTURE_DISC: Rupture disc\n- PUMP_CENTRIFUGAL: Centrifugal pump (incl. horizontal centrifugal); the driver is the actuator\n- PUMP_TURBINE_DRIVEN: Turbine-driven pump\n- PUMP_VERTICAL: Vertical pump (canned / wet pit / sump)\n- COMPRESSOR: Compressor\n- FAN: Fan / blower\n- TURBINE: Turbine (incl. turbine-generator)\n- TANK: Tank / vessel / accumulator\n- HX: Heat exchanger / cooler / feedwater heater\n- CONDENSER: Condenser\n- COIL: Heating or cooling coil (HVAC)\n- CHILLER: Chiller\n- HUMIDIFIER: Humidifier (HVAC)\n- AHU: Air handling unit / cubicle cooler housing\n- STEAM_GEN: Steam generator\n- REACTOR: Reactor vessel\n- PRESSURIZER: Pressurizer\n- FILTER: Filter (piping filter, prefilter, postfilter, HEPA filter)\n- STRAINER: Strainer (basket, Y-type, mesh)\n- CARBON_ADSORBER: Carbon (charcoal) adsorber\n- MOISTURE_SEPARATOR: Moisture separator\n- AIR_SEPARATOR: Air separator assembly\n- DEMIN: Demineralizer / ion exchanger\n- DRYER: Air dryer\n- ORIFICE: Orifice / flow element / venturi\n- HEATER: Electric heater\n- SPRAY: Spray: spray nozzle, spray header, sparger\n- SUMP: Sump\n- TRAP: Steam trap\n- INSTR: Instrument (bubble or box with a tag)\n- BREAKER: Circuit breaker\n- TRANSFORMER: Transformer\n- GENERATOR: Generator (incl. diesel generator)\n- MOTOR: Motor drawn on its own\n- ENGINE: Diesel engine / prime mover drawn on its own\n- BATTERY: Battery\n- CHARGER: Battery charger / rectifier\n- INVERTER: Inverter / UPS\n- SWITCH: Switch / disconnect / transfer switch\n- PANEL: Distribution panel / MCC / switchgear box\n- PENETRATION: Containment penetration (box on the containment boundary, e.g. 'PC')\n- OFFPAGE: Off-page connector / system interface\n- BLOCK: Labelled equipment block (named by its text)\n- OTHER: Other\n\nActuator of valves, dampers and pumps ('-' for every other class):\n- NONE: No operator drawn and none named on the drawing (manual / check / self-acting valve, pump whose driver is not shown)\n- MOTOR: Motor operator or motor driver, drawn (M) or named on the drawing (e.g. MOTOR DRIVEN, MD, an MOV / MDP tag)\n- AIR: Air / pneumatic operator (diaphragm or piston)\n- SOLENOID: Solenoid operator\n- HYDRAULIC: Hydraulic operator\n- EH: Electro-hydraulic operator\n- UNSPEC: Operator drawn, type neither identifiable from the symbol nor named on the drawing\n- TURBINE: Turbine driver (pumps), drawn or named on the drawing (e.g. TURBINE DRIVEN, TD)\n- DIESEL: Diesel / engine driver (pumps), drawn or named on the drawing\n- -: Not applicable (not a valve, damper or pump)\n\nNormal position of valves with a stem and of dampers: closed when the body is filled (solid or stippled) or marked LC / NC, otherwise open; 'n/a' for check, relief and other self-acting valves and for every other class.\nThe first image is a legend sheet: one reference drawing per class, named above it.\nThe symbols have the ids 110, 111, 112, 113, 114, 115, 116, 117, 118, 119 (two images each, in this order). Answer only with JSON: {\"boxes\": [{\"id\": <id>, \"class\": \"<class>\", \"actuator\": \"<actuator or ->\", \"normal_position\": \"open|closed|n/a\"}, ...]}",
+ "n_images": 21,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"boxes\": [\n    {\n      \"id\": 110,\n      \"class\": \"VLV_GATE\",\n      \"actuator\": \"-\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 111,\n      \"class\": \"VLV_GLOBE\",\n      \"actuator\": \"-\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 112,\n      \"class\": \"VLV_BUTTERFLY\",\n      \"actuator\": \"-\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 113,\n      \"class\": \"VLV_BALL\",\n      \"actuator\": \"-\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 114,\n      \"class\": \"VLV_PLUG\",\n      \"actuator\": \"-\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 115,\n      \"class\": \"VLV_NEEDLE\",\n      \"actuator\": \"-\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 116,\n      \"class\": \"VLV_DIAPHRAGM\",\n      \"actuator\": \"-\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 117,\n      \"class\": \"VLV_ANGLE\",\n      \"actuator\": \"-\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 118,\n      \"class\": \"VLV_3WAY\",\n      \"actuator\": \"-\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 119,\n      \"class\": \"VLV_CHECK\",\n      \"actuator\": \"-\",\n      \"normal_position\": \"n/a\"\n    }\n  ]\n}\n```",
+   "tokens_in": 4758,
+   "tokens_out": 409,
+   "seconds": 17.9
+  }
+ ],
+ "parsed": [
+  {
+   "id": 110,
+   "class": "VLV_GATE",
+   "actuator": "-",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 111,
+   "class": "VLV_GLOBE",
+   "actuator": "-",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 112,
+   "class": "VLV_BUTTERFLY",
+   "actuator": "-",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 113,
+   "class": "VLV_BALL",
+   "actuator": "-",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 114,
+   "class": "VLV_PLUG",
+   "actuator": "-",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 115,
+   "class": "VLV_NEEDLE",
+   "actuator": "-",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 116,
+   "class": "VLV_DIAPHRAGM",
+   "actuator": "-",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 117,
+   "class": "VLV_ANGLE",
+   "actuator": "-",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 118,
+   "class": "VLV_3WAY",
+   "actuator": "-",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 119,
+   "class": "VLV_CHECK",
+   "actuator": "-",
+   "normal_position": "n/a"
+  }
+ ]
+}

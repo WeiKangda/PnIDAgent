@@ -18,6 +18,7 @@ R = os.path.join(cfg.RELEASE, "experiments", "results", "llm"); SP = json.load(o
 CLS = list(csv.DictReader(open(os.path.join(cfg.RELEASE, "symbol_classes", "classes.csv"))))
 ACT = list(csv.DictReader(open(os.path.join(cfg.RELEASE, "symbol_classes", "actuators.csv"))))
 _M = {}
+REP = 1.0          # repetition penalty (1.0 = none); a run with another value is stored as <model>_rep<value>
 
 
 def model(name):
@@ -36,6 +37,7 @@ def ask(name, images, text, max_new=2048, sample=False):
     x = p.apply_chat_template(msg, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt").to(m.device)
     with torch.no_grad():
         kw = dict(do_sample=True, temperature=0.3) if sample else dict(do_sample=False)
+        if REP != 1.0: kw["repetition_penalty"] = REP
         o = m.generate(**x, max_new_tokens=max_new, **kw)
     out = p.batch_decode(o[:, x["input_ids"].shape[1]:], skip_special_tokens=True)[0]
     return out, int(x["input_ids"].shape[1]), int(o.shape[1] - x["input_ids"].shape[1])
@@ -49,7 +51,7 @@ def parse(s, key):
 
 
 def run(name, base, page, k, images, text, key, max_new=2048):
-    d = os.path.join(R, base, name.split("/")[-1], page); os.makedirs(d, exist_ok=True); f = f"{d}/{k:04d}.json"
+    d = os.path.join(R, base, tag(name), page); os.makedirs(d, exist_ok=True); f = f"{d}/{k:04d}.json"
     if os.path.exists(f):
         p = json.load(open(f))["parsed"]; return p[key] if isinstance(p, dict) else p
     tries = []
@@ -61,7 +63,13 @@ def run(name, base, page, k, images, text, key, max_new=2048):
     return res
 
 
+def tag(name): return name.split("/")[-1] + ("" if REP == 1.0 else f"_rep{REP}")
+
+
 def short(n): return n[7:] if n.startswith("pseudo_") else n
+
+
+ROT = {"0": "0", "180": "180", "cw": "cw", "ccw": "ccw", "90cw": "cw", "90ccw": "ccw", "90clockwise": "cw", "90counterclockwise": "ccw"}
 
 
 def fit(im, L):
@@ -70,7 +78,7 @@ def fit(im, L):
 
 # ---------------- B4: text recognition ----------------
 def b4(name, npages):
-    out = os.path.join(R, "b4", name.split("/")[-1], "pred"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(R, "b4", tag(name), "pred"); os.makedirs(out, exist_ok=True)
     prompt = ("Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated "
               "by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text "
               "exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered "
@@ -89,7 +97,7 @@ def b4(name, npages):
             got = {str(r.get("id")): r for r in res if isinstance(r, dict)}
             for t in chunk:
                 r = got.get(str(t["id"]))
-                if r: pred.append({"id": t["id"], "box": t["box"], "text": str(r.get("text", "")), "rot": str(r.get("rot", "0"))})
+                if r: pred.append({"id": t["id"], "box": t["box"], "text": str(r.get("text", "")), "rot": ROT.get(re.sub(r"[^a-z0-9]", "", str(r.get("rot", "0")).lower()), str(r.get("rot", "0")))})
         json.dump({"items": pred}, open(f"{out}/{n}.json", "w")); print("B4", short(n), len(items), "lines,", len(pred), "answered", flush=True)
 
 
@@ -114,23 +122,24 @@ def legend_sheet():
 
 
 def b1(name, setting, npages):
-    out = os.path.join(R, f"b1_{setting}", name.split("/")[-1], "pred.json"); cl, ac = class_prompt(); sheet = legend_sheet() if setting == "legend" else None
+    out = os.path.join(R, f"b1_{setting}", tag(name), "pred.json"); cl, ac = class_prompt(); sheet = legend_sheet() if setting == "legend" else None
     prompt = ("You classify symbols of a nuclear plant P&ID (piping and instrumentation diagram). For each symbol there are two "
               "images, in order: a close crop with the symbol box drawn in red, then a wider crop around it (the same box in red) "
               "showing its tag and letters such as M, LO, LC, FO or FC. A valve together with its actuator and its tag circle is one box.\n"
               "Classes (name: definition):\n{cl}\n\nActuator of valves, dampers and pumps ('-' for every other class):\n{ac}\n\n"
               "Normal position of valves with a stem and of dampers: closed when the body is filled (solid or stippled) or marked "
               "LC / NC, otherwise open; 'n/a' for check, relief and other self-acting valves and for every other class.\n"
-              "{legend}The symbols have the ids {ids} (two images each, in this order). Answer only with JSON: "
+              "{legend}The symbols have the ids {ids} (two images each, in this order, starting with the first image). Answer only with JSON: "
               '{{"boxes": [{{"id": <id>, "class": "<class>", "actuator": "<actuator or ->", "normal_position": "open|closed|n/a"}}, ...]}}')
-    leg = "The first image is a legend sheet: one reference drawing per class, named above it.\n" if sheet else ""
+    leg = ("The LAST image is not a symbol: it is a legend sheet with one reference drawing per class, the class name above "
+           "each drawing. Use it only to compare shapes; classify only the symbols.\n") if sheet else ""
     preds = json.load(open(out)) if os.path.exists(out) else {}
     for n in SP["B_test"][:npages]:
         g = Image.open(f"{cfg.IMG}/{n}.png").convert("RGB"); W, H = g.size
         boxes = [(i, [(cx - w / 2) * W, (cy - h / 2) * H, (cx + w / 2) * W, (cy + h / 2) * H]) for i, (cx, cy, w, h) in
                  enumerate(list(map(float, l.split()[1:5])) for l in open(f"{cfg.LAB}/{n}.txt") if l.strip())]
         for k in range(0, len(boxes), 10):
-            chunk = boxes[k:k + 10]; ims = [sheet] if sheet else []
+            chunk = boxes[k:k + 10]; ims = []
             for i, (x0, y0, x1, y1) in chunk:
                 s = max(x1 - x0, y1 - y0); m = 0.08 * s
                 for pad, L in ((m, 448), (s, 640)):
@@ -138,6 +147,7 @@ def b1(name, setting, npages):
                     ImageDraw.Draw(c).rectangle([x0 - max(0, x0 - pad), y0 - max(0, y0 - pad), x1 - max(0, x0 - pad), y1 - max(0, y0 - pad)], outline=(255, 0, 0), width=2)
                     if min(c.size) < 64: c = c.resize((int(c.width * 64 / min(c.size)) + 1, int(c.height * 64 / min(c.size)) + 1), Image.BICUBIC)
                     ims.append(fit(c, L))
+            if sheet: ims.append(sheet)
             res = run(name, f"b1_{setting}", short(n), k // 10, ims, prompt.format(cl=cl, ac=ac, legend=leg, ids=", ".join(str(i) for i, _ in chunk)), "boxes", 1536) or []
             for r in res:
                 if isinstance(r, dict) and str(r.get("id", "")).isdigit(): preds[f"{n}|{int(r['id'])}"] = {k2: str(r.get(k2, "")) for k2 in ("class", "actuator", "normal_position")}
@@ -146,15 +156,15 @@ def b1(name, setting, npages):
 
 # ---------------- B3: connections between numbered symbols ----------------
 def b3(name, npages):
-    out = os.path.join(R, "b3", name.split("/")[-1], "pred.json"); preds = json.load(open(out)) if os.path.exists(out) else {"pages": {}}
+    out = os.path.join(R, "b3", tag(name), "pred.json"); preds = json.load(open(out)) if os.path.exists(out) else {"pages": {}}
     F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
     prompt = ("This is a nuclear plant P&ID (piping and instrumentation diagram). Every symbol is marked with a red box and a "
               "red number. The first image is the whole page; the next images are tiles of the same page at full resolution "
               "(they overlap by 15%), so that you can follow a pipe from tile to tile. List every pair of numbered symbols that a "
               "pipe connects directly: following the pipe from one symbol you reach the other without passing through a third "
               "numbered symbol; pipes may branch at tees. Two pipes that cross are connected only where a filled dot is drawn at "
-              "the crossing. Dashed signal lines are not pipes. Answer only with JSON: "
-              '{{"connections": [[<number>, <number>], ...]}}')
+              "the crossing. Dashed signal lines are not pipes. Answer only with compact JSON on a single line, without spaces or "
+              'line breaks: {"connections":[[<number>,<number>],...]}')
     for n in SP["B_test"][:npages]:
         g = Image.open(f"{cfg.IMG}/{n}.png").convert("RGB"); W, H = g.size; d = ImageDraw.Draw(g)
         boxes = [[(cx - w / 2) * W, (cy - h / 2) * H, (cx + w / 2) * W, (cy + h / 2) * H] for cx, cy, w, h in
@@ -165,7 +175,7 @@ def b3(name, npages):
         for r in range(rows):
             for c in range(cols):
                 x0, y0 = c * tw * 0.85, r * th * 0.85; ims.append(fit(g.crop((int(x0), int(y0), int(min(W, x0 + tw)), int(min(H, y0 + th)))), 1280))
-        res = run(name, "b3", short(n), 0, ims, prompt, "connections", 4096) or []
+        res = run(name, "b3", short(n), 0, ims, prompt, "connections", 8192) or []
         pairs = [[int(a), int(b)] for a, b in (p for p in res if isinstance(p, (list, tuple)) and len(p) == 2)
                  if str(a).isdigit() and str(b).isdigit() and int(a) != int(b) and int(a) < len(boxes) and int(b) < len(boxes)]
         preds["pages"][short(n)] = {"connections": pairs}; json.dump(preds, open(out, "w")); print("B3", short(n), len(pairs), "pairs", flush=True)
@@ -197,9 +207,9 @@ def score_b1(path):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("task"); ap.add_argument("which", nargs="?")
-    ap.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct"); ap.add_argument("--setting", default="zero"); ap.add_argument("--pages", type=int, default=25)
-    a = ap.parse_args()
+    ap.add_argument("--model", default="Qwen/Qwen3-VL-8B-Instruct"); ap.add_argument("--setting", default="zero"); ap.add_argument("--pages", type=int, default=25); ap.add_argument("--rep", type=float, default=1.0)
+    a = ap.parse_args(); REP = a.rep
     if a.task == "b4": b4(a.model, a.pages)
     elif a.task == "b1": b1(a.model, a.setting, a.pages)
     elif a.task == "b3": b3(a.model, a.pages)
-    elif a.task == "score" and a.which == "b1": score_b1(os.path.join(R, f"b1_{a.setting}", a.model.split("/")[-1], "pred.json"))
+    elif a.task == "score" and a.which == "b1": score_b1(os.path.join(R, f"b1_{a.setting}", tag(a.model), "pred.json"))
