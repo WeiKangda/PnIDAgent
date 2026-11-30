@@ -63,7 +63,7 @@ def run(name, base, page, k, images, text, key, max_new=2048):
     return res
 
 
-def tag(name): return name.split("/")[-1] + ("" if REP == 1.0 else f"_rep{REP}")
+def tag(name): return name.split("/")[-1] + ("" if REP == 1.0 else f"_rep{REP}") + os.environ.get("RUN_SUFFIX", "")   # RUN_SUFFIX: a repeated run
 
 
 def short(n): return n[7:] if n.startswith("pseudo_") else n

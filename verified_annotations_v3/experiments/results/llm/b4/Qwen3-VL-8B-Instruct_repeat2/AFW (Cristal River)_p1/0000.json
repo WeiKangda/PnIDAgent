@@ -1,0 +1,114 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\n      \"id\": 0,\n      \"text\": \"Figure D-3. The simplified P&ID schematics of the reference plants representing the 11 AFW design configurations used in this study.\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 1,\n      \"text\": \"NUREG/CR-5500, Vol. 1\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 2,\n      \"text\": \"Denotes segment\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 3,\n      \"text\": \"CRYSTAL RIVER\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 4,\n      \"text\": \"(Design Class 1)\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 5,\n      \"text\": \"Condensate\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 6,\n      \"text\": \"GENERATOR B\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 7,\n      \"text\": \"GENERATOR A\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 8,\n      \"text\": \"GENERATOR B\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 9,\n      \"text\": \"GENERATOR A\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 10,\n      \"text\": \"Appendix D\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 11,\n      \"text\": \"AFW RECIRC\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 12,\n      \"text\": \"FEED/CHK B\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 13,\n      \"text\": \"boundary\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 14,\n      \"text\": \"FEED/CHK A\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 15,\n      \"text\": \"Storage\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 16,\n      \"text\": \"Hotwell\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 17,\n      \"text\": \"TD STEAM\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 18,\n      \"text\": \"COM-SUCT\",\n      \"rot\": \"90cw\"\n    },\n    {\n      \"id\": 19,\n      \"text\": \"TD STEAM\",\n      \"rot\": \"90cw\"\n    }\n  ]\n}\n```",
+   "tokens_in": 1812,
+   "tokens_out": 638,
+   "seconds": 25.2
+  }
+ ],
+ "parsed": [
+  {
+   "id": 0,
+   "text": "Figure D-3. The simplified P&ID schematics of the reference plants representing the 11 AFW design configurations used in this study.",
+   "rot": "0"
+  },
+  {
+   "id": 1,
+   "text": "NUREG/CR-5500, Vol. 1",
+   "rot": "0"
+  },
+  {
+   "id": 2,
+   "text": "Denotes segment",
+   "rot": "90cw"
+  },
+  {
+   "id": 3,
+   "text": "CRYSTAL RIVER",
+   "rot": "90cw"
+  },
+  {
+   "id": 4,
+   "text": "(Design Class 1)",
+   "rot": "90cw"
+  },
+  {
+   "id": 5,
+   "text": "Condensate",
+   "rot": "90cw"
+  },
+  {
+   "id": 6,
+   "text": "GENERATOR B",
+   "rot": "90cw"
+  },
+  {
+   "id": 7,
+   "text": "GENERATOR A",
+   "rot": "90cw"
+  },
+  {
+   "id": 8,
+   "text": "GENERATOR B",
+   "rot": "90cw"
+  },
+  {
+   "id": 9,
+   "text": "GENERATOR A",
+   "rot": "90cw"
+  },
+  {
+   "id": 10,
+   "text": "Appendix D",
+   "rot": "0"
+  },
+  {
+   "id": 11,
+   "text": "AFW RECIRC",
+   "rot": "90cw"
+  },
+  {
+   "id": 12,
+   "text": "FEED/CHK B",
+   "rot": "90cw"
+  },
+  {
+   "id": 13,
+   "text": "boundary",
+   "rot": "90cw"
+  },
+  {
+   "id": 14,
+   "text": "FEED/CHK A",
+   "rot": "90cw"
+  },
+  {
+   "id": 15,
+   "text": "Storage",
+   "rot": "90cw"
+  },
+  {
+   "id": 16,
+   "text": "Hotwell",
+   "rot": "90cw"
+  },
+  {
+   "id": 17,
+   "text": "TD STEAM",
+   "rot": "90cw"
+  },
+  {
+   "id": 18,
+   "text": "COM-SUCT",
+   "rot": "90cw"
+  },
+  {
+   "id": 19,
+   "text": "TD STEAM",
+   "rot": "90cw"
+  }
+ ]
+}

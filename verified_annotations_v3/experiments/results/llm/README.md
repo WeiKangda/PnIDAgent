@@ -7,8 +7,8 @@ bfloat16 on one RTX 3090, 29 November 2026. Code: [`../../code/vlm_baselines.py`
 
 Decoding: greedy (temperature 0). A response that does not parse as the requested JSON is retried twice (sampling at
 temperature 0.3), then counted as an empty answer. Every request and raw response, with its token counts and time, is in
-`<baseline>/<model>/<page>/<n>.json`. Test pages only; no test label is in a prompt. One run per setting (greedy decoding
-is deterministic, so no spread was measured).
+`<baseline>/<model>/<page>/<n>.json`. Test pages only; no test label is in a prompt. Spread: B4 was repeated three times on the first 5 test pages (`b4/<model>_repeat{1,2,3}/`); all 450 answers
+were identical in the four runs (exact 0.854, CER 0.048 on these pages in every run), so the other settings were run once.
 
 ## B4: text recognition (2,626 annotated text lines of the test pages; the `###` lines left out)
 
@@ -56,3 +56,15 @@ order instead of classifying the symbols (class accuracy 0.055). It is kept in `
 with the sheet as the last image, named as a legend in the prompt (the row above; 1,766 of the 1,768 boxes answered).
 
 The legend sheet does not raise the class accuracy of this model (0.267 against 0.277). For comparison, the symbol classifier of `symbol_classifier/` reaches 71.8% class accuracy on a document family it has not seen and 84.4% on new pages of known families (its README; cross-validated on all 65 pages, not this split).
+
+## Tokens and time
+
+The model runs locally, so there is no API cost; the tokens (all tries, including retries) and the GPU time on one RTX 3090 instead:
+
+| Run | Pages | Requests | Tokens in | Tokens out | GPU hours | Minutes per page |
+|---|---|---|---|---|---|---|
+| b4/Qwen3-VL-8B-Instruct | 25 | 144 | 228,848 | 77,152 | 0.91 | 2.2 |
+| b3/Qwen3-VL-8B-Instruct | 25 | 25 | 661,922 | 452,222 | 8.22 | 19.7 |
+| b3/Qwen3-VL-8B-Instruct_rep1.05 | 25 | 25 | 618,318 | 387,994 | 7.04 | 16.9 |
+| b1_zero/Qwen3-VL-8B-Instruct | 25 | 189 | 548,286 | 69,490 | 0.87 | 2.1 |
+| b1_legend/Qwen3-VL-8B-Instruct | 25 | 189 | 938,193 | 70,900 | 0.89 | 2.1 |

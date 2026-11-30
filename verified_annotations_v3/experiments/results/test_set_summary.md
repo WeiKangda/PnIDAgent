@@ -1,0 +1,78 @@
+# Results on the 25 test pages
+
+Every number is computed with [`../eval/score.py`](../eval/score.py) on the 25 `B_test` pages of `split.json` (macro over pages unless stated; TP / FP / FN summed). Details and commands: the README of each folder.
+
+## Symbols (IoU >= 0.5)
+
+| Method | P | R | F1 | TP | FP | FN |
+|---|---|---|---|---|---|---|
+| relational re-scorer (task 1) | 0.943 | 0.809 | **0.861** | 1426 | 78 | 342 |
+| base detector fine-tuned on the training pages (task 2) | 0.803 | 0.708 | **0.728** | 1179 | 276 | 589 |
+| base detector (soup5), score >= 0.50 | 0.742 | 0.708 | **0.704** | 1183 | 414 | 585 |
+
+Candidate coverage (a candidate with IoU >= 0.5): base detector alone 0.831, all 7 views 0.942 (macro; 0.812 and 0.934 of all boxes).
+
+## Text (PP-OCRv5 on the pages, task 3)
+
+| Lines | det P | det R | det F1 | exact | CER | direction | read rate |
+|---|---|---|---|---|---|---|---|
+| all | 0.485 | 0.845 | 0.584 | 0.923 | 0.026 | 0.963 | 0.873 |
+| horizontal | 0.562 | 0.809 | 0.596 | 0.934 | 0.020 | 0.938 | 0.873 |
+| vertical | 0.270 | 0.867 | 0.367 | 0.922 | 0.029 | 0.980 | 0.859 |
+
+## Pipe lines (count F1 within 8 px and 10 degrees, against `gt_lines/`)
+
+| Method | P | R | F1 |
+|---|---|---|---|
+| U-Net + horizontal / vertical segments (pipeline) | 0.801 | 0.692 | **0.710** |
+
+## Graph
+
+| Symbols | Lines | Assembler | Edge P | Edge R | Edge F1 | Sheet-exact | Pair P | Pair R | Pair F1 |
+|---|---|---|---|---|---|---|---|---|---|
+| pipeline | pipeline | topo.build | 0.516 | 0.533 | 0.519 | 0 of 25 | 0.691 | 0.487 | 0.535 |
+| reference | pipeline | topo.build | 0.628 | 0.616 | 0.607 | 0 of 25 | 0.760 | 0.617 | 0.654 |
+| pipeline | reference | topo.build | 0.706 | 0.721 | 0.713 | 1 of 25 | 0.803 | 0.662 | 0.681 |
+| reference | reference | topo.build | 0.907 | 0.942 | 0.924 | 6 of 25 | 0.865 | 0.968 | 0.907 |
+| reference | reference | no dot test | 0.777 | 0.872 | 0.820 | 1 of 25 | 0.694 | 0.982 | 0.798 |
+
+## Baselines with Qwen3-VL-8B-Instruct (task 9)
+
+| Baseline | Model | Result |
+|---|---|---|
+| B4 text recognition (annotated crops) | Qwen3-VL-8B | exact 0.857, CER 0.072, direction 0.687 |
+| B4 text recognition (annotated crops) | PP-OCRv5 | exact 0.914, CER 0.035, direction 0.940 |
+| B3 connections of numbered symbols (greedy) | Qwen3-VL-8B | pair P 0.215, R 0.101, F1 0.136 |
+| B3 connections of numbered symbols (repetition penalty 1.05) | Qwen3-VL-8B | pair P 0.281, R 0.130, F1 0.172 |
+| B1 classes of annotated boxes (zero-shot) | Qwen3-VL-8B | class 0.277, macro-F1 0.153, actuator 0.420, class+actuator 0.139, FT type 0.210, open/closed 0.178 |
+| B1 classes of annotated boxes (legend sheet) | Qwen3-VL-8B | class 0.267, macro-F1 0.157, actuator 0.452, class+actuator 0.124, FT type 0.203, open/closed 0.212 |
+
+## Per page
+
+| Page | Symbols F1: re-scorer | fine-tuned | base | Text exact | Read rate | Lines F1 | Edge F1: pipeline | pipeline symbols + reference lines | reference |
+|---|---|---|---|---|---|---|---|---|---|
+| AC Power_APR1400 | 0.866 | 0.261 | 0.292 | 0.969 | 0.927 | 0.503 | 0.321 | 0.495 | 0.649 |
+| AFW (Brain Wood) | 0.937 | 0.848 | 0.780 | 0.818 | 0.750 | 0.886 | 0.571 | 0.746 | 0.876 |
+| AFW (Cristal River)_p1 | 0.957 | 0.868 | 0.750 | 0.939 | 0.941 | 0.913 | 0.703 | 0.823 | 0.919 |
+| AFW (Cristal River)_p2 | 0.966 | 0.852 | 0.845 | 0.931 | 0.938 | 0.982 | 0.846 | 0.853 | 0.960 |
+| AFW (Davis -Besse) | 0.982 | 0.957 | 0.957 | 0.857 | 0.857 | 0.935 | 0.694 | 0.747 | 0.833 |
+| AFW (ST. LUCIE) | 1.000 | 0.893 | 0.885 | 0.806 | 0.703 | 0.955 | 0.788 | 0.854 | 0.854 |
+| AFW (Turkey Point) | 0.977 | 0.881 | 0.832 | 0.883 | 0.737 | 0.819 | 0.680 | 0.810 | 0.867 |
+| AFW (Vogtle) | 0.890 | 0.920 | 0.901 | 0.500 | 0.418 | 0.741 | 0.437 | 0.736 | 0.895 |
+| AFW_APR1400 | 0.790 | 0.894 | 0.881 | 0.989 | 0.786 | 0.000 | 0.000 | 0.573 | 1.000 |
+| AFW_INL_System Study | 1.000 | 0.725 | 0.729 | 0.933 | 0.938 | 0.560 | 0.483 | 1.000 | 1.000 |
+| CCWS_APR1400 | 0.580 | 0.604 | 0.576 | 0.964 | 0.792 | 0.014 | 0.000 | 0.505 | 0.983 |
+| CSS (NUREG/CR-4550) | 0.980 | 0.692 | 0.706 | 1.000 | 1.000 | 0.907 | 0.907 | 0.976 | 1.000 |
+| Charging pump cooling system (NUREG/CR-4550) | 0.994 | 0.945 | 0.929 | 0.955 | 0.910 | 0.852 | 0.825 | 0.944 | 0.979 |
+| Compressed Air system_(Surry) FSAR | 0.811 | 0.588 | 0.468 | 0.983 | 0.984 | 0.860 | 0.769 | 0.783 | 0.958 |
+| ECWS_APR1400 | 0.838 | 0.652 | 0.740 | 0.990 | 0.916 | 0.953 | 0.540 | 0.633 | 1.000 |
+| EPS (NUREG/CR-4550)_p1 | 0.721 | 0.564 | 0.541 | 0.905 | 0.873 | 0.667 | 0.279 | 0.414 | 0.914 |
+| EPS (NUREG/CR-4550)_p2 | 0.706 | 0.600 | 0.522 | 0.870 | 0.880 | 0.734 | 0.321 | 0.560 | 1.000 |
+| ESW_APR1400 | 0.406 | 0.729 | 0.721 | 1.000 | 1.000 | 0.000 | 0.000 | 0.171 | 0.943 |
+| Instrument Air (APR1400) | 0.901 | 0.788 | 0.745 | 0.991 | 0.992 | 0.739 | 0.754 | 0.902 | 1.000 |
+| LPI-LPR (NUREG/CR-4550) | 0.988 | 0.930 | 0.920 | 0.955 | 0.825 | 0.942 | 0.798 | 0.909 | 0.932 |
+| Power conversion system (NuScale) | 0.892 | 0.454 | 0.436 | 1.000 | 0.967 | 0.796 | 0.384 | 0.753 | 0.989 |
+| RCS-POSRV (APR1400) | 0.763 | 0.344 | 0.314 | 0.892 | 0.862 | 0.587 | 0.265 | 0.499 | 0.822 |
+| RHR_(Surry) FSAR | 0.857 | 0.585 | 0.511 | 1.000 | 1.000 | 0.936 | 0.667 | 0.795 | 0.930 |
+| SWS_(Surry) FSAR | 0.807 | 0.864 | 0.871 | 0.966 | 0.940 | 0.788 | 0.486 | 0.712 | 0.980 |
+| Steam and Power Conversion System (ABWR) | 0.906 | 0.770 | 0.749 | 0.982 | 0.893 | 0.692 | 0.463 | 0.622 | 0.808 |
