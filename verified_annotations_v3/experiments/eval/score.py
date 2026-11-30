@@ -4,7 +4,7 @@
   python score.py symbols --pred FILE [--classes]
   python score.py text    --pred DIR
   python score.py lines   --pred DIR
-  python score.py graph   --symbols FILE|gt --lines DIR|gt [--no-dot]
+  python score.py graph   --symbols FILE|gt --lines DIR|gt [--no-dot | --xcross]
   python score.py pairs   --pred FILE [--match iou|center]
   python score.py export-lines --dir DIR [--pages all|test|train]
 
@@ -281,10 +281,11 @@ def find_page(d, n):
     return None
 
 
-def find_file(folder, n):
+def find_file(folder, n, inner=None):
+    """<folder>/<page>.json, or <folder>/<page>/<inner> (a pipeline output folder, e.g. inner = lines.json)."""
     for k in alt_names(n):
-        f = os.path.join(folder, k + ".json")
-        if os.path.exists(f): return f
+        for f in [os.path.join(folder, k + ".json")] + ([os.path.join(folder, k, inner)] if inner else []):
+            if os.path.exists(f): return f
     return None
 
 
@@ -453,7 +454,7 @@ def cmd_text(a, ds):
 def cmd_lines(a, ds):
     per, missing = {}, []
     for n in ds.pages(a.pages):
-        f = find_file(a.pred, n)
+        f = find_file(a.pred, n, "lines.json")
         if f is None: missing.append(n)
         gt, ps = ds.gt_lines(n), load_lines(f)
         P, R, F = count_scores(gt, ps); per[n] = {"P": P, "R": R, "F1": F, "n_gt": len(gt), "n_pred": len(ps)}
@@ -480,6 +481,12 @@ def pair_counts(pred_pairs, m, gold):
     return counts(tp, len(pred_pairs) - tp, len(gold) - tp)
 
 
+def xcross_mod(ds):
+    """experiments/code/xcross.py (the stricter dot test of the second version)."""
+    ds.code(); sys.path.insert(0, os.path.join(ds.root, "experiments", "code")); import xcross
+    return xcross
+
+
 def cmd_graph(a, ds):
     topo, up, bc = ds.code()
     spred = None if a.symbols == "gt" else load_symbol_preds(a.symbols)
@@ -497,11 +504,12 @@ def cmd_graph(a, ds):
         if a.lines == "gt":
             segs = ds.gt_lines(n)
         else:
-            f = find_file(a.lines, n)
+            f = find_file(a.lines, n, "lines.json")
             if f is None: missing.append(n + " (lines)")
             segs = load_lines(f)
         S = [(s, "solid") for s in segs]
         if a.no_dot: nodes, edges = up.build_topology(S, syms, tol=12)
+        elif a.xcross: nodes, edges, *_ = topo.build(S, syms, g, decisions=xcross_mod(ds).decisions(S, syms, g))
         else: nodes, edges, *_ = topo.build(S, syms, g)
         boxes = {i: b for i, b in syms}
         P, R, F, X = graph_score(gn, ge, gb, nodes, [(u, v) for u, v, _ in edges], boxes)
@@ -514,7 +522,7 @@ def cmd_graph(a, ds):
     for v in ("pair", "symbol"): mean[v] = {k: mean_of([r[v][k] for r in per.values()])[0] for k in ("P", "R", "F1")}
     tot = {"exact_pages": int(sum(r["edge"]["exact"] for r in per.values())), "seconds": round(time.time() - t_all, 1)}
     for v in ("pair", "symbol"): tot[v] = {k: int(sum(r[v][k] for r in per.values())) for k in ("tp", "fp", "fn")}
-    asm = "pnid_graph_upstream.build_topology (no dot test)" if a.no_dot else "topo.build"
+    asm = "pnid_graph_upstream.build_topology (no dot test)" if a.no_dot else ("topo.build + xcross.py" if a.xcross else "topo.build")
     print_table(f"graph, {a.pages} pages ({len(per)}), symbols {a.symbols if a.symbols == 'gt' else os.path.basename(a.symbols)}, "
                 f"lines {a.lines if a.lines == 'gt' else os.path.basename(os.path.normpath(a.lines))}, {asm}; macro over pages",
                 ["P", "R", "F1", "exact"],
@@ -585,6 +593,7 @@ def main(argv=None):
     s.add_argument("--symbols", required=True, help="'gt' or a JSON file in the format of the symbols subcommand")
     s.add_argument("--lines", required=True, help="'gt' or a folder in the format of the lines subcommand")
     s.add_argument("--no-dot", action="store_true", help="assemble with pnid_graph_upstream.build_topology (no dot test)")
+    s.add_argument("--xcross", action="store_true", help="topo.build with the X-crossing decisions of experiments/code/xcross.py (second version)")
     s = sub.add_parser("pairs", parents=[common], help="connected symbol pairs of a graph without junctions")
     s.add_argument("--pred", required=True, help='JSON {"pages": {page: {"symbols": [{"id", "bbox"}], "connections": [[id1, id2], ...]}}}')
     s.add_argument("--match", choices=("iou", "center"), default="iou", help="symbol matching: IoU >= 0.5 (default) or box centre inside")

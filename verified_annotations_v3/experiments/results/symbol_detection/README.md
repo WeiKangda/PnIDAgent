@@ -15,6 +15,13 @@ Run on 2 x RTX 3090, 29 November 2026.
 | `oof_predictions_base.json` | 40 training | 0.589 | 0.693 | 0.623 | 1234 | 796 | 491 |
 | `test_predictions_finetuned.json` (task 2) | 25 test | 0.803 | 0.708 | 0.728 | 1179 | 276 | 589 |
 | `oof_predictions_finetuned.json` (task 2) | 40 training, out of fold | 0.648 | 0.684 | 0.647 | 1226 | 647 | 499 |
+| `test_predictions_rescorer_v2.json` (second version) | 25 test | 0.940 | 0.805 | 0.853 | 1426 | 86 | 342 |
+| `oof_predictions_rescorer_v2.json` (second version) | 40 training, out of fold | 0.866 | 0.831 | 0.842 | 1449 | 200 | 276 |
+
+Second version: the same re-scorer trained with 5 random seeds and averaged (`export_detection_v2.py`;
+`seeds_v2.json` gives the training-page F1 for 1 to 5 seeds: 0.789, 0.836, 0.834, 0.838, 0.842). Out of fold this
+averages one model per seed, while the test pages were already the mean of 5 fold models, and on the test pages it does
+not improve (0.861 -> 0.853). See [`../pipeline_v2/README.md`](../pipeline_v2/README.md).
 
 For comparison, the published predictions of the earlier labels (`verified_annotations/symbol_detection/results/test_predictions_new_method.json`)
 score F1 0.849 (TP 1375, FP 115, FN 393) against this release.

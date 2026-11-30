@@ -88,6 +88,11 @@ intermediate output, in `experiments/results/pipeline/<page>/`: `text.json`, `li
 `topology_verified/<page>.json`) and `graph_llm.json` (node ids, categories, captions; links as pairs). These outputs give
 the end-to-end row of the graph table, the stage figure and the JSON example of the paper.
 
+A second version of the pipeline, with every choice made on the training pages, is in
+[`results/pipeline_v2/`](results/pipeline_v2/README.md). It changes the pipe U-Net, the line extraction, the
+X-crossing decisions and the seed ensemble of the re-scorer. On the test pages, the end-to-end edge F1 goes from 0.519
+to 0.570 and the pair F1 from 0.535 to 0.612. The first-version results are unchanged.
+
 ### 5. Release: weights, code and one entry point
 
 - All final weights as release assets: base detector, tile and large-equipment detectors (each fold and the full model),

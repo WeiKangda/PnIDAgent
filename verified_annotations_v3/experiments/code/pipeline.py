@@ -3,6 +3,12 @@
 
   python pipeline.py --image page.png --out DIR [--gpu 0]     one page image, every model (entry point, task 5)
   python pipeline.py --test-pages --out DIR                     task 4: the 25 test pages, from the outputs of tasks 1 and 3
+  add --v2 for the second version (all its choices made on the training pages; README "Second version"):
+    symbols  the re-scorers of every tag in config "rescorer_tags_v2" (5 folds each, mean), selection of
+             config "rescorer_selection_v2" (WORK/rel_runs/<name>_eval.json)
+    lines    lines2.py on the probability of the U-Net trained with rotated tiles on all 40 training pages
+             (WORK/pipe_seg_rot4/unet_A.pt; the re-scorer keeps the pipe context of the first U-Nets it was trained with)
+    graph    topo.build with the X-crossing decisions of xcross.py (stricter dot test)
 
 Writes per page DIR/<page>/: text.json, lines.json, symbols.json, graph.json, graph_llm.json (formats in
 experiments/README.md, task 4). Models and paths come from cfg.py / config.json (keys below); for --image:
@@ -22,8 +28,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOPO = os.path.join(cfg.RELEASE, "topology_verified", "code"); sys.path.insert(0, TOPO)
 import topo, build_connectivity as bc                                      # noqa: E402
 from structure import segments                                             # noqa: E402
+import lines2, xcross                                                      # noqa: E402
 C = json.load(open(os.environ.get("PNID_CONFIG", os.path.join(HERE, "config.json"))))
 TAG = C.get("rescorer_tag", "v3_prt2cv_se")
+TAGS_V2 = C.get("rescorer_tags_v2", [TAG]); SEL_V2 = C.get("rescorer_selection_v2", TAG)
 CAPTION_DIST = 100.0          # a text line is a caption of the nearest symbol within this distance (px), as digitize_pnid.py
 
 
@@ -58,18 +66,18 @@ def pipe_lines(g, prob):
     return [[round(v, 1) for v in s] for s in segs]
 
 
-def unet_prob(g, dev):
+def unet_prob(g, dev, weights=("pipe_seg/unet_A1.pt", "pipe_seg/unet_A2.pt")):
     import torch, pipe_seg as ps
     probs = []
-    for k in ("A1", "A2"):
-        m = ps.UNet().to(dev); m.load_state_dict(torch.load(f"{cfg.WORK}/pipe_seg/unet_{k}.pt", map_location=dev)); m.eval()
+    for k in weights:
+        m = ps.UNet().to(dev); m.load_state_dict(torch.load(f"{cfg.WORK}/{k}", map_location=dev)); m.eval()
         probs.append(ps.infer(m, g, dev))
     p = np.mean(probs, 0); ink = g < 160
     return (np.clip(p, 0, 1) * 255 * ink).astype(np.uint8)
 
 
 # ---------------- symbols ----------------
-def symbol_boxes(image, g, text_raw, prob, dev):
+def symbol_boxes(image, g, text_raw, prob, dev, tags=(TAG,), sel=TAG):
     """Candidates from the 7 views, re-scored by the 5 fold re-scorers (mean), selected as chosen on the training pages."""
     import torch
     from ultralytics import YOLO
@@ -100,21 +108,23 @@ def symbol_boxes(image, g, text_raw, prob, dev):
     z = {"B": np.asarray(B, float).reshape(-1, 4), "V": V, "crops": crops, "y": np.zeros(nB, np.float32), "tgt": np.zeros((nB, 4), np.float32),
          "has": np.zeros(nB, np.float32), "L": L, "ly": np.full(len(L), -1, np.float32), "TX": TX, "G": np.zeros((0, 4)), "WH": np.array([W, H])}
     outs = []
-    for k in range(5):
-        model = M2.PRT2().to(dev); model.load_state_dict(torch.load(f"{cfg.WORK}/rel_runs/{TAG}_fold{k}.pt", map_location=dev))
-        outs.append(M2.predict(model, z, g, dev, 2))
+    for tag in tags:
+        for k in range(5):
+            model = M2.PRT2().to(dev); model.load_state_dict(torch.load(f"{cfg.WORK}/rel_runs/{tag}_fold{k}.pt", map_location=dev))
+            outs.append(M2.predict(model, z, g, dev, 2))
     p, b = np.mean([o[0] for o in outs], 0), np.mean([o[1] for o in outs], 0)
-    t, nt, ct = json.load(open(f"{cfg.WORK}/rel_runs/{TAG}_eval.json"))["cfg"]
+    t, nt, ct = json.load(open(f"{cfg.WORK}/rel_runs/{sel}_eval.json"))["cfg"]
     idx = np.where(p >= t)[0]; keep = rp.nms([list(b[i]) for i in idx], p[idx], nt, ct)
     return [[round(float(v), 1) for v in b[idx[i]]] + [round(float(p[idx[i]]), 4)] for i in sorted(keep, key=lambda i: -p[idx[i]])]
 
 
 # ---------------- graph ----------------
-def graph(g, name, syms, segs):
-    """topo.build on the predicted symbols and lines (no manual edits), in the format of topology_verified/<page>.json."""
+def graph(g, name, syms, segs, v2=False):
+    """topo.build on the predicted symbols and lines (no manual edits), in the format of topology_verified/<page>.json.
+    v2: the X crossings decided by xcross.py."""
     H, W = g.shape
     S = [(tuple(int(round(v)) for v in s), "solid") for s in segs]; sy = [(i, tuple(int(round(v)) for v in s[:4])) for i, s in enumerate(syms)]
-    nodes, edges, crossings, _, _, paths = topo.build(S, sy, g)
+    nodes, edges, crossings, _, _, paths = topo.build(S, sy, g, decisions=xcross.decisions(S, sy, g) if v2 else None)
     used = {x for ed in edges for x in (ed[0], ed[1])}; jid = {}
     for k in nodes:
         if k[0] == "jct" and k in used: jid[k] = f"J{len(jid)}"
@@ -161,20 +171,25 @@ def write(out, name, text, segs, syms, G, llm):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--image"); ap.add_argument("--test-pages", action="store_true")
-    ap.add_argument("--out", required=True); ap.add_argument("--gpu", default="0"); a = ap.parse_args()
+    ap.add_argument("--out", required=True); ap.add_argument("--gpu", default="0"); ap.add_argument("--v2", action="store_true"); a = ap.parse_args()
     if a.test_pages:
         sp = json.load(open(cfg.SPLIT)); R = os.path.join(cfg.RELEASE, "experiments", "results")
-        pred = json.load(open(f"{R}/symbol_detection/test_predictions_rescorer.json"))["pages"]
+        pred = json.load(open(f"{R}/symbol_detection/test_predictions_rescorer{'_v2' if a.v2 else ''}.json"))["pages"]
         for n in sp["B_test"]:
-            g = cv2.imread(f"{cfg.IMG}/{n}.png", 0); text = json.load(open(f"{R}/text_ocr/text/{n}.json"))["items"]
-            segs = pipe_lines(g, cv2.imread(f"{cfg.WORK}/pipe_seg/{n}.png", 0)); syms = pred[n[7:]]
-            G = graph(g, n, syms, segs); llm = graph_llm(G, text, categories(f"{cfg.IMG}/{n}.png", syms, text))
+            g = cv2.imread(f"{cfg.IMG}/{n}.png", 0); text = json.load(open(f"{R}/text_ocr/text/{n}.json"))["items"]; syms = pred[n[7:]]
+            if a.v2: segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, cv2.imread(f"{cfg.WORK}/pipe_seg_rot4/{n}.png", 0), syms)]
+            else: segs = pipe_lines(g, cv2.imread(f"{cfg.WORK}/pipe_seg/{n}.png", 0))
+            G = graph(g, n, syms, segs, a.v2); llm = graph_llm(G, text, categories(f"{cfg.IMG}/{n}.png", syms, text))
             write(a.out, n, text, segs, syms, G, llm); print(n, len(text), "text,", len(segs), "lines,", len(syms), "symbols,", len(G["links"]), "links", flush=True)
         return
     name = os.path.splitext(os.path.basename(a.image))[0]; dev = f"cuda:{a.gpu}" if a.gpu.isdigit() else a.gpu
     g = cv2.imread(a.image, 0); raw = run_ocr(a.image, name); text = text_items(raw)
-    prob = unet_prob(g, dev); segs = pipe_lines(g, prob); syms = symbol_boxes(a.image, g, raw, prob, dev)
-    G = graph(g, name, syms, segs); llm = graph_llm(G, text, categories(a.image, syms, text))
+    prob = unet_prob(g, dev)
+    if a.v2:
+        syms = symbol_boxes(a.image, g, raw, prob, dev, TAGS_V2, SEL_V2)
+        segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, unet_prob(g, dev, ("pipe_seg_rot4/unet_A.pt",)), syms)]
+    else: segs = pipe_lines(g, prob); syms = symbol_boxes(a.image, g, raw, prob, dev)
+    G = graph(g, name, syms, segs, a.v2); llm = graph_llm(G, text, categories(a.image, syms, text))
     write(a.out, name, text, segs, syms, G, llm); print(name, len(text), "text,", len(segs), "lines,", len(syms), "symbols,", len(G["links"]), "links")
 
 

@@ -7,7 +7,7 @@ paper. It needs Python 3.9 or later, `numpy` and `opencv-python`.
 python score.py symbols --pred FILE [--classes]
 python score.py text    --pred DIR
 python score.py lines   --pred DIR
-python score.py graph   --symbols FILE|gt --lines DIR|gt [--no-dot]
+python score.py graph   --symbols FILE|gt --lines DIR|gt [--no-dot | --xcross]
 python score.py pairs   --pred FILE [--match iou|center]
 python score.py export-lines --dir DIR [--pages all|test|train]
 ```
@@ -72,7 +72,7 @@ missed, and a prediction matched to one is not counted.
 ## lines
 
 Input: a folder with `<page>.json` in the format of `lines/<page>.json`: `{"solid": [[x1, y1, x2, y2], ...],
-"dashed": [...]}`. Solid and dashed segments are scored together, rounded to whole pixels.
+"dashed": [...]}`, or a pipeline output folder with `<page>/lines.json` (`results/pipeline/`). Solid and dashed segments are scored together, rounded to whole pixels.
 
 The count F1 of the paper: a reference segment is found when predicted segments within 8 px and 10 degrees cover at
 least half of its length; a predicted segment is correct when reference segments cover at least half of its length in
@@ -87,7 +87,8 @@ in file order). `--lines gt` takes the ground-truth line layer, otherwise a fold
 segments are pipes. As in the paper, the graph is built with `build` of
 [`../../topology_verified/code/topo.py`](../../topology_verified/code/topo.py) (filled-dot test at crossings, without the
 manual edits of the connectivity review), or with `--no-dot` by `build_topology` of `pnid_graph_upstream.py` in the same
-folder (12 px tolerance, every crossing joined).
+folder (12 px tolerance, every crossing joined), or with `--xcross` by the same `build` given the X-crossing decisions of
+[`../code/xcross.py`](../code/xcross.py) (second version of the pipeline: a stricter dot test).
 
 - `edges`, the graph metric of the paper: predicted symbols are matched one to one with reference symbols in order of
   decreasing IoU (at least 0.5), predicted junctions with reference junctions within 20 px. An edge is correct when both

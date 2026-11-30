@@ -2,11 +2,14 @@
 
 Every number is computed with [`../eval/score.py`](../eval/score.py) on the 25 `B_test` pages of `split.json` (macro over pages unless stated; TP / FP / FN summed). Details and commands: the README of each folder.
 
+Rows marked v2 are the second version of the pipeline ([`pipeline_v2/README.md`](pipeline_v2/README.md)). Its choices were all made on the training pages; the test pages were scored once afterwards. The first-version rows are unchanged.
+
 ## Symbols (IoU >= 0.5)
 
 | Method | P | R | F1 | TP | FP | FN |
 |---|---|---|---|---|---|---|
 | relational re-scorer (task 1) | 0.943 | 0.809 | **0.861** | 1426 | 78 | 342 |
+| v2: the same re-scorer, 5 random seeds averaged | 0.940 | 0.805 | **0.853** | 1426 | 86 | 342 |
 | base detector fine-tuned on the training pages (task 2) | 0.803 | 0.708 | **0.728** | 1179 | 276 | 589 |
 | base detector (soup5), score >= 0.50 | 0.742 | 0.708 | **0.704** | 1183 | 414 | 585 |
 
@@ -25,6 +28,7 @@ Candidate coverage (a candidate with IoU >= 0.5): base detector alone 0.831, all
 | Method | P | R | F1 |
 |---|---|---|---|
 | U-Net + horizontal / vertical segments (pipeline) | 0.801 | 0.692 | **0.710** |
+| v2: rotated-tile U-Net + horizontal / vertical and slanted segments, isolated pieces dropped | 0.774 | 0.763 | **0.737** |
 
 ## Graph
 
@@ -35,6 +39,10 @@ Candidate coverage (a candidate with IoU >= 0.5): base detector alone 0.831, all
 | pipeline | reference | topo.build | 0.706 | 0.721 | 0.713 | 1 of 25 | 0.803 | 0.662 | 0.681 |
 | reference | reference | topo.build | 0.907 | 0.942 | 0.924 | 6 of 25 | 0.865 | 0.968 | 0.907 |
 | reference | reference | no dot test | 0.777 | 0.872 | 0.820 | 1 of 25 | 0.694 | 0.982 | 0.798 |
+| v2 pipeline | v2 pipeline | topo.build + xcross | 0.554 | 0.596 | **0.570** | 0 of 25 | 0.721 | 0.562 | **0.612** |
+| reference | v2 pipeline | topo.build + xcross | 0.657 | 0.695 | 0.671 | 0 of 25 | 0.809 | 0.709 | 0.748 |
+| v2 pipeline | reference | topo.build + xcross | 0.739 | 0.738 | 0.738 | 2 of 25 | 0.887 | 0.665 | 0.729 |
+| reference | reference | topo.build + xcross | 0.943 | 0.960 | 0.951 | 10 of 25 | 0.959 | 0.963 | 0.960 |
 
 ## Baselines with Qwen3-VL-8B-Instruct (task 9)
 
@@ -47,7 +55,7 @@ Candidate coverage (a candidate with IoU >= 0.5): base detector alone 0.831, all
 | B1 classes of annotated boxes (zero-shot) | Qwen3-VL-8B | class 0.277, macro-F1 0.153, actuator 0.420, class+actuator 0.139, FT type 0.210, open/closed 0.178 |
 | B1 classes of annotated boxes (legend sheet) | Qwen3-VL-8B | class 0.267, macro-F1 0.157, actuator 0.452, class+actuator 0.124, FT type 0.203, open/closed 0.212 |
 
-## Per page
+## Per page (first version; the second version per page: [`pipeline_v2/README.md`](pipeline_v2/README.md))
 
 | Page | Symbols F1: re-scorer | fine-tuned | base | Text exact | Read rate | Lines F1 | Edge F1: pipeline | pipeline symbols + reference lines | reference |
 |---|---|---|---|---|---|---|---|---|---|

@@ -3,14 +3,19 @@ Network: ResNet18 encoder + U-Net decoder, trained on 512 tiles at native resolu
 Cross-fitting: A1 model predicts A2 pages, A2 model predicts A1 pages, B uses the average of both.  Output results/pipe_seg/<page>.png (pipe prob x255, nonzero only on ink)
   python pipe_seg.py train <A1|A2> <gpu>
   python pipe_seg.py predict <gpu>
+With PIPE_FOLDS=4 the folds are those of the detectors (detectors_4folds.json): model -F<k> is trained on the training
+pages outside fold k and predicts fold k; model A is trained on all 40 training pages and predicts the test pages.
+  PIPE_FOLDS=4 python pipe_seg.py train <-F0|-F1|-F2|-F3|A> <gpu>;  PIPE_FOLDS=4 python pipe_seg.py predict <gpu>
   python pipe_seg.py check            # compare with human pipes (held-out half), vs rule-based extraction"""
 import glob, json, os, sys, random
 import cfg
 import cv2, numpy as np, torch, torch.nn as nn, torch.nn.functional as Fn, torchvision
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from selfsim import SRC, sp
-LV = cfg.LINES; OUT = f"{cfg.WORK}/pipe_seg"; os.makedirs(OUT, exist_ok=True)
-FOLDS = json.load(open(cfg.FOLDS_PIPE))
+LV = cfg.LINES; TAG = os.environ.get("PIPE_TAG", ""); OUT = f"{cfg.WORK}/pipe_seg{TAG}"; os.makedirs(OUT, exist_ok=True)
+ROTAUG = os.environ.get("PIPE_ROTAUG") == "1"     # also rotate half of the training tiles by a random angle in [-45, 45] degrees
+FOLD4 = os.environ.get("PIPE_FOLDS") == "4"
+FOLDS = json.load(open(cfg.FOLDS_DET if FOLD4 else cfg.FOLDS_PIPE))
 
 
 class UNet(nn.Module):
@@ -44,7 +49,10 @@ def to_in(g):   # gray -> 3-channel [0,1] tensor
 
 def train(name, dev):
     random.seed(0); torch.manual_seed(0)
-    pages = FOLDS[name]; D = []
+    if not FOLD4: pages = FOLDS[name]
+    elif name == "A": pages = list(sp["A_train"])
+    else: pages = [n for n in sp["A_train"] if n not in FOLDS[name[1:]]]
+    D = []
     for n in pages:
         g, ink = page(n); D.append((g, ink, target(n, g, ink)))
     m = UNet().to(dev); opt = torch.optim.AdamW(m.parameters(), 3e-4, weight_decay=1e-4); IT = 4000; bs = 8; T = 512
@@ -53,10 +61,16 @@ def train(name, dev):
         xs, ys, ws = [], [], []
         for _ in range(bs):
             g, ink, t = random.choice(D); H, W = g.shape
+            rot = ROTAUG and random.random() < 0.5; S = int(T * 1.45) if rot else T      # a larger window, rotated, then cut to T
             for _ in range(20):          # prefer tiles with ink
-                y0, x0 = random.randint(0, H - T), random.randint(0, W - T)
-                if ink[y0:y0 + T, x0:x0 + T].mean() > 0.01: break
-            a, b, c = g[y0:y0 + T, x0:x0 + T], ink[y0:y0 + T, x0:x0 + T], t[y0:y0 + T, x0:x0 + T]
+                y0, x0 = random.randint(0, H - S), random.randint(0, W - S)
+                if ink[y0:y0 + S, x0:x0 + S].mean() > 0.01: break
+            a, b, c = g[y0:y0 + S, x0:x0 + S], ink[y0:y0 + S, x0:x0 + S], t[y0:y0 + S, x0:x0 + S]
+            if rot:
+                M = cv2.getRotationMatrix2D((S / 2, S / 2), random.uniform(-45, 45), 1.0); o = (S - T) // 2
+                a = cv2.warpAffine(a, M, (S, S), flags=cv2.INTER_LINEAR, borderValue=255)[o:o + T, o:o + T]
+                c = cv2.warpAffine(c, M, (S, S), flags=cv2.INTER_NEAREST, borderValue=0)[o:o + T, o:o + T]
+                b = (a < 160).astype(np.uint8); c = c & b
             k = random.randint(0, 3); a, b, c = np.rot90(a, k), np.rot90(b, k), np.rot90(c, k)
             if random.random() < 0.5: a, b, c = a[:, ::-1], b[:, ::-1], c[:, ::-1]
             xs.append(to_in(np.ascontiguousarray(a))); ys.append(c.astype(np.float32)); ws.append(b.astype(np.float32))
@@ -83,11 +97,12 @@ if __name__ == "__main__":
     if sys.argv[1] == "train": train(sys.argv[2], f"cuda:{sys.argv[3]}")
     elif sys.argv[1] == "predict":
         dev = f"cuda:{sys.argv[2]}"; M = {}
-        for k in ("A1", "A2"):
+        for k in (["-" + f for f in FOLDS] + ["A"] if FOLD4 else ("A1", "A2")):
             M[k] = UNet().to(dev).eval(); M[k].load_state_dict(torch.load(f"{OUT}/unet_{k}.pt", map_location=dev))
         for n in sp["A_train"] + sp["B_test"]:
             g, ink = page(n)
-            use = ["A2"] if n in FOLDS["A1"] else (["A1"] if n in FOLDS["A2"] else ["A1", "A2"])
+            if FOLD4: use = [next(("-" + f for f in FOLDS if n in FOLDS[f]), "A")]
+            else: use = ["A2"] if n in FOLDS["A1"] else (["A1"] if n in FOLDS["A2"] else ["A1", "A2"])
             p = np.mean([infer(M[k], g, dev) for k in use], 0) * ink
             cv2.imwrite(f"{OUT}/{n}.png", (p * 255).astype(np.uint8))
         print("PIPE_PRED_DONE", flush=True)
