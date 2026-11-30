@@ -33,10 +33,10 @@ prompt; compact JSON asked for. Scored with `eval/score.py pairs` (ids are the r
 |---|---|---|---|---|---|---|
 | Qwen3-VL-8B-Instruct (protocol) | 0.215 | 0.101 | 0.136 | 164 | 103 | 3840 |
 | same responses, pairs taken from the unparsed text | 0.643 | 0.184 | 0.268 | 407 | 258 | 3597 |
-| repetition penalty 1.05 | (running) | | | | | |
+| Qwen3-VL-8B-Instruct, repetition penalty 1.05 (protocol) | 0.281 | 0.130 | 0.172 | 212 | 201 | 3792 |
 
 On 18 of the 25 pages the greedy answer falls into a loop that repeats a few pairs until the 8,192-token limit, so the
-JSON never closes and the page counts as empty; the second row reads the pairs out of these unfinished answers (not the
+JSON never closes and the page counts as empty (14 of 25 pages with a repetition penalty of 1.05, folder `b3/Qwen3-VL-8B-Instruct_rep1.05/`); the second row reads the pairs out of these unfinished answers (not the
 protocol; for information). For comparison, the assembler on the annotated symbols and lines gives a symbol-pair F1 of
 0.907 (`eval/score.py graph --symbols gt --lines gt`) and on the annotated symbols with the pipeline's lines 0.654.
 
@@ -49,8 +49,10 @@ legend sheet: one reference drawing per class from `symbol_classes/class_referen
 | Setting | Class accuracy | Class macro-F1 (classes with >= 5 boxes) | Actuator accuracy | Class and actuator | Fault-tree type accuracy | Open / closed accuracy |
 |---|---|---|---|---|---|---|
 | (a) zero-shot | 0.277 | 0.153 | 0.420 | 0.139 | 0.210 | 0.178 |
-| (b) legend sheet | (running) | | | | | |
+| (b) legend sheet | 0.267 | 0.157 | 0.452 | 0.124 | 0.203 | 0.212 |
 
 A first run of (b) put the legend sheet before the symbol crops; the model then listed the classes of the sheet in their
 order instead of classifying the symbols (class accuracy 0.055). It is kept in `b1_legend_sheet_first/` and was redone
-with the sheet as the last image, named as a legend in the prompt.
+with the sheet as the last image, named as a legend in the prompt (the row above; 1,766 of the 1,768 boxes answered).
+
+The legend sheet does not raise the class accuracy of this model (0.267 against 0.277). For comparison, the symbol classifier of `symbol_classifier/` reaches 71.8% class accuracy on a document family it has not seen and 84.4% on new pages of known families (its README; cross-validated on all 65 pages, not this split).
