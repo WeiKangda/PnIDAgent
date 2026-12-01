@@ -74,6 +74,37 @@ Fold rules (all by document: the pages of one document stay in one fold): `detec
 4, 4 pages; 20 because the 9 pages of the Davis-Besse report are one document). A fold model is trained on the
 other folds and predicts its own fold; there is no separate validation fold.
 
+## How much of the gain comes from the human labels
+
+Four detectors, scored on the same pages (F1 at IoU >= 0.5; test = 25 test pages, 65 = training pages out of fold +
+test pages):
+
+| Detector | Stages | Human labels | Test P | Test R | Test F1 | 65 pages F1 |
+|---|---|---|---|---|---|---|
+| base detector soup5 (`*_predictions_base.json`) | one | none | 0.742 | 0.708 | 0.704 | 0.654 |
+| soup5 fine-tuned on the training pages (task 2) | one | 40 training pages | 0.803 | 0.708 | 0.728 | 0.678 |
+| two-stage, label-free (`*_predictions_nolabel.json`) | two | none | 0.790 | 0.680 | 0.707 | 0.670 |
+| two-stage, the re-scorer of task 1 | two | 40 training pages | 0.943 | 0.809 | **0.861** | 0.816 |
+
+The label-free two-stage detector (`rel_prep_nolabel.py`, `export_nolabel.py`, re-scorer tag `v3_nolabel`) is the
+re-scorer of task 1 with every human label removed:
+- its candidates come from the 5 views of soup5 only, because the tile and large-equipment detectors were trained on
+  human boxes;
+- its pipe segments are rule-based instead of the U-Net trained on human pipe lines, and the auxiliary pipe labels are
+  off;
+- it is trained on pseudo labels, the boxes of soup5 with score >= 0.50 on the 40 training pages;
+- its selection is fixed in advance (probability >= 0.5, overlap IoU 0.5), since no label can choose it.
+
+The crop encoder (pretrained without labels), the text and the folds are unchanged. It keeps 1,382 of the 1,597 test
+boxes of soup5 and adds 30, so it mostly learns to reproduce its pseudo labels. It gains in precision and loses in
+recall, about the same F1 as soup5 (0.707 against 0.704 on the test pages; on the training pages out of fold 0.646
+against 0.623). With the selection chosen on the human labels of the training pages instead (`*_nolabel_tuned.json`,
+for reference only), the test F1 is 0.713.
+
+The gain of the re-scorer (0.704 -> 0.861) therefore comes from the 40 annotated training pages, not from the second
+stage alone. Spent on the re-scorer, those pages give +0.157. Spent on fine-tuning the one-stage detector, they give
++0.024.
+
 ## Commands
 
 From `experiments/code/` (each training command is listed with its wall time on one RTX 3090):
