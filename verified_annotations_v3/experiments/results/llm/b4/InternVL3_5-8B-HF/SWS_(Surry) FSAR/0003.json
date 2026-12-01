@@ -1,0 +1,50 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 65, 66, 67, 69, 70, 71, 75. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 7,
+ "tries": [
+  {
+   "response": "```json\n{\"lines\": [{\"id\": 65, \"text\": \"(2)\", \"rot\": \"0\"}, {\"id\": 66, \"text\": \"(2)\", \"rot\": \"0\"}, {\"id\": 67, \"text\": \"(4)\", \"rot\": \"0\"}, {\"id\": 69, \"text\": \"(3)\", \"rot\": \"0\"}, {\"id\": 70, \"text\": \"S\", \"rot\": \"0\"}, {\"id\": 71, \"text\": \"(3)\", \"rot\": \"0\"}, {\"id\": 75, \"text\": \"(3)\", \"rot\": \"0\"}]}\n```",
+   "tokens_in": 1977,
+   "tokens_out": 142,
+   "seconds": 6.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 65,
+   "text": "(2)",
+   "rot": "0"
+  },
+  {
+   "id": 66,
+   "text": "(2)",
+   "rot": "0"
+  },
+  {
+   "id": 67,
+   "text": "(4)",
+   "rot": "0"
+  },
+  {
+   "id": 69,
+   "text": "(3)",
+   "rot": "0"
+  },
+  {
+   "id": 70,
+   "text": "S",
+   "rot": "0"
+  },
+  {
+   "id": 71,
+   "text": "(3)",
+   "rot": "0"
+  },
+  {
+   "id": 75,
+   "text": "(3)",
+   "rot": "0"
+  }
+ ]
+}

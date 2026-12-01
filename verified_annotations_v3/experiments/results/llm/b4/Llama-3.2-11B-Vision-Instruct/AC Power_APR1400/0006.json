@@ -1,0 +1,20 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "The image shows a text \"CLASS 1E\" with a rotation of 0 degrees. The text is written in a simple, sans-serif font and is centered in the image. The background of the image is a light gray color.\n\n*Answer*: {\"lines\": [{\"id\": 121, \"text\": \"CLASS 1E\", \"rot\": \"0\"}]}",
+   "tokens_in": 212,
+   "tokens_out": 77,
+   "seconds": 26.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 121,
+   "text": "CLASS 1E",
+   "rot": "0"
+  }
+ ]
+}

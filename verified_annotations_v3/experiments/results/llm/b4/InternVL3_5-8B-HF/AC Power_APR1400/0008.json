@@ -1,0 +1,115 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\"id\": 161, \"text\": \"TGB CCW\", \"rot\": \"0\"},\n    {\"id\": 162, \"text\": \"SI GR\", \"rot\": \"180\"},\n    {\"id\": 163, \"text\": \"SI GR\", \"rot\": \"180\"},\n    {\"id\": 164, \"text\": \"RC PUMP\", \"rot\": \"0\"},\n    {\"id\": 165, \"text\": \"SI PUMP 3\", \"rot\": \"0\"},\n    {\"id\": 166, \"text\": \"B GR\", \"rot\": \"180\"},\n    {\"id\": 167, \"text\": \"BOX FOR\", \"rot\": \"0\"},\n    {\"id\": 168, \"text\": \"BOX FOR\", \"rot\": \"0\"},\n    {\"id\": 169, \"text\": \"PUMP B, C\", \"rot\": \"0\"},\n    {\"id\": 170, \"text\": \"TGB CCW\", \"rot\": \"0\"},\n    {\"id\": 171, \"text\": \"13.8KV\", \"rot\": \"180\"},\n    {\"id\": 172, \"text\": \"480V LC\", \"rot\": \"0\"},\n    {\"id\": 173, \"text\": \"TOWER\", \"rot\": \"0\"},\n    {\"id\": 174, \"text\": \"TOWER\", \"rot\": \"0\"},\n    {\"id\": 175, \"text\": \"13.8KV\", \"rot\": \"180\"},\n    {\"id\": 176, \"text\": \"4.16KV\", \"rot\": \"180\"},\n    {\"id\": 177, \"text\": \"13.8KV\", \"rot\": \"180\"},\n    {\"id\": 178, \"text\": \"4.16KV\", \"rot\": \"180\"},\n    {\"id\": 179, \"text\": \"13.8KV\", \"rot\": \"180\"},\n    {\"id\": 180, \"text\": \"4.16KV\", \"rot\": \"180\"}\n  ]\n}\n```",
+   "tokens_in": 15656,
+   "tokens_out": 509,
+   "seconds": 41.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 161,
+   "text": "TGB CCW",
+   "rot": "0"
+  },
+  {
+   "id": 162,
+   "text": "SI GR",
+   "rot": "180"
+  },
+  {
+   "id": 163,
+   "text": "SI GR",
+   "rot": "180"
+  },
+  {
+   "id": 164,
+   "text": "RC PUMP",
+   "rot": "0"
+  },
+  {
+   "id": 165,
+   "text": "SI PUMP 3",
+   "rot": "0"
+  },
+  {
+   "id": 166,
+   "text": "B GR",
+   "rot": "180"
+  },
+  {
+   "id": 167,
+   "text": "BOX FOR",
+   "rot": "0"
+  },
+  {
+   "id": 168,
+   "text": "BOX FOR",
+   "rot": "0"
+  },
+  {
+   "id": 169,
+   "text": "PUMP B, C",
+   "rot": "0"
+  },
+  {
+   "id": 170,
+   "text": "TGB CCW",
+   "rot": "0"
+  },
+  {
+   "id": 171,
+   "text": "13.8KV",
+   "rot": "180"
+  },
+  {
+   "id": 172,
+   "text": "480V LC",
+   "rot": "0"
+  },
+  {
+   "id": 173,
+   "text": "TOWER",
+   "rot": "0"
+  },
+  {
+   "id": 174,
+   "text": "TOWER",
+   "rot": "0"
+  },
+  {
+   "id": 175,
+   "text": "13.8KV",
+   "rot": "180"
+  },
+  {
+   "id": 176,
+   "text": "4.16KV",
+   "rot": "180"
+  },
+  {
+   "id": 177,
+   "text": "13.8KV",
+   "rot": "180"
+  },
+  {
+   "id": 178,
+   "text": "4.16KV",
+   "rot": "180"
+  },
+  {
+   "id": 179,
+   "text": "13.8KV",
+   "rot": "180"
+  },
+  {
+   "id": 180,
+   "text": "4.16KV",
+   "rot": "180"
+  }
+ ]
+}

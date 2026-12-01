@@ -1,0 +1,110 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"id\": 0, \"text\": \"Figure 19.1-14 Simplified Diagram - Instrument Air System\", \"rot\": \"0\"},\n\t{\"id\": 1, \"text\": \"AIR COMPRESSOR CLOSED\", \"rot\": \"90\"},\n\t{\"id\": 2, \"text\": \"LOOP COOLING SYSTEM\", \"rot\": \"90\"},\n\t{\"id\": 3, \"text\": \"CLCS CONTROL PANEL\", \"rot\": \"0\"},\n\t{\"id\": 4, \"text\": \"CIRCULATING PUMP\", \"rot\": \"0\"},\n\t{\"id\": 5, \"text\": \"APR1400 DCD TIER 2\", \"rot\": \"0\"},\n\t{\"id\": 6, \"text\": \"INSTRUMENT AIR\", \"rot\": \"0\"},\n\t{\"id\": 7, \"text\": \"AIR COMPRESSOR\", \"rot\": \"90\"},\n\t{\"id\": 8, \"text\": \"AIR COMPRESSOR\", \"rot\": \"90\"},\n\t{\"id\": 9, \"text\": \"COOLING TOWER\", \"rot\": \"90\"},\n\t{\"id\": 10, \"text\": \"AFTERFILTER\", \"rot\": \"90\"},\n\t{\"id\": 11, \"text\": \"AFTERFILTER\", \"rot\": \"90\"},\n\t{\"id\": 12, \"text\": \"INSTRUMENT\", \"rot\": \"0\"},\n\t{\"id\": 13, \"text\": \"AD02A/AD02B\", \"rot\": \"0\"},\n\t{\"id\": 14, \"text\": \"AD01A/AD01B\", \"rot\": \"0\"},\n\t{\"id\": 15, \"text\": \"SERVICE AIR\", \"rot\": \"0\"},\n\t{\"id\": 16, \"text\": \"CLOSED LOOP\", \"rot\": \"0\"},\n\t{\"id\": 17, \"text\": \"CLOSED LOOP\", \"rot\": \"0\"},\n\t{\"id\": 18, \"text\": \"CLOSED LOOP\", \"rot\": \"0\"}\n]\n```",
+   "tokens_in": 454,
+   "tokens_out": 468,
+   "seconds": 13.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 0,
+   "text": "Figure 19.1-14 Simplified Diagram - Instrument Air System",
+   "rot": "0"
+  },
+  {
+   "id": 1,
+   "text": "AIR COMPRESSOR CLOSED",
+   "rot": "90"
+  },
+  {
+   "id": 2,
+   "text": "LOOP COOLING SYSTEM",
+   "rot": "90"
+  },
+  {
+   "id": 3,
+   "text": "CLCS CONTROL PANEL",
+   "rot": "0"
+  },
+  {
+   "id": 4,
+   "text": "CIRCULATING PUMP",
+   "rot": "0"
+  },
+  {
+   "id": 5,
+   "text": "APR1400 DCD TIER 2",
+   "rot": "0"
+  },
+  {
+   "id": 6,
+   "text": "INSTRUMENT AIR",
+   "rot": "0"
+  },
+  {
+   "id": 7,
+   "text": "AIR COMPRESSOR",
+   "rot": "90"
+  },
+  {
+   "id": 8,
+   "text": "AIR COMPRESSOR",
+   "rot": "90"
+  },
+  {
+   "id": 9,
+   "text": "COOLING TOWER",
+   "rot": "90"
+  },
+  {
+   "id": 10,
+   "text": "AFTERFILTER",
+   "rot": "90"
+  },
+  {
+   "id": 11,
+   "text": "AFTERFILTER",
+   "rot": "90"
+  },
+  {
+   "id": 12,
+   "text": "INSTRUMENT",
+   "rot": "0"
+  },
+  {
+   "id": 13,
+   "text": "AD02A/AD02B",
+   "rot": "0"
+  },
+  {
+   "id": 14,
+   "text": "AD01A/AD01B",
+   "rot": "0"
+  },
+  {
+   "id": 15,
+   "text": "SERVICE AIR",
+   "rot": "0"
+  },
+  {
+   "id": 16,
+   "text": "CLOSED LOOP",
+   "rot": "0"
+  },
+  {
+   "id": 17,
+   "text": "CLOSED LOOP",
+   "rot": "0"
+  },
+  {
+   "id": 18,
+   "text": "CLOSED LOOP",
+   "rot": "0"
+  }
+ ]
+}

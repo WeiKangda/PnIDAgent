@@ -1,0 +1,28 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"id\": 0, \"text\": \"Figure 2.6.1-1 AC Electrical Power Distribution System\", \"rot\": \"0\"},\n\t{\"id\": 1, \"text\": \"CENTRAL CHILLER 03, 04\", \"rot\": \"0\"},\n\t{\"id\": 2, \"text\": \"CENTRAL CHILLER WATER\", \"rot\": \"0\"},\n\t{\"id\": 3, \"text\": \"CENTRAL CHILLER 03, 04\", \"rot\": \"0\"},\n\t{\"id\": 4, \"text\": \"TO UNIT AUX. XFMR (DIV.II)\", \"rot\": \"0\"},\n\t{\"id\": 5, \"text\": \"APR1400 DCD TIER 1\", \"rot\": \"0\"},\n\t{\"id\": 6, \"text\": \"STAND-BY AUX. XFMR 2M\", \"rot\": \"0\"},\n\t{\"id\": 7, \"text\": \"STAND-BY AUX. XFMR 2N\", \"rot\": \"0\"},\n\t{\"id\": 8, \"text\": \"4.16KV AAC SWGR 3N\", \"rot\": \"0\"},\n\t{\"id\": 9, \"text\": \"ESS CHILLER 01B\", \"rot\": \"0\"},\n\t{\"id\": 10, \"text\": \"ESS CHILLER 02B\", \"rot\": \"0\"},\n\t{\"id\": 11, \"text\": \"CHARGING PUMP 2\", \"rot\": \"0\"},\n\t{\"id\": 12, \"text\": \"SW PUMP B, D, F\", \"rot\": \"0\"},\n\t{\"id\": 13, \"text\": \"START-UP FW PUMP\", \"rot\": \"0\"},\n\t{\"id\": 14, \"text\": \"CHARGING PUMP 1\", \"rot\": \"0\"},\n\t{\"id\": 15, \"text\": \"GEN. CIRCUIT BRK.\", \"rot\": \"0\"},\n\t{\"id\": 16, \"text\": \"TO SWITCHYARD\", \"rot\": \"0\"},\n\t{\"id\": 17, \"text\": \"COOLING TOWER\", \"rot\": \"0\"},\n\t{\"id\": 18, \"text\": \"UNIT AUX. XFMR 1M\", \"rot\": \"0\"},\n\t{\"id\": 19, \"text\": \"ESS CHILLER 02A\", \"rot\": \"0\"}\n]\n```",
+   "tokens_in": 516,
+   "tokens_out": 553,
+   "seconds": 59.7,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"id\": 0, \"text\": \"Figure 2.6.1-1 AC Electrical Power Distribution System\", \"rot\": \"0\"},\n\t{\"id\": 1, \"text\": \"CENTRAL CHILLER 03, 04\", \"rot\": \"90\"},\n\t{\"id\": 2, \"text\": \"CENTRAL CHILLER WATER\", \"rot\": \"90\"},\n\t{\"id\": 3, \"text\": \"CENTRAL CHILLER 03, 04\", \"rot\": \"90\"},\n\t{\"id\": 4, \"text\": \"TO UNIT AUX. XFMR (DIV.II)\", \"rot\": \"0\"},\n\t{\"id\": 5, \"text\": \"APR1400 DCD TIER 1\", \"rot\": \"0\"},\n\t{\"id\": 6, \"text\": \"STAND-BY AUX. XFMR 2M\", \"rot\": \"0\"},\n\t{\"id\": 7, \"text\": \"STAND-BY AUX. XFMR 2N\", \"rot\": \"0\"},\n\t{\"id\": 8, \"text\": \"4.16KV AAC SWGR 3N\", \"rot\": \"0\"},\n\t{\"id\": 9, \"text\": \"ESS CHILLER 01B\", \"rot\": \"0\"},\n\t{\"id\": 10, \"text\": \"ESS CHILLER 02B\", \"rot\": \"0\"},\n\t{\"id\": 11, \"text\": \"CHARGING PUMP 2\", \"rot\": \"0\"},\n\t{\"id\": 12, \"text\": \"SW PUMP B, D, F\", \"rot\": \"0\"},\n\t{\"id\": 13, \"text\": \"START-UP FW PUMP\", \"rot\": \"0\"},\n\t{\"id\": 14, \"text\": \"CHARGING PUMP 1\", \"rot\": \"0\"},\n\t{\"id\": 15, \"text\": \"GEN. CIRCUIT BRK.\", \"rot\": \"0\"},\n\t{\"id\": 16, \"text\": \"TO SWITCHYARD\", \"rot\": \"0\"},\n\t{\"id\": 17, \"text\": \"COOLING TOWER\", \"rot\": \"0\"},\n\t{\"id\": 18, \"text\": \"UNIT AUX. XFMR 1M\", \"rot\": \"0\"},\n\t{\"id\": 19, \"text\": \"ESS CHILLER 02A\", \"rot\": \"0\"}\n]\n```",
+   "tokens_in": 516,
+   "tokens_out": 556,
+   "seconds": 21.0,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"id\": 0, \"text\": \"Figure 2.6.1-1 AC Electrical Power Distribution System\", \"rot\": \"0\"},\n\t{\"id\": 1, \"text\": \"CENTRAL CHILLER 03, 04\", \"rot\": \"0\"},\n\t{\"id\": 2, \"text\": \"CENTRAL CHILLER WATER\", \"rot\": \"0\"},\n\t{\"id\": 3, \"text\": \"CENTRAL CHILLER 03, 04\", \"rot\": \"0\"},\n\t{\"id\": 4, \"text\": \"TO UNIT AUX. XFMR (DIV.II)\", \"rot\": \"0\"},\n\t{\"id\": 5, \"text\": \"APR1400 DCD TIER 1\", \"rot\": \"0\"},\n\t{\"id\": 6, \"text\": \"STAND-BY AUX. XFMR 2M\", \"rot\": \"0\"},\n\t{\"id\": 7, \"text\": \"STAND-BY AUX. XFMR 2N\", \"rot\": \"0\"},\n\t{\"id\": 8, \"text\": \"4.16KV AAC SWGR 3N\", \"rot\": \"0\"},\n\t{\"id\": 9, \"text\": \"ESS CHILLER 01B\", \"rot\": \"0\"},\n\t{\"id\": 10, \"text\": \"ESS CHILLER 02B\", \"rot\": \"0\"},\n\t{\"id\": 11, \"text\": \"CHARGING PUMP 2\", \"rot\": \"0\"},\n\t{\"id\": 12, \"text\": \"SW PUMP B, D, F\", \"rot\": \"0\"},\n\t{\"id\": 13, \"text\": \"START-UP FW PUMP\", \"rot\": \"0\"},\n\t{\"id\": 14, \"text\": \"CHARGING PUMP 1\", \"rot\": \"0\"},\n\t{\"id\": 15, \"text\": \"GEN. CIRCUIT BRK.\", \"rot\": \"0\"},\n\t{\"id\": 16, \"text\": \"TO SWITCHYARD\", \"rot\": \"0\"},\n\t{\"id\": 17, \"text\": \"COOLING TOWER\", \"rot\": \"0\"},\n\t{\"id\": 18, \"text\": \"UNIT AUX. XFMR 1M\", \"rot\": \"0\"},\n\t{\"id\": 19, \"text\": \"ESS CHILLER 02A\", \"rot\": \"0\"}\n]\n```",
+   "tokens_in": 516,
+   "tokens_out": 557,
+   "seconds": 21.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

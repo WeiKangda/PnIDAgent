@@ -1,0 +1,105 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\"id\": 141, \"text\": \"FAN GROUP\", \"rot\": \"0\"},\n    {\"id\": 142, \"text\": \"16KV 40 TO\", \"rot\": \"90\"},\n    {\"id\": 143, \"text\": \"CS PUMP 1\", \"rot\": \"0\"},\n    {\"id\": 144, \"text\": \"AF PUMP B\", \"rot\": \"0\"},\n    {\"id\": 145, \"text\": \"16KV 40 TO\", \"rot\": \"90\"},\n    {\"id\": 146, \"text\": \"SI PUMP 1\", \"rot\": \"0\"},\n    {\"id\": 147, \"text\": \"BACK-UP\", \"rot\": \"0\"},\n    {\"id\": 148, \"text\": \"MOBILE\", \"rot\": \"0\"},\n    {\"id\": 149, \"text\": \"480V LC\", \"rot\": \"0\"},\n    {\"id\": 150, \"text\": \"SYSTEM\", \"rot\": \"0\"},\n    {\"id\": 151, \"text\": \"BACK-UP\", \"rot\": \"0\"},\n    {\"id\": 152, \"text\": \"480V LC\", \"rot\": \"0\"},\n    {\"id\": 153, \"text\": \"480V LC\", \"rot\": \"0\"},\n    {\"id\": 154, \"text\": \"480V LC\", \"rot\": \"0\"},\n    {\"id\": 155, \"text\": \"480V LC\", \"rot\": \"0\"},\n    {\"id\": 156, \"text\": \"SI PUMP 2\", \"rot\": \"0\"},\n    {\"id\": 157, \"text\": \"TO MAIN\", \"rot\": \"0\"},\n    {\"id\": 158, \"text\": \"1IN SWGRS\", \"rot\": \"90\"}\n  ]\n}\n```",
+   "tokens_in": 15656,
+   "tokens_out": 454,
+   "seconds": 37.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 141,
+   "text": "FAN GROUP",
+   "rot": "0"
+  },
+  {
+   "id": 142,
+   "text": "16KV 40 TO",
+   "rot": "90"
+  },
+  {
+   "id": 143,
+   "text": "CS PUMP 1",
+   "rot": "0"
+  },
+  {
+   "id": 144,
+   "text": "AF PUMP B",
+   "rot": "0"
+  },
+  {
+   "id": 145,
+   "text": "16KV 40 TO",
+   "rot": "90"
+  },
+  {
+   "id": 146,
+   "text": "SI PUMP 1",
+   "rot": "0"
+  },
+  {
+   "id": 147,
+   "text": "BACK-UP",
+   "rot": "0"
+  },
+  {
+   "id": 148,
+   "text": "MOBILE",
+   "rot": "0"
+  },
+  {
+   "id": 149,
+   "text": "480V LC",
+   "rot": "0"
+  },
+  {
+   "id": 150,
+   "text": "SYSTEM",
+   "rot": "0"
+  },
+  {
+   "id": 151,
+   "text": "BACK-UP",
+   "rot": "0"
+  },
+  {
+   "id": 152,
+   "text": "480V LC",
+   "rot": "0"
+  },
+  {
+   "id": 153,
+   "text": "480V LC",
+   "rot": "0"
+  },
+  {
+   "id": 154,
+   "text": "480V LC",
+   "rot": "0"
+  },
+  {
+   "id": 155,
+   "text": "480V LC",
+   "rot": "0"
+  },
+  {
+   "id": 156,
+   "text": "SI PUMP 2",
+   "rot": "0"
+  },
+  {
+   "id": 157,
+   "text": "TO MAIN",
+   "rot": "0"
+  },
+  {
+   "id": 158,
+   "text": "1IN SWGRS",
+   "rot": "90"
+  }
+ ]
+}

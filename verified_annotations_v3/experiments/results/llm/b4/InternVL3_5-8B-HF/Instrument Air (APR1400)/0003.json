@@ -1,0 +1,122 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\"lines\": [{\"id\": 60, \"text\": \"V44\", \"rot\": \"0\"}, {\"id\": 61, \"text\": \"V47\", \"rot\": \"0\"}, {\"id\": 62, \"text\": \"V41\", \"rot\": \"0\"}, {\"id\": 63, \"text\": \"V45\", \"rot\": \"0\"}, {\"id\": 64, \"text\": \"SLOLA\", \"rot\": \"0\"}, {\"id\": 65, \"text\": \"V1042\", \"rot\": \"0\"}, {\"id\": 66, \"text\": \"V\\x80OL\\x81\", \"rot\": \"0\"}, {\"id\": 67, \"text\": \"V1108\", \"rot\": \"0\"}, {\"id\": 68, \"text\": \"V4001\", \"rot\": \"0\"}, {\"id\": 69, \"text\": \"9LZZ\\x81\", \"rot\": \"0\"}, {\"id\": 70, \"text\": \"S00L\\x81\", \"rot\": \"0\"}, {\"id\": 71, \"text\": \"L60L\\x81\", \"rot\": \"0\"}, {\"id\": 72, \"text\": \"V4004\", \"rot\": \"0\"}, {\"id\": 73, \"text\": \"V1009\", \"rot\": \"0\"}, {\"id\": 74, \"text\": \"660L\\x81\", \"rot\": \"0\"}, {\"id\": 75, \"text\": \"LLOL\\x81\", \"rot\": \"0\"}, {\"id\": 76, \"text\": \"8L0L\\x81\", \"rot\": \"0\"}, {\"id\": 77, \"text\": \"ET044A\", \"rot\": \"0\"}, {\"id\": 78, \"text\": \"ET044B\", \"rot\": \"0\"}]}\n```",
+   "tokens_in": 15636,
+   "tokens_out": 449,
+   "seconds": 36.7,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n{\"lines\": [{\"id\": 60, \"text\": \"V444\", \"rot\": \"0\"}, {\"id\": 61, \"text\": \"V444\", \"rot\": \"0\"}, {\"id\": 62, \"text\": \"V444\", \"rot\": \"0\"}, {\"id\": 63, \"text\": \"V1004\", \"rot\": \"0\"}, {\"id\": 64, \"text\": \"SLOLA\", \"rot\": \"0\"}, {\"id\": 65, \"text\": \"V1004\", \"rot\": \"0\"}, {\"id\": 66, \"text\": \"V1008\", \"rot\": \"0\"}, {\"id\": 67, \"text\": \"V444\", \"rot\": \"0\"}, {\"id\": 68, \"text\": \"9LZZA\", \"rot\": \"0\"}, {\"id\": 69, \"text\": \"SOOLA\", \"rot\": \"0\"}, {\"id\": 70, \"text\": \"L60LA\", \"rot\": \"0\"}, {\"id\": 71, \"text\": \"V4004\", \"rot\": \"0\"}, {\"id\": 72, \"text\": \"V1009\", \"rot\": \"0\"}, {\"id\": 73, \"text\": \"660LA\", \"rot\": \"0\"}, {\"id\": 74, \"text\": \"LLOLA\", \"rot\": \"0\"}, {\"id\": 75, \"text\": \"8L0LA\", \"rot\": \"0\"}, {\"id\": 76, \"text\": \"ET044\", \"rot\": \"0\"}, {\"id\": 77, \"text\": \"ET044\", \"rot\": \"0\"}, {\"id\": 78, \"text\": \"ET044\", \"rot\": \"0\"}, {\"id\": 79, \"text\": \"ET044\", \"rot\": \"0\"}]}\n```",
+   "tokens_in": 15636,
+   "tokens_out": 450,
+   "seconds": 37.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 60,
+   "text": "V444",
+   "rot": "0"
+  },
+  {
+   "id": 61,
+   "text": "V444",
+   "rot": "0"
+  },
+  {
+   "id": 62,
+   "text": "V444",
+   "rot": "0"
+  },
+  {
+   "id": 63,
+   "text": "V1004",
+   "rot": "0"
+  },
+  {
+   "id": 64,
+   "text": "SLOLA",
+   "rot": "0"
+  },
+  {
+   "id": 65,
+   "text": "V1004",
+   "rot": "0"
+  },
+  {
+   "id": 66,
+   "text": "V1008",
+   "rot": "0"
+  },
+  {
+   "id": 67,
+   "text": "V444",
+   "rot": "0"
+  },
+  {
+   "id": 68,
+   "text": "9LZZA",
+   "rot": "0"
+  },
+  {
+   "id": 69,
+   "text": "SOOLA",
+   "rot": "0"
+  },
+  {
+   "id": 70,
+   "text": "L60LA",
+   "rot": "0"
+  },
+  {
+   "id": 71,
+   "text": "V4004",
+   "rot": "0"
+  },
+  {
+   "id": 72,
+   "text": "V1009",
+   "rot": "0"
+  },
+  {
+   "id": 73,
+   "text": "660LA",
+   "rot": "0"
+  },
+  {
+   "id": 74,
+   "text": "LLOLA",
+   "rot": "0"
+  },
+  {
+   "id": 75,
+   "text": "8L0LA",
+   "rot": "0"
+  },
+  {
+   "id": 76,
+   "text": "ET044",
+   "rot": "0"
+  },
+  {
+   "id": 77,
+   "text": "ET044",
+   "rot": "0"
+  },
+  {
+   "id": 78,
+   "text": "ET044",
+   "rot": "0"
+  },
+  {
+   "id": 79,
+   "text": "ET044",
+   "rot": "0"
+  }
+ ]
+}

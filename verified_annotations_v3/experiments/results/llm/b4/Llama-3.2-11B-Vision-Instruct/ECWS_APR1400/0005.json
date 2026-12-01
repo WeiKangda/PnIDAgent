@@ -1,0 +1,57 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 100, 101, 102, 105, 106, 107, 108. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 7,
+ "tries": [
+  {
+   "response": "{\"lines\": [{\"id\": 100, \"text\": \"S\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 101, \"text\": \"3\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 102, \"text\": \"N\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 105, \"text\": \"3\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 106, \"text\": \"N\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 107, \"text\": \"3\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 108, \"text\": \"N\", \"rot\": \"0|90 cw|90 ccw|180\"}}",
+   "tokens_in": 160,
+   "tokens_out": 193,
+   "seconds": 19.5,
+   "stopped_loop": false
+  },
+  {
+   "response": "{\"lines\": [{\"id\": 100, \"text\": \"3\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 101, \"text\": \"2\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 102, \"text\": \"1\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 105, \"text\": \"1\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 106, \"text\": \"2\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 107, \"text\": \"3\", \"rot\": \"0|90 cw|90 ccw|180\"}, {\"id\": 108, \"text\": \"3\", \"rot\": \"0|90 cw|90 ccw|180\"}]}",
+   "tokens_in": 160,
+   "tokens_out": 194,
+   "seconds": 19.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 100,
+   "text": "3",
+   "rot": "0|90 cw|90 ccw|180"
+  },
+  {
+   "id": 101,
+   "text": "2",
+   "rot": "0|90 cw|90 ccw|180"
+  },
+  {
+   "id": 102,
+   "text": "1",
+   "rot": "0|90 cw|90 ccw|180"
+  },
+  {
+   "id": 105,
+   "text": "1",
+   "rot": "0|90 cw|90 ccw|180"
+  },
+  {
+   "id": 106,
+   "text": "2",
+   "rot": "0|90 cw|90 ccw|180"
+  },
+  {
+   "id": 107,
+   "text": "3",
+   "rot": "0|90 cw|90 ccw|180"
+  },
+  {
+   "id": 108,
+   "text": "3",
+   "rot": "0|90 cw|90 ccw|180"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\"id\": 20, \"text\": \"Compressor\", \"rot\": \"0\"},\n    {\"id\": 21, \"text\": \"Service Air\", \"rot\": \"0\"},\n    {\"id\": 22, \"text\": \"Service Air\", \"rot\": \"0\"},\n    {\"id\": 23, \"text\": \"Service Air\", \"rot\": \"0\"},\n    {\"id\": 24, \"text\": \"Figure 9.8-1\", \"rot\": \"0\"},\n    {\"id\": 25, \"text\": \"Receiver\", \"rot\": \"0\"},\n    {\"id\": 26, \"text\": \"Receiver\", \"rot\": \"0\"},\n    {\"id\": 27, \"text\": \"SPHINX AIR\", \"rot\": \"180\"},\n    {\"id\": 28, \"text\": \"To CP Bldg\", \"rot\": \"0\"},\n    {\"id\": 29, \"text\": \"SA Dryer\", \"rot\": \"0\"},\n    {\"id\": 30, \"text\": \"To Unit 2\", \"rot\": \"0\"},\n    {\"id\": 31, \"text\": \"SA Dryer\", \"rot\": \"0\"},\n    {\"id\": 32, \"text\": \"To Unit 1\", \"rot\": \"0\"},\n    {\"id\": 33, \"text\": \"Shared\", \"rot\": \"0\"},\n    {\"id\": 34, \"text\": \"Intake\", \"rot\": \"0\"},\n    {\"id\": 35, \"text\": \"Legend\", \"rot\": \"0\"},\n    {\"id\": 36, \"text\": \"Intake\", \"rot\": \"0\"},\n    {\"id\": 37, \"text\": \"Shared\", \"rot\": \"0\"}\n  ]\n}\n```",
+   "tokens_in": 15636,
+   "tokens_out": 406,
+   "seconds": 34.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 20,
+   "text": "Compressor",
+   "rot": "0"
+  },
+  {
+   "id": 21,
+   "text": "Service Air",
+   "rot": "0"
+  },
+  {
+   "id": 22,
+   "text": "Service Air",
+   "rot": "0"
+  },
+  {
+   "id": 23,
+   "text": "Service Air",
+   "rot": "0"
+  },
+  {
+   "id": 24,
+   "text": "Figure 9.8-1",
+   "rot": "0"
+  },
+  {
+   "id": 25,
+   "text": "Receiver",
+   "rot": "0"
+  },
+  {
+   "id": 26,
+   "text": "Receiver",
+   "rot": "0"
+  },
+  {
+   "id": 27,
+   "text": "SPHINX AIR",
+   "rot": "180"
+  },
+  {
+   "id": 28,
+   "text": "To CP Bldg",
+   "rot": "0"
+  },
+  {
+   "id": 29,
+   "text": "SA Dryer",
+   "rot": "0"
+  },
+  {
+   "id": 30,
+   "text": "To Unit 2",
+   "rot": "0"
+  },
+  {
+   "id": 31,
+   "text": "SA Dryer",
+   "rot": "0"
+  },
+  {
+   "id": 32,
+   "text": "To Unit 1",
+   "rot": "0"
+  },
+  {
+   "id": 33,
+   "text": "Shared",
+   "rot": "0"
+  },
+  {
+   "id": 34,
+   "text": "Intake",
+   "rot": "0"
+  },
+  {
+   "id": 35,
+   "text": "Legend",
+   "rot": "0"
+  },
+  {
+   "id": 36,
+   "text": "Intake",
+   "rot": "0"
+  },
+  {
+   "id": 37,
+   "text": "Shared",
+   "rot": "0"
+  }
+ ]
+}

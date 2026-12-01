@@ -8,6 +8,26 @@
 Every request and raw response is kept in results/llm/<baseline>/<model>/<page>/<n>.json with the token counts.
 Greedy decoding (temperature 0). A response that does not parse as the requested JSON is retried twice (sampling with
 temperature 0.3 on the retries), then counted as an empty answer. Test pages only; no test label is in a prompt.
+
+Generation also stops when the answer has fallen into a loop: its last P tokens repeated 4 times in a row, P * 4 >= 200
+tokens (checked every 16 tokens; "stopped_loop" in the saved try). Such an answer never closes its JSON, so it fails to
+parse either way. On all saved Qwen3-VL-8B answers (B1, B3, B4; the runs made before this rule) the rule never fires on an
+answer that parsed, and it would have cut 87% of the generated tokens of the B3 answers that failed. Models other than
+Qwen3-VL-8B were run with it.
+It also stops when the last 50 number pairs of the answer count upwards in a chain ([k,k+1],[k+1,k+2],...), the way
+Llama-3.2-Vision fills its B3 answers up to the token limit. On the saved B3 answers this fires on no answer that parsed
+except one of Qwen2.5-VL-7B (Compressed Air system, 962 counting pairs that happened to close), and that page was run
+again with the rule, so that every model is scored under the same rule.
+
+Other models: any model of transformers' AutoModelForImageTextToText with a chat template (e.g. Qwen/Qwen2.5-VL-7B-Instruct,
+OpenGVLab/InternVL3_5-8B-HF, unsloth/Llama-3.2-11B-Vision-Instruct = meta-llama's weights); VLM_DEVICE_MAP=auto spreads a
+model that does not fit one GPU over the visible GPUs (VLM_MAX_MEMORY caps the weights per GPU, leaving room for the
+activations: Llama-3.2-Vision was run with {"0": "8GiB", "1": "22GiB"}, its vision encoder on GPU 0) and VLM_VISION_CHUNK
+encodes the images of a request in groups (Llama-3.2-Vision: 4 images at a time; its vision encoder treats every image
+on its own, so this changes only the memory, not the result); VLM_IMAGE_KW sets image-processor options as JSON (InternVL was run
+with {"crop_to_patches": true}: the dynamic tiling into up to 12 tiles of 448 px of its model card; without it every image
+is shrunk to one 448 px tile). InternVL: at most 2 tiles per image for the crops of B4 and B1 (20 or 21 images per
+request; 12 tiles each would not fit a 24 GB GPU) and 12 for the page images of B3 (VLM_IMAGE_KW_B3).
 """
 import argparse, csv, io, json, os, re, sys, time
 import cv2, numpy as np
@@ -25,39 +45,102 @@ def model(name):
     if name not in _M:
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
-        m = AutoModelForImageTextToText.from_pretrained(name, dtype=torch.bfloat16, device_map="cuda:0").eval()
-        _M[name] = (m, AutoProcessor.from_pretrained(name))
+        mm = {int(k) if k.isdigit() else k: v for k, v in json.loads(os.environ.get("VLM_MAX_MEMORY", "{}")).items()} or None   # e.g. {"0": "8GiB", "1": "22GiB"}
+        m = AutoModelForImageTextToText.from_pretrained(name, dtype=torch.bfloat16, device_map=os.environ.get("VLM_DEVICE_MAP", "cuda:0"), max_memory=mm).eval()
+        ch = int(os.environ.get("VLM_VISION_CHUNK", "0"))
+        if ch and hasattr(getattr(m, "model", m), "vision_model"):        # Llama-3.2-Vision: encode the images in chunks of ch
+            vm = m.model.vision_model; full = vm.forward                  # (each image is encoded on its own, so the result is the same)
+            def chunked(pixel_values=None, aspect_ratio_ids=None, aspect_ratio_mask=None, **kw):
+                n = pixel_values.shape[1]
+                if n <= ch: return full(pixel_values=pixel_values, aspect_ratio_ids=aspect_ratio_ids, aspect_ratio_mask=aspect_ratio_mask, **kw)
+                from transformers.modeling_outputs import BaseModelOutput
+                outs = [full(pixel_values=pixel_values[:, i:i + ch], aspect_ratio_ids=aspect_ratio_ids[:, i:i + ch],
+                             aspect_ratio_mask=aspect_ratio_mask[:, i:i + ch], **kw).last_hidden_state for i in range(0, n, ch)]
+                return BaseModelOutput(last_hidden_state=torch.cat(outs, 1))
+            vm.forward = chunked
+        p = AutoProcessor.from_pretrained(name)
+        for k, v in json.loads(os.environ.get("VLM_IMAGE_KW", "{}")).items(): setattr(p.image_processor, k, v)   # e.g. InternVL: {"crop_to_patches": true}
+        _M[name] = (m, p)
     return _M[name]
+
+
+def loop_at_end(ids, minrep=4, minspan=200, pmin=4, pmax=400):
+    """True when the last P tokens repeat minrep times in a row for some P with P * minrep >= minspan."""
+    n = len(ids)
+    for P in range(max(pmin, (minspan + minrep - 1) // minrep), min(pmax, n // minrep) + 1):
+        blk = ids[n - P:]
+        if all(ids[n - (k + 1) * P:n - k * P] == blk for k in range(1, minrep)): return True
+    return False
+
+
+PAIR = re.compile(r'\[\s*"?(\d+)"?\s*,\s*"?(\d+)"?\s*\]')
+
+
+def counting_at_end(text, need=50):
+    """True when the last `need` pairs of the text are a counting chain [k,k+1],[k+1,k+2],... (a B3 answer that
+    enumerates numbers instead of reading the drawing)."""
+    ps = [(int(a), int(b)) for a, b in PAIR.findall(text)][-need:]
+    return len(ps) >= need and all(b == a + 1 for a, b in ps) and all(ps[i + 1][0] == ps[i][1] for i in range(need - 1))
+
+
+class LoopStop:
+    def __init__(self, start, tok=None): self.start, self.fired, self.tok = start, False, tok
+    def __call__(self, input_ids, scores, **kw):
+        g = input_ids[0, self.start:]
+        if len(g) >= 200 and len(g) % 16 == 0:
+            if loop_at_end(g.tolist()) or (self.tok is not None and counting_at_end(self.tok.decode(g[-1500:], skip_special_tokens=True))): self.fired = True
+        return self.fired
 
 
 def ask(name, images, text, max_new=2048, sample=False):
     import torch
+    from transformers import StoppingCriteriaList
     m, p = model(name)
     msg = [{"role": "user", "content": [{"type": "image", "image": im} for im in images] + [{"type": "text", "text": text}]}]
     x = p.apply_chat_template(msg, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt").to(m.device)
     with torch.no_grad():
         kw = dict(do_sample=True, temperature=0.3) if sample else dict(do_sample=False)
         if REP != 1.0: kw["repetition_penalty"] = REP
-        o = m.generate(**x, max_new_tokens=max_new, **kw)
+        stop = LoopStop(x["input_ids"].shape[1], getattr(p, "tokenizer", None))
+        o = m.generate(**x, max_new_tokens=max_new, stopping_criteria=StoppingCriteriaList([stop]), **kw)
     out = p.batch_decode(o[:, x["input_ids"].shape[1]:], skip_special_tokens=True)[0]
+    ASK_LOOP[0] = stop.fired
     return out, int(x["input_ids"].shape[1]), int(o.shape[1] - x["input_ids"].shape[1])
 
 
+ASK_LOOP = [False]
+
+
 def parse(s, key):
+    """The list under `key` of the JSON object in the answer; a bare JSON list (the object left out) is accepted too, and
+    an object that only lacks its closing brackets."""
     s = re.sub(r"^```(json)?|```$", "", s.strip(), flags=re.M).strip()
     i, j = s.find("{"), s.rfind("}")
-    try: d = json.loads(s[i:j + 1]); return d[key] if isinstance(d.get(key), list) else None
+    for tail in ("", "}", "]}"):                     # an object that only lacks its closing brackets is completed
+        try:
+            d = json.loads(s[i:j + 1] if not tail else s[i:].rstrip() + tail)
+            if isinstance(d, dict) and isinstance(d.get(key), list): return d[key]
+        except Exception: pass
+    i, j = s.find("["), s.rfind("]")
+    try:
+        d = json.loads(s[i:j + 1])
+        return d if isinstance(d, list) and i < (s.find("{") if "{" in s else len(s)) else None
     except Exception: return None
 
 
 def run(name, base, page, k, images, text, key, max_new=2048):
     d = os.path.join(R, base, tag(name), page); os.makedirs(d, exist_ok=True); f = f"{d}/{k:04d}.json"
     if os.path.exists(f):
-        p = json.load(open(f))["parsed"]; return p[key] if isinstance(p, dict) else p
+        c = json.load(open(f)); p = c["parsed"]
+        for t in (c.get("tries") or []) if p is None else []:                        # re-read with the current parser:
+            p = None if t.get("stopped_loop") else parse(t["response"], key)          # the first try that parses
+            if p is not None: break
+        return p[key] if isinstance(p, dict) else p
     tries = []
     for t in range(3):
         t0 = time.time(); out, nin, nout = ask(name, images, text, max_new, sample=t > 0)
-        tries.append({"response": out, "tokens_in": nin, "tokens_out": nout, "seconds": round(time.time() - t0, 1)}); res = parse(out, key)
+        tries.append({"response": out, "tokens_in": nin, "tokens_out": nout, "seconds": round(time.time() - t0, 1), "stopped_loop": ASK_LOOP[0]})
+        res = None if ASK_LOOP[0] else parse(out, key)          # an answer stopped in a loop counts as unparsed, as it would at the limit
         if res is not None: break
     json.dump({"prompt": text, "n_images": len(images), "tries": tries, "parsed": res}, open(f, "w"), indent=1)
     return res
@@ -157,6 +240,7 @@ def b1(name, setting, npages):
 # ---------------- B3: connections between numbered symbols ----------------
 def b3(name, npages):
     out = os.path.join(R, "b3", tag(name), "pred.json"); preds = json.load(open(out)) if os.path.exists(out) else {"pages": {}}
+    for k, v in json.loads(os.environ.get("VLM_IMAGE_KW_B3", "{}")).items(): setattr(model(name)[1].image_processor, k, v)   # B3 only (whole pages)
     F = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
     prompt = ("This is a nuclear plant P&ID (piping and instrumentation diagram). Every symbol is marked with a red box and a "
               "red number. The first image is the whole page; the next images are tiles of the same page at full resolution "

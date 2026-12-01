@@ -1,0 +1,110 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\"id\": 0, \"text\": \"CHEMICAL AND VOLUME CONTROL SYSTEM\", \"rot\": \"0\"},\n    {\"id\": 1, \"text\": \"REVISION 5 - JULY 01, 2003\", \"rot\": \"cw\"},\n    {\"id\": 2, \"text\": \"RESIDUAL HEAT REMOVAL SYSTEM\", \"rot\": \"0\"},\n    {\"id\": 3, \"text\": \"REFUELING WATER STORAGE TANK\", \"rot\": \"0\"},\n    {\"id\": 4, \"text\": \"RESIDUAL HEAT REMOVAL\", \"rot\": \"0\"},\n    {\"id\": 5, \"text\": \"MOTOR OPERATED VALVE\", \"rot\": \"0\"},\n    {\"id\": 6, \"text\": \"HAND CONTROL VALVE\", \"rot\": \"0\"},\n    {\"id\": 7, \"text\": \"FLOW CONTROL VALVE\", \"rot\": \"0\"},\n    {\"id\": 8, \"text\": \"No. 3 Discharge\", \"rot\": \"0\"},\n    {\"id\": 9, \"text\": \"No. 2 Discharge\", \"rot\": \"0\"},\n    {\"id\": 10, \"text\": \"Accumulator\", \"rot\": \"0\"},\n    {\"id\": 11, \"text\": \"Accumulator\", \"rot\": \"0\"},\n    {\"id\": 12, \"text\": \"Exchangers\", \"rot\": \"0\"},\n    {\"id\": 13, \"text\": \"Figure 9.3-1\", \"rot\": \"0\"},\n    {\"id\": 14, \"text\": \"SPD\", \"rot\": \"cw\"},\n    {\"id\": 15, \"text\": \"Removed)\", \"rot\": \"0\"},\n    {\"id\": 16, \"text\": \"Cold Leg\", \"rot\": \"0\"},\n    {\"id\": 17, \"text\": \"Cold Leg\", \"rot\": \"0\"},\n    {\"id\": 18, \"text\": \"Cooler\", \"rot\": \"0\"}\n  ]\n}\n```",
+   "tokens_in": 15626,
+   "tokens_out": 464,
+   "seconds": 37.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 0,
+   "text": "CHEMICAL AND VOLUME CONTROL SYSTEM",
+   "rot": "0"
+  },
+  {
+   "id": 1,
+   "text": "REVISION 5 - JULY 01, 2003",
+   "rot": "cw"
+  },
+  {
+   "id": 2,
+   "text": "RESIDUAL HEAT REMOVAL SYSTEM",
+   "rot": "0"
+  },
+  {
+   "id": 3,
+   "text": "REFUELING WATER STORAGE TANK",
+   "rot": "0"
+  },
+  {
+   "id": 4,
+   "text": "RESIDUAL HEAT REMOVAL",
+   "rot": "0"
+  },
+  {
+   "id": 5,
+   "text": "MOTOR OPERATED VALVE",
+   "rot": "0"
+  },
+  {
+   "id": 6,
+   "text": "HAND CONTROL VALVE",
+   "rot": "0"
+  },
+  {
+   "id": 7,
+   "text": "FLOW CONTROL VALVE",
+   "rot": "0"
+  },
+  {
+   "id": 8,
+   "text": "No. 3 Discharge",
+   "rot": "0"
+  },
+  {
+   "id": 9,
+   "text": "No. 2 Discharge",
+   "rot": "0"
+  },
+  {
+   "id": 10,
+   "text": "Accumulator",
+   "rot": "0"
+  },
+  {
+   "id": 11,
+   "text": "Accumulator",
+   "rot": "0"
+  },
+  {
+   "id": 12,
+   "text": "Exchangers",
+   "rot": "0"
+  },
+  {
+   "id": 13,
+   "text": "Figure 9.3-1",
+   "rot": "0"
+  },
+  {
+   "id": 14,
+   "text": "SPD",
+   "rot": "cw"
+  },
+  {
+   "id": 15,
+   "text": "Removed)",
+   "rot": "0"
+  },
+  {
+   "id": 16,
+   "text": "Cold Leg",
+   "rot": "0"
+  },
+  {
+   "id": 17,
+   "text": "Cold Leg",
+   "rot": "0"
+  },
+  {
+   "id": 18,
+   "text": "Cooler",
+   "rot": "0"
+  }
+ ]
+}

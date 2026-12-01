@@ -1,0 +1,105 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\"id\": 181, \"text\": \"PUMP 1\", \"rot\": \"0\"},\n    {\"id\": 182, \"text\": \"480V\", \"rot\": \"0\"},\n    {\"id\": 183, \"text\": \"(DIV.I)\", \"rot\": \"0\"},\n    {\"id\": 184, \"text\": \"FAN 1B\", \"rot\": \"0\"},\n    {\"id\": 185, \"text\": \"FAN 2A\", \"rot\": \"0\"},\n    {\"id\": 186, \"text\": \"PUMP 2\", \"rot\": \"0\"},\n    {\"id\": 187, \"text\": \"PUMP 2\", \"rot\": \"0\"},\n    {\"id\": 188, \"text\": \"DIV.II\", \"rot\": \"0\"},\n    {\"id\": 189, \"text\": \"FAN 1A\", \"rot\": \"0\"},\n    {\"id\": 190, \"text\": \"AF PUMP A\", \"rot\": \"0\"},\n    {\"id\": 191, \"text\": \"2.6-16\", \"rot\": \"0\"},\n    {\"id\": 192, \"text\": \"480V\", \"rot\": \"0\"},\n    {\"id\": 193, \"text\": \"LC 1C\", \"rot\": \"0\"},\n    {\"id\": 194, \"text\": \"(DIV.I)\", \"rot\": \"0\"},\n    {\"id\": 195, \"text\": \"DIV.I\", \"rot\": \"0\"},\n    {\"id\": 196, \"text\": \"(DIV.I)\", \"rot\": \"0\"},\n    {\"id\": 197, \"text\": \"480V\", \"rot\": \"0\"},\n    {\"id\": 198, \"text\": \"LC 1A\", \"rot\": \"0\"}\n  ]\n}\n```",
+   "tokens_in": 15656,
+   "tokens_out": 442,
+   "seconds": 36.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 181,
+   "text": "PUMP 1",
+   "rot": "0"
+  },
+  {
+   "id": 182,
+   "text": "480V",
+   "rot": "0"
+  },
+  {
+   "id": 183,
+   "text": "(DIV.I)",
+   "rot": "0"
+  },
+  {
+   "id": 184,
+   "text": "FAN 1B",
+   "rot": "0"
+  },
+  {
+   "id": 185,
+   "text": "FAN 2A",
+   "rot": "0"
+  },
+  {
+   "id": 186,
+   "text": "PUMP 2",
+   "rot": "0"
+  },
+  {
+   "id": 187,
+   "text": "PUMP 2",
+   "rot": "0"
+  },
+  {
+   "id": 188,
+   "text": "DIV.II",
+   "rot": "0"
+  },
+  {
+   "id": 189,
+   "text": "FAN 1A",
+   "rot": "0"
+  },
+  {
+   "id": 190,
+   "text": "AF PUMP A",
+   "rot": "0"
+  },
+  {
+   "id": 191,
+   "text": "2.6-16",
+   "rot": "0"
+  },
+  {
+   "id": 192,
+   "text": "480V",
+   "rot": "0"
+  },
+  {
+   "id": 193,
+   "text": "LC 1C",
+   "rot": "0"
+  },
+  {
+   "id": 194,
+   "text": "(DIV.I)",
+   "rot": "0"
+  },
+  {
+   "id": 195,
+   "text": "DIV.I",
+   "rot": "0"
+  },
+  {
+   "id": 196,
+   "text": "(DIV.I)",
+   "rot": "0"
+  },
+  {
+   "id": 197,
+   "text": "480V",
+   "rot": "0"
+  },
+  {
+   "id": 198,
+   "text": "LC 1A",
+   "rot": "0"
+  }
+ ]
+}

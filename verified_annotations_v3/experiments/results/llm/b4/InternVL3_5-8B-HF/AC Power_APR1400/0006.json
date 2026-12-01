@@ -1,0 +1,115 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\"id\": 121, \"text\": \"CHILLER\", \"rot\": \"0\"},\n    {\"id\": 122, \"text\": \"CLASS 1E\", \"rot\": \"0\"},\n    {\"id\": 123, \"text\": \"16KV\\nTO\\n4+\", \"rot\": \"0\"},\n    {\"id\": 124, \"text\": \"CLASS 1E\", \"rot\": \"0\"},\n    {\"id\": 125, \"text\": \"CLASS 1E\", \"rot\": \"0\"},\n    {\"id\": 126, \"text\": \"MAIN GEN.\", \"rot\": \"0\"},\n    {\"id\": 127, \"text\": \"CLASS 1E\", \"rot\": \"0\"},\n    {\"id\": 128, \"text\": \"GROUP B-2\", \"rot\": \"0\"},\n    {\"id\": 129, \"text\": \"CLASS 1E\", \"rot\": \"0\"},\n    {\"id\": 130, \"text\": \"CLASS 1E\", \"rot\": \"0\"},\n    {\"id\": 131, \"text\": \"SC PUMP 2\", \"rot\": \"0\"},\n    {\"id\": 132, \"text\": \"CLASS 1E\", \"rot\": \"0\"},\n    {\"id\": 133, \"text\": \"GROUP B-1\", \"rot\": \"0\"},\n    {\"id\": 134, \"text\": \"CLASS 1E\", \"rot\": \"0\"},\n    {\"id\": 135, \"text\": \"16KV\\nTO\\n4+\", \"rot\": \"0\"},\n    {\"id\": 136, \"text\": \"CS PUMP 2\", \"rot\": \"0\"},\n    {\"id\": 137, \"text\": \"SC PUMP 1\", \"rot\": \"0\"},\n    {\"id\": 138, \"text\": \"TO 480V LC\", \"rot\": \"0\"},\n    {\"id\": 139, \"text\": \"SI PUMP 4\", \"rot\": \"0\"},\n    {\"id\": 140, \"text\": \"CLASS 1E\", \"rot\": \"0\"}\n  ]\n}\n```",
+   "tokens_in": 15656,
+   "tokens_out": 504,
+   "seconds": 40.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 121,
+   "text": "CHILLER",
+   "rot": "0"
+  },
+  {
+   "id": 122,
+   "text": "CLASS 1E",
+   "rot": "0"
+  },
+  {
+   "id": 123,
+   "text": "16KV\nTO\n4+",
+   "rot": "0"
+  },
+  {
+   "id": 124,
+   "text": "CLASS 1E",
+   "rot": "0"
+  },
+  {
+   "id": 125,
+   "text": "CLASS 1E",
+   "rot": "0"
+  },
+  {
+   "id": 126,
+   "text": "MAIN GEN.",
+   "rot": "0"
+  },
+  {
+   "id": 127,
+   "text": "CLASS 1E",
+   "rot": "0"
+  },
+  {
+   "id": 128,
+   "text": "GROUP B-2",
+   "rot": "0"
+  },
+  {
+   "id": 129,
+   "text": "CLASS 1E",
+   "rot": "0"
+  },
+  {
+   "id": 130,
+   "text": "CLASS 1E",
+   "rot": "0"
+  },
+  {
+   "id": 131,
+   "text": "SC PUMP 2",
+   "rot": "0"
+  },
+  {
+   "id": 132,
+   "text": "CLASS 1E",
+   "rot": "0"
+  },
+  {
+   "id": 133,
+   "text": "GROUP B-1",
+   "rot": "0"
+  },
+  {
+   "id": 134,
+   "text": "CLASS 1E",
+   "rot": "0"
+  },
+  {
+   "id": 135,
+   "text": "16KV\nTO\n4+",
+   "rot": "0"
+  },
+  {
+   "id": 136,
+   "text": "CS PUMP 2",
+   "rot": "0"
+  },
+  {
+   "id": 137,
+   "text": "SC PUMP 1",
+   "rot": "0"
+  },
+  {
+   "id": 138,
+   "text": "TO 480V LC",
+   "rot": "0"
+  },
+  {
+   "id": 139,
+   "text": "SI PUMP 4",
+   "rot": "0"
+  },
+  {
+   "id": 140,
+   "text": "CLASS 1E",
+   "rot": "0"
+  }
+ ]
+}
