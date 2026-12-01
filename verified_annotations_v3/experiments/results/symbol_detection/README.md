@@ -53,10 +53,17 @@ the fold model that did not see it (`detectors_4folds.json`); for a test page fr
 |---|---|---|
 | Base detector soup5, views 1-5 | pseudo labels only, no human label of the 65 pages | not retrained; its predictions are the same as before (the page images are unchanged) |
 | Crop encoder pretraining | none (pseudo-labeled datasets) | not retrained (`cnn_weakpre.pt`) |
-| Tile detector | human symbol boxes | retrained: 4 folds + all 40 pages |
-| Large-equipment detector | human symbol boxes (longer side >= 150 px) | retrained: 4 folds + all 40 pages |
+| Tile detector | human symbol boxes | retrained: 4 folds + all 40 pages (Ultralytics validation on `A_train[::8]`, monitoring only, last epoch used) |
+| Large-equipment detector | human symbol boxes (longer side >= 150 px) | retrained: 4 folds + one model on 35 of the 40 pages (the 5 pages `A_train[::8]` are its Ultralytics validation set, which only monitors training: the last epoch is used, no weights are selected on them) |
 | Pipe U-Net | human pipe lines | retrained on `gt_lines/` (solid and dashed), 2 folds |
 | Relational re-scorer | human symbol boxes and pipe lines | retrained, 5 folds, with the new U-Net's pipe context and the text of task 3 |
+
+Fold rules (all by document: the pages of one document stay in one fold): `detectors_4folds.json` and
+`pipe_unet_2folds.json` put the documents, largest first, into the fold with the fewest symbols so far (symbol counts
+448 / 441 / 413 / 423 and 887 / 838); `rescorer_5folds.json` assigns the 22 documents to 5 folds at random
+(`numpy.random.RandomState(0).permutation`, document i to fold perm[i] mod 5), so its folds differ in size (6, 20, 6,
+4, 4 pages; 20 because the 9 pages of the Davis-Besse report are one document). A fold model is trained on the
+other folds and predicts its own fold; there is no separate validation fold.
 
 ## Commands
 
