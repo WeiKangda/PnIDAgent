@@ -17,11 +17,20 @@ Run on 2 x RTX 3090, 29 November 2026.
 | `oof_predictions_finetuned.json` (task 2) | 40 training, out of fold | 0.648 | 0.684 | 0.647 | 1226 | 647 | 499 |
 | `test_predictions_rescorer_v2.json` (second version) | 25 test | 0.940 | 0.805 | 0.853 | 1426 | 86 | 342 |
 | `oof_predictions_rescorer_v2.json` (second version) | 40 training, out of fold | 0.866 | 0.831 | 0.842 | 1449 | 200 | 276 |
+| base detector, training out of fold + test | all 65 | 0.648 | 0.699 | 0.654 | 2417 | 1210 | 1076 |
+| fine-tuned (task 2), training out of fold + test | all 65 | 0.708 | 0.693 | 0.678 | 2405 | 923 | 1088 |
+| re-scorer, training out of fold + test | all 65 | 0.909 | 0.767 | **0.816** | 2738 | 239 | 755 |
+| re-scorer, second version, training out of fold + test | all 65 | 0.894 | 0.821 | 0.846 | 2875 | 286 | 618 |
 
 Second version: the same re-scorer trained with 5 random seeds and averaged (`export_detection_v2.py`;
 `seeds_v2.json` gives the training-page F1 for 1 to 5 seeds: 0.789, 0.836, 0.834, 0.838, 0.842). Out of fold this
 averages one model per seed, while the test pages were already the mean of 5 fold models, and on the test pages it does
 not improve (0.861 -> 0.853). See [`../pipeline_v2/README.md`](../pipeline_v2/README.md).
+
+On all 65 pages (each training page out of fold, each test page from the test predictions) the re-scorer improves 55
+pages and lowers 9 (four Davis-Besse report pages, AFW (Vogtle), AFW_APR1400, Control room HVAC_APR1400, ESW_APR1400,
+SWS_(Surry) FSAR). With the earlier labels the same comparison gave 0.678 -> 0.840 (branch `verified-annotations`,
+`symbol_detection/README.md`).
 
 For comparison, the published predictions of the earlier labels (`verified_annotations/symbol_detection/results/test_predictions_new_method.json`)
 score F1 0.849 (TP 1375, FP 115, FN 393) against this release.
