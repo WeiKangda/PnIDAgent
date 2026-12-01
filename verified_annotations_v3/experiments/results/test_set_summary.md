@@ -15,6 +15,17 @@ Rows marked v2 are the second version of the pipeline ([`pipeline_v2/README.md`]
 
 Candidate coverage (a candidate with IoU >= 0.5): base detector alone 0.831, all 7 views 0.942 (macro; 0.812 and 0.934 of all boxes).
 
+## Node categories of the pipeline graph (`graph_llm.json`)
+
+The category of each detected symbol comes from the symbol classifier trained on the training pages only. Scored with
+`eval/score.py symbols --classes`: a detected box counts only when it also has the class of the reference box. The
+pipeline gives no actuator, so the fault-tree type of a box is known only when its class alone determines it.
+
+| Pipeline | box F1 | class P | class R | class F1 | fault-tree type F1 |
+|---|---|---|---|---|---|
+| first version | 0.861 | 0.730 | 0.647 | **0.679** | 0.286 |
+| v2 | 0.853 | 0.724 | 0.650 | **0.678** | 0.287 |
+
 ## Text (PP-OCRv5 on the pages, task 3)
 
 | Lines | det P | det R | det F1 | exact | CER | direction | read rate |
