@@ -38,7 +38,7 @@ Results so far (test pages; B4 and B3 scored with `eval/score.py`, B1 with `vlm_
 | Qwen3-VL-8B | 0.857 | 0.072 | 0.687 | 0.277 / 0.267 | 0.420 / 0.452 | 0.215 / 0.101 / 0.136 | 7 / 25 | 11.8 |
 | Qwen2.5-VL-7B | 0.751 | 0.210 | 0.620 | 0.114 / 0.077 | 0.016 / 0.006 | 0.373 / 0.087 / 0.131 | 22 / 25 | 1.9 |
 | InternVL3.5-8B | 0.421 | 0.464 | 0.631 | 0.128 / 0.084 | 0.498 / 0.573 | 0.466 / 0.191 / 0.262 | 20 / 25 | 6.2 |
-| Gemma-3-12B | 0.530 | 0.363 | 0.595 | running | running | 0.233 / 0.137 / 0.164 | 15 / 25 | 5.2 (B4, B3) |
+| Gemma-3-12B | 0.530 | 0.363 | 0.595 | 0.165 / running | 0.424 / running | 0.233 / 0.137 / 0.164 | 15 / 25 | 5.2 (B4, B3) |
 | LLaVA-OneVision-7B | 0.070 | 0.927 | 0.414 | 0.003 / 0.008 | 0.101 / 0.137 | 0.029 / 0.008 / 0.013 | 7 / 25 | 5.5 |
 | Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.471 | running | running | 0.073 / 0.031 / 0.042 | 12 / 25 | |
 
@@ -50,7 +50,7 @@ Notes:
   fills its answers with counting pairs; 12 of 25 pages parse, 6 of them only counting chains.
 - The token counts of Llama-3.2-Vision cover the text only: its images enter through cross-attention.
 - LLaVA-OneVision answers B1 mostly with names outside the class list (V, Z, VALVE_gate) and often gives a B4 text to the wrong crop of its request.
-- Gemma-3 reads none of the vertical lines in the right direction (direction 0.000 on vertical lines).
+- Gemma-3 reads none of the vertical lines in the right direction (direction 0.000 on vertical lines), and in B1 it answers "n/a" for the normal position of 1,728 of 1,738 boxes (open / closed accuracy 0.000).
 
 ## B4: text recognition (2,626 annotated text lines of the test pages; the `###` lines left out)
 
