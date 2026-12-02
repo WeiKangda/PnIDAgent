@@ -30,7 +30,7 @@ is shrunk to one 448 px tile). InternVL: at most 2 tiles per image for the crops
 request; 12 tiles each would not fit a 24 GB GPU) and 12 for the page images of B3 (VLM_IMAGE_KW_B3).
 """
 import argparse, csv, io, json, os, re, sys, time
-import cv2, numpy as np
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import cfg
 
@@ -98,6 +98,7 @@ def ask(name, images, text, max_new=2048, sample=False):
     m, p = model(name)
     msg = [{"role": "user", "content": [{"type": "image", "image": im} for im in images] + [{"type": "text", "text": text}]}]
     x = p.apply_chat_template(msg, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt").to(m.device)
+    for k in [k for k in x if k.startswith("pixel_values") and x[k].is_floating_point()]: x[k] = x[k].to(m.dtype)   # as the models cast inside (Gemma 3 does not)
     with torch.no_grad():
         kw = dict(do_sample=True, temperature=0.3) if sample else dict(do_sample=False)
         if REP != 1.0: kw["repetition_penalty"] = REP
@@ -217,7 +218,8 @@ def b1(name, setting, npages):
     leg = ("The LAST image is not a symbol: it is a legend sheet with one reference drawing per class, the class name above "
            "each drawing. Use it only to compare shapes; classify only the symbols.\n") if sheet else ""
     preds = json.load(open(out)) if os.path.exists(out) else {}
-    for n in SP["B_test"][:npages]:
+    pages = SP["B_test"][:npages]
+    for n in (pages[::-1] if os.environ.get("VLM_REVERSE") == "1" else pages):   # VLM_REVERSE=1: a second GPU works from the other end
         g = Image.open(f"{cfg.IMG}/{n}.png").convert("RGB"); W, H = g.size
         boxes = [(i, [(cx - w / 2) * W, (cy - h / 2) * H, (cx + w / 2) * W, (cy + h / 2) * H]) for i, (cx, cy, w, h) in
                  enumerate(list(map(float, l.split()[1:5])) for l in open(f"{cfg.LAB}/{n}.txt") if l.strip())]
@@ -234,6 +236,7 @@ def b1(name, setting, npages):
             res = run(name, f"b1_{setting}", short(n), k // 10, ims, prompt.format(cl=cl, ac=ac, legend=leg, ids=", ".join(str(i) for i, _ in chunk)), "boxes", 1536) or []
             for r in res:
                 if isinstance(r, dict) and str(r.get("id", "")).isdigit(): preds[f"{n}|{int(r['id'])}"] = {k2: str(r.get(k2, "")) for k2 in ("class", "actuator", "normal_position")}
+        if os.path.exists(out): preds = {**json.load(open(out)), **preds}      # keep what another process wrote meanwhile
         json.dump(preds, open(out, "w")); print("B1", setting, short(n), len(boxes), "boxes", flush=True)
 
 

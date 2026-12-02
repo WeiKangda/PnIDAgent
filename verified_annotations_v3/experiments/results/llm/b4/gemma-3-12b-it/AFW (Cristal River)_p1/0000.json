@@ -1,0 +1,100 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\"id\": 0, \"text\": \"NUREG/CR-5500, Vol. 1\", \"rot\": \"0\"},\n    {\"id\": 1, \"text\": \"Dendola Wagner\", \"rot\": \"180\"},\n    {\"id\": 2, \"text\": \"CRYSTAL RIVER\", \"rot\": \"0\"},\n    {\"id\": 3, \"text\": \"(Design Class 1)\", \"rot\": \"180\"},\n    {\"id\": 4, \"text\": \"Condensate\", \"rot\": \"0\"},\n    {\"id\": 5, \"text\": \"GENERATOR B\", \"rot\": \"180\"},\n    {\"id\": 6, \"text\": \"GENERATOR A\", \"rot\": \"180\"},\n    {\"id\": 7, \"text\": \"GENERATOR B\", \"rot\": \"180\"},\n    {\"id\": 8, \"text\": \"GENERATOR A\", \"rot\": \"180\"},\n    {\"id\": 9, \"text\": \"Appendix D\", \"rot\": \"0\"},\n    {\"id\": 10, \"text\": \"BOUNDARY\", \"rot\": \"180\"},\n    {\"id\": 11, \"text\": \"FEED/CHICA\", \"rot\": \"180\"},\n    {\"id\": 12, \"text\": \"Storage\", \"rot\": \"0\"},\n    {\"id\": 13, \"text\": \"Home\", \"rot\": \"180\"},\n    {\"id\": 14, \"text\": \"STEAM\", \"rot\": \"0\"},\n    {\"id\": 15, \"text\": \"CONDUCT\", \"rot\": \"180\"},\n    {\"id\": 16, \"text\": \"STEAM\", \"rot\": \"0\"}\n  ]\n}\n```",
+   "tokens_in": 5387,
+   "tokens_out": 421,
+   "seconds": 47.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 0,
+   "text": "NUREG/CR-5500, Vol. 1",
+   "rot": "0"
+  },
+  {
+   "id": 1,
+   "text": "Dendola Wagner",
+   "rot": "180"
+  },
+  {
+   "id": 2,
+   "text": "CRYSTAL RIVER",
+   "rot": "0"
+  },
+  {
+   "id": 3,
+   "text": "(Design Class 1)",
+   "rot": "180"
+  },
+  {
+   "id": 4,
+   "text": "Condensate",
+   "rot": "0"
+  },
+  {
+   "id": 5,
+   "text": "GENERATOR B",
+   "rot": "180"
+  },
+  {
+   "id": 6,
+   "text": "GENERATOR A",
+   "rot": "180"
+  },
+  {
+   "id": 7,
+   "text": "GENERATOR B",
+   "rot": "180"
+  },
+  {
+   "id": 8,
+   "text": "GENERATOR A",
+   "rot": "180"
+  },
+  {
+   "id": 9,
+   "text": "Appendix D",
+   "rot": "0"
+  },
+  {
+   "id": 10,
+   "text": "BOUNDARY",
+   "rot": "180"
+  },
+  {
+   "id": 11,
+   "text": "FEED/CHICA",
+   "rot": "180"
+  },
+  {
+   "id": 12,
+   "text": "Storage",
+   "rot": "0"
+  },
+  {
+   "id": 13,
+   "text": "Home",
+   "rot": "180"
+  },
+  {
+   "id": 14,
+   "text": "STEAM",
+   "rot": "0"
+  },
+  {
+   "id": 15,
+   "text": "CONDUCT",
+   "rot": "180"
+  },
+  {
+   "id": 16,
+   "text": "STEAM",
+   "rot": "0"
+  }
+ ]
+}

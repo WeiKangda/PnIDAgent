@@ -1,0 +1,45 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 40, 41, 42, 43, 44, 45. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 6,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\n      \"id\": 40,\n      \"text\": \"HCV\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 41,\n      \"text\": \"HCV\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 42,\n      \"text\": \"FCV\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 43,\n      \"text\": \"HCV\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 44,\n      \"text\": \"FCV\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 45,\n      \"text\": \"CVCS\",\n      \"rot\": \"0\"\n    }\n  ]\n}\n```",
+   "tokens_in": 1715,
+   "tokens_out": 210,
+   "seconds": 23.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 40,
+   "text": "HCV",
+   "rot": "0"
+  },
+  {
+   "id": 41,
+   "text": "HCV",
+   "rot": "0"
+  },
+  {
+   "id": 42,
+   "text": "FCV",
+   "rot": "0"
+  },
+  {
+   "id": 43,
+   "text": "HCV",
+   "rot": "0"
+  },
+  {
+   "id": 44,
+   "text": "FCV",
+   "rot": "0"
+  },
+  {
+   "id": 45,
+   "text": "CVCS",
+   "rot": "0"
+  }
+ ]
+}

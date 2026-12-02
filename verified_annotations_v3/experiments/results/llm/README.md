@@ -20,7 +20,8 @@ The same prompts, images and scoring with four more models from Hugging Face. Th
 | Qwen2.5-VL-7B | `Qwen/Qwen2.5-VL-7B-Instruct` | |
 | InternVL3.5-8B | `OpenGVLab/InternVL3_5-8B-HF` | dynamic tiling: up to 2 tiles of 448 px per image for the crops of B4 / B1, 12 for the pages of B3 |
 | Llama-3.2-11B-Vision | `unsloth/Llama-3.2-11B-Vision-Instruct` (Meta's weights, ungated copy) | spread over both GPUs; images encoded 4 at a time (identical output, checked); a model built for one image per prompt |
-| LLaVA-OneVision-7B, Gemma-3-12B | `llava-hf/llava-onevision-qwen2-7b-ov-hf`, `unsloth/gemma-3-12b-it` | queued |
+| LLaVA-OneVision-7B | `llava-hf/llava-onevision-qwen2-7b-ov-hf` | |
+| Gemma-3-12B | `unsloth/gemma-3-12b-it` (Google's weights, ungated copy) | spread over both GPUs; run with PyTorch 2.8 (transformers 4.57.1 needs PyTorch >= 2.6 for its image attention masks), the others with PyTorch 2.4 |
 
 Three rules were added to `vlm_baselines.py` for these runs. They hold for every model, and none of them changes a
 saved Qwen3-VL-8B result:
@@ -32,12 +33,14 @@ saved Qwen3-VL-8B result:
 
 Results so far (test pages; B4 and B3 scored with `eval/score.py`, B1 with `vlm_baselines.py score b1`):
 
-| Model | B4 exact | B4 CER | B4 direction | B1 class (zero / legend) | B1 actuator (zero / legend) | B3 pair P / R / F1 |
-|---|---|---|---|---|---|---|
-| Qwen3-VL-8B | 0.857 | 0.072 | 0.687 | 0.277 / 0.267 | 0.420 / 0.452 | 0.215 / 0.101 / 0.136 |
-| Qwen2.5-VL-7B | 0.751 | 0.210 | 0.620 | 0.114 / 0.077 | 0.016 / 0.006 | 0.365 / 0.087 / 0.131 (24 of 25 pages; 1 page rerunning) |
-| InternVL3.5-8B | 0.421 | 0.464 | 0.631 | 0.128 / running | 0.498 / running | running |
-| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.471 | running | running | 0.073 / 0.031 / 0.042 |
+| Model | B4 exact | B4 CER | B4 direction | B1 class (zero / legend) | B1 actuator (zero / legend) | B3 pair P / R / F1 | B3 pages parsed | GPU hours |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3-VL-8B | 0.857 | 0.072 | 0.687 | 0.277 / 0.267 | 0.420 / 0.452 | 0.215 / 0.101 / 0.136 | 7 / 25 | 11.8 |
+| Qwen2.5-VL-7B | 0.751 | 0.210 | 0.620 | 0.114 / 0.077 | 0.016 / 0.006 | 0.373 / 0.087 / 0.131 | 22 / 25 | 1.9 |
+| InternVL3.5-8B | 0.421 | 0.464 | 0.631 | 0.128 / 0.084 | 0.498 / 0.573 | 0.466 / 0.191 / 0.262 | 20 / 25 | 6.2 |
+| Gemma-3-12B | 0.530 | 0.363 | 0.595 | running | running | running | | |
+| LLaVA-OneVision-7B | 0.070 | 0.927 | 0.414 | 0.003 / 0.008 | 0.101 / 0.137 | 0.029 / 0.008 / 0.013 | 7 / 25 | 5.5 |
+| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.471 | running | running | 0.073 / 0.031 / 0.042 | 12 / 25 | |
 
 Notes:
 - Qwen2.5-VL often answers names outside the given lists, e.g. VALV_GLOBE (339 times) and M instead of MOTOR (347
@@ -46,6 +49,8 @@ Notes:
 - Llama-3.2-Vision mixes up the 20 crops of a request: it invents sequences such as "ESW PUMP 1A, 2A, ...". In B3 it
   fills its answers with counting pairs; 12 of 25 pages parse, 6 of them only counting chains.
 - The token counts of Llama-3.2-Vision cover the text only: its images enter through cross-attention.
+- LLaVA-OneVision answers B1 mostly with names outside the class list (V, Z, VALVE_gate) and often gives a B4 text to the wrong crop of its request.
+- Gemma-3 reads none of the vertical lines in the right direction (direction 0.000 on vertical lines).
 
 ## B4: text recognition (2,626 annotated text lines of the test pages; the `###` lines left out)
 

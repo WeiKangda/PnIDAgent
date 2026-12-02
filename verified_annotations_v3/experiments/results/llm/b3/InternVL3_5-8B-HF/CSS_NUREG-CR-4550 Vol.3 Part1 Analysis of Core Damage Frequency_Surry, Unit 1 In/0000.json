@@ -1,0 +1,103 @@
+{
+ "prompt": "This is a nuclear plant P&ID (piping and instrumentation diagram). Every symbol is marked with a red box and a red number. The first image is the whole page; the next images are tiles of the same page at full resolution (they overlap by 15%), so that you can follow a pipe from tile to tile. List every pair of numbered symbols that a pipe connects directly: following the pipe from one symbol you reach the other without passing through a third numbered symbol; pipes may branch at tees. Two pipes that cross are connected only where a filled dot is drawn at the crossing. Dashed signal lines are not pipes. Answer only with compact JSON on a single line, without spaces or line breaks: {\"connections\":[[<number>,<number>],...]}",
+ "n_images": 7,
+ "tries": [
+  {
+   "response": "{\"connections\":[[18,17],[17,10],[13,16],[13,14],[8,1],[4,8],[0,4],[1,12],[12,14],[14,11],[11,5],[5,19],[6,19],[6,20],[20,2],[20,21],[21,7],[7,19],[7,23],[23,23],[22,23],[22,23]]}",
+   "tokens_in": 18876,
+   "tokens_out": 123,
+   "seconds": 17.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  [
+   18,
+   17
+  ],
+  [
+   17,
+   10
+  ],
+  [
+   13,
+   16
+  ],
+  [
+   13,
+   14
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   1,
+   12
+  ],
+  [
+   12,
+   14
+  ],
+  [
+   14,
+   11
+  ],
+  [
+   11,
+   5
+  ],
+  [
+   5,
+   19
+  ],
+  [
+   6,
+   19
+  ],
+  [
+   6,
+   20
+  ],
+  [
+   20,
+   2
+  ],
+  [
+   20,
+   21
+  ],
+  [
+   21,
+   7
+  ],
+  [
+   7,
+   19
+  ],
+  [
+   7,
+   23
+  ],
+  [
+   23,
+   23
+  ],
+  [
+   22,
+   23
+  ],
+  [
+   22,
+   23
+  ]
+ ]
+}

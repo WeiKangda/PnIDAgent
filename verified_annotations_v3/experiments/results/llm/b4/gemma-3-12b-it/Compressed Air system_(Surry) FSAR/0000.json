@@ -1,0 +1,120 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\n      \"id\": 0,\n      \"text\": \"Revisions 23-\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 1,\n      \"text\": \"Upward Onward 093013\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 2,\n      \"text\": \"To Unit 1 Instrument Air\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 3,\n      \"text\": \"COMPRESSED AIR SYSTEM\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 4,\n      \"text\": \"To Unit 2 Instrument Air\",\n      \"rot\": \"0\"\n    },\n    {\n      \"id\": 5,\n      \"text\": \"Service Air Receiver\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 6,\n      \"text\": \"Unit 1 Instrument Air\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 7,\n      \"text\": \"Unit 2 Instrument Air\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 8,\n      \"text\": \"System (Dryer Inlet)\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 9,\n      \"text\": \"System (Dryer Inlet)\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 10,\n      \"text\": \"System Receiver\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 11,\n      \"text\": \"System Receiver\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 12,\n      \"text\": \"Instrument Air\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 13,\n      \"text\": \"Instrument Air\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 14,\n      \"text\": \"07-MAY-2013 10:47\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 15,\n      \"text\": \"Aftercooler\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 16,\n      \"text\": \"Aftercooler\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 17,\n      \"text\": \"Filter/Dryer\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 18,\n      \"text\": \"Compressors\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 19,\n      \"text\": \"S0908001.HYB\",\n      \"rot\": \"180\"\n    },\n    {\n      \"id\": 20,\n      \"text\": \"compressor\",\n      \"rot\": \"180\"\n    }\n  ]\n}\n```",
+   "tokens_in": 5387,
+   "tokens_out": 777,
+   "seconds": 82.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 0,
+   "text": "Revisions 23-",
+   "rot": "180"
+  },
+  {
+   "id": 1,
+   "text": "Upward Onward 093013",
+   "rot": "180"
+  },
+  {
+   "id": 2,
+   "text": "To Unit 1 Instrument Air",
+   "rot": "0"
+  },
+  {
+   "id": 3,
+   "text": "COMPRESSED AIR SYSTEM",
+   "rot": "0"
+  },
+  {
+   "id": 4,
+   "text": "To Unit 2 Instrument Air",
+   "rot": "0"
+  },
+  {
+   "id": 5,
+   "text": "Service Air Receiver",
+   "rot": "180"
+  },
+  {
+   "id": 6,
+   "text": "Unit 1 Instrument Air",
+   "rot": "180"
+  },
+  {
+   "id": 7,
+   "text": "Unit 2 Instrument Air",
+   "rot": "180"
+  },
+  {
+   "id": 8,
+   "text": "System (Dryer Inlet)",
+   "rot": "180"
+  },
+  {
+   "id": 9,
+   "text": "System (Dryer Inlet)",
+   "rot": "180"
+  },
+  {
+   "id": 10,
+   "text": "System Receiver",
+   "rot": "180"
+  },
+  {
+   "id": 11,
+   "text": "System Receiver",
+   "rot": "180"
+  },
+  {
+   "id": 12,
+   "text": "Instrument Air",
+   "rot": "180"
+  },
+  {
+   "id": 13,
+   "text": "Instrument Air",
+   "rot": "180"
+  },
+  {
+   "id": 14,
+   "text": "07-MAY-2013 10:47",
+   "rot": "180"
+  },
+  {
+   "id": 15,
+   "text": "Aftercooler",
+   "rot": "180"
+  },
+  {
+   "id": 16,
+   "text": "Aftercooler",
+   "rot": "180"
+  },
+  {
+   "id": 17,
+   "text": "Filter/Dryer",
+   "rot": "180"
+  },
+  {
+   "id": 18,
+   "text": "Compressors",
+   "rot": "180"
+  },
+  {
+   "id": 19,
+   "text": "S0908001.HYB",
+   "rot": "180"
+  },
+  {
+   "id": 20,
+   "text": "compressor",
+   "rot": "180"
+  }
+ ]
+}

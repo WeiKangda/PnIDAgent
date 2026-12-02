@@ -1,0 +1,122 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "[{'id': 161, 'text': 'TGB CCCW', 'rot': '0|cw'}, {'id': 162, 'text': 'RGR PUMP', 'rot': '0|cw'}, {'id': 163, 'text': 'SI PUMP 3', 'rot': '0|cw'}, {'id': 164, 'text': '11B', 'rot': '0|cw'}, {'id': 165, 'text': '11B 1', 'rot': '0|cw'}, {'id': 166, 'text': '11B 1', 'rot': '0|cw'}, {'id': 167, 'text': '11B 1', 'rot': '0|cw'}, {'id': 168, 'text': '11B 1', 'rot': '0|cw'}, {'id': 169, 'text': '11B 1', 'rot': '0|cw'}, {'id': 170, 'text': '11B 1', 'rot': '0|cw'}, {'id': 171, 'text': '11B 1', 'rot': '0|cw'}, {'id': 172, 'text': '11B 1', 'rot': '0|cw'}, {'id': 173, 'text': '11B 1', 'rot': '0|cw'}, {'id': 174, 'text': '11B 1', 'rot': '0|cw'}, {'id': 175, 'text': '11B 1', 'rot': '0|cw'}, {'id': 176, 'text': '11B 1', 'rot': '0|cw'}, {'id': 177, 'text': '11B 1', 'rot': '0|cw'}, {'id': 178, 'text': '11B 1', 'rot': '0|cw'}, {'id': 179, 'text': '11B 1', 'rot': '0|cw'}, {'id': 180, 'text': '11B 1', 'rot': '0|cw'}]",
+   "tokens_in": 14836,
+   "tokens_out": 519,
+   "seconds": 28.8,
+   "stopped_loop": false
+  },
+  {
+   "response": "[{\"id\": 161, \"text\": \"TGB CCCW\", \"rot\": \"0|cw\"}, {\"id\": 162, \"text\": \"SWGR 11 1\", \"rot\": \"0|cw\"}, {\"id\": 163, \"text\": \"RC PUMP\", \"rot\": \"0|cw\"}, {\"id\": 164, \"text\": \"SI PUMP 3\", \"rot\": \"0|cw\"}, {\"id\": 165, \"text\": \"11 1\", \"rot\": \"0|cw\"}, {\"id\": 166, \"text\": \"480V L\", \"rot\": \"0|cw\"}, {\"id\": 167, \"text\": \"LC\", \"rot\": \"0|cw\"}, {\"id\": 168, \"text\": \"TOWER\", \"rot\": \"0|cw\"}, {\"id\": 169, \"text\": \"13.8KV\", \"rot\": \"0|cw\"}, {\"id\": 170, \"text\": \"4.1.8.8\", \"rot\": \"0|cw\"}, {\"id\": 171, \"text\": \"4.4.4\", \"rot\": \"0|cw\"}, {\"id\": 172, \"text\": \"11 1\", \"rot\": \"0|cw\"}, {\"id\": 173, \"text\": \"4.4\", \"rot\": \"0|cw\"}, {\"id\": 174, \"text\": \"4.4\", \"rot\": \"0|cw\"}, {\"id\": 175, \"text\": \"11 1\", \"rot\": \"0|cw\"}, {\"id\": 176, \"text\": \"11 1\", \"rot\": \"0|cw\"}, {\"id\": 177, \"text\": \"11 1\", \"rot\": \"0|cw\"}, {\"id\": 178, \"text\": \"11 1\", \"rot\": \"0|cw\"}, {\"id\": 179, \"text\": \"11 1\", \"rot\": \"0|cw\"}, {\"id\": 180, \"text\": \"11 1\", \"rot\": \"0|cw\"}]",
+   "tokens_in": 14836,
+   "tokens_out": 505,
+   "seconds": 28.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 161,
+   "text": "TGB CCCW",
+   "rot": "0|cw"
+  },
+  {
+   "id": 162,
+   "text": "SWGR 11 1",
+   "rot": "0|cw"
+  },
+  {
+   "id": 163,
+   "text": "RC PUMP",
+   "rot": "0|cw"
+  },
+  {
+   "id": 164,
+   "text": "SI PUMP 3",
+   "rot": "0|cw"
+  },
+  {
+   "id": 165,
+   "text": "11 1",
+   "rot": "0|cw"
+  },
+  {
+   "id": 166,
+   "text": "480V L",
+   "rot": "0|cw"
+  },
+  {
+   "id": 167,
+   "text": "LC",
+   "rot": "0|cw"
+  },
+  {
+   "id": 168,
+   "text": "TOWER",
+   "rot": "0|cw"
+  },
+  {
+   "id": 169,
+   "text": "13.8KV",
+   "rot": "0|cw"
+  },
+  {
+   "id": 170,
+   "text": "4.1.8.8",
+   "rot": "0|cw"
+  },
+  {
+   "id": 171,
+   "text": "4.4.4",
+   "rot": "0|cw"
+  },
+  {
+   "id": 172,
+   "text": "11 1",
+   "rot": "0|cw"
+  },
+  {
+   "id": 173,
+   "text": "4.4",
+   "rot": "0|cw"
+  },
+  {
+   "id": 174,
+   "text": "4.4",
+   "rot": "0|cw"
+  },
+  {
+   "id": 175,
+   "text": "11 1",
+   "rot": "0|cw"
+  },
+  {
+   "id": 176,
+   "text": "11 1",
+   "rot": "0|cw"
+  },
+  {
+   "id": 177,
+   "text": "11 1",
+   "rot": "0|cw"
+  },
+  {
+   "id": 178,
+   "text": "11 1",
+   "rot": "0|cw"
+  },
+  {
+   "id": 179,
+   "text": "11 1",
+   "rot": "0|cw"
+  },
+  {
+   "id": 180,
+   "text": "11 1",
+   "rot": "0|cw"
+  }
+ ]
+}

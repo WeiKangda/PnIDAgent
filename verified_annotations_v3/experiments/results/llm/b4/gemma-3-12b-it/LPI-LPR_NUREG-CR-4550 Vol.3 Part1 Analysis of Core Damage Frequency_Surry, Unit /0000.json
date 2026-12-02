@@ -1,0 +1,105 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"lines\": [\n    {\"id\": 0, \"text\": \"PUMP INLET HEADER\", \"rot\": \"0\"},\n    {\"id\": 1, \"text\": \"HOT LEG LOOP 1\", \"rot\": \"0\"},\n    {\"id\": 2, \"text\": \"HOT LEG LOOP 2\", \"rot\": \"0\"},\n    {\"id\": 3, \"text\": \"COLD LEG LOOP 1\", \"rot\": \"0\"},\n    {\"id\": 4, \"text\": \"COLD LEG LOOP 3\", \"rot\": \"0\"},\n    {\"id\": 5, \"text\": \"COLD LEG LOOP 2\", \"rot\": \"0\"},\n    {\"id\": 6, \"text\": \"HOT LEG LOOP 3\", \"rot\": \"0\"},\n    {\"id\": 7, \"text\": \"1890B\", \"rot\": \"0\"},\n    {\"id\": 8, \"text\": \"1862A\", \"rot\": \"0\"},\n    {\"id\": 9, \"text\": \"1862B\", \"rot\": \"0\"},\n    {\"id\": 10, \"text\": \"REMOVED\", \"rot\": \"0\"},\n    {\"id\": 11, \"text\": \"6\\\"-SI-152-1502\", \"rot\": \"0\"},\n    {\"id\": 12, \"text\": \"6\\\"-SI-50-1502\", \"rot\": \"0\"},\n    {\"id\": 13, \"text\": \"6\\\"-SI-49-1502\", \"rot\": \"0\"},\n    {\"id\": 14, \"text\": \"6\\\"-SI-48-1502\", \"rot\": \"0\"},\n    {\"id\": 15, \"text\": \"NC-FAI\", \"rot\": \"0\"},\n    {\"id\": 16, \"text\": \"TO CHARGING\", \"rot\": \"0\"},\n    {\"id\": 17, \"text\": \"TO CHARGING\", \"rot\": \"0\"}\n  ]\n}\n```",
+   "tokens_in": 5387,
+   "tokens_out": 482,
+   "seconds": 52.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 0,
+   "text": "PUMP INLET HEADER",
+   "rot": "0"
+  },
+  {
+   "id": 1,
+   "text": "HOT LEG LOOP 1",
+   "rot": "0"
+  },
+  {
+   "id": 2,
+   "text": "HOT LEG LOOP 2",
+   "rot": "0"
+  },
+  {
+   "id": 3,
+   "text": "COLD LEG LOOP 1",
+   "rot": "0"
+  },
+  {
+   "id": 4,
+   "text": "COLD LEG LOOP 3",
+   "rot": "0"
+  },
+  {
+   "id": 5,
+   "text": "COLD LEG LOOP 2",
+   "rot": "0"
+  },
+  {
+   "id": 6,
+   "text": "HOT LEG LOOP 3",
+   "rot": "0"
+  },
+  {
+   "id": 7,
+   "text": "1890B",
+   "rot": "0"
+  },
+  {
+   "id": 8,
+   "text": "1862A",
+   "rot": "0"
+  },
+  {
+   "id": 9,
+   "text": "1862B",
+   "rot": "0"
+  },
+  {
+   "id": 10,
+   "text": "REMOVED",
+   "rot": "0"
+  },
+  {
+   "id": 11,
+   "text": "6\"-SI-152-1502",
+   "rot": "0"
+  },
+  {
+   "id": 12,
+   "text": "6\"-SI-50-1502",
+   "rot": "0"
+  },
+  {
+   "id": 13,
+   "text": "6\"-SI-49-1502",
+   "rot": "0"
+  },
+  {
+   "id": 14,
+   "text": "6\"-SI-48-1502",
+   "rot": "0"
+  },
+  {
+   "id": 15,
+   "text": "NC-FAI",
+   "rot": "0"
+  },
+  {
+   "id": 16,
+   "text": "TO CHARGING",
+   "rot": "0"
+  },
+  {
+   "id": 17,
+   "text": "TO CHARGING",
+   "rot": "0"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "prompt": "Each image is one line of text cut from an engineering drawing (a nuclear plant P&ID). The text may be rotated by 0, 90 degrees clockwise (cw), 90 degrees counter-clockwise (ccw) or 180 degrees. For every image, read the text exactly as written (letters, digits, punctuation; no explanation) and give its rotation. The images are numbered in order; their ids are: 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59. Answer only with JSON: {\"lines\": [{\"id\": <id>, \"text\": \"<text>\", \"rot\": \"0|cw|ccw|180\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "[{'id': 40, 'text': 'V101', 'rot': '0|cw|ccw|180'}, {'id': 41, 'text': 'V444', 'rot': '0|cw|ccw|180'}, {'id': 42, 'text': 'V101', 'rot': '0|cw|ccw|180'}, {'id': 43, 'text': 'V444', 'rot': '0|cw|ccw|180'}, {'id': 44, 'text': 'V101', 'rot': '0|cw|ccw|180'}, {'id': 45, 'text': 'V444', 'rot': '0|cw|ccw|180'}, {'id': 46, 'text': 'V101', 'rot': '0|cw|ccw|180'}, {'id': 47, 'text': 'V444', 'rot': '0|cw|ccw|180'}, {'id': 48, 'text': 'V101', 'rot': '0|cw|ccw|180'}, {'id': 49, 'text': 'V444', 'rot': '0|cw|ccw|180'}, {'id': 50, 'text': 'V101', 'rot': '0|cw|ccw|180'}, {'id': 51, 'text': 'V444', 'rot': '0|cw|ccw|180'}, {'id': 52, 'text': 'V101', 'rot': '0|cw|ccw|180'}, {'id': 53, 'text': 'V444', 'rot': '0|cw|ccw|180'}, {'id': 54, 'text': 'V101', 'rot': '0|cw|ccw|180'}, {'id': 55, 'text': 'V444', 'rot': '0|cw|ccw|180'}, {'id': 56, 'text': 'V101', 'rot': '0|cw|ccw|180'}, {'id': 57, 'text': 'V444', 'rot': '0|cw|ccw|180'}, {'id': 58, 'text': 'V101', 'rot': '0|cw|ccw|180'}, {'id': 59, 'text': 'V444', 'rot': '0|cw|ccw|180'}]",
+   "tokens_in": 14816,
+   "tokens_out": 623,
+   "seconds": 33.8,
+   "stopped_loop": false
+  },
+  {
+   "response": "[{'id': '40', 'text': 'V101', 'rot': '0|ccw'}, {'id': '41', 'text': 'V444', 'rot': '0|ccw'}, {'id': '42', 'text': 'V101', 'rot': '0|ccw'}, {'id': '43', 'text': 'V444', 'rot': '0|ccw'}, {'id': '44', 'text': 'V101', 'rot': '0|ccw'}, {'id': '45', 'text': 'V444', 'rot': '0|ccw'}, {'id': '46', 'text': 'V101', 'rot': '0|ccw'}, {'id': '47', 'text': 'V444', 'rot': '0|ccw'}, {'id': '48', 'text': 'V101', 'rot': '0|ccw'}, {'id': '49', 'text': 'V444', 'rot': '0|ccw'}, {'id': '50', 'text': 'V101', 'rot': '0|ccw'}, {'id': '51', 'text': 'V444', 'rot': '0|ccw'}, {'id': '52', 'text': 'V101', 'rot': '0|ccw'}, {'id': '53', 'text': 'V444', 'rot': '0|ccw'}, {'id': '54', 'text': 'V101', 'rot': '0|ccw'}, {'id': '55', 'text': 'V444', 'rot': '0|ccw'}, {'id': '56', 'text': 'V101', 'rot': '0|ccw'}, {'id': '57', 'text': 'V444', 'rot': '0|ccw'}, {'id': '58', 'text': 'V101', 'rot': '0|ccw'}, {'id': '59', 'text': 'V444', 'rot': '0|ccw'}]",
+   "tokens_in": 14816,
+   "tokens_out": 503,
+   "seconds": 28.3,
+   "stopped_loop": false
+  },
+  {
+   "response": "[{\"id\": \"40\", \"text\": \"V1011\", \"rot\": \"0\"}, {\"id\": \"41\", \"text\": \"V1013\", \"rot\": \"0\"}, {\"id\": \"42\", \"text\": \"V1016\", \"rot\": \"0\"}, {\"id\": \"43\", \"text\": \"V1018\", \"rot\": \"0\"}, {\"id\": \"44\", \"text\": \"V1019\", \"rot\": \"0\"}, {\"id\": \"45\", \"text\": \"V1020\", \"rot\": \"0\"}, {\"id\": \"46\", \"text\": \"V1021\", \"rot\": \"0\"}, {\"id\": \"47\", \"text\": \"V1022\", \"rot\": \"0\"}, {\"id\": \"48\", \"text\": \"V1023\", \"rot\": \"0\"}, {\"id\": \"49\", \"text\": \"V1024\", \"rot\": \"0\"}, {\"id\": \"50\", \"text\": \"V1025\", \"rot\": \"0\"}, {\"id\": \"51\", \"text\": \"V1026\", \"rot\": \"0\"}, {\"id\": \"52\", \"text\": \"V1027\", \"rot\": \"0\"}, {\"id\": \"53\", \"text\": \"V1028\", \"rot\": \"0\"}, {\"id\": \"54\", \"text\": \"V1029\", \"rot\": \"0\"}, {\"id\": \"55\", \"text\": \"V1030\", \"rot\": \"0\"}, {\"id\": \"56\", \"text\": \"V1031\", \"rot\": \"0\"}, {\"id\": \"57\", \"text\": \"V1032\", \"rot\": \"0\"}, {\"id\": \"58\", \"text\": \"V1033\", \"rot\": \"0\"}, {\"id\": \"59\", \"text\": \"V1034\", \"rot\": \"0\"}]",
+   "tokens_in": 14816,
+   "tokens_out": 463,
+   "seconds": 26.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": "40",
+   "text": "V1011",
+   "rot": "0"
+  },
+  {
+   "id": "41",
+   "text": "V1013",
+   "rot": "0"
+  },
+  {
+   "id": "42",
+   "text": "V1016",
+   "rot": "0"
+  },
+  {
+   "id": "43",
+   "text": "V1018",
+   "rot": "0"
+  },
+  {
+   "id": "44",
+   "text": "V1019",
+   "rot": "0"
+  },
+  {
+   "id": "45",
+   "text": "V1020",
+   "rot": "0"
+  },
+  {
+   "id": "46",
+   "text": "V1021",
+   "rot": "0"
+  },
+  {
+   "id": "47",
+   "text": "V1022",
+   "rot": "0"
+  },
+  {
+   "id": "48",
+   "text": "V1023",
+   "rot": "0"
+  },
+  {
+   "id": "49",
+   "text": "V1024",
+   "rot": "0"
+  },
+  {
+   "id": "50",
+   "text": "V1025",
+   "rot": "0"
+  },
+  {
+   "id": "51",
+   "text": "V1026",
+   "rot": "0"
+  },
+  {
+   "id": "52",
+   "text": "V1027",
+   "rot": "0"
+  },
+  {
+   "id": "53",
+   "text": "V1028",
+   "rot": "0"
+  },
+  {
+   "id": "54",
+   "text": "V1029",
+   "rot": "0"
+  },
+  {
+   "id": "55",
+   "text": "V1030",
+   "rot": "0"
+  },
+  {
+   "id": "56",
+   "text": "V1031",
+   "rot": "0"
+  },
+  {
+   "id": "57",
+   "text": "V1032",
+   "rot": "0"
+  },
+  {
+   "id": "58",
+   "text": "V1033",
+   "rot": "0"
+  },
+  {
+   "id": "59",
+   "text": "V1034",
+   "rot": "0"
+  }
+ ]
+}
