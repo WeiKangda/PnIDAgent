@@ -1,0 +1,82 @@
+{
+ "prompt": "You classify symbols of a nuclear plant P&ID (piping and instrumentation diagram). For each symbol there are two images, in order: a close crop with the symbol box drawn in red, then a wider crop around it (the same box in red) showing its tag and letters such as M, LO, LC, FO or FC. A valve together with its actuator and its tag circle is one box.\nClasses (name: definition):\n- VLV_GATE: Gate valve / generic two-way valve (plain bowtie)\n- VLV_GLOBE: Globe valve (bowtie with a dot at the waist)\n- VLV_BUTTERFLY: Butterfly valve\n- VLV_BALL: Ball valve\n- VLV_PLUG: Plug valve\n- VLV_NEEDLE: Needle valve\n- VLV_DIAPHRAGM: Diaphragm valve\n- VLV_ANGLE: Angle valve\n- VLV_3WAY: Three-way / four-way valve\n- VLV_CHECK: Check valve (swing, tilting disc, non-return)\n- VLV_STOP_CHECK: Stop-check valve (check valve with a stem, manual or powered)\n- VLV_SAFETY_RELIEF: Spring safety or relief valve (the symbol does not tell safety from relief; the tag does)\n- VLV_PILOT_RELIEF: Pilot-operated safety relief valve and its pilot (POSRV, PORV)\n- VLV_VACUUM_BREAKER: Vacuum breaker / vacuum relief valve\n- VLV_REGULATOR: Self-actuated pressure regulator\n- DAMPER_MOTOR: Motor-operated damper (any system)\n- DAMPER_PNEUMATIC: Pneumatic (air) operated damper (any system)\n- DAMPER_EH: Electro-hydraulic operated damper (any system)\n- DAMPER_NO_OPERATOR: Damper with no operator drawn (parallel blade, gravity, fire damper, ...)\n- RUPTURE_DISC: Rupture disc\n- PUMP_CENTRIFUGAL: Centrifugal pump (incl. horizontal centrifugal); the driver is the actuator\n- PUMP_TURBINE_DRIVEN: Turbine-driven pump\n- PUMP_VERTICAL: Vertical pump (canned / wet pit / sump)\n- COMPRESSOR: Compressor\n- FAN: Fan / blower\n- TURBINE: Turbine (incl. turbine-generator)\n- TANK: Tank / vessel / accumulator\n- HX: Heat exchanger / cooler / feedwater heater\n- CONDENSER: Condenser\n- COIL: Heating or cooling coil (HVAC)\n- CHILLER: Chiller\n- HUMIDIFIER: Humidifier (HVAC)\n- AHU: Air handling unit / cubicle cooler housing\n- STEAM_GEN: Steam generator\n- REACTOR: Reactor vessel\n- PRESSURIZER: Pressurizer\n- FILTER: Filter (piping filter, prefilter, postfilter, HEPA filter)\n- STRAINER: Strainer (basket, Y-type, mesh)\n- CARBON_ADSORBER: Carbon (charcoal) adsorber\n- MOISTURE_SEPARATOR: Moisture separator\n- AIR_SEPARATOR: Air separator assembly\n- DEMIN: Demineralizer / ion exchanger\n- DRYER: Air dryer\n- ORIFICE: Orifice / flow element / venturi\n- HEATER: Electric heater\n- SPRAY: Spray: spray nozzle, spray header, sparger\n- SUMP: Sump\n- TRAP: Steam trap\n- INSTR: Instrument (bubble or box with a tag)\n- BREAKER: Circuit breaker\n- TRANSFORMER: Transformer\n- GENERATOR: Generator (incl. diesel generator)\n- MOTOR: Motor drawn on its own\n- ENGINE: Diesel engine / prime mover drawn on its own\n- BATTERY: Battery\n- CHARGER: Battery charger / rectifier\n- INVERTER: Inverter / UPS\n- SWITCH: Switch / disconnect / transfer switch\n- PANEL: Distribution panel / MCC / switchgear box\n- PENETRATION: Containment penetration (box on the containment boundary, e.g. 'PC')\n- OFFPAGE: Off-page connector / system interface\n- BLOCK: Labelled equipment block (named by its text)\n- OTHER: Other\n\nActuator of valves, dampers and pumps ('-' for every other class):\n- NONE: No operator drawn and none named on the drawing (manual / check / self-acting valve, pump whose driver is not shown)\n- MOTOR: Motor operator or motor driver, drawn (M) or named on the drawing (e.g. MOTOR DRIVEN, MD, an MOV / MDP tag)\n- AIR: Air / pneumatic operator (diaphragm or piston)\n- SOLENOID: Solenoid operator\n- HYDRAULIC: Hydraulic operator\n- EH: Electro-hydraulic operator\n- UNSPEC: Operator drawn, type neither identifiable from the symbol nor named on the drawing\n- TURBINE: Turbine driver (pumps), drawn or named on the drawing (e.g. TURBINE DRIVEN, TD)\n- DIESEL: Diesel / engine driver (pumps), drawn or named on the drawing\n- -: Not applicable (not a valve, damper or pump)\n\nNormal position of valves with a stem and of dampers: closed when the body is filled (solid or stippled) or marked LC / NC, otherwise open; 'n/a' for check, relief and other self-acting valves and for every other class.\nThe symbols have the ids 130, 131, 132, 133, 134, 135, 136, 137, 138, 139 (two images each, in this order, starting with the first image). Answer only with JSON: {\"boxes\": [{\"id\": <id>, \"class\": \"<class>\", \"actuator\": \"<actuator or ->\", \"normal_position\": \"open|closed|n/a\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram (P&ID) for a nuclear plant. The diagram is divided into two sections: the left side shows the piping and valves, while the right side shows the instrumentation and control systems.\n\n**Piping and Valves:**\n\n* The diagram shows a series of pipes and valves, including a gate valve, a globe valve, a butterfly valve, a ball valve, a plug valve, a needle valve, a diaphragm valve, an angle valve, a three-way valve, a check valve, a stop-check valve, a spring safety or relief valve, a pilot-operated safety relief valve, a vacuum breaker, a regulator, a motor-operated damper, a pneumatic-operated damper, an electro-hydraulic-operated damper, a damper with no operator, a rupture disc, a centrifugal pump, a turbine-driven pump, a vertical pump, a compressor, a fan, a turbine, a tank, a heat exchanger, a condenser, a coil, a chiller, a humidifier, an air handling unit, a steam generator, a reactor, a pressurizer, a filter, a strainer, a carbon adsorber, a moisture separator, an air separator, a demineralizer, an air dryer, an orifice, an electric heater, a spray, a sump, a steam trap, an instrument, a circuit breaker, a transformer, a generator, a motor, a diesel engine, a battery, a battery charger, an inverter, a switch, a distribution panel, a containment penetration, an off-page connector, a block, and other equipment.\n\n**Instrumentation and Control Systems:**\n\n* The diagram also shows various instruments and control systems, including a motor, a turbine, a generator, a battery, a battery charger, an inverter, a switch, a distribution panel, a containment penetration, an off-page connector, a block, and other equipment.\n\n**Actuators:**\n\n* The diagram shows various actuators, including a motor, a pneumatic operator, a solenoid operator, a hydraulic operator, an electro-hydraulic operator, a turbine driver, a diesel driver, and other types of operators.\n\n**Normal Position:**\n\n* The diagram shows the normal position of each valve and damper, with the majority of them being closed when the body is filled or marked as \"LC\" or \"NC\". Some valves and dampers have no normal position indicated, and some are marked as \"n/a\" for check, relief, and other self-acting valves.\n\n**Conclusion:**\n\nThe image provides a detailed view of the piping and instrumentation diagram for a nuclear plant, showing various equipment, instruments, and control systems. The diagram is useful for understanding the layout and operation of the plant's systems.",
+   "tokens_in": 1290,
+   "tokens_out": 577,
+   "seconds": 109.2,
+   "stopped_loop": false
+  },
+  {
+   "response": "The image shows a piping and instrumentation diagram (P&ID) for a nuclear power plant. The diagram is divided into several sections, each representing a different part of the plant's systems. The sections are connected by pipes, valves, and other equipment.\n\nThe diagram includes various symbols and abbreviations that represent different types of equipment and components. For example, the symbol for a valve is represented by a circle with an arrow pointing to the right, while the symbol for a pump is represented by a rectangle with an arrow pointing upwards.\n\nThe diagram also includes labels and annotations that provide additional information about the equipment and components. For example, the label \"PUMP\" is written above a rectangle with an arrow pointing upwards, indicating that this is a pump.\n\nOverall, the diagram provides a detailed and accurate representation of the piping and instrumentation systems in a nuclear power plant. It can be used as a reference for engineers, technicians, and other personnel who need to understand the layout and operation of the plant's systems.\n\n*Answer*: {\"boxes\": [{\"id\": 130, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 131, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 132, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 133, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 134, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 135, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 136, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 137, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 138, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 139, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"open\"}]}",
+   "tokens_in": 1290,
+   "tokens_out": 469,
+   "seconds": 92.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 130,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 131,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 132,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 133,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 134,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 135,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 136,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 137,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 138,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 139,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "open"
+  }
+ ]
+}

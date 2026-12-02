@@ -1,0 +1,208 @@
+{
+ "prompt": "You classify symbols of a nuclear plant P&ID (piping and instrumentation diagram). For each symbol there are two images, in order: a close crop with the symbol box drawn in red, then a wider crop around it (the same box in red) showing its tag and letters such as M, LO, LC, FO or FC. A valve together with its actuator and its tag circle is one box.\nClasses (name: definition):\n- VLV_GATE: Gate valve / generic two-way valve (plain bowtie)\n- VLV_GLOBE: Globe valve (bowtie with a dot at the waist)\n- VLV_BUTTERFLY: Butterfly valve\n- VLV_BALL: Ball valve\n- VLV_PLUG: Plug valve\n- VLV_NEEDLE: Needle valve\n- VLV_DIAPHRAGM: Diaphragm valve\n- VLV_ANGLE: Angle valve\n- VLV_3WAY: Three-way / four-way valve\n- VLV_CHECK: Check valve (swing, tilting disc, non-return)\n- VLV_STOP_CHECK: Stop-check valve (check valve with a stem, manual or powered)\n- VLV_SAFETY_RELIEF: Spring safety or relief valve (the symbol does not tell safety from relief; the tag does)\n- VLV_PILOT_RELIEF: Pilot-operated safety relief valve and its pilot (POSRV, PORV)\n- VLV_VACUUM_BREAKER: Vacuum breaker / vacuum relief valve\n- VLV_REGULATOR: Self-actuated pressure regulator\n- DAMPER_MOTOR: Motor-operated damper (any system)\n- DAMPER_PNEUMATIC: Pneumatic (air) operated damper (any system)\n- DAMPER_EH: Electro-hydraulic operated damper (any system)\n- DAMPER_NO_OPERATOR: Damper with no operator drawn (parallel blade, gravity, fire damper, ...)\n- RUPTURE_DISC: Rupture disc\n- PUMP_CENTRIFUGAL: Centrifugal pump (incl. horizontal centrifugal); the driver is the actuator\n- PUMP_TURBINE_DRIVEN: Turbine-driven pump\n- PUMP_VERTICAL: Vertical pump (canned / wet pit / sump)\n- COMPRESSOR: Compressor\n- FAN: Fan / blower\n- TURBINE: Turbine (incl. turbine-generator)\n- TANK: Tank / vessel / accumulator\n- HX: Heat exchanger / cooler / feedwater heater\n- CONDENSER: Condenser\n- COIL: Heating or cooling coil (HVAC)\n- CHILLER: Chiller\n- HUMIDIFIER: Humidifier (HVAC)\n- AHU: Air handling unit / cubicle cooler housing\n- STEAM_GEN: Steam generator\n- REACTOR: Reactor vessel\n- PRESSURIZER: Pressurizer\n- FILTER: Filter (piping filter, prefilter, postfilter, HEPA filter)\n- STRAINER: Strainer (basket, Y-type, mesh)\n- CARBON_ADSORBER: Carbon (charcoal) adsorber\n- MOISTURE_SEPARATOR: Moisture separator\n- AIR_SEPARATOR: Air separator assembly\n- DEMIN: Demineralizer / ion exchanger\n- DRYER: Air dryer\n- ORIFICE: Orifice / flow element / venturi\n- HEATER: Electric heater\n- SPRAY: Spray: spray nozzle, spray header, sparger\n- SUMP: Sump\n- TRAP: Steam trap\n- INSTR: Instrument (bubble or box with a tag)\n- BREAKER: Circuit breaker\n- TRANSFORMER: Transformer\n- GENERATOR: Generator (incl. diesel generator)\n- MOTOR: Motor drawn on its own\n- ENGINE: Diesel engine / prime mover drawn on its own\n- BATTERY: Battery\n- CHARGER: Battery charger / rectifier\n- INVERTER: Inverter / UPS\n- SWITCH: Switch / disconnect / transfer switch\n- PANEL: Distribution panel / MCC / switchgear box\n- PENETRATION: Containment penetration (box on the containment boundary, e.g. 'PC')\n- OFFPAGE: Off-page connector / system interface\n- BLOCK: Labelled equipment block (named by its text)\n- OTHER: Other\n\nActuator of valves, dampers and pumps ('-' for every other class):\n- NONE: No operator drawn and none named on the drawing (manual / check / self-acting valve, pump whose driver is not shown)\n- MOTOR: Motor operator or motor driver, drawn (M) or named on the drawing (e.g. MOTOR DRIVEN, MD, an MOV / MDP tag)\n- AIR: Air / pneumatic operator (diaphragm or piston)\n- SOLENOID: Solenoid operator\n- HYDRAULIC: Hydraulic operator\n- EH: Electro-hydraulic operator\n- UNSPEC: Operator drawn, type neither identifiable from the symbol nor named on the drawing\n- TURBINE: Turbine driver (pumps), drawn or named on the drawing (e.g. TURBINE DRIVEN, TD)\n- DIESEL: Diesel / engine driver (pumps), drawn or named on the drawing\n- -: Not applicable (not a valve, damper or pump)\n\nNormal position of valves with a stem and of dampers: closed when the body is filled (solid or stippled) or marked LC / NC, otherwise open; 'n/a' for check, relief and other self-acting valves and for every other class.\nThe symbols have the ids 60, 61, 62, 63, 64, 65, 66, 67, 68, 69 (two images each, in this order, starting with the first image). Answer only with JSON: {\"boxes\": [{\"id\": <id>, \"class\": \"<class>\", \"actuator\": \"<actuator or ->\", \"normal_position\": \"open|closed|n/a\"}, ...]}",
+ "n_images": 20,
+ "tries": [
+  {
+   "response": "Here is a detailed description of the image:\n\nThe image is a black and white diagram of a nuclear plant P&ID (piping and instrumentation diagram). The diagram is divided into several sections, each representing a different part of the plant.\n\n**Section 1: Valve**\n\n* The first section shows a valve with a stem and a tag that reads \"V-1\".\n* The valve is represented by a symbol with a curved line and a straight line, indicating its position and orientation.\n* The tag \"V-1\" is located near the valve, indicating its name and location.\n\n**Section 2: Pump**\n\n* The second section shows a pump with a tag that reads \"P-1\".\n* The pump is represented by a symbol with a curved line and a straight line, indicating its position and orientation.\n* The tag \"P-1\" is located near the pump, indicating its name and location.\n\n**Section 3: Tank**\n\n* The third section shows a tank with a tag that reads \"T-1\".\n* The tank is represented by a symbol with a curved line and a straight line, indicating its position and orientation.\n* The tag \"T-1\" is located near the tank, indicating its name and location.\n\n**Section 4: Pipe**\n\n* The fourth section shows a pipe with a tag that reads \"P-2\".\n* The pipe is represented by a symbol with a curved line and a straight line, indicating its position and orientation.\n* The tag \"P-2\" is located near the pipe, indicating its name and location.\n\n**Section 5: Valve**\n\n* The fifth section shows a valve with a tag that reads \"V-2\".\n* The valve is represented by a symbol with a curved line and a straight line, indicating its position and orientation.\n* The tag \"V-2\" is located near the valve, indicating its name and location.\n\n**Section 6: Pump**\n\n* The sixth section shows a pump with a tag that reads \"P-3\".\n* The pump is represented by a symbol with a curved line and a straight line, indicating its position and orientation.\n* The tag \"P-3\" is located near the pump, indicating its name and location.\n\n**Section 7: Tank**\n\n* The seventh section shows a tank with a tag that reads \"T-2\".\n* The tank is represented by a symbol with a curved line and a straight line, indicating its position and orientation.\n* The tag \"T-2\" is located near the tank, indicating its name and location.\n\n**Section 8: Pipe**\n\n* The eighth section shows a pipe with a tag that reads \"P-4\".\n* The pipe is represented by a symbol with a curved line and a straight line, indicating its position and orientation.\n* The tag \"P-4\" is located near the pipe, indicating its name and location.\n\n**Section 9: Valve**\n\n* The ninth section shows a valve with a tag that reads \"V-3\".\n* The valve is represented by a symbol with a curved line and a straight line, indicating its position and orientation.\n* The tag \"V-3\" is located near the valve, indicating its name and location.\n\n**Section 10: Pump**\n\n* The tenth section shows a pump with a tag that reads \"P-5\".\n* The pump is represented by a symbol with a curved line and a straight line, indicating its position and orientation.\n* The tag \"P-5\" is located near the pump, indicating its name and location.\n\nOverall, the image shows a complex network of pipes, valves, and pumps, with each section representing a different part of the plant. The tags and symbols provide important information about the location and function of each component.",
+   "tokens_in": 1290,
+   "tokens_out": 765,
+   "seconds": 139.9,
+   "stopped_loop": false
+  },
+  {
+   "response": "The image appears to be a piping and instrumentation diagram (P&ID) for a nuclear power plant. The diagram shows various components, including valves, pumps, and heat exchangers, connected by pipes. The diagram also includes labels and annotations that provide information about the components and their functions.\n\nTo answer the question, we need to identify the components and their functions based on the diagram. The components are:\n\n* VLV_GLOBE: Globe valve\n* PUMP_CENTRIFUGAL: Centrifugal pump\n* HX: Heat exchanger\n* TANK: Tank\n* COIL: Heating or cooling coil\n* CHILLER: Chiller\n* FILTER: Filter\n* STRAINER: Strainer\n* CARBON_ADSORBER: Carbon adsorber\n* MOISTURE_SEPARATOR: Moisture separator\n* DEMIN: Demineralizer\n* DRYER: Air dryer\n* ORIFICE: Orifice\n* HEATER: Electric heater\n* SPRAY: Spray\n* SUMP: Sump\n* TRAP: Steam trap\n* INSTR: Instrument\n* BREAKER: Circuit breaker\n* TRANSFORMER: Transformer\n* GENERATOR: Generator\n* MOTOR: Motor\n* ENGINE: Diesel engine\n* BATTERY: Battery\n* CHARGER: Battery charger\n* INVERTER: Inverter\n* SWITCH: Switch\n* PANEL: Distribution panel\n* PENETRATION: Containment penetration\n* OFFPAGE: Off-page connector\n* BLOCK: Labelled equipment block\n\nThe functions of these components are:\n\n* VLV_GLOBE: Control the flow of fluids\n* PUMP_CENTRIFUGAL: Pump fluids\n* HX: Transfer heat\n* TANK: Store fluids\n* COIL: Heat or cool fluids\n* CHILLER: Cool fluids\n* FILTER: Filter fluids\n* STRAINER: Strain fluids\n* CARBON_ADSORBER: Absorb carbon\n* MOISTURE_SEPARATOR: Separate moisture\n* DEMIN: Remove minerals\n* DRYER: Dry air\n* ORIFICE: Measure flow\n* HEATER: Heat fluids\n* SPRAY: Spray fluids\n* SUMP: Collect fluids\n* TRAP: Trap steam\n* INSTR: Measure or control\n* BREAKER: Break circuits\n* TRANSFORMER: Transform electrical power\n* GENERATOR: Generate electricity\n* MOTOR: Drive motors\n* ENGINE: Generate power\n* BATTERY: Store electrical energy\n* CHARGER: Charge batteries\n* INVERTER: Convert electrical power\n* SWITCH: Switch circuits\n* PANEL: Distribute electrical power\n* PENETRATION: Allow penetration of the containment\n* OFFPAGE: Connect to other systems\n* BLOCK: Represent a group of components\n\nTherefore, the answer is:\n\n{\"boxes\": [{\"id\": \"60\", \"class\": \"VLV_GLOBE\", \"actuator\": \"M\", \"normal_position\": \"closed\"}, {\"id\": \"61\", \"class\": \"PUMP_CENTRIFUGAL\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"62\", \"class\": \"HX\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"63\", \"class\": \"TANK\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"64\", \"class\": \"COIL\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"65\", \"class\": \"CHILLER\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"66\", \"class\": \"FILTER\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"67\", \"class\": \"STRAINER\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"68\", \"class\": \"CARBON_ADSORBER\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"69\", \"class\": \"MOISTURE_SEPARATOR\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"70\", \"class\": \"DEMIN\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"71\", \"class\": \"DRYER\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"72\", \"class\": \"ORIFICE\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"73\", \"class\": \"HEATER\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"74\", \"class\": \"SPRAY\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"75\", \"class\": \"SUMP\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"76\", \"class\": \"TRAP\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"77\", \"class\": \"INSTR\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"78\", \"class\": \"BREAKER\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"79\", \"class\": \"TRANSFORMER\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"80\", \"class\": \"GENERATOR\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"81\", \"class\": \"MOTOR\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"82\", \"class\": \"ENGINE\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"83\", \"class\": \"BATTERY\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"84\", \"class\": \"CHARGER\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"85\", \"class\": \"INVERTER\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"86\", \"class\": \"SWITCH\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"87\", \"class\": \"PANEL\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"88\", \"class\": \"PENETRATION\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"89\", \"class\": \"OFFPAGE\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": \"90\", \"class\": \"BLOCK\", \"actuator\": \"M\", \"normal_position\": \"open\"}]}",
+   "tokens_in": 1290,
+   "tokens_out": 1448,
+   "seconds": 253.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": "60",
+   "class": "VLV_GLOBE",
+   "actuator": "M",
+   "normal_position": "closed"
+  },
+  {
+   "id": "61",
+   "class": "PUMP_CENTRIFUGAL",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "62",
+   "class": "HX",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "63",
+   "class": "TANK",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "64",
+   "class": "COIL",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "65",
+   "class": "CHILLER",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "66",
+   "class": "FILTER",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "67",
+   "class": "STRAINER",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "68",
+   "class": "CARBON_ADSORBER",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "69",
+   "class": "MOISTURE_SEPARATOR",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "70",
+   "class": "DEMIN",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "71",
+   "class": "DRYER",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "72",
+   "class": "ORIFICE",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "73",
+   "class": "HEATER",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "74",
+   "class": "SPRAY",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "75",
+   "class": "SUMP",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "76",
+   "class": "TRAP",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "77",
+   "class": "INSTR",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "78",
+   "class": "BREAKER",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "79",
+   "class": "TRANSFORMER",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "80",
+   "class": "GENERATOR",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "81",
+   "class": "MOTOR",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "82",
+   "class": "ENGINE",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "83",
+   "class": "BATTERY",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "84",
+   "class": "CHARGER",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "85",
+   "class": "INVERTER",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "86",
+   "class": "SWITCH",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "87",
+   "class": "PANEL",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "88",
+   "class": "PENETRATION",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "89",
+   "class": "OFFPAGE",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": "90",
+   "class": "BLOCK",
+   "actuator": "M",
+   "normal_position": "open"
+  }
+ ]
+}

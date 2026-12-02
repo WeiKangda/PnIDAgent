@@ -40,7 +40,7 @@ Results so far (test pages; B4 and B3 scored with `eval/score.py`, B1 with `vlm_
 | InternVL3.5-8B | 0.421 | 0.464 | 0.631 | 0.128 / 0.084 | 0.498 / 0.573 | 0.466 / 0.191 / 0.262 | 20 / 25 | 6.2 |
 | Gemma-3-12B | 0.530 | 0.363 | 0.595 | 0.165 / 0.074 | 0.424 / 0.166 | 0.233 / 0.137 / 0.164 | 15 / 25 | 11.4 |
 | LLaVA-OneVision-7B | 0.070 | 0.927 | 0.414 | 0.003 / 0.008 | 0.101 / 0.137 | 0.029 / 0.008 / 0.013 | 7 / 25 | 5.5 |
-| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.471 | running | running | 0.073 / 0.031 / 0.042 | 12 / 25 | |
+| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.471 | 0.002 / running | 0.005 / running | 0.073 / 0.031 / 0.042 | 12 / 25 | |
 
 Notes:
 - Qwen2.5-VL often answers names outside the given lists, e.g. VALV_GLOBE (339 times) and M instead of MOTOR (347
@@ -48,6 +48,7 @@ Notes:
 - On 18 of the 144 B4 requests, InternVL3.5 starts to reason in prose and does not reach the JSON within 1,536 tokens.
 - Llama-3.2-Vision mixes up the 20 crops of a request: it invents sequences such as "ESW PUMP 1A, 2A, ...". In B3 it
   fills its answers with counting pairs; 12 of 25 pages parse, 6 of them only counting chains.
+- In B1 Llama-3.2-Vision mostly describes the images instead of answering: 59 of 189 requests parse, 179 of 1,768 boxes are answered.
 - The token counts of Llama-3.2-Vision cover the text only: its images enter through cross-attention.
 - LLaVA-OneVision answers B1 mostly with names outside the class list (V, Z, VALVE_gate) and often gives a B4 text to the wrong crop of its request.
 - Gemma-3 reads none of the vertical lines in the right direction (direction 0.000 on vertical lines), and in B1 it answers "n/a" for the normal position of 1,728 of 1,738 boxes (open / closed accuracy 0.000).
