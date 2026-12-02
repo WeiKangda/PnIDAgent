@@ -10,7 +10,7 @@ temperature 0.3), then counted as an empty answer. Every request and raw respons
 `<baseline>/<model>/<page>/<n>.json`. Test pages only; no test label is in a prompt. Spread: B4 was repeated three times on the first 5 test pages (`b4/<model>_repeat{1,2,3}/`); all 450 answers
 were identical in the four runs (exact 0.854, CER 0.048 on these pages in every run), so the other settings were run once.
 
-## More open-weight models (1 December 2026; runs still in progress)
+## More open-weight models (1 and 2 December 2026; Llama-3.2-Vision B1 still running)
 
 The same prompts, images and scoring with four more models from Hugging Face. They run on 2 x RTX 3090 with transformers
 4.57.1 in bfloat16 (`vlm_baselines.py --model <id>`).

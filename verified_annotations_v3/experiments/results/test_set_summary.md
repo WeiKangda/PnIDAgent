@@ -55,16 +55,21 @@ pipeline gives no actuator, so the fault-tree type of a box is known only when i
 | v2 pipeline | reference | topo.build + xcross | 0.739 | 0.738 | 0.738 | 2 of 25 | 0.887 | 0.665 | 0.729 |
 | reference | reference | topo.build + xcross | 0.943 | 0.960 | 0.951 | 10 of 25 | 0.959 | 0.963 | 0.960 |
 
-## Baselines with Qwen3-VL-8B-Instruct (task 9)
+## Baselines with open-weight vision-language models (task 9)
 
-| Baseline | Model | Result |
-|---|---|---|
-| B4 text recognition (annotated crops) | Qwen3-VL-8B | exact 0.857, CER 0.072, direction 0.687 |
-| B4 text recognition (annotated crops) | PP-OCRv5 | exact 0.914, CER 0.035, direction 0.940 |
-| B3 connections of numbered symbols (greedy) | Qwen3-VL-8B | pair P 0.215, R 0.101, F1 0.136 |
-| B3 connections of numbered symbols (repetition penalty 1.05) | Qwen3-VL-8B | pair P 0.281, R 0.130, F1 0.172 |
-| B1 classes of annotated boxes (zero-shot) | Qwen3-VL-8B | class 0.277, macro-F1 0.153, actuator 0.420, class+actuator 0.139, FT type 0.210, open/closed 0.178 |
-| B1 classes of annotated boxes (legend sheet) | Qwen3-VL-8B | class 0.267, macro-F1 0.157, actuator 0.452, class+actuator 0.124, FT type 0.203, open/closed 0.212 |
+Details in [`llm/README.md`](llm/README.md). Same prompts, images and scoring for every model.
+
+| Model | B4 exact | B4 CER | B1 class (zero-shot / legend) | B1 actuator (zero-shot / legend) | B3 pair P / R / F1 |
+|---|---|---|---|---|---|
+| Qwen3-VL-8B | 0.857 | 0.072 | 0.277 / 0.267 | 0.420 / 0.452 | 0.215 / 0.101 / 0.136 |
+| Qwen3-VL-8B, repetition penalty 1.05 | | | | | 0.281 / 0.130 / 0.172 |
+| Qwen2.5-VL-7B | 0.751 | 0.210 | 0.114 / 0.077 | 0.016 / 0.006 | 0.373 / 0.087 / 0.131 |
+| InternVL3.5-8B | 0.421 | 0.464 | 0.128 / 0.084 | 0.498 / 0.573 | 0.466 / 0.191 / 0.262 |
+| Gemma-3-12B | 0.530 | 0.363 | 0.165 / 0.074 | 0.424 / 0.166 | 0.233 / 0.137 / 0.164 |
+| LLaVA-OneVision-7B | 0.070 | 0.927 | 0.003 / 0.008 | 0.101 / 0.137 | 0.029 / 0.008 / 0.013 |
+| Llama-3.2-11B-Vision | 0.062 | 0.892 | running | running | 0.073 / 0.031 / 0.042 |
+| PP-OCRv5 on the B4 crops | 0.914 | 0.035 | | | |
+| this pipeline's assembler on the reference symbols and lines | | | | | 0.865 / 0.968 / 0.907 |
 
 ## Per page (first version; the second version per page: [`pipeline_v2/README.md`](pipeline_v2/README.md))
 
