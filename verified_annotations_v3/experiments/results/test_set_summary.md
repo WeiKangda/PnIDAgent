@@ -67,7 +67,7 @@ Details in [`llm/README.md`](llm/README.md). Same prompts, images and scoring fo
 | InternVL3.5-8B | 0.421 | 0.464 | 0.128 / 0.084 | 0.498 / 0.573 | 0.466 / 0.191 / 0.262 |
 | Gemma-3-12B | 0.530 | 0.363 | 0.165 / 0.074 | 0.424 / 0.166 | 0.233 / 0.137 / 0.164 |
 | LLaVA-OneVision-7B | 0.070 | 0.927 | 0.003 / 0.008 | 0.101 / 0.137 | 0.029 / 0.008 / 0.013 |
-| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.002 / running | 0.005 / running | 0.073 / 0.031 / 0.042 |
+| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.002 / 0.011 | 0.005 / 0.017 | 0.073 / 0.031 / 0.042 |
 | PP-OCRv5 on the B4 crops | 0.914 | 0.035 | | | |
 | this pipeline's assembler on the reference symbols and lines | | | | | 0.865 / 0.968 / 0.907 |
 

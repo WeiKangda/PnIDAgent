@@ -1,0 +1,89 @@
+{
+ "prompt": "You classify symbols of a nuclear plant P&ID (piping and instrumentation diagram). For each symbol there are two images, in order: a close crop with the symbol box drawn in red, then a wider crop around it (the same box in red) showing its tag and letters such as M, LO, LC, FO or FC. A valve together with its actuator and its tag circle is one box.\nClasses (name: definition):\n- VLV_GATE: Gate valve / generic two-way valve (plain bowtie)\n- VLV_GLOBE: Globe valve (bowtie with a dot at the waist)\n- VLV_BUTTERFLY: Butterfly valve\n- VLV_BALL: Ball valve\n- VLV_PLUG: Plug valve\n- VLV_NEEDLE: Needle valve\n- VLV_DIAPHRAGM: Diaphragm valve\n- VLV_ANGLE: Angle valve\n- VLV_3WAY: Three-way / four-way valve\n- VLV_CHECK: Check valve (swing, tilting disc, non-return)\n- VLV_STOP_CHECK: Stop-check valve (check valve with a stem, manual or powered)\n- VLV_SAFETY_RELIEF: Spring safety or relief valve (the symbol does not tell safety from relief; the tag does)\n- VLV_PILOT_RELIEF: Pilot-operated safety relief valve and its pilot (POSRV, PORV)\n- VLV_VACUUM_BREAKER: Vacuum breaker / vacuum relief valve\n- VLV_REGULATOR: Self-actuated pressure regulator\n- DAMPER_MOTOR: Motor-operated damper (any system)\n- DAMPER_PNEUMATIC: Pneumatic (air) operated damper (any system)\n- DAMPER_EH: Electro-hydraulic operated damper (any system)\n- DAMPER_NO_OPERATOR: Damper with no operator drawn (parallel blade, gravity, fire damper, ...)\n- RUPTURE_DISC: Rupture disc\n- PUMP_CENTRIFUGAL: Centrifugal pump (incl. horizontal centrifugal); the driver is the actuator\n- PUMP_TURBINE_DRIVEN: Turbine-driven pump\n- PUMP_VERTICAL: Vertical pump (canned / wet pit / sump)\n- COMPRESSOR: Compressor\n- FAN: Fan / blower\n- TURBINE: Turbine (incl. turbine-generator)\n- TANK: Tank / vessel / accumulator\n- HX: Heat exchanger / cooler / feedwater heater\n- CONDENSER: Condenser\n- COIL: Heating or cooling coil (HVAC)\n- CHILLER: Chiller\n- HUMIDIFIER: Humidifier (HVAC)\n- AHU: Air handling unit / cubicle cooler housing\n- STEAM_GEN: Steam generator\n- REACTOR: Reactor vessel\n- PRESSURIZER: Pressurizer\n- FILTER: Filter (piping filter, prefilter, postfilter, HEPA filter)\n- STRAINER: Strainer (basket, Y-type, mesh)\n- CARBON_ADSORBER: Carbon (charcoal) adsorber\n- MOISTURE_SEPARATOR: Moisture separator\n- AIR_SEPARATOR: Air separator assembly\n- DEMIN: Demineralizer / ion exchanger\n- DRYER: Air dryer\n- ORIFICE: Orifice / flow element / venturi\n- HEATER: Electric heater\n- SPRAY: Spray: spray nozzle, spray header, sparger\n- SUMP: Sump\n- TRAP: Steam trap\n- INSTR: Instrument (bubble or box with a tag)\n- BREAKER: Circuit breaker\n- TRANSFORMER: Transformer\n- GENERATOR: Generator (incl. diesel generator)\n- MOTOR: Motor drawn on its own\n- ENGINE: Diesel engine / prime mover drawn on its own\n- BATTERY: Battery\n- CHARGER: Battery charger / rectifier\n- INVERTER: Inverter / UPS\n- SWITCH: Switch / disconnect / transfer switch\n- PANEL: Distribution panel / MCC / switchgear box\n- PENETRATION: Containment penetration (box on the containment boundary, e.g. 'PC')\n- OFFPAGE: Off-page connector / system interface\n- BLOCK: Labelled equipment block (named by its text)\n- OTHER: Other\n\nActuator of valves, dampers and pumps ('-' for every other class):\n- NONE: No operator drawn and none named on the drawing (manual / check / self-acting valve, pump whose driver is not shown)\n- MOTOR: Motor operator or motor driver, drawn (M) or named on the drawing (e.g. MOTOR DRIVEN, MD, an MOV / MDP tag)\n- AIR: Air / pneumatic operator (diaphragm or piston)\n- SOLENOID: Solenoid operator\n- HYDRAULIC: Hydraulic operator\n- EH: Electro-hydraulic operator\n- UNSPEC: Operator drawn, type neither identifiable from the symbol nor named on the drawing\n- TURBINE: Turbine driver (pumps), drawn or named on the drawing (e.g. TURBINE DRIVEN, TD)\n- DIESEL: Diesel / engine driver (pumps), drawn or named on the drawing\n- -: Not applicable (not a valve, damper or pump)\n\nNormal position of valves with a stem and of dampers: closed when the body is filled (solid or stippled) or marked LC / NC, otherwise open; 'n/a' for check, relief and other self-acting valves and for every other class.\nThe LAST image is not a symbol: it is a legend sheet with one reference drawing per class, the class name above each drawing. Use it only to compare shapes; classify only the symbols.\nThe symbols have the ids 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 (two images each, in this order, starting with the first image). Answer only with JSON: {\"boxes\": [{\"id\": <id>, \"class\": \"<class>\", \"actuator\": \"<actuator or ->\", \"normal_position\": \"open|closed|n/a\"}, ...]}",
+ "n_images": 21,
+ "tries": [
+  {
+   "response": "The image shows a symbol for a valve, with a red box around it. The symbol is a bowtie shape with a dot at the top and a line extending from the bottom.\n\nTo determine the class of the symbol, we can look at the shape and the position of the dot. The bowtie shape is typical of a valve, and the dot at the top may indicate that it is a globe valve. The line extending from the bottom may indicate that it is a control valve.\n\nBased on this analysis, the class of the symbol is likely \"GLOBE VALVE\" or \"CONTROL VALVE\". The actuator is not visible in the image, so we cannot determine the type of actuator used.\n\nThe normal position of the valve is not visible in the image, so we cannot determine whether it is open or closed. However, since the valve is a control valve, it is likely that it is normally closed.\n\nTherefore, the answer is:\n\n* Class: GLOBE VALVE or CONTROL VALVE\n* Actuator: Not visible\n* Normal Position: Not visible\n\nNote: The image is blurry and the symbol is not clearly visible, so this analysis is based on the best guess based on the available information.",
+   "tokens_in": 1330,
+   "tokens_out": 250,
+   "seconds": 60.0,
+   "stopped_loop": false
+  },
+  {
+   "response": "Here is a detailed description of the image:\n\nThe image is a blurry, black-and-white diagram with a red rectangle around a symbol. The symbol is a large, stylized letter \"Z\" with a triangle at the bottom and a circle at the top.\n\nThe diagram appears to be a technical drawing or diagram, possibly related to engineering or architecture. The symbol within the red rectangle is likely a specific component or feature of the system being depicted.\n\nThe image is too blurry to make out any other details, but it appears to be a simple, two-dimensional representation of a system or process. The use of a red rectangle to highlight the symbol suggests that it may be a critical or important part of the system.\n\nOverall, the image appears to be a technical diagram or drawing that requires careful examination to understand its details and significance.",
+   "tokens_in": 1330,
+   "tokens_out": 166,
+   "seconds": 46.3,
+   "stopped_loop": false
+  },
+  {
+   "response": "The image is a P&ID (piping and instrumentation diagram) with various symbols and tags. The symbols are categorized into different classes, such as valves, pumps, tanks, and instruments. Each symbol has a specific meaning and is used to represent a particular component or function in the system.\n\nTo answer the question, we need to identify the class of each symbol and determine its normal position. The normal position of a valve or damper is closed when the body is filled (solid or stippled) or marked LC / NC, otherwise open. For other classes, the normal position is not applicable.\n\nHere is the JSON representation of the answer:\n\n{\"boxes\": [{\"id\": 0, \"class\": \"VALVE\", \"actuator\": \"MOTOR\", \"normal_position\": \"closed\"}, {\"id\": 1, \"class\": \"PUMP\", \"actuator\": \"TURBINE\", \"normal_position\": \"open\"}, {\"id\": 2, \"class\": \"TANK\", \"actuator\": \"NONE\", \"normal_position\": \"n/a\"}, {\"id\": 3, \"class\": \"INSTRUMENT\", \"actuator\": \"SOL\", \"normal_position\": \"n/a\"}, {\"id\": 4, \"class\": \"VALVE\", \"actuator\": \"AIR\", \"normal_position\": \"open\"}, {\"id\": 5, \"class\": \"PUMP\", \"actuator\": \"HYD\", \"normal_position\": \"closed\"}, {\"id\": 6, \"class\": \"TANK\", \"actuator\": \"ELECTRO-HYDRAULIC\", \"normal_position\": \"n/a\"}, {\"id\": 7, \"class\": \"INSTRUMENT\", \"actuator\": \"UNSPEC\", \"normal_position\": \"n/a\"}, {\"id\": 8, \"class\": \"VALVE\", \"actuator\": \"TURBINE\", \"normal_position\": \"closed\"}, {\"id\": 9, \"class\": \"PUMP\", \"actuator\": \"DIESEL\", \"normal_position\": \"open\"}]}\n\nNote that the \"UNSPEC\" class is not a specific type of valve or pump, but rather a catch-all category for any other type of component that does not fit into the other categories.",
+   "tokens_in": 1330,
+   "tokens_out": 470,
+   "seconds": 96.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 0,
+   "class": "VALVE",
+   "actuator": "MOTOR",
+   "normal_position": "closed"
+  },
+  {
+   "id": 1,
+   "class": "PUMP",
+   "actuator": "TURBINE",
+   "normal_position": "open"
+  },
+  {
+   "id": 2,
+   "class": "TANK",
+   "actuator": "NONE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 3,
+   "class": "INSTRUMENT",
+   "actuator": "SOL",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 4,
+   "class": "VALVE",
+   "actuator": "AIR",
+   "normal_position": "open"
+  },
+  {
+   "id": 5,
+   "class": "PUMP",
+   "actuator": "HYD",
+   "normal_position": "closed"
+  },
+  {
+   "id": 6,
+   "class": "TANK",
+   "actuator": "ELECTRO-HYDRAULIC",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 7,
+   "class": "INSTRUMENT",
+   "actuator": "UNSPEC",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 8,
+   "class": "VALVE",
+   "actuator": "TURBINE",
+   "normal_position": "closed"
+  },
+  {
+   "id": 9,
+   "class": "PUMP",
+   "actuator": "DIESEL",
+   "normal_position": "open"
+  }
+ ]
+}

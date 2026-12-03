@@ -1,0 +1,89 @@
+{
+ "prompt": "You classify symbols of a nuclear plant P&ID (piping and instrumentation diagram). For each symbol there are two images, in order: a close crop with the symbol box drawn in red, then a wider crop around it (the same box in red) showing its tag and letters such as M, LO, LC, FO or FC. A valve together with its actuator and its tag circle is one box.\nClasses (name: definition):\n- VLV_GATE: Gate valve / generic two-way valve (plain bowtie)\n- VLV_GLOBE: Globe valve (bowtie with a dot at the waist)\n- VLV_BUTTERFLY: Butterfly valve\n- VLV_BALL: Ball valve\n- VLV_PLUG: Plug valve\n- VLV_NEEDLE: Needle valve\n- VLV_DIAPHRAGM: Diaphragm valve\n- VLV_ANGLE: Angle valve\n- VLV_3WAY: Three-way / four-way valve\n- VLV_CHECK: Check valve (swing, tilting disc, non-return)\n- VLV_STOP_CHECK: Stop-check valve (check valve with a stem, manual or powered)\n- VLV_SAFETY_RELIEF: Spring safety or relief valve (the symbol does not tell safety from relief; the tag does)\n- VLV_PILOT_RELIEF: Pilot-operated safety relief valve and its pilot (POSRV, PORV)\n- VLV_VACUUM_BREAKER: Vacuum breaker / vacuum relief valve\n- VLV_REGULATOR: Self-actuated pressure regulator\n- DAMPER_MOTOR: Motor-operated damper (any system)\n- DAMPER_PNEUMATIC: Pneumatic (air) operated damper (any system)\n- DAMPER_EH: Electro-hydraulic operated damper (any system)\n- DAMPER_NO_OPERATOR: Damper with no operator drawn (parallel blade, gravity, fire damper, ...)\n- RUPTURE_DISC: Rupture disc\n- PUMP_CENTRIFUGAL: Centrifugal pump (incl. horizontal centrifugal); the driver is the actuator\n- PUMP_TURBINE_DRIVEN: Turbine-driven pump\n- PUMP_VERTICAL: Vertical pump (canned / wet pit / sump)\n- COMPRESSOR: Compressor\n- FAN: Fan / blower\n- TURBINE: Turbine (incl. turbine-generator)\n- TANK: Tank / vessel / accumulator\n- HX: Heat exchanger / cooler / feedwater heater\n- CONDENSER: Condenser\n- COIL: Heating or cooling coil (HVAC)\n- CHILLER: Chiller\n- HUMIDIFIER: Humidifier (HVAC)\n- AHU: Air handling unit / cubicle cooler housing\n- STEAM_GEN: Steam generator\n- REACTOR: Reactor vessel\n- PRESSURIZER: Pressurizer\n- FILTER: Filter (piping filter, prefilter, postfilter, HEPA filter)\n- STRAINER: Strainer (basket, Y-type, mesh)\n- CARBON_ADSORBER: Carbon (charcoal) adsorber\n- MOISTURE_SEPARATOR: Moisture separator\n- AIR_SEPARATOR: Air separator assembly\n- DEMIN: Demineralizer / ion exchanger\n- DRYER: Air dryer\n- ORIFICE: Orifice / flow element / venturi\n- HEATER: Electric heater\n- SPRAY: Spray: spray nozzle, spray header, sparger\n- SUMP: Sump\n- TRAP: Steam trap\n- INSTR: Instrument (bubble or box with a tag)\n- BREAKER: Circuit breaker\n- TRANSFORMER: Transformer\n- GENERATOR: Generator (incl. diesel generator)\n- MOTOR: Motor drawn on its own\n- ENGINE: Diesel engine / prime mover drawn on its own\n- BATTERY: Battery\n- CHARGER: Battery charger / rectifier\n- INVERTER: Inverter / UPS\n- SWITCH: Switch / disconnect / transfer switch\n- PANEL: Distribution panel / MCC / switchgear box\n- PENETRATION: Containment penetration (box on the containment boundary, e.g. 'PC')\n- OFFPAGE: Off-page connector / system interface\n- BLOCK: Labelled equipment block (named by its text)\n- OTHER: Other\n\nActuator of valves, dampers and pumps ('-' for every other class):\n- NONE: No operator drawn and none named on the drawing (manual / check / self-acting valve, pump whose driver is not shown)\n- MOTOR: Motor operator or motor driver, drawn (M) or named on the drawing (e.g. MOTOR DRIVEN, MD, an MOV / MDP tag)\n- AIR: Air / pneumatic operator (diaphragm or piston)\n- SOLENOID: Solenoid operator\n- HYDRAULIC: Hydraulic operator\n- EH: Electro-hydraulic operator\n- UNSPEC: Operator drawn, type neither identifiable from the symbol nor named on the drawing\n- TURBINE: Turbine driver (pumps), drawn or named on the drawing (e.g. TURBINE DRIVEN, TD)\n- DIESEL: Diesel / engine driver (pumps), drawn or named on the drawing\n- -: Not applicable (not a valve, damper or pump)\n\nNormal position of valves with a stem and of dampers: closed when the body is filled (solid or stippled) or marked LC / NC, otherwise open; 'n/a' for check, relief and other self-acting valves and for every other class.\nThe LAST image is not a symbol: it is a legend sheet with one reference drawing per class, the class name above each drawing. Use it only to compare shapes; classify only the symbols.\nThe symbols have the ids 20, 21, 22, 23, 24, 25, 26, 27, 28, 29 (two images each, in this order, starting with the first image). Answer only with JSON: {\"boxes\": [{\"id\": <id>, \"class\": \"<class>\", \"actuator\": \"<actuator or ->\", \"normal_position\": \"open|closed|n/a\"}, ...]}",
+ "n_images": 21,
+ "tries": [
+  {
+   "response": "Here is a detailed description of the image:\n\n**Symbol Description**\n\nThe image contains a series of symbols, each representing a different type of valve or component. The symbols are arranged in a grid-like pattern, with each symbol having a unique shape and design.\n\n**Symbol Classes**\n\nThe symbols can be classified into several categories, including:\n\n* **Valves**: These symbols represent various types of valves, such as gate valves, globe valves, and ball valves.\n* **Pumps**: These symbols represent different types of pumps, including centrifugal pumps and turbine-driven pumps.\n* **Heaters**: These symbols represent various types of heaters, including electric heaters and steam heaters.\n* **Coolers**: These symbols represent different types of coolers, including air coolers and water coolers.\n* **Filters**: These symbols represent various types of filters, including air filters and water filters.\n* **Strainers**: These symbols represent different types of strainers, including basket strainers and Y-type strainers.\n* **Moisture Separators**: These symbols represent devices that separate moisture from a gas or liquid.\n* **Air Separators**: These symbols represent devices that separate air from a gas or liquid.\n* **Demineralizers**: These symbols represent devices that remove minerals from a liquid.\n* **Dryers**: These symbols represent devices that remove moisture from a gas or liquid.\n* **Orifices**: These symbols represent devices that control the flow of a fluid.\n* **Transformers**: These symbols represent devices that transform electrical energy from one form to another.\n* **Generators**: These symbols represent devices that generate electrical energy.\n* **Motors**: These symbols represent devices that convert electrical energy into mechanical energy.\n* **Engines**: These symbols represent devices that convert chemical energy into mechanical energy.\n* **Batteries**: These symbols represent devices that store electrical energy.\n* **Chargers**: These symbols represent devices that charge batteries.\n* **Inverters**: These symbols represent devices that convert electrical energy from one form to another.\n* **Switches**: These symbols represent devices that control the flow of electrical energy.\n* **Panels**: These symbols represent devices that house and protect electrical components.\n* **Penetration**: These symbols represent devices that allow for the passage of fluids or gases through a barrier.\n* **Off-Page Connectors**: These symbols represent devices that connect two or more systems together.\n* **Other**: This category includes any other type of symbol that does not fit into one of the above categories.\n\n**Symbol Shapes**\n\nEach symbol has a unique shape and design, which can be used to identify the type of component or system it represents. The shapes can be classified into several categories, including:\n\n* **Rectangular**: These symbols have a rectangular shape and are often used to represent valves, pumps, and other types of equipment.\n* **Circular**: These symbols have a circular shape and are often used to represent tanks, vessels, and other types of containers.\n* **Triangular**: These symbols have a triangular shape and are often used to represent valves, pumps, and other types of equipment.\n* **Pentagonal**: These symbols have a pentagonal shape and are often used to represent valves, pumps, and other types of equipment.\n* **Hexagonal**: These symbols have a hexagonal shape and are often used to represent valves, pumps, and other types of equipment.\n* **Other**: This category includes any other type of shape that does not fit into one of the above categories.\n\n**Symbol Colors**\n\nThe symbols can be colored in various ways, including:\n\n* **Black**: This is the most common color used for symbols, and it is often used to represent the main components of a system.\n* **Red**: This color is often used to represent warning or caution symbols, such as those indicating a hazard or a potential risk.\n* **Blue**: This color is often used to represent water or other liquids, and it is often used to represent pipes, valves, and other types of equipment.\n* **Green**: This color is often used to represent air or other gases, and it is often used to represent pipes, valves, and other types of equipment.\n* **Yellow**: This color is often used to represent electrical components, such as wires, motors, and generators.\n* **Other**: This category includes any other color that is not listed above.\n\n**Symbol Sizes**\n\nThe symbols can be sized in various ways, including:\n\n* **Small**: This size is often used for detailed drawings or for representing small components.\n* **Medium**: This size is often used for general-purpose drawings or for representing medium-sized components.\n* **Large**: This size is often used for large-scale drawings or for representing large components.\n* **Other**: This category includes any other size that is not listed above.\n\n**Symbol Styles**\n\nThe symbols can be styled in various ways, including:\n\n* **Solid**: This style is often used for detailed drawings or for representing solid components.\n* **Dashed**: This style is often used for general-purpose drawings or for representing components with multiple parts.\n* **Dotted**: This style is often used for representing components with multiple parts or for indicating a connection between two or more components.\n* **Other**: This category includes any other style that is not listed above.\n\n**Symbol Text**\n\nThe symbols can have text associated with them, including:\n\n* **Name**: This is the name of the component or system represented by the symbol.\n* **Description**: This is a brief description of the component or system represented by the symbol.\n* **Function**: This is a description of the function or purpose of the component or system represented by the symbol.\n* **Other**: This category includes any other type of text that is not listed above.\n\n**Symbol Legends**\n\nThe symbols can have legends associated with them, including:\n\n* **Key**: This is a key or legend that explains the meaning of the symbols.\n* **Table**: This is a table that lists the symbols and their corresponding meanings.\n* **Other**: This category includes any other type of legend that is not listed above.\n\n**Symbol Notations**\n\nThe symbols can have notations associated with them, including:\n\n* **Symbol Number**: This is a unique number assigned to each symbol.\n* **Symbol Name**: This is the name of the symbol.\n* **Symbol Description**: This is a brief description of the symbol.\n* **Other**: This category includes any other type of notation that is not listed above.\n\n**Symbol Abbreviations**\n\nThe symbols can have abbreviations associated with them, including:\n\n* **Symbol Abbreviation**: This is a shortened version of the symbol's name.\n* **Symbol Code**: This is a code or identifier that represents the symbol.\n* **Other**: This category includes any other type of abbreviation that is not listed above.\n\n**Symbol Units**\n\nThe symbols can have units associated with them, including:\n\n* **Symbol Unit**: This is a unit of measurement that is associated with the symbol.\n* **Symbol Quantity**: This is a quantity or amount that is associated with the symbol.\n* **Other**: This category includes any other type of unit that is not listed above.\n\n**Symbol References**\n\nThe symbols can have references associated with them, including:\n\n* **Symbol Reference**: This is a reference to a specific location or page where the symbol can be found.\n* **Symbol Cross-Reference**: This is a cross-reference to another symbol or component.\n* **Other**: This category includes any other type of reference that is not listed above.\n\n**Symbol Footnotes**\n\nThe symbols can have footnotes associated with them, including:\n\n* **",
+   "tokens_in": 1330,
+   "tokens_out": 1536,
+   "seconds": 278.6,
+   "stopped_loop": false
+  },
+  {
+   "response": "Here is a detailed description of the image in a table format:\n\n| **Symbol** | **Class** | **Actuator** | **Normal Position** |\n| --- | --- | --- | --- |\n| 20 | VLV_GLOBE | MOTOR | closed |\n| 21 | VLV_GLOBE | AIR | closed |\n| 22 | VLV_GLOBE | SOLENOID | closed |\n| 23 | VLV_GLOBE | HYDRAULIC | closed |\n| 24 | VLV_GLOBE | EH | closed |\n| 25 | VLV_GLOBE | TURBINE | closed |\n| 26 | VLV_GLOBE | DIESEL | closed |\n| 27 | VLV_GLOBE | UNSPEC | closed |\n| 28 | VLV_GLOBE | - | n/a |\n| 29 | VLV_GLOBE | - | n/a |\n\nNote: The normal position of the valve is indicated as \"closed\" for all classes, as it is a globe valve. The actuator is indicated as \"MOTOR\" for the first symbol, \"AIR\" for the second, and so on, until \"UNSPEC\" for the seventh symbol. The last two symbols have no actuator indicated, so their normal position is marked as \"n/a\".",
+   "tokens_in": 1330,
+   "tokens_out": 278,
+   "seconds": 65.3,
+   "stopped_loop": false
+  },
+  {
+   "response": "The image is a P&ID (Piping and Instrumentation Diagram) for a nuclear plant. The diagram shows various components, including valves, pumps, and tanks, connected by pipes. The diagram also includes instruments, such as pressure gauges and flow meters, to monitor the flow of fluids through the system.\n\nTo determine the class of the diagram, we need to identify the type of equipment and the type of connections between them. The diagram appears to be a typical P&ID for a nuclear power plant, with a focus on the primary and secondary systems.\n\nThe diagram includes the following components:\n\n* Valves: The diagram shows several valves, including gate valves, globe valves, and check valves. These valves are used to control the flow of fluids through the system.\n* Pumps: The diagram shows several pumps, including centrifugal pumps and positive displacement pumps. These pumps are used to move fluids through the system.\n* Tanks: The diagram shows several tanks, including storage tanks and surge tanks. These tanks are used to store fluids and provide a buffer against fluctuations in flow.\n* Instruments: The diagram shows several instruments, including pressure gauges, flow meters, and temperature sensors. These instruments are used to monitor the flow of fluids through the system and ensure that it is operating within safe and efficient limits.\n\nThe connections between the components are shown as lines, with arrows indicating the direction of flow. The diagram also includes labels and annotations to provide additional information about the system.\n\nOverall, the image is a detailed and accurate representation of a P&ID for a nuclear power plant. It provides a clear understanding of the system's components, their connections, and their functions, which is essential for designing, operating, and maintaining the system.\n\n*Answer*: {\"boxes\": [{\"id\": 20, \"class\": \"VALVE\", \"actuator\": \"MOTOR\", \"normal_position\": \"open\"}, {\"id\": 21, \"class\": \"PUMP\", \"actuator\": \"TURBINE\", \"normal_position\": \"n/a\"}, {\"id\": 22, \"class\": \"TANK\", \"actuator\": \"NONE\", \"normal_position\": \"n/a\"}, {\"id\": 23, \"class\": \"INSTRUMENT\", \"actuator\": \"NONE\", \"normal_position\": \"n/a\"}, {\"id\": 24, \"class\": \"VALVE\", \"actuator\": \"SOLENOID\", \"normal_position\": \"closed\"}, {\"id\": 25, \"class\": \"PUMP\", \"actuator\": \"HYDRAULIC\", \"normal_position\": \"n/a\"}, {\"id\": 26, \"class\": \"TANK\", \"actuator\": \"NONE\", \"normal_position\": \"n/a\"}, {\"id\": 27, \"class\": \"INSTRUMENT\", \"actuator\": \"NONE\", \"normal_position\": \"n/a\"}, {\"id\": 28, \"class\": \"VALVE\", \"actuator\": \"MOTOR\", \"normal_position\": \"open\"}, {\"id\": 29, \"class\": \"PUMP\", \"actuator\": \"TURBINE\", \"normal_position\": \"n/a\"}]}",
+   "tokens_in": 1330,
+   "tokens_out": 650,
+   "seconds": 126.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 20,
+   "class": "VALVE",
+   "actuator": "MOTOR",
+   "normal_position": "open"
+  },
+  {
+   "id": 21,
+   "class": "PUMP",
+   "actuator": "TURBINE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 22,
+   "class": "TANK",
+   "actuator": "NONE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 23,
+   "class": "INSTRUMENT",
+   "actuator": "NONE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 24,
+   "class": "VALVE",
+   "actuator": "SOLENOID",
+   "normal_position": "closed"
+  },
+  {
+   "id": 25,
+   "class": "PUMP",
+   "actuator": "HYDRAULIC",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 26,
+   "class": "TANK",
+   "actuator": "NONE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 27,
+   "class": "INSTRUMENT",
+   "actuator": "NONE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 28,
+   "class": "VALVE",
+   "actuator": "MOTOR",
+   "normal_position": "open"
+  },
+  {
+   "id": 29,
+   "class": "PUMP",
+   "actuator": "TURBINE",
+   "normal_position": "n/a"
+  }
+ ]
+}

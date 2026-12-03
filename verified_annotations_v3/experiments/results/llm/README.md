@@ -10,7 +10,7 @@ temperature 0.3), then counted as an empty answer. Every request and raw respons
 `<baseline>/<model>/<page>/<n>.json`. Test pages only; no test label is in a prompt. Spread: B4 was repeated three times on the first 5 test pages (`b4/<model>_repeat{1,2,3}/`); all 450 answers
 were identical in the four runs (exact 0.854, CER 0.048 on these pages in every run), so the other settings were run once.
 
-## More open-weight models (1 and 2 December 2026; Llama-3.2-Vision B1 still running)
+## More open-weight models (1 to 3 December 2026)
 
 The same prompts, images and scoring with four more models from Hugging Face. They run on 2 x RTX 3090 with transformers
 4.57.1 in bfloat16 (`vlm_baselines.py --model <id>`).
@@ -31,7 +31,7 @@ saved Qwen3-VL-8B result:
 - On the saved answers, the stop rules fire on no answer that parsed, except one Qwen2.5-VL B3 page (Compressed Air
   system: 962 counting pairs that happened to close). That page is run again under the rule.
 
-Results so far (test pages; B4 and B3 scored with `eval/score.py`, B1 with `vlm_baselines.py score b1`):
+Results (test pages; B4 and B3 scored with `eval/score.py`, B1 with `vlm_baselines.py score b1`):
 
 | Model | B4 exact | B4 CER | B4 direction | B1 class (zero / legend) | B1 actuator (zero / legend) | B3 pair P / R / F1 | B3 pages parsed | GPU hours |
 |---|---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ Results so far (test pages; B4 and B3 scored with `eval/score.py`, B1 with `vlm_
 | InternVL3.5-8B | 0.421 | 0.464 | 0.631 | 0.128 / 0.084 | 0.498 / 0.573 | 0.466 / 0.191 / 0.262 | 20 / 25 | 6.2 |
 | Gemma-3-12B | 0.530 | 0.363 | 0.595 | 0.165 / 0.074 | 0.424 / 0.166 | 0.233 / 0.137 / 0.164 | 15 / 25 | 11.4 |
 | LLaVA-OneVision-7B | 0.070 | 0.927 | 0.414 | 0.003 / 0.008 | 0.101 / 0.137 | 0.029 / 0.008 / 0.013 | 7 / 25 | 5.5 |
-| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.471 | 0.002 / running | 0.005 / running | 0.073 / 0.031 / 0.042 | 12 / 25 | |
+| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.471 | 0.002 / 0.011 | 0.005 / 0.017 | 0.073 / 0.031 / 0.042 | 12 / 25 | 36.3 |
 
 Notes:
 - Qwen2.5-VL often answers names outside the given lists, e.g. VALV_GLOBE (339 times) and M instead of MOTOR (347
@@ -48,7 +48,7 @@ Notes:
 - On 18 of the 144 B4 requests, InternVL3.5 starts to reason in prose and does not reach the JSON within 1,536 tokens.
 - Llama-3.2-Vision mixes up the 20 crops of a request: it invents sequences such as "ESW PUMP 1A, 2A, ...". In B3 it
   fills its answers with counting pairs; 12 of 25 pages parse, 6 of them only counting chains.
-- In B1 Llama-3.2-Vision mostly describes the images instead of answering: 59 of 189 requests parse, 179 of 1,768 boxes are answered.
+- In B1 Llama-3.2-Vision mostly describes the images instead of answering: 59 of 189 requests parse and 179 of 1,768 boxes are answered (zero-shot), 92 and 370 with the legend sheet.
 - The token counts of Llama-3.2-Vision cover the text only: its images enter through cross-attention.
 - LLaVA-OneVision answers B1 mostly with names outside the class list (V, Z, VALVE_gate) and often gives a B4 text to the wrong crop of its request.
 - Gemma-3 reads none of the vertical lines in the right direction (direction 0.000 on vertical lines), and in B1 it answers "n/a" for the normal position of 1,728 of 1,738 boxes (open / closed accuracy 0.000).

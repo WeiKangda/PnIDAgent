@@ -1,0 +1,82 @@
+{
+ "prompt": "You classify symbols of a nuclear plant P&ID (piping and instrumentation diagram). For each symbol there are two images, in order: a close crop with the symbol box drawn in red, then a wider crop around it (the same box in red) showing its tag and letters such as M, LO, LC, FO or FC. A valve together with its actuator and its tag circle is one box.\nClasses (name: definition):\n- VLV_GATE: Gate valve / generic two-way valve (plain bowtie)\n- VLV_GLOBE: Globe valve (bowtie with a dot at the waist)\n- VLV_BUTTERFLY: Butterfly valve\n- VLV_BALL: Ball valve\n- VLV_PLUG: Plug valve\n- VLV_NEEDLE: Needle valve\n- VLV_DIAPHRAGM: Diaphragm valve\n- VLV_ANGLE: Angle valve\n- VLV_3WAY: Three-way / four-way valve\n- VLV_CHECK: Check valve (swing, tilting disc, non-return)\n- VLV_STOP_CHECK: Stop-check valve (check valve with a stem, manual or powered)\n- VLV_SAFETY_RELIEF: Spring safety or relief valve (the symbol does not tell safety from relief; the tag does)\n- VLV_PILOT_RELIEF: Pilot-operated safety relief valve and its pilot (POSRV, PORV)\n- VLV_VACUUM_BREAKER: Vacuum breaker / vacuum relief valve\n- VLV_REGULATOR: Self-actuated pressure regulator\n- DAMPER_MOTOR: Motor-operated damper (any system)\n- DAMPER_PNEUMATIC: Pneumatic (air) operated damper (any system)\n- DAMPER_EH: Electro-hydraulic operated damper (any system)\n- DAMPER_NO_OPERATOR: Damper with no operator drawn (parallel blade, gravity, fire damper, ...)\n- RUPTURE_DISC: Rupture disc\n- PUMP_CENTRIFUGAL: Centrifugal pump (incl. horizontal centrifugal); the driver is the actuator\n- PUMP_TURBINE_DRIVEN: Turbine-driven pump\n- PUMP_VERTICAL: Vertical pump (canned / wet pit / sump)\n- COMPRESSOR: Compressor\n- FAN: Fan / blower\n- TURBINE: Turbine (incl. turbine-generator)\n- TANK: Tank / vessel / accumulator\n- HX: Heat exchanger / cooler / feedwater heater\n- CONDENSER: Condenser\n- COIL: Heating or cooling coil (HVAC)\n- CHILLER: Chiller\n- HUMIDIFIER: Humidifier (HVAC)\n- AHU: Air handling unit / cubicle cooler housing\n- STEAM_GEN: Steam generator\n- REACTOR: Reactor vessel\n- PRESSURIZER: Pressurizer\n- FILTER: Filter (piping filter, prefilter, postfilter, HEPA filter)\n- STRAINER: Strainer (basket, Y-type, mesh)\n- CARBON_ADSORBER: Carbon (charcoal) adsorber\n- MOISTURE_SEPARATOR: Moisture separator\n- AIR_SEPARATOR: Air separator assembly\n- DEMIN: Demineralizer / ion exchanger\n- DRYER: Air dryer\n- ORIFICE: Orifice / flow element / venturi\n- HEATER: Electric heater\n- SPRAY: Spray: spray nozzle, spray header, sparger\n- SUMP: Sump\n- TRAP: Steam trap\n- INSTR: Instrument (bubble or box with a tag)\n- BREAKER: Circuit breaker\n- TRANSFORMER: Transformer\n- GENERATOR: Generator (incl. diesel generator)\n- MOTOR: Motor drawn on its own\n- ENGINE: Diesel engine / prime mover drawn on its own\n- BATTERY: Battery\n- CHARGER: Battery charger / rectifier\n- INVERTER: Inverter / UPS\n- SWITCH: Switch / disconnect / transfer switch\n- PANEL: Distribution panel / MCC / switchgear box\n- PENETRATION: Containment penetration (box on the containment boundary, e.g. 'PC')\n- OFFPAGE: Off-page connector / system interface\n- BLOCK: Labelled equipment block (named by its text)\n- OTHER: Other\n\nActuator of valves, dampers and pumps ('-' for every other class):\n- NONE: No operator drawn and none named on the drawing (manual / check / self-acting valve, pump whose driver is not shown)\n- MOTOR: Motor operator or motor driver, drawn (M) or named on the drawing (e.g. MOTOR DRIVEN, MD, an MOV / MDP tag)\n- AIR: Air / pneumatic operator (diaphragm or piston)\n- SOLENOID: Solenoid operator\n- HYDRAULIC: Hydraulic operator\n- EH: Electro-hydraulic operator\n- UNSPEC: Operator drawn, type neither identifiable from the symbol nor named on the drawing\n- TURBINE: Turbine driver (pumps), drawn or named on the drawing (e.g. TURBINE DRIVEN, TD)\n- DIESEL: Diesel / engine driver (pumps), drawn or named on the drawing\n- -: Not applicable (not a valve, damper or pump)\n\nNormal position of valves with a stem and of dampers: closed when the body is filled (solid or stippled) or marked LC / NC, otherwise open; 'n/a' for check, relief and other self-acting valves and for every other class.\nThe LAST image is not a symbol: it is a legend sheet with one reference drawing per class, the class name above each drawing. Use it only to compare shapes; classify only the symbols.\nThe symbols have the ids 60, 61, 62, 63, 64, 65, 66, 67, 68, 69 (two images each, in this order, starting with the first image). Answer only with JSON: {\"boxes\": [{\"id\": <id>, \"class\": \"<class>\", \"actuator\": \"<actuator or ->\", \"normal_position\": \"open|closed|n/a\"}, ...]}",
+ "n_images": 21,
+ "tries": [
+  {
+   "response": "Here is the classification of the symbols in the image:\n\n**VLV_GLOBE** (id: 60)\n* Actuator: M\n* Normal Position: closed\n\n**V1034** (id: 61)\n* Class: V1034\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1035** (id: 62)\n* Class: V1035\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1036** (id: 63)\n* Class: V1036\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1037** (id: 64)\n* Class: V1037\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1038** (id: 65)\n* Class: V1038\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1039** (id: 66)\n* Class: V1039\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1040** (id: 67)\n* Class: V1040\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1041** (id: 68)\n* Class: V1041\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1042** (id: 69)\n* Class: V1042\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1043** (id: 70)\n* Class: V1043\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1044** (id: 71)\n* Class: V1044\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1045** (id: 72)\n* Class: V1045\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1046** (id: 73)\n* Class: V1046\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1047** (id: 74)\n* Class: V1047\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1048** (id: 75)\n* Class: V1048\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1049** (id: 76)\n* Class: V1049\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1050** (id: 77)\n* Class: V1050\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1051** (id: 78)\n* Class: V1051\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1052** (id: 79)\n* Class: V1052\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1053** (id: 80)\n* Class: V1053\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1054** (id: 81)\n* Class: V1054\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1055** (id: 82)\n* Class: V1055\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1056** (id: 83)\n* Class: V1056\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1057** (id: 84)\n* Class: V1057\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1058** (id: 85)\n* Class: V1058\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1059** (id: 86)\n* Class: V1059\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1060** (id: 87)\n* Class: V1060\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1061** (id: 88)\n* Class: V1061\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1062** (id: 89)\n* Class: V1062\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1063** (id: 90)\n* Class: V1063\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1064** (id: 91)\n* Class: V1064\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1065** (id: 92)\n* Class: V1065\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1066** (id: 93)\n* Class: V1066\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1067** (id: 94)\n* Class: V1067\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1068** (id: 95)\n* Class: V1068\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1069** (id: 96)\n* Class: V1069\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1070** (id: 97)\n* Class: V1070\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1071** (id: 98)\n* Class: V1071\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1072** (id: 99)\n* Class: V1072\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1073** (id: 100)\n* Class: V1073\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1074** (id: 101)\n* Class: V1074\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1075** (id: 102)\n* Class: V1075\n* Actuator: -> (no actuator)\n* Normal Position: n/a\n\n**V1076** (id: 103)\n* Class: V1076\n* Actuator: -> (no actuator)\n* Normal",
+   "tokens_in": 1330,
+   "tokens_out": 1536,
+   "seconds": 278.7,
+   "stopped_loop": false
+  },
+  {
+   "response": "The image presents a collection of symbols, each representing a different component or system in a nuclear plant P&ID (Piping and Instrumentation Diagram). The symbols are categorized into various classes, including valves, pumps, tanks, heat exchangers, and more. Each symbol is accompanied by a tag or label that provides additional information about the component or system it represents.\n\nTo determine the class of each symbol, we need to examine the shape and structure of each symbol, as well as the tag or label associated with it. For example, the first symbol appears to be a valve, with a tag that reads \"V1034\". The second symbol is a pump, with a tag that reads \"P1035\". The third symbol is a tank, with a tag that reads \"T1036\".\n\nBy analyzing the symbols and their corresponding tags, we can identify the class of each symbol and determine its function in the overall system. This information can be used to create a detailed and accurate P&ID diagram that accurately represents the complex systems and components of a nuclear plant.\n\nIn summary, the image provides a visual representation of the various components and systems in a nuclear plant P&ID, with each symbol accompanied by a tag or label that provides additional information about its function and purpose. By analyzing these symbols and their corresponding tags, we can gain a deeper understanding of the complex systems and components that make up a nuclear plant.\n\n*Answer*: {\"boxes\": [{\"id\": 60, \"class\": \"V\", \"actuator\": \"M\", \"normal_position\": \"closed\"}, {\"id\": 61, \"class\": \"P\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 62, \"class\": \"T\", \"actuator\": \"N\", \"normal_position\": \"n/a\"}, {\"id\": 63, \"class\": \"H\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 64, \"class\": \"C\", \"actuator\": \"M\", \"normal_position\": \"closed\"}, {\"id\": 65, \"class\": \"D\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 66, \"class\": \"R\", \"actuator\": \"M\", \"normal_position\": \"closed\"}, {\"id\": 67, \"class\": \"S\", \"actuator\": \"M\", \"normal_position\": \"open\"}, {\"id\": 68, \"class\": \"F\", \"actuator\": \"M\", \"normal_position\": \"closed\"}, {\"id\": 69, \"class\": \"O\", \"actuator\": \"M\", \"normal_position\": \"open\"}]}",
+   "tokens_in": 1330,
+   "tokens_out": 554,
+   "seconds": 111.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 60,
+   "class": "V",
+   "actuator": "M",
+   "normal_position": "closed"
+  },
+  {
+   "id": 61,
+   "class": "P",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 62,
+   "class": "T",
+   "actuator": "N",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 63,
+   "class": "H",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 64,
+   "class": "C",
+   "actuator": "M",
+   "normal_position": "closed"
+  },
+  {
+   "id": 65,
+   "class": "D",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 66,
+   "class": "R",
+   "actuator": "M",
+   "normal_position": "closed"
+  },
+  {
+   "id": 67,
+   "class": "S",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 68,
+   "class": "F",
+   "actuator": "M",
+   "normal_position": "closed"
+  },
+  {
+   "id": 69,
+   "class": "O",
+   "actuator": "M",
+   "normal_position": "open"
+  }
+ ]
+}

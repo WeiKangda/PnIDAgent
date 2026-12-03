@@ -1,0 +1,82 @@
+{
+ "prompt": "You classify symbols of a nuclear plant P&ID (piping and instrumentation diagram). For each symbol there are two images, in order: a close crop with the symbol box drawn in red, then a wider crop around it (the same box in red) showing its tag and letters such as M, LO, LC, FO or FC. A valve together with its actuator and its tag circle is one box.\nClasses (name: definition):\n- VLV_GATE: Gate valve / generic two-way valve (plain bowtie)\n- VLV_GLOBE: Globe valve (bowtie with a dot at the waist)\n- VLV_BUTTERFLY: Butterfly valve\n- VLV_BALL: Ball valve\n- VLV_PLUG: Plug valve\n- VLV_NEEDLE: Needle valve\n- VLV_DIAPHRAGM: Diaphragm valve\n- VLV_ANGLE: Angle valve\n- VLV_3WAY: Three-way / four-way valve\n- VLV_CHECK: Check valve (swing, tilting disc, non-return)\n- VLV_STOP_CHECK: Stop-check valve (check valve with a stem, manual or powered)\n- VLV_SAFETY_RELIEF: Spring safety or relief valve (the symbol does not tell safety from relief; the tag does)\n- VLV_PILOT_RELIEF: Pilot-operated safety relief valve and its pilot (POSRV, PORV)\n- VLV_VACUUM_BREAKER: Vacuum breaker / vacuum relief valve\n- VLV_REGULATOR: Self-actuated pressure regulator\n- DAMPER_MOTOR: Motor-operated damper (any system)\n- DAMPER_PNEUMATIC: Pneumatic (air) operated damper (any system)\n- DAMPER_EH: Electro-hydraulic operated damper (any system)\n- DAMPER_NO_OPERATOR: Damper with no operator drawn (parallel blade, gravity, fire damper, ...)\n- RUPTURE_DISC: Rupture disc\n- PUMP_CENTRIFUGAL: Centrifugal pump (incl. horizontal centrifugal); the driver is the actuator\n- PUMP_TURBINE_DRIVEN: Turbine-driven pump\n- PUMP_VERTICAL: Vertical pump (canned / wet pit / sump)\n- COMPRESSOR: Compressor\n- FAN: Fan / blower\n- TURBINE: Turbine (incl. turbine-generator)\n- TANK: Tank / vessel / accumulator\n- HX: Heat exchanger / cooler / feedwater heater\n- CONDENSER: Condenser\n- COIL: Heating or cooling coil (HVAC)\n- CHILLER: Chiller\n- HUMIDIFIER: Humidifier (HVAC)\n- AHU: Air handling unit / cubicle cooler housing\n- STEAM_GEN: Steam generator\n- REACTOR: Reactor vessel\n- PRESSURIZER: Pressurizer\n- FILTER: Filter (piping filter, prefilter, postfilter, HEPA filter)\n- STRAINER: Strainer (basket, Y-type, mesh)\n- CARBON_ADSORBER: Carbon (charcoal) adsorber\n- MOISTURE_SEPARATOR: Moisture separator\n- AIR_SEPARATOR: Air separator assembly\n- DEMIN: Demineralizer / ion exchanger\n- DRYER: Air dryer\n- ORIFICE: Orifice / flow element / venturi\n- HEATER: Electric heater\n- SPRAY: Spray: spray nozzle, spray header, sparger\n- SUMP: Sump\n- TRAP: Steam trap\n- INSTR: Instrument (bubble or box with a tag)\n- BREAKER: Circuit breaker\n- TRANSFORMER: Transformer\n- GENERATOR: Generator (incl. diesel generator)\n- MOTOR: Motor drawn on its own\n- ENGINE: Diesel engine / prime mover drawn on its own\n- BATTERY: Battery\n- CHARGER: Battery charger / rectifier\n- INVERTER: Inverter / UPS\n- SWITCH: Switch / disconnect / transfer switch\n- PANEL: Distribution panel / MCC / switchgear box\n- PENETRATION: Containment penetration (box on the containment boundary, e.g. 'PC')\n- OFFPAGE: Off-page connector / system interface\n- BLOCK: Labelled equipment block (named by its text)\n- OTHER: Other\n\nActuator of valves, dampers and pumps ('-' for every other class):\n- NONE: No operator drawn and none named on the drawing (manual / check / self-acting valve, pump whose driver is not shown)\n- MOTOR: Motor operator or motor driver, drawn (M) or named on the drawing (e.g. MOTOR DRIVEN, MD, an MOV / MDP tag)\n- AIR: Air / pneumatic operator (diaphragm or piston)\n- SOLENOID: Solenoid operator\n- HYDRAULIC: Hydraulic operator\n- EH: Electro-hydraulic operator\n- UNSPEC: Operator drawn, type neither identifiable from the symbol nor named on the drawing\n- TURBINE: Turbine driver (pumps), drawn or named on the drawing (e.g. TURBINE DRIVEN, TD)\n- DIESEL: Diesel / engine driver (pumps), drawn or named on the drawing\n- -: Not applicable (not a valve, damper or pump)\n\nNormal position of valves with a stem and of dampers: closed when the body is filled (solid or stippled) or marked LC / NC, otherwise open; 'n/a' for check, relief and other self-acting valves and for every other class.\nThe LAST image is not a symbol: it is a legend sheet with one reference drawing per class, the class name above each drawing. Use it only to compare shapes; classify only the symbols.\nThe symbols have the ids 50, 51, 52, 53, 54, 55, 56, 57, 58, 59 (two images each, in this order, starting with the first image). Answer only with JSON: {\"boxes\": [{\"id\": <id>, \"class\": \"<class>\", \"actuator\": \"<actuator or ->\", \"normal_position\": \"open|closed|n/a\"}, ...]}",
+ "n_images": 21,
+ "tries": [
+  {
+   "response": "Here is a detailed description of the image:\n\n**Symbol Description**\n\n* The image is a red rectangle with a black symbol inside.\n* The symbol is a bowtie shape with two lines crossing in the middle, forming an \"X\" shape.\n\n**Symbol Meaning**\n\n* The symbol represents a valve or a damper.\n* The \"X\" shape indicates that the valve or damper is a two-way valve or a damper that can be opened or closed in both directions.\n\n**Symbol Usage**\n\n* The symbol is used to represent a valve or a damper in a piping and instrumentation diagram (P&ID).\n* It is used to indicate the type of valve or damper and its function in the system.\n\n**Symbol Variations**\n\n* There are no variations of this symbol in the image.\n* However, the symbol can be modified to represent different types of valves or dampers by adding or removing lines or changing the shape of the \"X\" shape.\n\n**Symbol Legend**\n\n* The symbol is part of a larger legend that provides information about the different symbols used in the P&ID.\n* The legend explains the meaning of each symbol and how they are used to represent different components and functions in the system.",
+   "tokens_in": 1330,
+   "tokens_out": 246,
+   "seconds": 59.3,
+   "stopped_loop": false
+  },
+  {
+   "response": "To classify the symbols, we need to analyze each symbol individually and determine its class, actuator, and normal position. Here's the classification for each symbol:\n\n**Symbol 50**\n\n* Class: VLV_GLOBE (Globe valve)\n* Actuator: MOTOR (Motor operator)\n* Normal Position: closed\n\n**Symbol 51**\n\n* Class: VLV_BUTTERFLY (Butterfly valve)\n* Actuator: NONE (No operator drawn)\n* Normal Position: n/a\n\n**Symbol 52**\n\n* Class: VLV_CHECK (Check valve)\n* Actuator: SOLENOID (Solenoid operator)\n* Normal Position: open\n\n**Symbol 53**\n\n* Class: TURBINE (Turbine)\n* Actuator: TURBINE (Turbine driver)\n* Normal Position: n/a\n\n**Symbol 54**\n\n* Class: PUMP_CENTRIFUGAL (Centrifugal pump)\n* Actuator: MOTOR (Motor operator)\n* Normal Position: closed\n\n**Symbol 55**\n\n* Class: FAN (Fan)\n* Actuator: AIR (Pneumatic operator)\n* Normal Position: open\n\n**Symbol 56**\n\n* Class: TANK (Tank)\n* Actuator: NONE (No operator drawn)\n* Normal Position: n/a\n\n**Symbol 57**\n\n* Class: HX (Heat exchanger)\n* Actuator: NONE (No operator drawn)\n* Normal Position: n/a\n\n**Symbol 58**\n\n* Class: COIL (Heating or cooling coil)\n* Actuator: NONE (No operator drawn)\n* Normal Position: n/a\n\n**Symbol 59**\n\n* Class: INSTR (Instrument)\n* Actuator: NONE (No operator drawn)\n* Normal Position: n/a\n\nHere is the JSON output:\n\n```\n{\n  \"boxes\": [\n    {\n      \"id\": 50,\n      \"class\": \"VLV_GLOBE\",\n      \"actuator\": \"MOTOR\",\n      \"normal_position\": \"closed\"\n    },\n    {\n      \"id\": 51,\n      \"class\": \"VLV_BUTTERFLY\",\n      \"actuator\": \"NONE\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 52,\n      \"class\": \"VLV_CHECK\",\n      \"actuator\": \"SOLENOID\",\n      \"normal_position\": \"open\"\n    },\n    {\n      \"id\": 53,\n      \"class\": \"TURBINE\",\n      \"actuator\": \"TURBINE\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 54,\n      \"class\": \"PUMP_CENTRIFUGAL\",\n      \"actuator\": \"MOTOR\",\n      \"normal_position\": \"closed\"\n    },\n    {\n      \"id\": 55,\n      \"class\": \"FAN\",\n      \"actuator\": \"AIR\",\n      \"normal_position\": \"open\"\n    },\n    {\n      \"id\": 56,\n      \"class\": \"TANK\",\n      \"actuator\": \"NONE\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 57,\n      \"class\": \"HX\",\n      \"actuator\": \"NONE\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 58,\n      \"class\": \"COIL\",\n      \"actuator\": \"NONE\",\n      \"normal_position\": \"n/a\"\n    },\n    {\n      \"id\": 59,\n      \"class\": \"INSTR\",\n      \"actuator\": \"NONE\",\n      \"normal_position\": \"n/a\"\n    }\n  ]\n}\n```",
+   "tokens_in": 1330,
+   "tokens_out": 767,
+   "seconds": 146.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 50,
+   "class": "VLV_GLOBE",
+   "actuator": "MOTOR",
+   "normal_position": "closed"
+  },
+  {
+   "id": 51,
+   "class": "VLV_BUTTERFLY",
+   "actuator": "NONE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 52,
+   "class": "VLV_CHECK",
+   "actuator": "SOLENOID",
+   "normal_position": "open"
+  },
+  {
+   "id": 53,
+   "class": "TURBINE",
+   "actuator": "TURBINE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 54,
+   "class": "PUMP_CENTRIFUGAL",
+   "actuator": "MOTOR",
+   "normal_position": "closed"
+  },
+  {
+   "id": 55,
+   "class": "FAN",
+   "actuator": "AIR",
+   "normal_position": "open"
+  },
+  {
+   "id": 56,
+   "class": "TANK",
+   "actuator": "NONE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 57,
+   "class": "HX",
+   "actuator": "NONE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 58,
+   "class": "COIL",
+   "actuator": "NONE",
+   "normal_position": "n/a"
+  },
+  {
+   "id": 59,
+   "class": "INSTR",
+   "actuator": "NONE",
+   "normal_position": "n/a"
+  }
+ ]
+}

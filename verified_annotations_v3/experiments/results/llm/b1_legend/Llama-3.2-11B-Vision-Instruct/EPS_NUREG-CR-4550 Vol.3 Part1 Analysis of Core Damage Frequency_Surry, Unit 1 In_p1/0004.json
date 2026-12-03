@@ -1,0 +1,89 @@
+{
+ "prompt": "You classify symbols of a nuclear plant P&ID (piping and instrumentation diagram). For each symbol there are two images, in order: a close crop with the symbol box drawn in red, then a wider crop around it (the same box in red) showing its tag and letters such as M, LO, LC, FO or FC. A valve together with its actuator and its tag circle is one box.\nClasses (name: definition):\n- VLV_GATE: Gate valve / generic two-way valve (plain bowtie)\n- VLV_GLOBE: Globe valve (bowtie with a dot at the waist)\n- VLV_BUTTERFLY: Butterfly valve\n- VLV_BALL: Ball valve\n- VLV_PLUG: Plug valve\n- VLV_NEEDLE: Needle valve\n- VLV_DIAPHRAGM: Diaphragm valve\n- VLV_ANGLE: Angle valve\n- VLV_3WAY: Three-way / four-way valve\n- VLV_CHECK: Check valve (swing, tilting disc, non-return)\n- VLV_STOP_CHECK: Stop-check valve (check valve with a stem, manual or powered)\n- VLV_SAFETY_RELIEF: Spring safety or relief valve (the symbol does not tell safety from relief; the tag does)\n- VLV_PILOT_RELIEF: Pilot-operated safety relief valve and its pilot (POSRV, PORV)\n- VLV_VACUUM_BREAKER: Vacuum breaker / vacuum relief valve\n- VLV_REGULATOR: Self-actuated pressure regulator\n- DAMPER_MOTOR: Motor-operated damper (any system)\n- DAMPER_PNEUMATIC: Pneumatic (air) operated damper (any system)\n- DAMPER_EH: Electro-hydraulic operated damper (any system)\n- DAMPER_NO_OPERATOR: Damper with no operator drawn (parallel blade, gravity, fire damper, ...)\n- RUPTURE_DISC: Rupture disc\n- PUMP_CENTRIFUGAL: Centrifugal pump (incl. horizontal centrifugal); the driver is the actuator\n- PUMP_TURBINE_DRIVEN: Turbine-driven pump\n- PUMP_VERTICAL: Vertical pump (canned / wet pit / sump)\n- COMPRESSOR: Compressor\n- FAN: Fan / blower\n- TURBINE: Turbine (incl. turbine-generator)\n- TANK: Tank / vessel / accumulator\n- HX: Heat exchanger / cooler / feedwater heater\n- CONDENSER: Condenser\n- COIL: Heating or cooling coil (HVAC)\n- CHILLER: Chiller\n- HUMIDIFIER: Humidifier (HVAC)\n- AHU: Air handling unit / cubicle cooler housing\n- STEAM_GEN: Steam generator\n- REACTOR: Reactor vessel\n- PRESSURIZER: Pressurizer\n- FILTER: Filter (piping filter, prefilter, postfilter, HEPA filter)\n- STRAINER: Strainer (basket, Y-type, mesh)\n- CARBON_ADSORBER: Carbon (charcoal) adsorber\n- MOISTURE_SEPARATOR: Moisture separator\n- AIR_SEPARATOR: Air separator assembly\n- DEMIN: Demineralizer / ion exchanger\n- DRYER: Air dryer\n- ORIFICE: Orifice / flow element / venturi\n- HEATER: Electric heater\n- SPRAY: Spray: spray nozzle, spray header, sparger\n- SUMP: Sump\n- TRAP: Steam trap\n- INSTR: Instrument (bubble or box with a tag)\n- BREAKER: Circuit breaker\n- TRANSFORMER: Transformer\n- GENERATOR: Generator (incl. diesel generator)\n- MOTOR: Motor drawn on its own\n- ENGINE: Diesel engine / prime mover drawn on its own\n- BATTERY: Battery\n- CHARGER: Battery charger / rectifier\n- INVERTER: Inverter / UPS\n- SWITCH: Switch / disconnect / transfer switch\n- PANEL: Distribution panel / MCC / switchgear box\n- PENETRATION: Containment penetration (box on the containment boundary, e.g. 'PC')\n- OFFPAGE: Off-page connector / system interface\n- BLOCK: Labelled equipment block (named by its text)\n- OTHER: Other\n\nActuator of valves, dampers and pumps ('-' for every other class):\n- NONE: No operator drawn and none named on the drawing (manual / check / self-acting valve, pump whose driver is not shown)\n- MOTOR: Motor operator or motor driver, drawn (M) or named on the drawing (e.g. MOTOR DRIVEN, MD, an MOV / MDP tag)\n- AIR: Air / pneumatic operator (diaphragm or piston)\n- SOLENOID: Solenoid operator\n- HYDRAULIC: Hydraulic operator\n- EH: Electro-hydraulic operator\n- UNSPEC: Operator drawn, type neither identifiable from the symbol nor named on the drawing\n- TURBINE: Turbine driver (pumps), drawn or named on the drawing (e.g. TURBINE DRIVEN, TD)\n- DIESEL: Diesel / engine driver (pumps), drawn or named on the drawing\n- -: Not applicable (not a valve, damper or pump)\n\nNormal position of valves with a stem and of dampers: closed when the body is filled (solid or stippled) or marked LC / NC, otherwise open; 'n/a' for check, relief and other self-acting valves and for every other class.\nThe LAST image is not a symbol: it is a legend sheet with one reference drawing per class, the class name above each drawing. Use it only to compare shapes; classify only the symbols.\nThe symbols have the ids 40, 41, 42, 43, 44, 45, 46, 47, 48, 49 (two images each, in this order, starting with the first image). Answer only with JSON: {\"boxes\": [{\"id\": <id>, \"class\": \"<class>\", \"actuator\": \"<actuator or ->\", \"normal_position\": \"open|closed|n/a\"}, ...]}",
+ "n_images": 21,
+ "tries": [
+  {
+   "response": "Here is a detailed description of the image:\n\n**Symbol Description**\n\n* The image is a black and white diagram with a red box around a symbol.\n* The symbol is a zigzag line with a dot at the top and a line extending from the bottom.\n* The symbol is surrounded by a red box, which is outlined in red.\n\n**Symbol Meaning**\n\n* The symbol represents a valve or a damper.\n* The zigzag line represents the flow of a fluid or gas.\n* The dot at the top represents the valve or damper's opening or closing mechanism.\n* The line extending from the bottom represents the valve or damper's connection to a pipe or a system.\n\n**Symbol Classification**\n\n* The symbol is classified as a valve or a damper.\n* The symbol is not a pump, a turbine, or a motor.\n* The symbol is not a tank, a heat exchanger, or a condenser.\n* The symbol is not a filter, a strainer, or a carbon adsorber.\n\n**Symbol Actuator**\n\n* The symbol has no actuator or operator.\n* The symbol is not driven by a motor, a turbine, or a diesel engine.\n* The symbol is not operated by air, a solenoid, or a hydraulic system.\n\n**Symbol Normal Position**\n\n* The symbol's normal position is closed.\n* The symbol is not open or in a neutral position.\n* The symbol is not a check valve or a relief valve.\n\n**Symbol Tag**\n\n* The symbol has no tag or label.\n* The symbol is not labeled as a specific type of valve or damper.\n* The symbol is not part of a larger system or system interface.",
+   "tokens_in": 1330,
+   "tokens_out": 341,
+   "seconds": 75.1,
+   "stopped_loop": false
+  },
+  {
+   "response": "Here is a detailed description of the image:\n\nThe image presents a collection of symbols, each representing a different component or system in a nuclear power plant. The symbols are organized into categories, with each category containing a specific type of symbol.\n\n**Category 1: Valves**\n\n* The first category consists of various types of valves, including:\n\t+ Gate valve\n\t+ Globe valve\n\t+ Butterfly valve\n\t+ Ball valve\n\t+ Plug valve\n\t+ Needle valve\n\t+ Diaphragm valve\n\t+ Angle valve\n\t+ Three-way valve\n\t+ Check valve\n\t+ Stop-check valve\n\t+ Spring safety or relief valve\n\t+ Pilot-operated safety relief valve\n\t+ Vacuum breaker\n\t+ Self-actuated pressure regulator\n\nEach valve symbol is accompanied by a tag or label that indicates its type and function.\n\n**Category 2: Pumps and Compressors**\n\n* The second category includes symbols for various types of pumps and compressors, such as:\n\t+ Centrifugal pump\n\t+ Turbine-driven pump\n\t+ Vertical pump\n\t+ Compressor\n\t+ Fan or blower\n\nThese symbols are also accompanied by tags or labels that provide additional information about the equipment.\n\n**Category 3: Tanks and Vessels**\n\n* The third category features symbols for various types of tanks and vessels, including:\n\t+ Tank\n\t+ Vessel\n\t+ Accumulator\n\nThese symbols are often accompanied by tags or labels that indicate the type of fluid or material being stored or processed.\n\n**Category 4: Heat Exchangers and Condensers**\n\n* The fourth category includes symbols for various types of heat exchangers and condensers, such as:\n\t+ Heat exchanger\n\t+ Condenser\n\t+ Cooler\n\nThese symbols are often accompanied by tags or labels that provide information about the type of fluid or material being heated or cooled.\n\n**Category 5: Other Equipment**\n\n* The final category includes symbols for various other types of equipment, such as:\n\t+ Motor\n\t+ Generator\n\t+ Transformer\n\t+ Battery\n\t+ Charger\n\t+ Inverter\n\t+ Switch\n\t+ Panel\n\t+ Penetration\n\t+ Off-page connector\n\t+ Block\n\t+ Other\n\nThese symbols are often accompanied by tags or labels that provide additional information about the equipment.\n\nOverall, the image provides a comprehensive overview of the various components and systems that are typically found in a nuclear power plant. The symbols are organized into categories, making it easier to identify and understand the different types of equipment and their functions.",
+   "tokens_in": 1330,
+   "tokens_out": 532,
+   "seconds": 107.3,
+   "stopped_loop": false
+  },
+  {
+   "response": "Sure, here is the data in the format you requested:\n\n{\n    \"boxes\": [\n        {\n            \"id\": 40,\n            \"class\": \"Vlv_Globe\",\n            \"actuator\": \"M\",\n            \"normal_position\": \"closed\"\n        },\n        {\n            \"id\": 41,\n            \"class\": \"Vlv_Ball\",\n            \"actuator\": \"M\",\n            \"normal_position\": \"open\"\n        },\n        {\n            \"id\": 42,\n            \"class\": \"Vlv_Plug\",\n            \"actuator\": \"M\",\n            \"normal_position\": \"closed\"\n        },\n        {\n            \"id\": 43,\n            \"class\": \"Vlv_Needle\",\n            \"actuator\": \"M\",\n            \"normal_position\": \"open\"\n        },\n        {\n            \"id\": 44,\n            \"class\": \"Vlv_Diaphragm\",\n            \"actuator\": \"M\",\n            \"normal_position\": \"closed\"\n        },\n        {\n            \"id\": 45,\n            \"class\": \"Vlv_Angle\",\n            \"actuator\": \"M\",\n            \"normal_position\": \"open\"\n        },\n        {\n            \"id\": 46,\n            \"class\": \"Vlv_3Way\",\n            \"actuator\": \"M\",\n            \"normal_position\": \"closed\"\n        },\n        {\n            \"id\": 47,\n            \"class\": \"Vlv_Check\",\n            \"actuator\": \"M\",\n            \"normal_position\": \"open\"\n        },\n        {\n            \"id\": 48,\n            \"class\": \"Vlv_Stop_Check\",\n            \"actuator\": \"M\",\n            \"normal_position\": \"closed\"\n        },\n        {\n            \"id\": 49,\n            \"class\": \"Vlv_Safety_Relief\",\n            \"actuator\": \"M\",\n            \"normal_position\": \"open\"\n        }\n    ]\n}",
+   "tokens_in": 1330,
+   "tokens_out": 397,
+   "seconds": 84.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "id": 40,
+   "class": "Vlv_Globe",
+   "actuator": "M",
+   "normal_position": "closed"
+  },
+  {
+   "id": 41,
+   "class": "Vlv_Ball",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 42,
+   "class": "Vlv_Plug",
+   "actuator": "M",
+   "normal_position": "closed"
+  },
+  {
+   "id": 43,
+   "class": "Vlv_Needle",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 44,
+   "class": "Vlv_Diaphragm",
+   "actuator": "M",
+   "normal_position": "closed"
+  },
+  {
+   "id": 45,
+   "class": "Vlv_Angle",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 46,
+   "class": "Vlv_3Way",
+   "actuator": "M",
+   "normal_position": "closed"
+  },
+  {
+   "id": 47,
+   "class": "Vlv_Check",
+   "actuator": "M",
+   "normal_position": "open"
+  },
+  {
+   "id": 48,
+   "class": "Vlv_Stop_Check",
+   "actuator": "M",
+   "normal_position": "closed"
+  },
+  {
+   "id": 49,
+   "class": "Vlv_Safety_Relief",
+   "actuator": "M",
+   "normal_position": "open"
+  }
+ ]
+}
