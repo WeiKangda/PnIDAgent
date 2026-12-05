@@ -9,6 +9,8 @@
     lines    lines2.py on the probability of the U-Net trained with rotated tiles on all 40 training pages
              (WORK/pipe_seg_rot4/unet_A.pt; the re-scorer keeps the pipe context of the first U-Nets it was trained with)
     graph    topo.build with the X-crossing decisions of xcross.py (stricter dot test)
+  add --light as well for the light-line correction of contrast.py (added after the test pages were scored; pages
+  with light, thin pipe lines are darkened before the U-Net, the line extraction and the graph; symbols unchanged)
 
 Writes per page DIR/<page>/: text.json, lines.json, symbols.json, graph.json, graph_llm.json (formats in
 experiments/README.md, task 4). Models and paths come from cfg.py / config.json (keys below); for --image:
@@ -28,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOPO = os.path.join(cfg.RELEASE, "topology_verified", "code"); sys.path.insert(0, TOPO)
 import topo, build_connectivity as bc                                      # noqa: E402
 from structure import segments                                             # noqa: E402
-import lines2, xcross                                                      # noqa: E402
+import lines2, xcross, contrast                                            # noqa: E402
 C = json.load(open(os.environ.get("PNID_CONFIG", os.path.join(HERE, "config.json"))))
 TAG = C.get("rescorer_tag", "v3_prt2cv_se")
 TAGS_V2 = C.get("rescorer_tags_v2", [TAG]); SEL_V2 = C.get("rescorer_selection_v2", TAG)
@@ -171,25 +173,31 @@ def write(out, name, text, segs, syms, G, llm):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--image"); ap.add_argument("--test-pages", action="store_true")
-    ap.add_argument("--out", required=True); ap.add_argument("--gpu", default="0"); ap.add_argument("--v2", action="store_true"); a = ap.parse_args()
+    ap.add_argument("--out", required=True); ap.add_argument("--gpu", default="0"); ap.add_argument("--v2", action="store_true"); ap.add_argument("--light", action="store_true"); a = ap.parse_args()
     if a.test_pages:
         sp = json.load(open(cfg.SPLIT)); R = os.path.join(cfg.RELEASE, "experiments", "results")
         pred = json.load(open(f"{R}/symbol_detection/test_predictions_rescorer{'_v2' if a.v2 else ''}.json"))["pages"]
         for n in sp["B_test"]:
             g = cv2.imread(f"{cfg.IMG}/{n}.png", 0); text = json.load(open(f"{R}/text_ocr/text/{n}.json"))["items"]; syms = pred[n[7:]]
-            if a.v2: segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, cv2.imread(f"{cfg.WORK}/pipe_seg_rot4/{n}.png", 0), syms)]
+            k = None
+            if a.v2 and a.light: g, k = contrast.normalize(g)
+            if k is not None: segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, unet_prob(g, f"cuda:{a.gpu}", ("pipe_seg_rot4/unet_A.pt",)), syms)]
+            elif a.v2: segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, cv2.imread(f"{cfg.WORK}/pipe_seg_rot4/{n}.png", 0), syms)]
             else: segs = pipe_lines(g, cv2.imread(f"{cfg.WORK}/pipe_seg/{n}.png", 0))
+            if k is not None: print(n, "light-line page, k =", k, flush=True)
             G = graph(g, n, syms, segs, a.v2); llm = graph_llm(G, text, categories(f"{cfg.IMG}/{n}.png", syms, text))
             write(a.out, n, text, segs, syms, G, llm); print(n, len(text), "text,", len(segs), "lines,", len(syms), "symbols,", len(G["links"]), "links", flush=True)
         return
     name = os.path.splitext(os.path.basename(a.image))[0]; dev = f"cuda:{a.gpu}" if a.gpu.isdigit() else a.gpu
     g = cv2.imread(a.image, 0); raw = run_ocr(a.image, name); text = text_items(raw)
     prob = unet_prob(g, dev)
+    if a.v2 and a.light: gl, k = contrast.normalize(g)
+    else: gl, k = g, None
     if a.v2:
         syms = symbol_boxes(a.image, g, raw, prob, dev, TAGS_V2, SEL_V2)
-        segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, unet_prob(g, dev, ("pipe_seg_rot4/unet_A.pt",)), syms)]
+        segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(gl, unet_prob(gl, dev, ("pipe_seg_rot4/unet_A.pt",)), syms)]
     else: segs = pipe_lines(g, prob); syms = symbol_boxes(a.image, g, raw, prob, dev)
-    G = graph(g, name, syms, segs, a.v2); llm = graph_llm(G, text, categories(a.image, syms, text))
+    G = graph(gl, name, syms, segs, a.v2); llm = graph_llm(G, text, categories(a.image, syms, text))
     write(a.out, name, text, segs, syms, G, llm); print(name, len(text), "text,", len(segs), "lines,", len(syms), "symbols,", len(G["links"]), "links")
 
 

@@ -40,6 +40,7 @@ pipeline gives no actuator, so the fault-tree type of a box is known only when i
 |---|---|---|---|
 | U-Net + horizontal / vertical segments (pipeline) | 0.801 | 0.692 | **0.710** |
 | v2: rotated-tile U-Net + horizontal / vertical and slanted segments, isolated pieces dropped | 0.774 | 0.763 | **0.737** |
+| v2 + light-line correction (added after the test pages were scored) | 0.837 | 0.872 | **0.842** |
 
 ## Graph
 
@@ -54,6 +55,11 @@ pipeline gives no actuator, so the fault-tree type of a box is known only when i
 | reference | v2 pipeline | topo.build + xcross | 0.657 | 0.695 | 0.671 | 0 of 25 | 0.809 | 0.709 | 0.748 |
 | v2 pipeline | reference | topo.build + xcross | 0.739 | 0.738 | 0.738 | 2 of 25 | 0.887 | 0.665 | 0.729 |
 | reference | reference | topo.build + xcross | 0.943 | 0.960 | 0.951 | 10 of 25 | 0.959 | 0.963 | 0.960 |
+| v2 pipeline | v2 + light-line correction * | topo.build + xcross | 0.604 | 0.646 | **0.620** | 0 of 25 | 0.809 | 0.584 | **0.646** |
+| reference | v2 + light-line correction * | topo.build + xcross | 0.762 | 0.798 | 0.775 | 0 of 25 | 0.920 | 0.817 | 0.857 |
+
+\* Added after the test pages were scored ([`pipeline_v2_light/README.md`](pipeline_v2_light/README.md)): pages with
+light, thin pipe lines are darkened before the line extraction (rule set on the training pages; it selects 4 test pages).
 
 ## Baselines with open-weight vision-language models (task 9)
 

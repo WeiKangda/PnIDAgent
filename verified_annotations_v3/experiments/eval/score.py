@@ -508,6 +508,7 @@ def cmd_graph(a, ds):
             if f is None: missing.append(n + " (lines)")
             segs = load_lines(f)
         S = [(s, "solid") for s in segs]
+        if getattr(a, "light", False): g = xcross_mod(ds) and __import__("contrast").normalize(g)[0]
         if a.no_dot: nodes, edges = up.build_topology(S, syms, tol=12)
         elif a.xcross: nodes, edges, *_ = topo.build(S, syms, g, decisions=xcross_mod(ds).decisions(S, syms, g))
         else: nodes, edges, *_ = topo.build(S, syms, g)
@@ -594,6 +595,7 @@ def main(argv=None):
     s.add_argument("--lines", required=True, help="'gt' or a folder in the format of the lines subcommand")
     s.add_argument("--no-dot", action="store_true", help="assemble with pnid_graph_upstream.build_topology (no dot test)")
     s.add_argument("--xcross", action="store_true", help="topo.build with the X-crossing decisions of experiments/code/xcross.py (second version)")
+    s.add_argument("--light", action="store_true", help="assemble on the page image corrected by experiments/code/contrast.py (light-line pages)")
     s = sub.add_parser("pairs", parents=[common], help="connected symbol pairs of a graph without junctions")
     s.add_argument("--pred", required=True, help='JSON {"pages": {page: {"symbols": [{"id", "bbox"}], "connections": [[id1, id2], ...]}}}')
     s.add_argument("--match", choices=("iou", "center"), default="iou", help="symbol matching: IoU >= 0.5 (default) or box centre inside")

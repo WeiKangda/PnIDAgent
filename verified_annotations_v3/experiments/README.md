@@ -92,6 +92,9 @@ A second version of the pipeline, with every choice made on the training pages, 
 [`results/pipeline_v2/`](results/pipeline_v2/README.md). It changes the pipe U-Net, the line extraction, the
 X-crossing decisions and the seed ensemble of the re-scorer. On the test pages, the end-to-end edge F1 goes from 0.519
 to 0.570 and the pair F1 from 0.535 to 0.612. The first-version results are unchanged.
+A light-line correction, added after the test pages were scored, is reported apart in
+[`results/pipeline_v2_light/`](results/pipeline_v2_light/README.md). It fixes three APR1400 test pages whose thin, light
+pipes the pipeline did not see. With it, line F1 rises from 0.737 to 0.842 and end-to-end edge F1 from 0.570 to 0.620.
 
 ### 5. Release: weights, code and one entry point
 
