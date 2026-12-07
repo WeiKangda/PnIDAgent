@@ -4,9 +4,9 @@ What the experiments of the NucP&ID paper need, run on this folder: the data, th
 task returns and the scripts that score them.
 
 Every experiment uses this folder at the git tag **`v3-freeze-2026-11-24`**. At that tag the symbol boxes, pipe lines,
-text and connectivity are final. The symbol classes may still change through the review of
-[`symbol_classes/review.xlsx`](../symbol_classes/review.xlsx) (task 7); only the classification experiments depend on
-them, and they are run after that review.
+text and connectivity are final. The symbol classes may still change through the final review
+([`final_review/`](../final_review/)); only the classification experiments depend on them, and they are run after that
+review.
 
 ## Data
 
@@ -106,27 +106,14 @@ the end-to-end row of the graph table, the stage figure and the JSON example of 
 
 ### 7. Review of the symbol classes
 
-[`symbol_classes/review.xlsx`](../symbol_classes/review.xlsx): one sheet per kind of decision (fan or pump, normal
-position, finer class from the legend match alone, class OTHER, uncertain), each row with a crop of the symbol on its
-drawing, the proposal and empty columns for the decision. Its `README` sheet explains the columns. Return the filled
-workbook as `experiments/review/review_decisions.xlsx`; the decisions are then applied to `symbol_classes/`.
+Part of the final review: [`final_review/review.xlsx`](../final_review/review.xlsx). Nothing to do here.
 
 ### 8. Seven plain crossings
 
-Seven crossings on the pages of the Davis-Besse reliability analysis are drawn without a dot. This drawing marks
-non-connected crossings with a hop, so the connectivity treats these seven as connected (a decision from the function of
-the system). Images in [`review/crossings/`](review/crossings/), one per crossing, the crossing circled:
-
-| Page | Crossing | Here |
-|---|---|---|
-| p1 | (1190,1378) | connected |
-| p3 | (1259,1431) | connected |
-| p5 | (1272,882), (1270,1104) | connected |
-| p8 | (1184,1374) | connected |
-| p9 | (2257,1258), (2484,1260) | connected |
-
-Confirm each from the system it belongs to, or say which are not connected and why, in
-`experiments/review/crossings.md`.
+Seven crossings on the pages of the Davis-Besse reliability analysis are drawn without a dot; the connectivity treats
+them as connected. Part of the final review: sheet `crossings` of
+[`final_review/review.xlsx`](../final_review/review.xlsx) (images in [`review/crossings/`](review/crossings/)). Nothing
+to do here.
 
 ### 9. Baseline with an open-weight vision-language model
 

@@ -13,7 +13,7 @@ five layers:
 - **connectivity**: which symbols are joined by pipes.
 
 **Status:** boxes, lines, text and connectivity are verified. The symbol classes are in review: the 479 boxes that need
-a person's decision are listed in [`symbol_classes/review.xlsx`](symbol_classes/README.md#review).
+a person's decision are in the final review, [`final_review/`](final_review/).
 
 ## Numbers
 

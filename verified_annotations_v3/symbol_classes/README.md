@@ -6,7 +6,7 @@ whether the component is typically modeled in a PRA.
 
 **Status: in review.** The classes were labeled by eye page by page, checked class by class and by independent
 reviewers, and then refined to the classes below. The 479 boxes that need a person's
-decision are listed in `review.xlsx` ([Review](#review)); 52 rows are
+decision are in the final review ([`../final_review/`](../final_review/)); 52 of them are
 marked `uncertain = yes` (drawn ambiguously, no legend on their page).
 
 **Start here: [index.md](index.md)**, one overview image per page with every box, its id and its class.
@@ -462,7 +462,8 @@ without a fault-tree role have no type.
 
 ## Review
 
-`review.xlsx`: a README sheet, the class list, and one sheet per decision, every row with a crop of the box on its
+The final review in [`../final_review/`](../final_review/) asks about the same 479 boxes, with larger images, the seven
+plain crossings and a look over every page. `review.xlsx` here is its first version: a README sheet, the class list, and one sheet per decision, every row with a crop of the box on its
 drawing (red frame = the box), the proposal and empty columns for the decision:
 
 | sheet | boxes | decision |
@@ -485,7 +486,7 @@ The decisions will be applied to `symbol_classes.csv` and the files of this fold
 - `class_reference/<CLASS>.png`, `class_reference/actuator_<ACTUATOR>.png`, `class_reference/overview.png`: the images of
   [Classes](#classes) and [Actuators](#actuators).
 - `overlay/<page>.jpg`, `index.md`: one overview per page.
-- `review.xlsx`: the review workbook.
+- `review.xlsx`: the first review workbook (the final review is in `../final_review/`).
 - `code/`: `derive_classes.py` (the classes, normal positions and the files above from the earlier class labels and the
   legend links), `update_legend_classes.py` (the classes in `../legend_library/derived/`), `make_class_reference.py`
   (`class_reference/`), `render_overlays.py` (`overlay/`, `index.md`), `make_review.py` (`review.xlsx`).
