@@ -173,10 +173,11 @@ def write(out, name, text, segs, syms, G, llm):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--image"); ap.add_argument("--test-pages", action="store_true")
-    ap.add_argument("--out", required=True); ap.add_argument("--gpu", default="0"); ap.add_argument("--v2", action="store_true"); ap.add_argument("--light", action="store_true"); a = ap.parse_args()
+    ap.add_argument("--out", required=True); ap.add_argument("--gpu", default="0"); ap.add_argument("--v2", action="store_true"); ap.add_argument("--light", action="store_true")
+    ap.add_argument("--symbols", help="--test-pages: another symbol prediction file (e.g. a baseline detector), used for the lines' pruning and the graph"); a = ap.parse_args()
     if a.test_pages:
         sp = json.load(open(cfg.SPLIT)); R = os.path.join(cfg.RELEASE, "experiments", "results")
-        pred = json.load(open(f"{R}/symbol_detection/test_predictions_rescorer{'_v2' if a.v2 else ''}.json"))["pages"]
+        pred = json.load(open(a.symbols or f"{R}/symbol_detection/test_predictions_rescorer{'_v2' if a.v2 else ''}.json"))["pages"]
         for n in sp["B_test"]:
             g = cv2.imread(f"{cfg.IMG}/{n}.png", 0); text = json.load(open(f"{R}/text_ocr/text/{n}.json"))["items"]; syms = pred[n[7:]]
             k = None

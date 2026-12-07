@@ -37,7 +37,7 @@ def work(n):
 
 
 if __name__ == "__main__":
-    rp.VIEWS.extend(EXTRA)
+    rp.VIEWS[:] = ["base", "s1.25", "s0.8", "flipx", "flipy"] + EXTRA      # importing rel_prep already added big4 and tile4
     assert set(F) >= set(sp["A_train"] + sp["B_test"]), "Faster R-CNN predictions missing for some pages"
     with Pool(20) as p: res = np.array(p.map(work, sp["A_train"] + sp["B_test"]))
     print("candidates / positives / human boxes:", res.sum(0))
