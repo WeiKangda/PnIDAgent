@@ -29,6 +29,16 @@ the standard detectors' test scores were seen, every choice still on the trainin
 | YOLO11x + the re-scorer's boxes it lacks † (best training F1) | 0.892 | 0.900 | 0.892 | **0.891** | 0.854 | 267 | 252 |
 | Faster R-CNN + the re-scorer's boxes it lacks † | 0.889 | 0.905 | 0.910 | **0.905** | 0.864 | 269 | 219 |
 
+Third version of the pipeline (added 7 December 2026, reported apart; [`pipeline_v3/README.md`](pipeline_v3/README.md)):
+the relational re-scorer on the Faster R-CNN candidates, plus the Faster R-CNN boxes it lacks, with the light-line
+correction for the detectors; a U-Net with page-position inputs; a classifier that drops dangling graph edges.
+
+| Third version | Symbols P / R / F1 | Lines F1 | Edge P / R / F1 | Pair P / R / F1 |
+|---|---|---|---|---|
+| test pages | 0.919 / 0.909 / **0.912** | 0.829 | 0.742 / 0.715 / **0.725** | 0.823 / 0.691 / **0.735** |
+| same pipeline, Faster R-CNN symbols alone | 0.914 / 0.882 / 0.895 | 0.829 | 0.709 | 0.710 |
+| same pipeline, the re-scorer on the Faster R-CNN candidates alone | 0.957 / 0.870 / 0.906 | 0.827 | 0.701 | 0.714 |
+
 ## Node categories of the pipeline graph (`graph_llm.json`)
 
 The category of each detected symbol comes from the symbol classifier trained on the training pages only. Scored with

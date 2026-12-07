@@ -146,6 +146,13 @@ of the standard detectors were seen (every choice still on the training pages on
 | `fusion_fullext_yolo` †: re-scorer + YOLO11x boxes >= 0.5 | 1 + 1 | 5 / 4 folds | 0.862 | 0.859 | 0.914 | 0.879 | 0.855 | 374 | 170 | 0.623 |
 | `fusion_d4_frcnn` †: re-scorer + Faster R-CNN boxes >= 0.7 | 1 + 1 | 4 folds | 0.818 | 0.902 | 0.908 | 0.901 | 0.867 | 270 | 210 | 0.546 |
 | `fusion_ft40_frcnn` †: re-scorer + Faster R-CNN boxes >= 0.98 | 1 + 1 | 4 folds | 0.853 | 0.928 | 0.867 | 0.890 | 0.863 | 144 | 316 | 0.354 |
+| `rescorer_frs0` †: the re-scorer on the Faster R-CNN candidates (`fr_views.py`, `rel_data_frs`) | 1 | 4 folds | 0.878 | 0.955 | 0.841 | 0.886 | 0.868 | 65 | 362 | 0.326 |
+| `rescorer_frs` †: the same with Faster R-CNN box features in the re-scorer (`fr_feats.py`, flag `det`) | 1 | 4 folds | 0.874 | 0.924 | 0.835 | 0.872 | 0.857 | 105 | 364 | 0.320 |
+| `fasterrcnn_r50fpn_coco_light_oofsel` †: Faster R-CNN, light-line pages re-predicted on the darkened page | 1 | 4 folds | 0.870 | 0.914 | 0.882 | 0.895 | 0.849 | 238 | 289 | 0.203 |
+| `rescorer_full_ext_light` †: `rescorer_full_ext` with the light-line correction (`rescore_light.py`) | 1 | 5 folds, wider grid | 0.832 | 0.904 | 0.882 | 0.889 | 0.887 | 171 | 222 | 0.670 |
+| `rescorer_frs0_light` †: `rescorer_frs0` with the light-line correction (`frs_light.py`) | 1 | 4 folds | 0.879 | 0.957 | 0.870 | 0.906 | 0.880 | 65 | 327 | 0.326 |
+| `fusion_frs0L_frcnnL` †: the line above + light Faster R-CNN boxes >= 0.02 it lacks (third version) | 1 + 1 | 4 folds | **0.889** | 0.919 | 0.909 | **0.912** | 0.859 | 236 | 258 | 0.217 |
+| `fusion_frs0L_fullextL` †: `rescorer_frs0_light` + `rescorer_full_ext_light` boxes >= 0.2 | 1 + 1 | 4 / 5 folds | 0.885 | 0.941 | 0.896 | 0.915 | 0.895 | 107 | 249 | 0.597 |
 
 Files: `test_predictions_<name>.json` and, where a selection was chosen, `oof_predictions_<name>.json`. Fusions
 (`fusion.py`): the boxes of the first detector plus the boxes of the second that score at least s and overlap none of
@@ -202,6 +209,23 @@ large equipment (recall 0.08 for boxes >= 160 px). The same YOLO11x on the same 
 learning rate for 40 epochs (the tile view of the candidate pool) scores 0.783 on the test pages with its threshold
 chosen on the training pages (0.733 out of fold); from COCO for 100 epochs, 0.877 (training epochs and learning rate
 differ as well).
+
+## Ablation of the re-scorer's pipe and text tokens (added 7 December 2026)
+
+The re-scorer of task 1 retrained without its pipe tokens, without its text tokens, or without both (`rel_model2.py`
+flags `noline`, `notext`; 5 folds of `rescorer_5folds.json`, `rel_data_pipe`, one seed), each with the selection of
+task 1 chosen on its own training pages out of fold (first grid, `export_selection_ext.py <name> <tag> tmin=0.1`):
+
+| Re-scorer | Training F1 (out of fold) | Test P | Test R | Test F1 |
+|---|---|---|---|---|
+| all tokens (task 1, `rescorer`) | 0.789 | 0.943 | 0.809 | 0.861 |
+| without pipe tokens (`rescorer_abl_noline`) | 0.813 | 0.945 | 0.813 | 0.862 |
+| without text tokens (`rescorer_abl_notext`) | 0.797 | 0.950 | 0.797 | 0.849 |
+| without both (`rescorer_abl_nolt`) | 0.779 | 0.959 | 0.761 | 0.828 |
+
+The pipe tokens add nothing measurable once the text tokens are there; the text tokens add about 0.01; the two
+together about 0.03 (the context is partly redundant). Retrained with other folds or seeds, the re-scorer moved by up
+to about 0.03 in the runs above, so the differences of 0.01 are within that range.
 
 ## Commands
 

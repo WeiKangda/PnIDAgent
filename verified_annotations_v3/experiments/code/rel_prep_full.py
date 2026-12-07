@@ -7,6 +7,8 @@ is trained on. The soup5 views need no labels and stay as they are.
   python rel_prep_full.py     -> WORK/rel_data_pipe40/<page>.npz   (REL_DATA=rel_data_pipe40)
   python rel_prep_full.py ft  -> WORK/rel_data_ft40/<page>.npz: the five base views from the base detector fine-tuned on
                                  the human boxes (ft_views.py; training pages out of fold) instead of soup5, every page rebuilt
+  python rel_prep_full.py fr  -> WORK/rel_data_frs/<page>.npz: the five base views from the Faster R-CNN baseline
+                                 (fr_views.py; training pages out of fold) instead of soup5, every page rebuilt
 """
 import glob, json, os, shutil, sys
 import cfg
@@ -19,9 +21,10 @@ from rescore_pool import build_pool
 from structure import segments
 from crop_cnn import crop
 from rel_prep import one2one
-FT = len(sys.argv) > 1 and sys.argv[1] == "ft"
-OUT = f"{cfg.WORK}/rel_data_{'ft40' if FT else 'pipe40'}"; os.makedirs(OUT, exist_ok=True)
-D = json.load(open(f"{CACHE}/{'ft5' if FT else 'soup5'}.json")); T = json.load(open(f"{CACHE}/{'ft5' if FT else 'soup5'}_tta.json"))
+FT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ("ft", "fr") else None      # source of the five base views
+OUT = f"{cfg.WORK}/rel_data_{ {'ft': 'ft40', 'fr': 'frs', None: 'pipe40'}[FT] }"; os.makedirs(OUT, exist_ok=True)
+V5 = {"ft": "ft5", "fr": "fr5", None: "soup5"}[FT]
+D = json.load(open(f"{CACHE}/{V5}.json")); T = json.load(open(f"{CACHE}/{V5}_tta.json"))
 BIGA = json.load(open(f"{CACHE}/big4.json"))
 BIG = json.load(open(f"{CACHE}/big_B40.json")); TILE = json.load(open(f"{CACHE}/tile4.json"))
 

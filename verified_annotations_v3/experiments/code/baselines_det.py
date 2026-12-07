@@ -31,7 +31,7 @@ from tile_predict import origins, merge, EDGE
 W_ = cfg.WORK; RES = os.path.join(cfg.RELEASE, "experiments", "results", "symbol_detection")
 DS = {"35": f"{W_}/datasets/tile_base35", "40": f"{W_}/datasets/tile_A", **{f"F{k}": f"{W_}/datasets/tile_F{k}" for k in range(4)}}   # F<k>: all training pages but fold k
 FOLDS4 = json.load(open(cfg.FOLDS_DET))
-NAME = {"frcnn": "fasterrcnn_r50fpn_coco", "yolo": "yolo11x_coco"}
+NAME = {"frcnn": "fasterrcnn_r50fpn_coco", "yolo": "yolo11x_coco", "frcnnlight": "fasterrcnn_r50fpn_coco_light"}   # frcnnlight: light-line pages re-predicted on the page darkened by contrast.py
 
 
 # ---------------- Faster R-CNN ----------------
@@ -76,7 +76,7 @@ def frcnn_train(ds, dev, out, epochs=24, bs=8):
 
 def frcnn_predict_page(m, path, dev):
     import torch
-    im = cv2.imread(path); H, W = im.shape[:2]; out = []; tiles = []
+    im = cv2.imread(path) if isinstance(path, str) else path; H, W = im.shape[:2]; out = []; tiles = []   # a path or a BGR image
     for y0 in origins(H):
         for x0 in origins(W):
             t = im[y0:y0 + T, x0:x0 + T]
@@ -140,7 +140,7 @@ def export(kind):
     acc = [np.mean([f1([b for b in val[n] if b[4] >= t], G[n]) for n in val]) for t in grid]; t = grid[int(np.argmax(acc))]
     short = lambda n: n[7:] if n.startswith("pseudo_") else n
     meta = {"format": "[x0, y0, x1, y1, score] in pixels of topology_verified/images/<page>.png",
-            "method": f"{'Faster R-CNN ResNet-50 FPN v2 (torchvision)' if kind == 'frcnn' else 'YOLO11x (Ultralytics)'}, COCO-pretrained, trained on 640 px native-resolution tiles of the 40 training pages (baselines_det.py)",
+            "method": f"{'Faster R-CNN ResNet-50 FPN v2 (torchvision)' if kind.startswith('frcnn') else 'YOLO11x (Ultralytics)'}, COCO-pretrained, trained on 640 px native-resolution tiles of the 40 training pages (baselines_det.py)",
             "selection": f"score >= {t}, chosen on the 5 validation pages A_train[::8] with the model trained on the other 35 (mean F1 there {max(acc):.3f}); tiles merged with NMS IoU 0.5 / 80 % cover"}
     json.dump({**meta, "pages": {short(n): [[round(float(v), 1) for v in b[:4]] + [round(float(b[4]), 4)] for b in test[n] if b[4] >= t] for n in sorted(test)}},
               open(f"{RES}/test_predictions_{NAME[kind]}.json", "w"))
@@ -165,7 +165,7 @@ def export4(kind):
     acc = [np.mean([f1s(sel(oof[n], g), G[n]) for n in oof]) for g in GRID]; i = int(np.argmax(acc)); g = GRID[i]
     short = lambda n: n[7:] if n.startswith("pseudo_") else n
     meta = {"format": "[x0, y0, x1, y1, score] in pixels of topology_verified/images/<page>.png",
-            "method": f"{'Faster R-CNN ResNet-50 FPN v2 (torchvision)' if kind == 'frcnn' else 'YOLO11x (Ultralytics)'}, COCO-pretrained, trained on 640 px native-resolution tiles of the 40 training pages (baselines_det.py)",
+            "method": f"{'Faster R-CNN ResNet-50 FPN v2 (torchvision)' if kind.startswith('frcnn') else 'YOLO11x (Ultralytics)'}, COCO-pretrained, trained on 640 px native-resolution tiles of the 40 training pages (baselines_det.py)",
             "selection": f"score >= {g[0]}, overlap IoU {g[1]}, containment {g[2]}: chosen on the 40 training pages out of fold (4 folds), F1 {acc[i]:.4f}, same grid and F1 as the re-scorer"}
     def pick(b):
         b = np.asarray(b, float).reshape(-1, 5); k = select([list(x) for x in b[:, :4]], b[:, 4], *g)

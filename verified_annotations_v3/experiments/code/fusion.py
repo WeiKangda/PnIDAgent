@@ -48,4 +48,5 @@ if __name__ == "__main__":
             "selection": f"{b} boxes with score >= {s}, chosen on the 40 training pages out of fold (4 folds, F1 {acc[i]:.4f}; {a} alone {acc[-1]:.4f}); "
                          "added 7 December 2026 after the test scores of the standard detectors"}
     json.dump({**meta, "pages": {n: fuse(A["test"][n], B["test"][n], s) for n in sorted(te)}}, open(f"{RES}/test_predictions_fusion_{name}.json", "w"))
+    json.dump({**meta, "pages": {n: fuse(A["oof"][n], B["oof"][n], s) for n in sorted(tr)}}, open(f"{RES}/oof_predictions_fusion_{name}.json", "w"))
     print(name, "s =", s, "training pages out of fold F1", round(acc[i], 4), f"({a} alone", round(acc[-1], 4), ")")

@@ -4,7 +4,7 @@
   python score.py symbols --pred FILE [--classes]
   python score.py text    --pred DIR
   python score.py lines   --pred DIR
-  python score.py graph   --symbols FILE|gt --lines DIR|gt [--no-dot | --xcross]
+  python score.py graph   --symbols FILE|gt --lines DIR|gt [--no-dot | --xcross] [--light] [--clean MODEL]
   python score.py pairs   --pred FILE [--match iou|center]
   python score.py export-lines --dir DIR [--pages all|test|train]
 
@@ -512,6 +512,9 @@ def cmd_graph(a, ds):
         if a.no_dot: nodes, edges = up.build_topology(S, syms, tol=12)
         elif a.xcross: nodes, edges, *_ = topo.build(S, syms, g, decisions=xcross_mod(ds).decisions(S, syms, g))
         else: nodes, edges, *_ = topo.build(S, syms, g)
+        if getattr(a, "clean", None):
+            if not hasattr(a, "_clean"): xcross_mod(ds); import graph_clean, pickle; a._clean = (graph_clean, pickle.load(open(a.clean, "rb")))
+            nodes, edges = a._clean[0].clean(n, nodes, edges, syms, g, a._clean[1])
         boxes = {i: b for i, b in syms}
         P, R, F, X = graph_score(gn, ge, gb, nodes, [(u, v) for u, v, _ in edges], boxes)
         m = match_iou(boxes, gb)
@@ -524,6 +527,7 @@ def cmd_graph(a, ds):
     tot = {"exact_pages": int(sum(r["edge"]["exact"] for r in per.values())), "seconds": round(time.time() - t_all, 1)}
     for v in ("pair", "symbol"): tot[v] = {k: int(sum(r[v][k] for r in per.values())) for k in ("tp", "fp", "fn")}
     asm = "pnid_graph_upstream.build_topology (no dot test)" if a.no_dot else ("topo.build + xcross.py" if a.xcross else "topo.build")
+    if getattr(a, "clean", None): asm += " + graph_clean.py"
     print_table(f"graph, {a.pages} pages ({len(per)}), symbols {a.symbols if a.symbols == 'gt' else os.path.basename(a.symbols)}, "
                 f"lines {a.lines if a.lines == 'gt' else os.path.basename(os.path.normpath(a.lines))}, {asm}; macro over pages",
                 ["P", "R", "F1", "exact"],
@@ -596,6 +600,7 @@ def main(argv=None):
     s.add_argument("--no-dot", action="store_true", help="assemble with pnid_graph_upstream.build_topology (no dot test)")
     s.add_argument("--xcross", action="store_true", help="topo.build with the X-crossing decisions of experiments/code/xcross.py (second version)")
     s.add_argument("--light", action="store_true", help="assemble on the page image corrected by experiments/code/contrast.py (light-line pages)")
+    s.add_argument("--clean", help="model of experiments/code/graph_clean.py: drop the dangling edges it rejects (after --xcross)")
     s = sub.add_parser("pairs", parents=[common], help="connected symbol pairs of a graph without junctions")
     s.add_argument("--pred", required=True, help='JSON {"pages": {page: {"symbols": [{"id", "bbox"}], "connections": [[id1, id2], ...]}}}')
     s.add_argument("--match", choices=("iou", "center"), default="iou", help="symbol matching: IoU >= 0.5 (default) or box centre inside")

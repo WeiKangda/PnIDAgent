@@ -22,7 +22,7 @@ def folds5():
 
 def load(n):
     z = np.load(f"{DATA}/{n}.npz"); d = {k: z[k] for k in z.files}
-    p = f"{cfg.WORK}/rel_data_det/{n}.npy"
+    p = f"{cfg.WORK}/{os.environ.get('REL_DETDIR', 'rel_data_det')}/{n}.npy"   # REL_DETDIR: another folder of per-candidate detector features
     if os.path.exists(p): d["det"] = np.load(p).astype(np.float32)      # soup5 neck ROI features (rel_detfeat.py)
     return d
 
@@ -56,7 +56,8 @@ class Layer(nn.Module):
 class PRT(nn.Module):
     def __init__(s, nview=7, d=256, H=8, L=4, use_line=True, use_text=True, use_cnn=True, use_det=False):
         super().__init__(); s.use_line, s.use_text, s.use_cnn, s.use_det = use_line, use_text, use_cnn, use_det
-        if use_det: s.det_in = nn.Sequential(nn.LayerNorm(3840), nn.Dropout(0.2), nn.Linear(3840, d), nn.GELU())
+        D = int(os.environ.get("REL_DETDIM", 3840))   # feature size of REL_DETDIR (1024: Faster R-CNN box head, fr_feats.py)
+        if use_det: s.det_in = nn.Sequential(nn.LayerNorm(D), nn.Dropout(0.2), nn.Linear(D, d), nn.GELU())
         if use_cnn:
             r = torchvision.models.resnet18(weights="IMAGENET1K_V1"); r.fc = nn.Identity(); s.cnn = r
         s.cand = nn.Sequential(nn.Linear((512 if use_cnn else 0) + (d if use_det else 0) + nview + 5, d), nn.GELU(), nn.Linear(d, d))

@@ -15,6 +15,8 @@ from selfsim import SRC, sp
 LV = cfg.LINES; TAG = os.environ.get("PIPE_TAG", ""); OUT = f"{cfg.WORK}/pipe_seg{TAG}"; os.makedirs(OUT, exist_ok=True)
 ROTAUG = os.environ.get("PIPE_ROTAUG") == "1"     # also rotate half of the training tiles by a random angle in [-45, 45] degrees
 FOLD4 = os.environ.get("PIPE_FOLDS") == "4"
+COORD = os.environ.get("PIPE_COORD") == "1"   # input channels 2 and 3: the pixel's position on the page (x / W, y / H) instead of copies of the ink
+TT, IT_ = int(os.environ.get("PIPE_T", 512)), int(os.environ.get("PIPE_IT", 4000))     # training tile size and iterations
 FOLDS = json.load(open(cfg.FOLDS_DET if FOLD4 else cfg.FOLDS_PIPE))
 
 
@@ -43,8 +45,13 @@ def target(n, g, ink):
     return m & ink
 
 
-def to_in(g):   # gray -> 3-channel [0,1] tensor
-    a = 1 - g.astype(np.float32) / 255; return np.stack([a, a, a])
+def to_in(g, cx=None, cy=None):   # gray -> 3-channel [0,1] tensor; with PIPE_COORD the page-position maps as channels 2 and 3
+    a = 1 - g.astype(np.float32) / 255
+    return np.stack([a, cx, cy]).astype(np.float32) if COORD else np.stack([a, a, a])
+
+
+def coords(x0, y0, h, w, W, H):
+    return np.tile(((x0 + np.arange(w)) / W).astype(np.float32), (h, 1)), np.tile(((y0 + np.arange(h)) / H).astype(np.float32)[:, None], (1, w))
 
 
 def train(name, dev):
@@ -55,7 +62,7 @@ def train(name, dev):
     D = []
     for n in pages:
         g, ink = page(n); D.append((g, ink, target(n, g, ink)))
-    m = UNet().to(dev); opt = torch.optim.AdamW(m.parameters(), 3e-4, weight_decay=1e-4); IT = 4000; bs = 8; T = 512
+    m = UNet().to(dev); opt = torch.optim.AdamW(m.parameters(), 3e-4, weight_decay=1e-4); IT = IT_; bs = 8; T = TT
     sch = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-4, total_steps=IT)
     for it in range(IT):
         xs, ys, ws = [], [], []
@@ -65,15 +72,16 @@ def train(name, dev):
             for _ in range(20):          # prefer tiles with ink
                 y0, x0 = random.randint(0, H - S), random.randint(0, W - S)
                 if ink[y0:y0 + S, x0:x0 + S].mean() > 0.01: break
-            a, b, c = g[y0:y0 + S, x0:x0 + S], ink[y0:y0 + S, x0:x0 + S], t[y0:y0 + S, x0:x0 + S]
+            a, b, c = g[y0:y0 + S, x0:x0 + S], ink[y0:y0 + S, x0:x0 + S], t[y0:y0 + S, x0:x0 + S]; cx, cy = coords(x0, y0, S, S, W, H)
             if rot:
                 M = cv2.getRotationMatrix2D((S / 2, S / 2), random.uniform(-45, 45), 1.0); o = (S - T) // 2
                 a = cv2.warpAffine(a, M, (S, S), flags=cv2.INTER_LINEAR, borderValue=255)[o:o + T, o:o + T]
                 c = cv2.warpAffine(c, M, (S, S), flags=cv2.INTER_NEAREST, borderValue=0)[o:o + T, o:o + T]
+                cx, cy = (cv2.warpAffine(v, M, (S, S), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[o:o + T, o:o + T] for v in (cx, cy))
                 b = (a < 160).astype(np.uint8); c = c & b
-            k = random.randint(0, 3); a, b, c = np.rot90(a, k), np.rot90(b, k), np.rot90(c, k)
-            if random.random() < 0.5: a, b, c = a[:, ::-1], b[:, ::-1], c[:, ::-1]
-            xs.append(to_in(np.ascontiguousarray(a))); ys.append(c.astype(np.float32)); ws.append(b.astype(np.float32))
+            k = random.randint(0, 3); a, b, c, cx, cy = (np.rot90(v, k) for v in (a, b, c, cx, cy))
+            if random.random() < 0.5: a, b, c, cx, cy = (v[:, ::-1] for v in (a, b, c, cx, cy))
+            xs.append(to_in(np.ascontiguousarray(a), np.ascontiguousarray(cx), np.ascontiguousarray(cy))); ys.append(c.astype(np.float32)); ws.append(b.astype(np.float32))
         x = torch.tensor(np.array(xs), device=dev); y = torch.tensor(np.array(ys), device=dev); w = torch.tensor(np.array(ws), device=dev)
         z = m(x); loss = (Fn.binary_cross_entropy_with_logits(z, y, reduction="none") * w).sum() / w.sum().clamp(min=1)
         opt.zero_grad(); loss.backward(); opt.step(); sch.step()
@@ -88,7 +96,7 @@ def infer(m, g, dev, T=1024, S=896):
     for y0 in sorted(set(ys)):
         for x0 in sorted(set(xs)):
             a = g[y0:y0 + T, x0:x0 + T]; h, w = a.shape
-            p = torch.sigmoid(m(torch.tensor(to_in(a)[None], device=dev)))[0].cpu().numpy()
+            p = torch.sigmoid(m(torch.tensor(to_in(a, *coords(x0, y0, h, w, W, H))[None], device=dev)))[0].cpu().numpy()
             acc[y0:y0 + h, x0:x0 + w] += p; cnt[y0:y0 + h, x0:x0 + w] += 1
     return acc / np.maximum(cnt, 1)
 

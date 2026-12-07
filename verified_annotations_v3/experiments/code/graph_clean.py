@@ -1,0 +1,117 @@
+"""A second stage for the graph: a classifier that removes dangling edges, the edges that end at a junction with no other
+edge. Most of them are wrong (training pages, out of fold: 941 dangling edges, 218 in the reference): a pipe line that
+was extracted too short, a piece of a non-pipe line, a line broken by a gap.
+
+Features of a dangling edge: its length and direction; whether the other end is a symbol, and its degree; whether the
+ink goes on beyond the loose end (the line was cut short) 3-12 and 12-40 px; ink around the loose end (arrowheads);
+distance of the loose end to the nearest text box, symbol box, other loose end and the page border.
+Label: the edge is in the reference graph (ends matched as in eval/score.py: symbols at IoU >= 0.5, junctions within 20 px).
+Model: gradient-boosted trees, out of fold on the training pages over the 4 detector folds; the threshold is chosen on
+the training pages (graph edge F1, out of fold); the test pages use the model on all 40 training pages.
+Graphs are built as eval/score.py graph --xcross --light builds them. Added on 7 December 2026, after the test pages
+were scored; reported apart.
+
+  python graph_clean.py train <training symbols json> <training lines dir> <out model.pkl>
+  then: python ../eval/score.py graph --symbols ... --lines ... --xcross --light --clean <model.pkl>
+"""
+import collections, json, os, pickle, sys
+import numpy as np
+from multiprocessing import Pool
+import cfg, contrast
+sys.path.insert(0, os.path.join(cfg.RELEASE, "experiments", "eval")); import score as S
+
+FOLDS4 = json.load(open(cfg.FOLDS_DET)); TEXT = os.path.join(cfg.RELEASE, "experiments", "results", "text_ocr", "text")
+GRID = (0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5)
+
+
+def boxd(x, y, b):
+    return float(np.hypot(max(b[0] - x, 0, x - b[2]), max(b[1] - y, 0, y - b[3])))
+
+
+def feats(n, nodes, edges, syms, g):
+    """g: the page as the graph was built on (light-line corrected). -> (X, [(edge index, loose end, other end)])."""
+    H, W = g.shape; ink = g < 160; SB = dict(syms)
+    texts = [t["box"] for t in json.load(open(f"{TEXT}/{n}.json"))["items"]]
+    deg = collections.Counter()
+    for u, v, *_ in edges: deg[u] += 1; deg[v] += 1
+    def pos(k):
+        if k[0] == "jct": return nodes[k]
+        b = SB[k[1]]; return ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+    ends = [k for k in nodes if k[0] == "jct" and deg[k] == 1]; rows, keys = [], []
+    for idx, (u, v, *_) in enumerate(edges):
+        for a, b in ((u, v), (v, u)):
+            if not (a[0] == "jct" and deg[a] == 1): continue
+            (ax, ay), (bx, by) = pos(a), pos(b); L = float(np.hypot(ax - bx, ay - by)) or 1.0; ux, uy = (ax - bx) / L, (ay - by) / L
+            def inkfrac(d0, d1):
+                h = [ink[int(round(ay + uy * d)), int(round(ax + ux * d))] if 0 <= int(round(ay + uy * d)) < H and 0 <= int(round(ax + ux * d)) < W else 0 for d in range(d0, d1)]
+                return float(np.mean(h)) if h else 0.0
+            x0, x1, y0, y1 = max(0, int(ax) - 15), min(W, int(ax) + 16), max(0, int(ay) - 15), min(H, int(ay) + 16)
+            disc = float(ink[y0:y1, x0:x1].mean()) if x1 > x0 and y1 > y0 else 0.0
+            dt = min([boxd(ax, ay, t) for t in texts] or [1e4]); dsym = min([boxd(ax, ay, q) for _, q in syms] or [1e4])
+            de = min([np.hypot(ax - nodes[o][0], ay - nodes[o][1]) for o in ends if o != a] or [1e4]); bd = min(ax, ay, W - ax, H - ay) / max(W, H)
+            rows.append([np.log(L), float(b[0] == "sym"), deg[b], inkfrac(3, 12), inkfrac(12, 40), disc, np.log1p(dt), np.log1p(dsym), np.log1p(de), bd,
+                         float(abs(uy) < 0.1), float(abs(ux) < 0.1)])
+            keys.append((idx, a, b))
+    return np.array(rows, np.float32).reshape(-1, 12), keys
+
+
+def labels(ds, n, nodes, edges, syms, keys):
+    gn, ge, gb, _ = ds.graph(n)
+    m = {("sym", p): ("sym", q) for p, q in S.match_iou(dict(syms), gb, 0.5).items()}; used = set(m.values())
+    gj = [(k, xy) for k, xy in gn.items() if k[0] == "jct"]; pj = [(k, xy) for k, xy in nodes.items() if k[0] == "jct"]
+    for d, pk, gk in sorted(((float(np.hypot(a[0] - b[0], a[1] - b[1])), pk, gk) for pk, a in pj for gk, b in gj if np.hypot(a[0] - b[0], a[1] - b[1]) <= 20), key=lambda t: t[0]):
+        if pk in m or gk in used: continue
+        m[pk] = gk; used.add(gk)
+    G = {tuple(sorted([u, v], key=str)) for u, v in ge if u != v}
+    return np.array([a in m and b in m and tuple(sorted([m[a], m[b]], key=str)) in G for _, a, b in keys], np.int8)
+
+
+def rejected(n, nodes, edges, syms, g, M):
+    """Indices of the dangling edges the model scores below its threshold; M = {"model", "thr"}."""
+    X, keys = feats(n, nodes, edges, syms, g)
+    if not len(X): return set()
+    p = M["model"].predict_proba(X)[:, 1]; return {idx for (idx, _, _), q in zip(keys, p) if q < M["thr"]}
+
+
+def clean(n, nodes, edges, syms, g, M):
+    bad = rejected(n, nodes, edges, syms, g, M)
+    return nodes, [e for i, e in enumerate(edges) if i not in bad]
+
+
+def model():
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    return HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=20, l2_regularization=1.0, random_state=0)
+
+
+def build(args):
+    n, symf, lines = args
+    ds = S.Dataset(cfg.RELEASE); topo, up, bc = ds.code(); X = S.xcross_mod(ds)
+    pr = S.find_page(S.load_symbol_preds(symf), n) or []; syms = [(i, tuple(int(round(v)) for v in p["box"])) for i, p in enumerate(pr)]
+    segs = S.load_lines(S.find_file(lines, n, "lines.json")); Sg = [(s, "solid") for s in segs]; g = contrast.normalize(ds.gray(n))[0]
+    nodes, edges, *_ = topo.build(Sg, syms, g, decisions=X.decisions(Sg, syms, g))
+    F = feats(n, nodes, edges, syms, g)
+    return n, (nodes, edges, syms), F, labels(ds, n, nodes, edges, syms, F[1])
+
+
+def edge_f1(ds, R):
+    out = []
+    for n, (nodes, edges, syms) in R.items():
+        gn, ge, gb, _ = ds.graph(n); out.append(S.graph_score(gn, ge, gb, nodes, [(u, v) for u, v, *_ in edges], dict(syms))[2])
+    return float(np.mean(out))
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "train":
+        symf, lines, out = sys.argv[2:5]; ds = S.Dataset(cfg.RELEASE); pages = ds.pages("train")
+        with Pool(12) as p: res = p.map(build, [(n, symf, lines) for n in pages])
+        Gr = {n: gr for n, gr, _, _ in res}; F = {n: f for n, _, f, _ in res}; Y = {n: y for n, _, _, y in res}; P = {}
+        for f, pg in FOLDS4.items():
+            tr = [n for n in pages if n not in pg and len(F[n][0])]
+            m = model().fit(np.concatenate([F[n][0] for n in tr]), np.concatenate([Y[n] for n in tr]))
+            for n in pg: P[n] = m.predict_proba(F[n][0])[:, 1] if len(F[n][0]) else np.zeros(0)
+        def dropped(thr):
+            return {n: (nd, [e for i, e in enumerate(ed) if i not in {k[0] for k, q in zip(F[n][1], P[n]) if q < thr}], sy) for n, (nd, ed, sy) in Gr.items()}
+        acc = [edge_f1(ds, dropped(t)) for t in GRID]; i = int(np.argmax(acc))
+        full = model().fit(np.concatenate([F[n][0] for n in pages if len(F[n][0])]), np.concatenate([Y[n] for n in pages if len(F[n][0])]))
+        pickle.dump({"model": full, "thr": GRID[i], "train_edge_f1": acc[i], "train_edge_f1_before": edge_f1(ds, Gr)}, open(out, "wb"))
+        print("training pages out of fold: edge F1", round(edge_f1(ds, Gr), 4), "->", " ".join(f"{t}:{a:.4f}" for t, a in zip(GRID, acc)), "chosen", GRID[i])

@@ -34,6 +34,8 @@ import lines2, xcross, contrast                                            # noq
 C = json.load(open(os.environ.get("PNID_CONFIG", os.path.join(HERE, "config.json"))))
 TAG = C.get("rescorer_tag", "v3_prt2cv_se")
 TAGS_V2 = C.get("rescorer_tags_v2", [TAG]); SEL_V2 = C.get("rescorer_selection_v2", TAG)
+LINES_UNET = os.environ.get("LINES_UNET", "pipe_seg_rot4")
+GRAPH_CLEAN = os.environ.get("GRAPH_CLEAN")   # model file of graph_clean.py, applied to the graph (third version)   # folder (in WORK) of the U-Net the --v2 lines come from; pipe_seg_coord needs PIPE_COORD=1
 CAPTION_DIST = 100.0          # a text line is a caption of the nearest symbol within this distance (px), as digitize_pnid.py
 
 
@@ -127,6 +129,10 @@ def graph(g, name, syms, segs, v2=False):
     H, W = g.shape
     S = [(tuple(int(round(v)) for v in s), "solid") for s in segs]; sy = [(i, tuple(int(round(v)) for v in s[:4])) for i, s in enumerate(syms)]
     nodes, edges, crossings, _, _, paths = topo.build(S, sy, g, decisions=xcross.decisions(S, sy, g) if v2 else None)
+    if GRAPH_CLEAN:                       # graph_clean.py: drop the dangling edges its model rejects
+        import graph_clean, pickle
+        bad = graph_clean.rejected(name, nodes, edges, sy, g, pickle.load(open(GRAPH_CLEAN, "rb")))
+        edges = [e for i, e in enumerate(edges) if i not in bad]; paths = [q for i, q in enumerate(paths) if i not in bad]
     used = {x for ed in edges for x in (ed[0], ed[1])}; jid = {}
     for k in nodes:
         if k[0] == "jct" and k in used: jid[k] = f"J{len(jid)}"
@@ -182,8 +188,8 @@ def main():
             g = cv2.imread(f"{cfg.IMG}/{n}.png", 0); text = json.load(open(f"{R}/text_ocr/text/{n}.json"))["items"]; syms = pred[n[7:]]
             k = None
             if a.v2 and a.light: g, k = contrast.normalize(g)
-            if k is not None: segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, unet_prob(g, f"cuda:{a.gpu}", ("pipe_seg_rot4/unet_A.pt",)), syms)]
-            elif a.v2: segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, cv2.imread(f"{cfg.WORK}/pipe_seg_rot4/{n}.png", 0), syms)]
+            if k is not None: segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, unet_prob(g, f"cuda:{a.gpu}", (f"{LINES_UNET}/unet_A.pt",)), syms)]
+            elif a.v2: segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, cv2.imread(f"{cfg.WORK}/{LINES_UNET}/{n}.png", 0), syms)]
             else: segs = pipe_lines(g, cv2.imread(f"{cfg.WORK}/pipe_seg/{n}.png", 0))
             if k is not None: print(n, "light-line page, k =", k, flush=True)
             G = graph(g, n, syms, segs, a.v2); llm = graph_llm(G, text, categories(f"{cfg.IMG}/{n}.png", syms, text))
@@ -196,7 +202,7 @@ def main():
     else: gl, k = g, None
     if a.v2:
         syms = symbol_boxes(a.image, g, raw, prob, dev, TAGS_V2, SEL_V2)
-        segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(gl, unet_prob(gl, dev, ("pipe_seg_rot4/unet_A.pt",)), syms)]
+        segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(gl, unet_prob(gl, dev, (f"{LINES_UNET}/unet_A.pt",)), syms)]
     else: segs = pipe_lines(g, prob); syms = symbol_boxes(a.image, g, raw, prob, dev)
     G = graph(gl, name, syms, segs, a.v2); llm = graph_llm(G, text, categories(a.image, syms, text))
     write(a.out, name, text, segs, syms, G, llm); print(name, len(text), "text,", len(segs), "lines,", len(syms), "symbols,", len(G["links"]), "links")
