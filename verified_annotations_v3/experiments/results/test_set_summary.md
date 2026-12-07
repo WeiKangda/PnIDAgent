@@ -35,7 +35,7 @@ correction for the detectors; a U-Net with page-position inputs; a classifier th
 
 | Third version | Symbols P / R / F1 | Lines F1 | Edge P / R / F1 | Pair P / R / F1 |
 |---|---|---|---|---|
-| test pages | 0.919 / 0.909 / **0.912** | 0.829 | 0.742 / 0.715 / **0.725** | 0.823 / 0.691 / **0.735** |
+| test pages | 0.919 / 0.909 / **0.912** | 0.829 | 0.756 / 0.714 / **0.731** | 0.823 / 0.691 / **0.735** |
 | same pipeline, Faster R-CNN symbols alone | 0.914 / 0.882 / 0.895 | 0.829 | 0.709 | 0.710 |
 | same pipeline, the re-scorer on the Faster R-CNN candidates alone | 0.957 / 0.870 / 0.906 | 0.827 | 0.701 | 0.714 |
 

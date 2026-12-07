@@ -17,12 +17,13 @@ ROTAUG = os.environ.get("PIPE_ROTAUG") == "1"     # also rotate half of the trai
 FOLD4 = os.environ.get("PIPE_FOLDS") == "4"
 COORD = os.environ.get("PIPE_COORD") == "1"   # input channels 2 and 3: the pixel's position on the page (x / W, y / H) instead of copies of the ink
 TT, IT_ = int(os.environ.get("PIPE_T", 512)), int(os.environ.get("PIPE_IT", 4000))     # training tile size and iterations
+ENC = os.environ.get("PIPE_ENC", "18")      # ResNet encoder depth: 18 or 34 (same channel widths)
 FOLDS = json.load(open(cfg.FOLDS_DET if FOLD4 else cfg.FOLDS_PIPE))
 
 
 class UNet(nn.Module):
     def __init__(s):
-        super().__init__(); r = torchvision.models.resnet18(weights="IMAGENET1K_V1")
+        super().__init__(); r = torchvision.models.resnet34(weights="IMAGENET1K_V1") if ENC == "34" else torchvision.models.resnet18(weights="IMAGENET1K_V1")
         s.l0 = nn.Sequential(r.conv1, r.bn1, r.relu); s.l1 = nn.Sequential(r.maxpool, r.layer1); s.l2, s.l3, s.l4 = r.layer2, r.layer3, r.layer4
         def up(i, o): return nn.Sequential(nn.Conv2d(i, o, 3, padding=1), nn.BatchNorm2d(o), nn.ReLU(inplace=True), nn.Conv2d(o, o, 3, padding=1), nn.BatchNorm2d(o), nn.ReLU(inplace=True))
         s.d3, s.d2, s.d1, s.d0 = up(512 + 256, 256), up(256 + 128, 128), up(128 + 64, 64), up(64 + 64, 32)

@@ -4,7 +4,9 @@ was extracted too short, a piece of a non-pipe line, a line broken by a gap.
 
 Features of a dangling edge: its length and direction; whether the other end is a symbol, and its degree; whether the
 ink goes on beyond the loose end (the line was cut short) 3-12 and 12-40 px; ink around the loose end (arrowheads);
-distance of the loose end to the nearest text box, symbol box, other loose end and the page border.
+distance of the loose end to the nearest text box, symbol box, other loose end and the page border; and (models with 16
+features) the pipe U-Net probability 3-12 and 12-40 px beyond the loose end and 3-30 px back along the edge
+(WORK/$LINES_UNET/<page>.png) and the score of the symbol at the other end.
 Label: the edge is in the reference graph (ends matched as in eval/score.py: symbols at IoU >= 0.5, junctions within 20 px).
 Model: gradient-boosted trees, out of fold on the training pages over the 4 detector folds; the threshold is chosen on
 the training pages (graph edge F1, out of fold); the test pages use the model on all 40 training pages.
@@ -28,9 +30,15 @@ def boxd(x, y, b):
     return float(np.hypot(max(b[0] - x, 0, x - b[2]), max(b[1] - y, 0, y - b[3])))
 
 
-def feats(n, nodes, edges, syms, g):
-    """g: the page as the graph was built on (light-line corrected). -> (X, [(edge index, loose end, other end)])."""
-    H, W = g.shape; ink = g < 160; SB = dict(syms)
+MAPS = os.environ.get("LINES_UNET", "pipe_seg_rot4")
+
+
+def feats(n, nodes, edges, syms, g, scores=None):
+    """g: the page as the graph was built on (light-line corrected); scores: {symbol id: score}.
+    -> (X with 16 columns, [(edge index, loose end, other end)])."""
+    H, W = g.shape; ink = g < 160; SB = dict(syms); scores = scores or {}
+    import cv2
+    P = cv2.imread(f"{cfg.WORK}/{MAPS}/{n}.png", 0); P = P.astype(np.float32) / 255 if P is not None and P.shape == g.shape else np.zeros(g.shape, np.float32)
     texts = [t["box"] for t in json.load(open(f"{TEXT}/{n}.json"))["items"]]
     deg = collections.Counter()
     for u, v, *_ in edges: deg[u] += 1; deg[v] += 1
@@ -49,10 +57,13 @@ def feats(n, nodes, edges, syms, g):
             disc = float(ink[y0:y1, x0:x1].mean()) if x1 > x0 and y1 > y0 else 0.0
             dt = min([boxd(ax, ay, t) for t in texts] or [1e4]); dsym = min([boxd(ax, ay, q) for _, q in syms] or [1e4])
             de = min([np.hypot(ax - nodes[o][0], ay - nodes[o][1]) for o in ends if o != a] or [1e4]); bd = min(ax, ay, W - ax, H - ay) / max(W, H)
+            def pm(d0, d1):
+                v = [P[int(round(ay + uy * d)), int(round(ax + ux * d))] for d in range(d0, d1) if 0 <= int(round(ay + uy * d)) < H and 0 <= int(round(ax + ux * d)) < W]
+                return float(np.mean(v)) if v else 0.0
             rows.append([np.log(L), float(b[0] == "sym"), deg[b], inkfrac(3, 12), inkfrac(12, 40), disc, np.log1p(dt), np.log1p(dsym), np.log1p(de), bd,
-                         float(abs(uy) < 0.1), float(abs(ux) < 0.1)])
+                         float(abs(uy) < 0.1), float(abs(ux) < 0.1), pm(3, 12), pm(12, 40), pm(-30, -3), scores.get(b[1], 1.0) if b[0] == "sym" else 1.0])
             keys.append((idx, a, b))
-    return np.array(rows, np.float32).reshape(-1, 12), keys
+    return np.array(rows, np.float32).reshape(-1, 16), keys
 
 
 def labels(ds, n, nodes, edges, syms, keys):
@@ -66,15 +77,16 @@ def labels(ds, n, nodes, edges, syms, keys):
     return np.array([a in m and b in m and tuple(sorted([m[a], m[b]], key=str)) in G for _, a, b in keys], np.int8)
 
 
-def rejected(n, nodes, edges, syms, g, M):
-    """Indices of the dangling edges the model scores below its threshold; M = {"model", "thr"}."""
-    X, keys = feats(n, nodes, edges, syms, g)
+def rejected(n, nodes, edges, syms, g, M, scores=None):
+    """Indices of the dangling edges the model scores below its threshold; M = {"model", "thr"} (a model of 12 features
+    uses the first 12 columns)."""
+    X, keys = feats(n, nodes, edges, syms, g, scores)
     if not len(X): return set()
-    p = M["model"].predict_proba(X)[:, 1]; return {idx for (idx, _, _), q in zip(keys, p) if q < M["thr"]}
+    p = M["model"].predict_proba(X[:, :M["model"].n_features_in_])[:, 1]; return {idx for (idx, _, _), q in zip(keys, p) if q < M["thr"]}
 
 
-def clean(n, nodes, edges, syms, g, M):
-    bad = rejected(n, nodes, edges, syms, g, M)
+def clean(n, nodes, edges, syms, g, M, scores=None):
+    bad = rejected(n, nodes, edges, syms, g, M, scores)
     return nodes, [e for i, e in enumerate(edges) if i not in bad]
 
 
@@ -86,10 +98,10 @@ def model():
 def build(args):
     n, symf, lines = args
     ds = S.Dataset(cfg.RELEASE); topo, up, bc = ds.code(); X = S.xcross_mod(ds)
-    pr = S.find_page(S.load_symbol_preds(symf), n) or []; syms = [(i, tuple(int(round(v)) for v in p["box"])) for i, p in enumerate(pr)]
+    pr = S.find_page(S.load_symbol_preds(symf), n) or []; syms = [(i, tuple(int(round(v)) for v in p["box"])) for i, p in enumerate(pr)]; sc = {i: p["score"] for i, p in enumerate(pr)}
     segs = S.load_lines(S.find_file(lines, n, "lines.json")); Sg = [(s, "solid") for s in segs]; g = contrast.normalize(ds.gray(n))[0]
     nodes, edges, *_ = topo.build(Sg, syms, g, decisions=X.decisions(Sg, syms, g))
-    F = feats(n, nodes, edges, syms, g)
+    F = feats(n, nodes, edges, syms, g, sc)
     return n, (nodes, edges, syms), F, labels(ds, n, nodes, edges, syms, F[1])
 
 

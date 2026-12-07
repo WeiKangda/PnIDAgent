@@ -514,7 +514,7 @@ def cmd_graph(a, ds):
         else: nodes, edges, *_ = topo.build(S, syms, g)
         if getattr(a, "clean", None):
             if not hasattr(a, "_clean"): xcross_mod(ds); import graph_clean, pickle; a._clean = (graph_clean, pickle.load(open(a.clean, "rb")))
-            nodes, edges = a._clean[0].clean(n, nodes, edges, syms, g, a._clean[1])
+            nodes, edges = a._clean[0].clean(n, nodes, edges, syms, g, a._clean[1], {i: p["score"] for i, p in enumerate(pr)} if spred is not None else None)
         boxes = {i: b for i, b in syms}
         P, R, F, X = graph_score(gn, ge, gb, nodes, [(u, v) for u, v, _ in edges], boxes)
         m = match_iou(boxes, gb)

@@ -131,7 +131,7 @@ def graph(g, name, syms, segs, v2=False):
     nodes, edges, crossings, _, _, paths = topo.build(S, sy, g, decisions=xcross.decisions(S, sy, g) if v2 else None)
     if GRAPH_CLEAN:                       # graph_clean.py: drop the dangling edges its model rejects
         import graph_clean, pickle
-        bad = graph_clean.rejected(name, nodes, edges, sy, g, pickle.load(open(GRAPH_CLEAN, "rb")))
+        bad = graph_clean.rejected(name, nodes, edges, sy, g, pickle.load(open(GRAPH_CLEAN, "rb")), {i: s[4] for i, s in enumerate(syms)})
         edges = [e for i, e in enumerate(edges) if i not in bad]; paths = [q for i, q in enumerate(paths) if i not in bad]
     used = {x for ed in edges for x in (ed[0], ed[1])}; jid = {}
     for k in nodes:

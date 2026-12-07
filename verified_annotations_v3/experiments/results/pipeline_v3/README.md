@@ -15,7 +15,7 @@ pages are predicted by the fold models that did not see them (`folds/detectors_4
 | Symbol re-scorer | 5 seeds x 5 fold models, averaged | the same relational re-scorer, one model on all 40 training pages; selection on the 4 folds, wider grid | `rel_model2.py fold full`, `export_selection_ext.py` |
 | Symbol fusion | none | plus the Faster R-CNN boxes (score >= 0.02) that overlap none of the re-scorer's boxes (IoU < 0.3) | `fusion.py` |
 | Pipe U-Net | rotated training tiles | plus the pixel's page position as input channels 2 and 3, 640 px tiles, 6000 iterations | `pipe_seg.py` (`PIPE_COORD=1 PIPE_T=640 PIPE_IT=6000`) |
-| Graph | `topo.build` + X-crossing decisions | plus a classifier that drops dangling edges (an edge to a junction with no other edge) | `graph_clean.py` |
+| Graph | `topo.build` + X-crossing decisions | plus a classifier that drops dangling edges (an edge to a junction with no other edge; 16 features, including the U-Net probability beyond the loose end and the score of the symbol at the other end) | `graph_clean.py` |
 
 ## Training pages (40, out of fold): the numbers the choices were made on
 
@@ -23,7 +23,7 @@ pages are predicted by the fold models that did not see them (`folds/detectors_4
 |---|---|---|
 | Symbols F1 | 0.843 (`oof_predictions_rescorer_v2.json`) | 0.889 (`oof_predictions_fusion_frs0L_frcnnL.json`) |
 | Lines F1 | 0.814 (U-Net of the second version) | 0.810 |
-| Graph, pipeline symbols and lines: edge F1 | 0.608 | 0.663 before the graph classifier, 0.684 after |
+| Graph, pipeline symbols and lines: edge F1 | 0.608 | 0.663 before the graph classifier, 0.686 after |
 
 The U-Net was chosen with the symbols of `fusion_frcnnL_fullextL` (out of fold): the new one lowers the line F1
 slightly (0.814 -> 0.810) and raises the end-to-end edge F1 (0.657 -> 0.665, pair F1 0.705 -> 0.708); it was adopted
@@ -35,7 +35,7 @@ on the edge F1, the metric of the graph.
 |---|---|---|---|---|
 | Symbols P / R / F1 | 0.943 / 0.809 / 0.861 | 0.940 / 0.805 / 0.853 | 0.940 / 0.805 / 0.853 | 0.919 / 0.909 / **0.912** |
 | Lines F1 | 0.710 | 0.737 | 0.842 | 0.829 |
-| Graph edge P / R / F1 | 0.516 / 0.533 / 0.519 | 0.554 / 0.596 / 0.570 | 0.604 / 0.646 / 0.620 | 0.742 / 0.715 / **0.725** |
+| Graph edge P / R / F1 | 0.516 / 0.533 / 0.519 | 0.554 / 0.596 / 0.570 | 0.604 / 0.646 / 0.620 | 0.756 / 0.714 / **0.731** |
 | Graph pair P / R / F1 | 0.691 / 0.487 / 0.535 | 0.721 / 0.562 / 0.612 | 0.809 / 0.584 / 0.646 | 0.823 / 0.691 / **0.735** |
 
 With reference inputs (third-version assembler, no graph classifier): reference symbols and third-version lines, edge
@@ -51,6 +51,9 @@ training-page predictions) with other symbols:
 | the re-scorer on the Faster R-CNN candidates (`rescorer_frs0_light`) | 0.906 | 0.701 | 0.714 |
 | third version: the line above + Faster R-CNN boxes it lacks (`fusion_frs0L_frcnnL`) | **0.912** | **0.725** | **0.735** |
 
+The rows of this table use the graph classifier with its first 12 features; with all 16 (the third version), the
+third-version edge F1 is 0.731.
+
 Symbol detection alone ([`../symbol_detection/README.md`](../symbol_detection/README.md)): with the Faster R-CNN
 candidates, the relational re-scorer beats Faster R-CNN on the training pages (0.878 against 0.870) and on the test
 pages (0.886 against 0.879; with the light-line correction on both, 0.906 against 0.895), with far fewer false
@@ -65,6 +68,11 @@ positives (65 against 230). Faster R-CNN features in the re-scorer (`rescorer_fr
 | Merging the junctions left with two edges after the graph classifier | worse | edge F1 0.697 -> 0.682 |
 | Boxes refined by the tile detector (`snap_boxes.py`) | mean IoU 0.860 -> 0.900 | edge F1 0.654 -> 0.646 |
 | The mean of the old and new U-Net maps | edge F1 0.663 (new U-Net 0.665) | not run |
+| The graph classifier on every edge, not only dangling ones | edge F1 0.683 -> 0.689, pair F1 0.698 -> 0.686 | edge F1 0.725 -> 0.730, pair F1 0.735 -> 0.720 |
+| Line-extraction parameters re-chosen for the new U-Net (`lines2.py` THR, LMM, PRUNE_LEN, DTHR) | the current ones within 0.003 of the best | not run |
+| The re-scorer threshold chosen by the graph edge F1 (0.07 instead of 0.2) | edge F1 0.663 -> 0.669, pair F1 0.698 -> 0.715 | edge F1 0.725 -> 0.723, pair F1 0.735 -> 0.736 |
+| A third detector in the fusion (`rescorer_full_ext_light` boxes >= 0.8) | symbols F1 0.889 -> 0.890 | symbols F1 0.912 -> 0.914 |
+| The graph classifier applied twice | edge F1 0.686 -> 0.684 | not used |
 
 ## Commands (from `experiments/code/`)
 
@@ -78,10 +86,10 @@ python baselines_det.py export4 frcnnlight             # Faster R-CNN with the l
 python fusion.py rescorer_frs0_light fasterrcnn_r50fpn_coco_light_oofsel frs0L_frcnnL
 PIPE_TAG=_coord PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_COORD=1 PIPE_T=640 PIPE_IT=6000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
 python export_lines_v2.py WORK/pipe_seg_coord ../results/symbol_detection/oof_predictions_rescorer_v2.json <train lines dir> train
-python graph_clean.py train ../results/symbol_detection/oof_predictions_fusion_frs0L_frcnnL.json <train lines dir> WORK/graph_clean/fusion_frs0L_frcnnL_coord.pkl
-LINES_UNET=pipe_seg_coord PIPE_COORD=1 GRAPH_CLEAN=WORK/graph_clean/fusion_frs0L_frcnnL_coord.pkl \
+LINES_UNET=pipe_seg_coord python graph_clean.py train ../results/symbol_detection/oof_predictions_fusion_frs0L_frcnnL.json <train lines dir> WORK/graph_clean/fusion_frs0L_frcnnL_coord16.pkl
+LINES_UNET=pipe_seg_coord PIPE_COORD=1 GRAPH_CLEAN=WORK/graph_clean/fusion_frs0L_frcnnL_coord16.pkl \
   python pipeline.py --test-pages --v2 --light --symbols ../results/symbol_detection/test_predictions_fusion_frs0L_frcnnL.json --out ../results/pipeline_v3
-python ../eval/score.py graph --symbols ../results/symbol_detection/test_predictions_fusion_frs0L_frcnnL.json --lines ../results/pipeline_v3 --xcross --light --clean WORK/graph_clean/fusion_frs0L_frcnnL_coord.pkl
+LINES_UNET=pipe_seg_coord python ../eval/score.py graph --symbols ../results/symbol_detection/test_predictions_fusion_frs0L_frcnnL.json --lines ../results/pipeline_v3 --xcross --light --clean WORK/graph_clean/fusion_frs0L_frcnnL_coord16.pkl
 ```
 
 `scores/` holds the JSON of the `eval/score.py` runs above (per page and mean).
