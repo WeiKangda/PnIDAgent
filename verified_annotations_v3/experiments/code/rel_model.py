@@ -15,7 +15,9 @@ doc = lambda n: re.sub(r"_p\d+$", "", n).replace("SCS2_", "SCS_")
 
 
 def folds5():
-    F = json.load(open(cfg.FOLDS_RESCORER)); return [F[k] for k in sorted(F)]    # R0..R4, by document
+    """R0..R4 (rescorer_5folds.json), by document; REL_FOLDS=det4 uses the 4 folds of the detectors (F0..F3), the folds on
+    which the standard detector baselines were selected."""
+    F = json.load(open(cfg.FOLDS_DET if os.environ.get("REL_FOLDS") == "det4" else cfg.FOLDS_RESCORER)); return [F[k] for k in sorted(F)]
 
 
 def load(n):

@@ -105,6 +105,104 @@ The gain of the re-scorer (0.704 -> 0.861) therefore comes from the 40 annotated
 stage alone. Spent on the re-scorer, those pages give +0.157. Spent on fine-tuning the one-stage detector, they give
 +0.024.
 
+## Comparison with standard detectors (added 7 December 2026, reported apart)
+
+Two standard detectors trained only on the human boxes of the 40 training pages (`baselines_det.py`): Faster R-CNN
+ResNet-50 FPN v2 (torchvision, COCO-pretrained, 24 epochs) and YOLO11x (Ultralytics, COCO-pretrained, 100 epochs).
+Both are trained on the 640 px native-resolution tiles of the tile detector (`tiles.py`) and slide over the page at
+test time. Their selection (score threshold, overlap IoU, containment) is chosen on the 40 training pages out of fold
+(the 4 folds of `detectors_4folds.json`), on the grid and with the F1 of `export_selection_ext.py`; the test pages come
+from one model trained on all 40 training pages (`baselines_det.py export4`).
+
+For a like-for-like comparison our detector was also run with one model per component trained on all 40 training
+pages ("single model"): the re-scorer `rel_model2.py fold full`, with the test-page inputs of `rel_prep_full.py` (the
+large-equipment detector `big_A40` and the first pipe U-Net `pipe_seg_v1A40`, both on all 40 pages; the tile detector
+`tile_A` was on all 40 already). The training pages keep their out-of-fold inputs.
+
+Test pages (25): F1 is the macro average over pages; pooled F1 = 2 TP / (2 TP + FP + FN) over all boxes. The training
+F1 is the out-of-fold F1 on the 40 training pages that chose the selection. † = chosen or added after the test scores
+of the standard detectors were seen (every choice still on the training pages only).
+
+| Predictions | Models on the test pages | Selection chosen on | Training F1 | Test P | Test R | Test F1 | Pooled F1 | FP | FN | Lowest page |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `base` (soup5) | 1 | fixed (score >= 0.5) | 0.623 | 0.742 | 0.708 | 0.704 | 0.703 | 414 | 585 | 0.292 |
+| `finetuned` (task 2) | 1 | fixed (score >= 0.5) | 0.647 | 0.803 | 0.708 | 0.728 | 0.732 | 276 | 589 | 0.261 |
+| `yolo11x_coco_oofsel` | 1 | 4 folds | 0.869 | 0.901 | 0.863 | 0.877 | 0.842 | 253 | 298 | 0.330 |
+| `yolo11x_coco_oofsel` | 0.877 | 0.845 | 0.631 / 0.674 / 0.648 | 0.789 / 0.634 / 0.686 |
+| `fasterrcnn_r50fpn_coco_oofsel` | 1 | 4 folds | 0.870 | 0.912 | 0.855 | 0.879 | 0.840 | 230 | 320 | 0.203 |
+| `rescorer` (task 1) | 5 fold models, mean | 5 folds, first grid | 0.789 | 0.943 | 0.809 | 0.861 | 0.872 | 78 | 342 | 0.406 |
+| `rescorer_full` | 1 | 5 folds, first grid | 0.789 | 0.935 | 0.807 | 0.852 | 0.868 | 101 | 335 | 0.367 |
+| `rescorer_d4` | 1 | 4 folds (as the baselines) | 0.768 | 0.935 | 0.788 | 0.839 | 0.853 | 101 | 379 | 0.367 |
+| `rescorer_ft40`: base views from the detector fine-tuned on the human boxes | 1 | 4 folds | 0.783 | 0.958 | 0.748 | 0.816 | 0.821 | 60 | 495 | 0.373 |
+| `rescorer_ext` † | 5 fold models, mean | 5 folds, wider grid | 0.832 | 0.905 | 0.863 | 0.878 | 0.882 | 163 | 245 | 0.507 |
+| `rescorer_full_ext` † | 1 | 5 folds, wider grid | 0.832 | 0.904 | 0.859 | 0.871 | 0.876 | 166 | 261 | 0.444 |
+| `rescorer_fr` †: Faster R-CNN as an 8th candidate view | 5 fold models, mean | 5 folds, wider grid | 0.810 | 0.972 | 0.733 | 0.802 | 0.817 | 29 | 526 | 0.189 |
+| `fusion_yolo_fullext` †: YOLO11x + re-scorer boxes >= 0.3 it lacks | 1 + 1 | 4 / 5 folds | **0.892** | 0.900 | 0.892 | 0.891 | 0.854 | 267 | 252 | 0.410 |
+| `fusion_frcnn_fullext` †: Faster R-CNN + re-scorer boxes >= 0.2 it lacks | 1 + 1 | 4 / 5 folds | 0.889 | 0.905 | 0.910 | **0.905** | 0.864 | 269 | 219 | 0.426 |
+| `fusion_frcnn_d4` †: Faster R-CNN + re-scorer boxes >= 0.8 | 1 + 1 | 4 folds | 0.886 | 0.916 | 0.870 | 0.889 | 0.848 | 232 | 297 | 0.223 |
+| `fusion_frcnn_ft40` †: Faster R-CNN + re-scorer boxes >= 0.5 | 1 + 1 | 4 folds | 0.885 | 0.910 | 0.884 | 0.893 | 0.850 | 246 | 280 | 0.222 |
+| `fusion_fullext_frcnn` †: re-scorer + Faster R-CNN boxes >= 0.98 | 1 + 1 | 5 / 4 folds | 0.859 | 0.887 | 0.905 | 0.889 | 0.879 | 249 | 186 | 0.630 |
+| `fusion_rescorer_frcnn` †: the same with the 5 fold re-scorers | 5 + 1 | 5 / 4 folds | 0.859 | 0.887 | 0.902 | 0.890 | 0.879 | 243 | 190 | 0.615 |
+| `fusion_fullext_yolo` †: re-scorer + YOLO11x boxes >= 0.5 | 1 + 1 | 5 / 4 folds | 0.862 | 0.859 | 0.914 | 0.879 | 0.855 | 374 | 170 | 0.623 |
+| `fusion_d4_frcnn` †: re-scorer + Faster R-CNN boxes >= 0.7 | 1 + 1 | 4 folds | 0.818 | 0.902 | 0.908 | 0.901 | 0.867 | 270 | 210 | 0.546 |
+| `fusion_ft40_frcnn` †: re-scorer + Faster R-CNN boxes >= 0.98 | 1 + 1 | 4 folds | 0.853 | 0.928 | 0.867 | 0.890 | 0.863 | 144 | 316 | 0.354 |
+
+Files: `test_predictions_<name>.json` and, where a selection was chosen, `oof_predictions_<name>.json`. Fusions
+(`fusion.py`): the boxes of the first detector plus the boxes of the second that score at least s and overlap none of
+the first's (IoU < 0.3), s chosen on the training pages out of fold.
+
+Findings:
+- One model instead of the mean of the fold models costs less than 0.01 of test F1 (0.861 -> 0.852 with the first
+  grid, 0.878 -> 0.871 with the wider grid); the selection rule matters more. Chosen on the 4 folds of the baselines,
+  the re-scorer's out-of-fold F1 is lower (0.768), its threshold higher (0.15) and its test F1 0.839. Re-run with other
+  folds or seeds, the re-scorer moves by about 0.03; the standard detectors are steadier.
+- Among single detectors Faster R-CNN and YOLO11x have the highest macro F1 (0.879, 0.877) and training F1 (0.870,
+  0.869); the re-scorer has the higher pooled F1 (0.868 / 0.876 against 0.840 / 0.842), fewer false positives (101 /
+  166 against 230 / 253) and no collapsed page (lowest 0.367 / 0.444; Faster R-CNN 0.203 and YOLO11x 0.330 on AC
+  Power_APR1400).
+- Base views fine-tuned on the human boxes (`rescorer_ft40`, `ft_views.py`) raise the training F1 (0.768 -> 0.783) but
+  not the test F1 (0.839 -> 0.816): the re-scorer becomes more conservative (recall 0.748).
+- The two are complementary: a standard detector plus the re-scorer's boxes it lacks beats the detector alone on the
+  training pages and on the test pages. By training F1 the best system is YOLO11x plus the re-scorer's boxes (0.892;
+  test 0.891, +0.014 over YOLO11x alone); Faster R-CNN plus the re-scorer's boxes is 0.003 behind on the training
+  pages (0.889) and scores 0.905 on the test pages (+0.026). The added boxes are mostly large equipment: recall of
+  boxes >= 160 px rises from 0.478 to 0.618.
+
+Downstream, on the test pages: each detector's boxes prune the pipe lines and build the graph (`pipeline.py --test-pages --v2 --light --symbols <file>`, then
+`eval/score.py lines` and `eval/score.py graph --xcross --light`; the second-version lines from the one U-Net on all 40 training pages):
+
+| Symbols from | Symbol F1 | Line F1 | Edge P / R / F1 | Pair P / R / F1 |
+|---|---|---|---|---|
+| `rescorer_v2` (5 fold models, mean) | 0.854 | 0.842 | 0.604 / 0.646 / 0.620 | 0.809 / 0.584 / 0.646 |
+| `rescorer_full` (single model) | 0.852 | 0.843 | 0.600 / 0.642 / 0.616 | 0.782 / 0.593 / 0.646 |
+| `rescorer_d4` (single model) | 0.839 | 0.842 | 0.584 / 0.624 / 0.599 | 0.782 / 0.559 / 0.621 |
+| `rescorer_full_ext` † (single model) | 0.871 | 0.845 | 0.617 / 0.670 / 0.638 | 0.758 / 0.618 / 0.660 |
+| `fasterrcnn_r50fpn_coco_oofsel` | 0.878 | 0.842 | 0.638 / 0.678 / 0.654 | 0.816 / 0.633 / 0.690 |
+| `fusion_yolo_fullext` † | 0.891 | 0.844 | 0.642 / 0.691 / 0.661 | 0.778 / 0.661 / 0.701 |
+| `fusion_frcnn_fullext` † | 0.904 | 0.844 | 0.649 / 0.708 / 0.673 | 0.793 / 0.679 / 0.717 |
+| `fusion_frcnn_d4` † | 0.888 | 0.843 | 0.643 / 0.688 / 0.661 | 0.821 / 0.646 / 0.701 |
+| `fusion_d4_frcnn` † | 0.901 | 0.844 | 0.648 / 0.706 / 0.671 | 0.776 / 0.671 / 0.706 |
+| `fusion_rescorer_frcnn` † | 0.890 | 0.846 | 0.639 / 0.700 / 0.664 | 0.763 / 0.659 / 0.694 |
+
+Why the tile detectors do well: they see the page at native resolution and learn only from consistent human boxes.
+Recall on the test pages by the longer side of the reference box (page pixels; number of boxes in brackets):
+
+| Detector | < 40 (101) | 40-80 (942) | 80-160 (568) | >= 160 (157) |
+|---|---|---|---|---|
+| soup5, whole page (pseudo labels) | 0.554 | 0.700 | 0.803 | 0.076 |
+| soup5 fine-tuned, whole page (task 2) | 0.465 | 0.704 | 0.803 | 0.083 |
+| Faster R-CNN, tiles | 0.782 | 0.810 | 0.935 | 0.478 |
+| YOLO11x, tiles | 0.921 | 0.846 | 0.905 | 0.420 |
+| re-scorer, single model (`rescorer_full`) | 0.842 | 0.807 | 0.889 | 0.529 |
+| YOLO11x + re-scorer boxes † | 0.941 | 0.865 | 0.921 | 0.529 |
+| Faster R-CNN + re-scorer boxes † | 0.851 | 0.869 | 0.963 | 0.618 |
+
+The whole-page detectors see the page scaled to about 1280 / 3300 and were trained on pseudo labels that leave out
+large equipment (recall 0.08 for boxes >= 160 px). The same YOLO11x on the same tiles started from soup5 with a small
+learning rate for 40 epochs (the tile view of the candidate pool) scores 0.783 on the test pages with its threshold
+chosen on the training pages (0.733 out of fold); from COCO for 100 epochs, 0.877 (training epochs and learning rate
+differ as well).
+
 ## Commands
 
 From `experiments/code/` (each training command is listed with its wall time on one RTX 3090):

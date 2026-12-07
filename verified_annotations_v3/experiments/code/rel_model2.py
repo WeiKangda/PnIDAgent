@@ -135,10 +135,12 @@ def predict(model, z, img_np, dev, stages):
 
 def train_fold(k, dev, tag, flags):
     """k = "all": train on all 65 pages (A+B), predict real4 (final model)."""
-    sd0 = (99 if k == "all" else k) + 100 * int(os.environ.get("REL_SEED", 0)); torch.manual_seed(sd0); random.seed(sd0); np.random.seed(sd0)   # REL_SEED: rerun with a different random seed
+    sd0 = (99 if k == "all" else 77 if k == "full" else k) + 100 * int(os.environ.get("REL_SEED", 0)); torch.manual_seed(sd0); random.seed(sd0); np.random.seed(sd0)   # REL_SEED: rerun with a different random seed
     ST = int(([f.split("=")[1] for f in flags if f.startswith("stages=")] or [2])[0])
     if k == "all":
         tr = sp["A_train"] + sp["B_test"]; te = []; test_pages = sorted(os.path.basename(f)[:-4] for f in glob.glob(f"{HERE}/real4/real4_*.png"))
+    elif k == "full":                                   # the final model: all 40 training pages, predicting the test pages
+        tr = sp["A_train"]; te = []; test_pages = sp["B_test"]
     else:
         F5 = V1.folds5(); tr = [n for i, f in enumerate(F5) if i != k for n in f]; te = F5[k]; test_pages = sp["B_test"]
     Z = {n: V1.load(n) for n in tr + te + test_pages}; IM = {n: page_img(n) for n in Z}
@@ -197,5 +199,5 @@ def repredict(tag, flags):
 if __name__ == "__main__":
     if sys.argv[1] == "repredict":
         OUTTAG = sys.argv[2] + os.environ.get("REL_OUTSUF", ""); repredict(sys.argv[2], sys.argv[3:]); evaluate(OUTTAG); sys.exit()
-    if sys.argv[1] == "fold": train_fold(sys.argv[2] if sys.argv[2] == "all" else int(sys.argv[2]), f"cuda:{sys.argv[3]}", sys.argv[4], sys.argv[5:])
+    if sys.argv[1] == "fold": train_fold(sys.argv[2] if sys.argv[2] in ("all", "full") else int(sys.argv[2]), f"cuda:{sys.argv[3]}", sys.argv[4], sys.argv[5:])
     else: evaluate(sys.argv[2])

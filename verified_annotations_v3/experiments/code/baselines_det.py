@@ -175,6 +175,11 @@ def export4(kind):
         b = np.asarray(test[n], float).reshape(-1, 5); keep = sel(test[n], g)
         out[short(n)] = [[round(float(v), 1) for v in x[:4]] + [round(float(x[4]), 4)] for x in b if any(np.allclose(x[:4], k[:4]) for k in keep)] if len(keep) else []
     json.dump({**meta, "pages": out}, open(f"{RES}/test_predictions_{NAME[kind]}_oofsel.json", "w"))
+    oo = {}
+    for n in sorted(oof):
+        b = np.asarray(oof[n], float).reshape(-1, 5); keep = sel(oof[n], g)
+        oo[short(n)] = [[round(float(v), 1) for v in x[:4]] + [round(float(x[4]), 4)] for x in b if any(np.allclose(x[:4], k[:4]) for k in keep)] if len(keep) else []
+    json.dump({**meta, "pages": oo}, open(f"{RES}/oof_predictions_{NAME[kind]}_oofsel.json", "w"))
     print(kind, "selection", g, "training pages out of fold F1", round(acc[i], 4))
 
 

@@ -15,6 +15,20 @@ Rows marked v2 are the second version of the pipeline ([`pipeline_v2/README.md`]
 
 Candidate coverage (a candidate with IoU >= 0.5): base detector alone 0.831, all 7 views 0.942 (macro; 0.812 and 0.934 of all boxes).
 
+Standard detectors and one model per component (added 7 December 2026, after the first test scores; † = chosen after
+the standard detectors' test scores were seen, every choice still on the training pages out of fold; details in
+[`symbol_detection/README.md`](symbol_detection/README.md#comparison-with-standard-detectors-added-7-december-2026-reported-apart)):
+
+| Method (one model trained on all 40 training pages per component) | Training F1 (out of fold) | P | R | F1 | Pooled F1 | FP | FN |
+|---|---|---|---|---|---|---|---|
+| Faster R-CNN R50-FPN v2, COCO, 640 px tiles | 0.870 | 0.912 | 0.855 | **0.879** | 0.840 | 230 | 320 |
+| YOLO11x, COCO, 640 px tiles | 0.869 | 0.901 | 0.863 | **0.877** | 0.842 | 253 | 298 |
+| relational re-scorer, single model, selection of task 1 | 0.789 | 0.935 | 0.807 | **0.852** | 0.868 | 101 | 335 |
+| relational re-scorer, single model, selection on the 4 folds of the baselines | 0.768 | 0.935 | 0.788 | **0.839** | 0.853 | 101 | 379 |
+| relational re-scorer, single model, wider grid † | 0.832 | 0.904 | 0.859 | **0.871** | 0.876 | 166 | 261 |
+| YOLO11x + the re-scorer's boxes it lacks † (best training F1) | 0.892 | 0.900 | 0.892 | **0.891** | 0.854 | 267 | 252 |
+| Faster R-CNN + the re-scorer's boxes it lacks † | 0.889 | 0.905 | 0.910 | **0.905** | 0.864 | 269 | 219 |
+
 ## Node categories of the pipeline graph (`graph_llm.json`)
 
 The category of each detected symbol comes from the symbol classifier trained on the training pages only. Scored with
