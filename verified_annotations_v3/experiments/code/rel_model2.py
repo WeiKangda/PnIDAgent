@@ -142,7 +142,7 @@ def train_fold(k, dev, tag, flags):
     else:
         F5 = V1.folds5(); tr = [n for i, f in enumerate(F5) if i != k for n in f]; te = F5[k]; test_pages = sp["B_test"]
     Z = {n: V1.load(n) for n in tr + te + test_pages}; IM = {n: page_img(n) for n in Z}
-    model = PRT2(use_det="det" in flags).to(dev)
+    model = PRT2(use_det="det" in flags, nview=int(os.environ.get("REL_NVIEW", 7))).to(dev)
     if "wpre" in flags:
         sd = torch.load(cfg.crop_encoder(os.environ.get('REL_PRE')), map_location=dev)
         model.cnn.load_state_dict({kk: v for kk, v in sd.items() if not kk.startswith("fc.")}, strict=False)
@@ -189,7 +189,7 @@ def repredict(tag, flags):
     """Re-predict with the saved per-fold models (no retraining needed when fixing prediction bugs)."""
     ST = int(([f.split("=")[1] for f in flags if f.startswith("stages=")] or [2])[0]); dev = "cuda:0"; F5 = V1.folds5()
     for k in range(5):
-        model = PRT2(use_det="det" in flags).to(dev); model.load_state_dict(torch.load(f"{OUTD}/{tag}_fold{k}.pt", map_location=dev))
+        model = PRT2(use_det="det" in flags, nview=int(os.environ.get("REL_NVIEW", 7))).to(dev); model.load_state_dict(torch.load(f"{OUTD}/{tag}_fold{k}.pt", map_location=dev))
         pages = F5[k] + sp["B_test"]; res = {n: predict(model, V1.load(n), page_img(n), dev, ST) for n in pages}
         np.save(f"{OUTD}/{OUTTAG}_fold{k}.npy", res, allow_pickle=True); print("REPRED", k, flush=True)
 
