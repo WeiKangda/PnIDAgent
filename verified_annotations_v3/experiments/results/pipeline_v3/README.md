@@ -14,7 +14,7 @@ pages are predicted by the fold models that did not see them (`folds/detectors_4
 | Symbol candidates | soup5 (5 views) + large-equipment + tile detector | the Faster R-CNN baseline (5 views, `baselines_det.py`) + large-equipment + tile detector | `fr_views.py`, `rel_prep_full.py fr` |
 | Symbol re-scorer | 5 seeds x 5 fold models, averaged | the same relational re-scorer, one model on all 40 training pages; selection on the 4 folds, wider grid | `rel_model2.py fold full`, `export_selection_ext.py` |
 | Symbol fusion | none | plus the Faster R-CNN boxes (score >= 0.02) that overlap none of the re-scorer's boxes (IoU < 0.3) | `fusion.py` |
-| Pipe U-Net | rotated training tiles | plus the pixel's page position as input channels 2 and 3, 640 px tiles, 6000 iterations | `pipe_seg.py` (`PIPE_COORD=1 PIPE_T=640 PIPE_IT=6000`) |
+| Pipe U-Net | ResNet18, rotated training tiles | ResNet34, plus the pixel's page position as input channels 2 and 3, 640 px tiles, 10000 iterations | `pipe_seg.py` (`PIPE_ENC=34 PIPE_COORD=1 PIPE_T=640 PIPE_IT=10000`) |
 | Graph | `topo.build` + X-crossing decisions | plus a classifier that drops dangling edges (an edge to a junction with no other edge; 16 features, including the U-Net probability beyond the loose end and the score of the symbol at the other end) | `graph_clean.py` |
 
 ## Training pages (40, out of fold): the numbers the choices were made on
@@ -22,28 +22,30 @@ pages are predicted by the fold models that did not see them (`folds/detectors_4
 | | Second version | Third version |
 |---|---|---|
 | Symbols F1 | 0.843 (`oof_predictions_rescorer_v2.json`) | 0.889 (`oof_predictions_fusion_frs0L_frcnnL.json`) |
-| Lines F1 | 0.814 (U-Net of the second version) | 0.810 |
-| Graph, pipeline symbols and lines: edge F1 | 0.608 | 0.663 before the graph classifier, 0.686 after |
+| Lines F1 | 0.814 (U-Net of the second version) | 0.822 |
+| Graph, pipeline symbols and lines: edge F1 | 0.608 | 0.670 before the graph classifier, 0.694 after |
 
-The U-Net was chosen with the symbols of `fusion_frcnnL_fullextL` (out of fold): the new one lowers the line F1
-slightly (0.814 -> 0.810) and raises the end-to-end edge F1 (0.657 -> 0.665, pair F1 0.705 -> 0.708); it was adopted
-on the edge F1, the metric of the graph.
+The U-Net was chosen in two steps on the training pages, each on the end-to-end edge F1 (the metric of the graph):
+page-position inputs with ResNet18 (6000 iterations): line F1 0.814 -> 0.810, edge F1 0.657 -> 0.665 (symbols of
+`fusion_frcnnL_fullextL`); then ResNet34 with 10000 iterations: line F1 0.810 -> 0.822, edge F1 0.663 -> 0.670, pair F1
+0.698 -> 0.695, reference symbols edge F1 0.739 -> 0.751 (symbols of `fusion_frs0L_frcnnL`). The ResNet18 step scored
+on the test pages: lines 0.829, edge F1 0.731, pair F1 0.735.
 
 ## Test pages (25), scored once
 
 | | First version | Second version | Second version + light lines | Third version |
 |---|---|---|---|---|
 | Symbols P / R / F1 | 0.943 / 0.809 / 0.861 | 0.940 / 0.805 / 0.853 | 0.940 / 0.805 / 0.853 | 0.919 / 0.909 / **0.912** |
-| Lines F1 | 0.710 | 0.737 | 0.842 | 0.829 |
-| Graph edge P / R / F1 | 0.516 / 0.533 / 0.519 | 0.554 / 0.596 / 0.570 | 0.604 / 0.646 / 0.620 | 0.756 / 0.714 / **0.731** |
-| Graph pair P / R / F1 | 0.691 / 0.487 / 0.535 | 0.721 / 0.562 / 0.612 | 0.809 / 0.584 / 0.646 | 0.823 / 0.691 / **0.735** |
+| Lines F1 | 0.710 | 0.737 | 0.842 | 0.845 |
+| Graph edge P / R / F1 | 0.516 / 0.533 / 0.519 | 0.554 / 0.596 / 0.570 | 0.604 / 0.646 / 0.620 | 0.779 / 0.704 / **0.735** |
+| Graph pair P / R / F1 | 0.691 / 0.487 / 0.535 | 0.721 / 0.562 / 0.612 | 0.809 / 0.584 / 0.646 | 0.821 / 0.690 / **0.730** |
 
 With reference inputs (third-version assembler, no graph classifier): reference symbols and third-version lines, edge
-F1 0.779, pair F1 0.866; third-version symbols and reference lines, edge F1 0.826, pair F1 0.832; both reference,
+F1 0.788, pair F1 0.850; third-version symbols and reference lines, edge F1 0.826, pair F1 0.832; both reference,
 0.951 / 0.960 (second version, unchanged).
 
-The same pipeline (light-line correction, new U-Net, a graph classifier trained for each symbol source on its own
-training-page predictions) with other symbols:
+The same pipeline (light-line correction, the ResNet18 page-position U-Net, a graph classifier with 12 features
+trained for each symbol source on its own training-page predictions) with other symbols:
 
 | Symbols | Symbols F1 | Edge F1 | Pair F1 |
 |---|---|---|---|
@@ -51,8 +53,8 @@ training-page predictions) with other symbols:
 | the re-scorer on the Faster R-CNN candidates (`rescorer_frs0_light`) | 0.906 | 0.701 | 0.714 |
 | third version: the line above + Faster R-CNN boxes it lacks (`fusion_frs0L_frcnnL`) | **0.912** | **0.725** | **0.735** |
 
-The rows of this table use the graph classifier with its first 12 features; with all 16 (the third version), the
-third-version edge F1 is 0.731.
+With the 16-feature classifier the last row is 0.731 / 0.735, and with the ResNet34 U-Net (the third version) 0.735 /
+0.730.
 
 Symbol detection alone ([`../symbol_detection/README.md`](../symbol_detection/README.md)): with the Faster R-CNN
 candidates, the relational re-scorer beats Faster R-CNN on the training pages (0.878 against 0.870) and on the test
@@ -84,12 +86,12 @@ REL_STAGEEMB=1 REL_CVCROP=1 REL_CASC=avg_first REL_DATA=rel_data_frs REL_FOLDS=d
 REL_STAGEEMB=1 REL_CVCROP=1 REL_CASC=avg_first REL_DATA=rel_data_frs REL_FOLDS=det4 python export_selection_ext.py frs0_light v3_frs0_light full=v3_frs0_light
 python baselines_det.py export4 frcnnlight             # Faster R-CNN with the light pages re-predicted (frcnnlight_*.json)
 python fusion.py rescorer_frs0_light fasterrcnn_r50fpn_coco_light_oofsel frs0L_frcnnL
-PIPE_TAG=_coord PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_COORD=1 PIPE_T=640 PIPE_IT=6000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
-python export_lines_v2.py WORK/pipe_seg_coord ../results/symbol_detection/oof_predictions_rescorer_v2.json <train lines dir> train
-LINES_UNET=pipe_seg_coord python graph_clean.py train ../results/symbol_detection/oof_predictions_fusion_frs0L_frcnnL.json <train lines dir> WORK/graph_clean/fusion_frs0L_frcnnL_coord16.pkl
-LINES_UNET=pipe_seg_coord PIPE_COORD=1 GRAPH_CLEAN=WORK/graph_clean/fusion_frs0L_frcnnL_coord16.pkl \
+PIPE_TAG=_r34 PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_ENC=34 PIPE_COORD=1 PIPE_T=640 PIPE_IT=10000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
+python export_lines_v2.py WORK/pipe_seg_r34 ../results/symbol_detection/oof_predictions_rescorer_v2.json <train lines dir> train
+LINES_UNET=pipe_seg_r34 PIPE_COORD=1 PIPE_ENC=34 python graph_clean.py train ../results/symbol_detection/oof_predictions_fusion_frs0L_frcnnL.json <train lines dir> WORK/graph_clean/fusion_frs0L_frcnnL_r34.pkl
+LINES_UNET=pipe_seg_r34 PIPE_COORD=1 PIPE_ENC=34 GRAPH_CLEAN=WORK/graph_clean/fusion_frs0L_frcnnL_r34.pkl \
   python pipeline.py --test-pages --v2 --light --symbols ../results/symbol_detection/test_predictions_fusion_frs0L_frcnnL.json --out ../results/pipeline_v3
-LINES_UNET=pipe_seg_coord python ../eval/score.py graph --symbols ../results/symbol_detection/test_predictions_fusion_frs0L_frcnnL.json --lines ../results/pipeline_v3 --xcross --light --clean WORK/graph_clean/fusion_frs0L_frcnnL_coord16.pkl
+LINES_UNET=pipe_seg_r34 python ../eval/score.py graph --symbols ../results/symbol_detection/test_predictions_fusion_frs0L_frcnnL.json --lines ../results/pipeline_v3 --xcross --light --clean WORK/graph_clean/fusion_frs0L_frcnnL_r34.pkl
 ```
 
 `scores/` holds the JSON of the `eval/score.py` runs above (per page and mean).
