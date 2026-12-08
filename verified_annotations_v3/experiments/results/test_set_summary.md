@@ -29,16 +29,17 @@ the standard detectors' test scores were seen, every choice still on the trainin
 | YOLO11x + the re-scorer's boxes it lacks † (best training F1) | 0.892 | 0.900 | 0.892 | **0.891** | 0.854 | 267 | 252 |
 | Faster R-CNN + the re-scorer's boxes it lacks † | 0.889 | 0.905 | 0.910 | **0.905** | 0.864 | 269 | 219 |
 
-Third version of the pipeline (added 7 December 2026, reported apart; [`pipeline_v3/README.md`](pipeline_v3/README.md)):
-the relational re-scorer on the Faster R-CNN candidates, plus the Faster R-CNN boxes it lacks, with the light-line
-correction for the detectors; a ResNet34 U-Net with page-position inputs; a classifier that drops dangling graph edges, with the junction maps of a
-second U-Net among its features.
+Third version of the pipeline (added 7-8 December 2026, reported apart; [`pipeline_v3/README.md`](pipeline_v3/README.md)):
+one model per component, no averaging or fusion of models. The relational re-scorer decides on the Faster R-CNN
+candidates (symbol output at score >= 0.2, the graph's symbols at >= 0.02, both chosen on the training pages), with the
+light-line correction for the detector; a ResNet34 U-Net with page-position inputs; a classifier that drops dangling
+graph edges, with the junction maps of a second U-Net among its features; a ConvNeXt-Tiny symbol classifier.
 
-| Third version | Symbols P / R / F1 | Lines F1 | Edge P / R / F1 | Pair P / R / F1 |
-|---|---|---|---|---|
-| test pages | 0.919 / 0.909 / **0.912** | 0.845 | 0.779 / 0.715 / **0.742** | 0.821 / 0.690 / **0.730** |
-| same pipeline, Faster R-CNN symbols alone | 0.914 / 0.882 / 0.895 | 0.829 | 0.709 | 0.710 |
-| same pipeline, the re-scorer on the Faster R-CNN candidates alone | 0.957 / 0.870 / 0.906 | 0.827 | 0.701 | 0.714 |
+| Third version | Symbols P / R / F1 | Class F1 / fault-tree type F1 | Lines F1 | Edge P / R / F1 | Pair P / R / F1 |
+|---|---|---|---|---|---|
+| test pages | 0.957 / 0.870 / **0.906** | 0.678 / 0.675 | 0.845 | 0.778 / 0.697 / **0.730** | 0.843 / 0.675 / **0.729** |
+| same pipeline, Faster R-CNN symbols alone (variant) | 0.914 / 0.882 / 0.895 | - | 0.829 | 0.709 | 0.710 |
+| fusion with the Faster R-CNN boxes (variant, two detectors combined) | 0.919 / 0.909 / 0.912 | 0.676 / 0.673 | 0.845 | 0.742 | 0.730 |
 
 ## Node categories of the pipeline graph (`graph_llm.json`)
 
