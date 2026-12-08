@@ -75,6 +75,7 @@ positives (65 against 230). Faster R-CNN features in the re-scorer (`rescorer_fr
 | The re-scorer threshold chosen by the graph edge F1 (0.07 instead of 0.2) | edge F1 0.663 -> 0.669, pair F1 0.698 -> 0.715 | edge F1 0.725 -> 0.723, pair F1 0.735 -> 0.736 |
 | A third detector in the fusion (`rescorer_full_ext_light` boxes >= 0.8) | symbols F1 0.889 -> 0.890 | symbols F1 0.912 -> 0.914 |
 | The graph classifier applied twice | edge F1 0.686 -> 0.684 | not used |
+| The ResNet34 U-Net trained for 20000 iterations instead of 10000 (`pipe_seg_r34L`) | before the graph classifier: edge F1 0.670 -> 0.672, pair F1 0.695 -> 0.708; after it (the full pipeline): edge F1 0.694 -> 0.690 | edge F1 0.735 -> 0.724, pair F1 0.730 -> 0.736, lines 0.845 -> 0.843 |
 
 ## Commands (from `experiments/code/`)
 
