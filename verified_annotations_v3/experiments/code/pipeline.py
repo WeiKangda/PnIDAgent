@@ -34,8 +34,9 @@ import lines2, xcross, contrast                                            # noq
 C = json.load(open(os.environ.get("PNID_CONFIG", os.path.join(HERE, "config.json"))))
 TAG = C.get("rescorer_tag", "v3_prt2cv_se")
 TAGS_V2 = C.get("rescorer_tags_v2", [TAG]); SEL_V2 = C.get("rescorer_selection_v2", TAG)
-LINES_UNET = os.environ.get("LINES_UNET", "pipe_seg_rot4")
-GRAPH_CLEAN = os.environ.get("GRAPH_CLEAN")   # model file of graph_clean.py, applied to the graph (third version)   # folder (in WORK) of the U-Net the --v2 lines come from; pipe_seg_coord needs PIPE_COORD=1
+LINES_UNET = os.environ.get("LINES_UNET", "pipe_seg_rot4")   # folder (in WORK) of the U-Net the --v2 lines come from (pipe_seg_r34: PIPE_COORD=1 PIPE_ENC=34)
+GRAPH_CLEAN = os.environ.get("GRAPH_CLEAN")   # model file of graph_clean.py, applied to the graph (third version)
+BRANCH_TRACE = os.environ.get("BRANCH_TRACE")   # folder (in WORK) of junction maps: missing branch lines traced by branch_trace.py (third version)
 CAPTION_DIST = 100.0          # a text line is a caption of the nearest symbol within this distance (px), as digitize_pnid.py
 
 
@@ -191,6 +192,9 @@ def main():
             if k is not None: segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, unet_prob(g, f"cuda:{a.gpu}", (f"{LINES_UNET}/unet_A.pt",)), syms)]
             elif a.v2: segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(g, cv2.imread(f"{cfg.WORK}/{LINES_UNET}/{n}.png", 0), syms)]
             else: segs = pipe_lines(g, cv2.imread(f"{cfg.WORK}/pipe_seg/{n}.png", 0))
+            if a.v2 and BRANCH_TRACE:
+                import branch_trace
+                segs = branch_trace.repair(segs, [b[:4] for b in syms], cv2.imread(f"{cfg.WORK}/{BRANCH_TRACE}/{n}_jct.png"), g)[0]
             if k is not None: print(n, "light-line page, k =", k, flush=True)
             G = graph(g, n, syms, segs, a.v2); llm = graph_llm(G, text, categories(f"{cfg.IMG}/{n}.png", syms, text))
             write(a.out, n, text, segs, syms, G, llm); print(n, len(text), "text,", len(segs), "lines,", len(syms), "symbols,", len(G["links"]), "links", flush=True)
