@@ -87,6 +87,26 @@ hardest (CCWS_APR1400 717 pairs, pair F1 0.475; RCS-POSRV 453, 0.273; AC Power 3
 the 4,004 pairs; median page 99 pairs). VLM baseline B3 (reference symbols marked on the page), best model
 InternVL3.5-8B: pair F1 pooled 0.184, macro 0.262; the third-version assembler on the reference symbols: 0.775 / 0.854.
 
+## Ablation of the third version (test pages)
+
+One step left out at test time, everything else (including the graph classifier) unchanged; scored like the third
+version (`eval/score.py graph --xcross --light`). Macro / pooled F1.
+
+| Setting | Lines F1 | Edge F1 | Pair F1 |
+|---|---|---|---|
+| Third version | 0.846 / 0.829 | **0.724 / 0.669** | **0.730 / 0.614** |
+| Without merging the degree-2 junctions (`..._bt.pkl`, no `contract`) | 0.846 / 0.829 | 0.720 / 0.667 | 0.730 / 0.614 |
+| Without the graph classifier (and the merge) | 0.846 / 0.829 | 0.687 / 0.631 | 0.730 / 0.614 |
+| Without the branch tracing (`pipeline.py` with `BRANCH_TRACE` unset) | 0.843 / 0.824 | 0.728 / 0.672 | 0.731 / 0.617 |
+| Without the X-crossing decisions (`topo.build` dot test) | 0.846 / 0.829 | 0.706 / 0.657 | 0.703 / 0.596 |
+| Graph symbols at 0.2 instead of 0.02 (`test_predictions_rescorer_frs0_light.json`) | 0.846 / 0.829 | 0.706 / 0.651 | 0.716 / 0.595 |
+
+Symbols, pooled / macro F1: third version 0.880 / 0.906; without the re-scorer (Faster R-CNN with the light-line
+correction alone) 0.849 / 0.895; without the light-line correction (`rescorer_frs0`) 0.868 / 0.886. Pipe and text
+tokens, on the re-scorer of task 1 (pooled / macro): all 0.872 / 0.861, without pipes 0.878 / 0.862, without text
+0.868 / 0.849, without both 0.847 / 0.828. Branch tracing re-applied to the lines without it (`branch_trace.py`, 142
+segments added) gives lines F1 0.846 again.
+
 ## Variants reported apart
 
 | Variant | Symbols F1 | Lines F1 | Edge F1 | Pair F1 |
