@@ -16,7 +16,7 @@ The decisions are passed to the unchanged topo.build (its `decisions` argument, 
     dec = xcross.decisions(segs, symbols, gray)              # same segs / symbols / gray as for topo.build
     nodes, edges, crossings, *_ = topo.build(segs, symbols, gray, decisions=dec)
 """
-import math
+import math, os
 import numpy as np
 import topo
 
@@ -77,11 +77,30 @@ def dot_ratio(ink, x, y, u, v):
     return best / t
 
 
-def decisions(segs, symbols, gray, **kw):
-    """[{"x", "y", "connected"}] for every X crossing topo.build finds with these inputs (kw: its other arguments)."""
+JTAU = float(os.environ.get("XC_TAU", 0.7)); JKAP = float(os.environ.get("XC_KAP", 0.0))
+
+
+def jmap_of(name, shape):
+    """The branch map of the junction U-Net for page `name` (WORK/$XC_JCT/<page>_jct.png, green channel), or None."""
+    d = os.environ.get("XC_JCT")
+    if not d: return None
+    import cv2, cfg
+    J = cv2.imread(f"{cfg.WORK}/{d}/{name}_jct.png"); return J[:, :, 1] if J is not None and J.shape[:2] == shape else None
+
+
+def decisions(segs, symbols, gray, jmap=None, **kw):
+    """[{"x", "y", "connected"}] for every X crossing topo.build finds with these inputs (kw: its other arguments).
+    jmap (third version, XC_JCT): a crossing the dot test leaves unconnected is connected when the branch map of the
+    junction U-Net reaches XC_TAU within 6 px and the ink covers at least XC_KAP of the 9 x 9 window at the crossing
+    (chosen on the training pages)."""
     crossings = topo.build(segs, symbols, gray, **{**kw, "decisions": []})[2]
     ink = gray < 140; raw = [s for s, _ in segs]; out = []
     for x, y, auto in crossings:
         d = directions(x, y, raw)
-        out.append({"x": x, "y": y, "connected": bool(auto) if d is None else dot_ratio(ink, x, y, *d) >= RATIO})
+        con = bool(auto) if d is None else dot_ratio(ink, x, y, *d) >= RATIO
+        if jmap is not None and not con:
+            xi, yi = int(round(x)), int(round(y))
+            b = jmap[max(0, yi - 6):yi + 7, max(0, xi - 6):xi + 7]; c = ink[max(0, yi - 4):yi + 5, max(0, xi - 4):xi + 5]
+            con = b.size > 0 and b.max() / 255 >= JTAU and c.mean() >= JKAP
+        out.append({"x": x, "y": y, "connected": bool(con)})
     return out

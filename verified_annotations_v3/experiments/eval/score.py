@@ -510,7 +510,7 @@ def cmd_graph(a, ds):
         S = [(s, "solid") for s in segs]
         if getattr(a, "light", False): g = xcross_mod(ds) and __import__("contrast").normalize(g)[0]
         if a.no_dot: nodes, edges = up.build_topology(S, syms, tol=12)
-        elif a.xcross: nodes, edges, *_ = topo.build(S, syms, g, decisions=xcross_mod(ds).decisions(S, syms, g))
+        elif a.xcross: X_ = xcross_mod(ds); nodes, edges, *_ = topo.build(S, syms, g, decisions=X_.decisions(S, syms, g, jmap=X_.jmap_of(n, g.shape)))
         else: nodes, edges, *_ = topo.build(S, syms, g)
         if getattr(a, "clean", None):
             if not hasattr(a, "_clean"): xcross_mod(ds); import graph_clean, pickle; a._clean = (graph_clean, pickle.load(open(a.clean, "rb")))

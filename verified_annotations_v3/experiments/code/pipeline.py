@@ -129,7 +129,7 @@ def graph(g, name, syms, segs, v2=False):
     v2: the X crossings decided by xcross.py."""
     H, W = g.shape
     S = [(tuple(int(round(v)) for v in s), "solid") for s in segs]; sy = [(i, tuple(int(round(v)) for v in s[:4])) for i, s in enumerate(syms)]
-    nodes, edges, crossings, _, _, paths = topo.build(S, sy, g, decisions=xcross.decisions(S, sy, g) if v2 else None)
+    nodes, edges, crossings, _, _, paths = topo.build(S, sy, g, decisions=xcross.decisions(S, sy, g, jmap=xcross.jmap_of(name, g.shape)) if v2 else None)
     if GRAPH_CLEAN:                       # graph_clean.py: drop the dangling edges its model rejects
         import graph_clean, pickle
         bad = graph_clean.rejected(name, nodes, edges, sy, g, pickle.load(open(GRAPH_CLEAN, "rb")), {i: s[4] for i, s in enumerate(syms)})

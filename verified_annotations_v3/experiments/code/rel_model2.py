@@ -95,10 +95,25 @@ def build(z, img_np, dev, aug=False):
     return P, t(B[keep]), t(ink)[None, None], G
 
 
-def stage_loss(c, r, B, G, dev):
-    y, tgt, has = one2one(B.detach().cpu().numpy(), G)
-    y, tgt, has = (torch.tensor(a, device=dev) for a in (y, tgt, has))
-    loss = Fn.binary_cross_entropy_with_logits(c, y, pos_weight=torch.tensor(2.0, device=dev)); m = has > 0
+PIPEW = float(os.environ.get("REL_PIPEW", 0))   # REL_PIPEW=w: a candidate whose box touches a reference pipe line (gt_lines, within
+                                               # 3 px) weighs 1 + w in the classification loss: the decisions that change the graph
+
+
+def pipe_touch(n, B):
+    """1 for the candidate boxes B that a reference pipe segment of page n touches (within 3 px)."""
+    sys.path.insert(0, os.path.join(cfg.RELEASE, "experiments", "eval")); import score as S
+    L = np.array(S.Dataset(cfg.RELEASE).gt_lines(n), float).reshape(-1, 4); out = np.zeros(len(B), np.float32)
+    if not len(L) or not len(B): return out
+    x0, y0, x1, y1 = np.minimum(L[:, 0], L[:, 2]), np.minimum(L[:, 1], L[:, 3]), np.maximum(L[:, 0], L[:, 2]), np.maximum(L[:, 1], L[:, 3])
+    for i, b in enumerate(B):
+        out[i] = float(np.any((x1 >= b[0] - 3) & (x0 <= b[2] + 3) & (y1 >= b[1] - 3) & (y0 <= b[3] + 3)))
+    return out
+
+
+def stage_loss(c, r, B, G, dev, cw=None):
+    y, tgt, has = one2one(B.detach().cpu().numpy(), G); w = np.ones(len(y), np.float32) if cw is None else 1 + PIPEW * cw
+    y, tgt, has, w = (torch.tensor(a, device=dev) for a in (y, tgt, has, w))
+    loss = Fn.binary_cross_entropy_with_logits(c, y, weight=w, pos_weight=torch.tensor(2.0, device=dev)); m = has > 0
     if m.any(): loss = loss + 2 * Fn.smooth_l1_loss(r[m], V1.deltas(B[m], tgt[m]), beta=0.05)
     return loss
 
@@ -150,6 +165,7 @@ def train_fold(k, dev, tag, flags):
         model.cnn.load_state_dict({kk: v for kk, v in sd.items() if not kk.startswith("fc.")}, strict=False)
     cnn_p = [p for n_, p in model.named_parameters() if n_.startswith("cnn.")]; rest = [p for n_, p in model.named_parameters() if not n_.startswith("cnn.")]
     EP = int(os.environ.get("REL_EP", 60)); steps = EP * len(tr)
+    PW = {n: pipe_touch(n, Z[n]["B"]) for n in tr} if PIPEW > 0 else {}
     opt = torch.optim.AdamW([{"params": cnn_p, "lr": 2e-4}, {"params": rest, "lr": 4e-4}], weight_decay=1e-4)
     sch = torch.optim.lr_scheduler.OneCycleLR(opt, [2e-4, 4e-4], total_steps=steps, pct_start=0.08); t0 = time.time()
     for ep in range(EP):
@@ -157,7 +173,7 @@ def train_fold(k, dev, tag, flags):
         for n in random.sample(tr, len(tr)):
             P, B, img, G = build(Z[n], IM[n], dev, aug=True); loss = 0; Bc = B
             for st in range(ST):
-                c, r, l = model.tokens_forward(P, Bc, img, first=(st == 0), stage=st); loss = loss + stage_loss(c, r, Bc, G, dev)
+                c, r, l = model.tokens_forward(P, Bc, img, first=(st == 0), stage=st); loss = loss + stage_loss(c, r, Bc, G, dev, PW[n][P["keep"]] if n in PW else None)
                 if st == 0 and l is not None:
                     lm = P["ly"] >= 0
                     if lm.any(): loss = loss + 0.3 * Fn.binary_cross_entropy_with_logits(l[lm], P["ly"][lm])

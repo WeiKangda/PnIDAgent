@@ -95,6 +95,8 @@ ends on the 40 training pages and left the edge F1 unchanged (0.670); not used.
 | The re-scorer trained for 100 epochs instead of 60 (`v3_frs0e100`) | symbols F1 0.879 -> 0.868 | not used |
 | Branch junctions moved to the nearest branch peak of the junction U-Net (10 to 45 px) | edge F1 0.667 -> 0.664 to 0.667 | not run |
 | Before the branch tracing (third version without it) | - | lines 0.845, edge F1 0.730, pair F1 0.729 |
+| X crossings: also connected when the branch map of the junction U-Net reaches 0.6-0.7 at the crossing and the ink covers >= 0.8 of the 9 x 9 window there (`xcross.py`, `XC_JCT`; on the labelled crossings of the training pages 66 of 75 right against 62 for the dot test alone) | edge F1 after the graph classifier 0.701 -> 0.699 | not run |
+| Re-scorer loss weighting the candidates that touch a reference pipe line by 2 or 4 (`REL_PIPEW` 1, 3) | symbols F1 0.879 -> 0.827 / 0.825; edge F1 after the graph classifier 0.701 -> 0.688 / 0.684 | not run |
 | Averaging several seeds or models (re-scorer, classifier) | stopped: no ensembles | - |
 | Test-time augmentation of the U-Net (8 rotations / flips, `PIPE_TTA=8`; line threshold re-chosen: 40) | before the graph classifier: lines 0.822 -> 0.825, edge 0.670 -> 0.673, pair 0.695 -> 0.700; after it: edge 0.700 -> 0.695 | not run |
 | The graph classifier trained on the dangling edges of four line variants pooled | edge F1 0.700 -> 0.699 | not run |
