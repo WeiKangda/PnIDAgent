@@ -132,8 +132,10 @@ def graph(g, name, syms, segs, v2=False):
     nodes, edges, crossings, _, _, paths = topo.build(S, sy, g, decisions=xcross.decisions(S, sy, g, jmap=xcross.jmap_of(name, g.shape)) if v2 else None)
     if GRAPH_CLEAN:                       # graph_clean.py: drop the dangling edges its model rejects
         import graph_clean, pickle
-        bad = graph_clean.rejected(name, nodes, edges, sy, g, pickle.load(open(GRAPH_CLEAN, "rb")), {i: s[4] for i, s in enumerate(syms)})
+        Mc = pickle.load(open(GRAPH_CLEAN, "rb")); d2 = graph_clean.degree2(edges)
+        bad = graph_clean.rejected(name, nodes, edges, sy, g, Mc, {i: s[4] for i, s in enumerate(syms)})
         edges = [e for i, e in enumerate(edges) if i not in bad]; paths = [q for i, q in enumerate(paths) if i not in bad]
+        if Mc.get("contract"): nodes, edges, paths = graph_clean.contract(nodes, edges, paths, only=d2)
     used = {x for ed in edges for x in (ed[0], ed[1])}; jid = {}
     for k in nodes:
         if k[0] == "jct" and k in used: jid[k] = f"J{len(jid)}"

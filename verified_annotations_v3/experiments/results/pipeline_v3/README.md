@@ -17,7 +17,7 @@ models are averaged or fused; the training pages are predicted by the fold model
 | Symbol classes | ResNet-18 classifier, no actuator passed on | ConvNeXt-Tiny classifier, class and actuator | `symbol_classifier/` (`CLS_ARCH`) |
 | Pipe U-Net | ResNet18, rotated training tiles | ResNet34, plus the pixel's page position as input channels 2 and 3, 640 px tiles, 10000 iterations | `pipe_seg.py` (`PIPE_ENC=34 PIPE_COORD=1 PIPE_T=640 PIPE_IT=10000`) |
 | Missing branch lines | none | traced along the ink from branch peaks of the junction U-Net that lie on a segment without a T (branch map >= 0.5, traces >= 20 px) | `branch_trace.py` |
-| Graph | `topo.build` + X-crossing decisions | plus a classifier that drops dangling edges (an edge to a junction with no other edge; 20 features, including the U-Net probability beyond the loose end, the score of the symbol at the other end, and the line-end / branch / symbol maps of a second U-Net trained on the junctions of the reference graphs) | `graph_clean.py`, `pipe_seg.py` (`PIPE_JCT=1`) |
+| Graph | `topo.build` + X-crossing decisions | plus a classifier that drops dangling edges (an edge to a junction with no other edge; 20 features, including the U-Net probability beyond the loose end, the score of the symbol at the other end, and the line-end / branch / symbol maps of a second U-Net trained on the junctions of the reference graphs); then the junctions that had exactly two links are merged (A - J - B -> A - B) | `graph_clean.py`, `pipe_seg.py` (`PIPE_JCT=1`) |
 
 ## Training pages (40, out of fold): the numbers the choices were made on
 
@@ -25,7 +25,7 @@ models are averaged or fused; the training pages are predicted by the fold model
 |---|---|---|
 | Symbols F1 | 0.843 (`oof_predictions_rescorer_v2.json`) | 0.879 (`oof_predictions_rescorer_frs0_light.json`) |
 | Lines F1 | 0.814 (U-Net of the second version) | 0.822 (before the branch tracing) |
-| Graph, pipeline symbols and lines: edge F1 | 0.608 | 0.667 before the graph classifier, 0.697 after (symbols at 0.02); with the branch tracing 0.672 and 0.701 |
+| Graph, pipeline symbols and lines: edge F1 | 0.608 | 0.667 before the graph classifier, 0.697 after (symbols at 0.02); with the branch tracing 0.672 and 0.701; merging the degree-2 junctions 0.714 |
 
 The re-scorer's threshold for the graph (training pages, graph edge F1 after the graph classifier; symbols F1 in
 brackets): 0.2: 0.685 (0.879); 0.1: 0.695 (0.877); 0.05: 0.696 (0.862); 0.02: 0.697 (0.833). The U-Net was chosen in two
@@ -39,7 +39,7 @@ then ResNet34 with 10000 iterations (line F1 0.810 -> 0.822, edge F1 0.663 -> 0.
 | Symbols P / R / F1 | 0.943 / 0.809 / 0.861 | 0.940 / 0.805 / 0.853 | 0.940 / 0.805 / 0.853 | 0.957 / 0.870 / **0.906** |
 | Class F1 / fault-tree type F1 | 0.679 / 0.286 | 0.678 / 0.287 | - | **0.678** / **0.675** |
 | Lines F1 | 0.710 | 0.737 | 0.842 | **0.848** |
-| Graph edge P / R / F1 | 0.516 / 0.533 / 0.519 | 0.554 / 0.596 / 0.570 | 0.604 / 0.646 / 0.620 | 0.758 / 0.712 / **0.730** |
+| Graph edge P / R / F1 | 0.516 / 0.533 / 0.519 | 0.554 / 0.596 / 0.570 | 0.604 / 0.646 / 0.620 | 0.762 / 0.713 / **0.732** |
 | Graph pair P / R / F1 | 0.691 / 0.487 / 0.535 | 0.721 / 0.562 / 0.612 | 0.809 / 0.584 / 0.646 | 0.815 / 0.696 / **0.733** |
 
 The fault-tree type of the earlier versions was scored without an actuator (the pipeline did not pass it on). The
@@ -95,6 +95,9 @@ ends on the 40 training pages and left the edge F1 unchanged (0.670); not used.
 | The re-scorer trained for 100 epochs instead of 60 (`v3_frs0e100`) | symbols F1 0.879 -> 0.868 | not used |
 | Branch junctions moved to the nearest branch peak of the junction U-Net (10 to 45 px) | edge F1 0.667 -> 0.664 to 0.667 | not run |
 | Before the branch tracing (third version without it) | - | lines 0.845, edge F1 0.730, pair F1 0.729 |
+| Before merging the degree-2 junctions | - | edge F1 0.730, pair F1 0.733 |
+| Merging every junction left with two links after the classifier (also those a dropped edge leaves behind) | edge F1 0.701 -> 0.694 | not run |
+| The re-scorer's candidate boxes instead of its refined boxes | symbols F1 0.876 -> 0.875, mean IoU of the matches 0.920 -> 0.931 | not run |
 | X crossings: also connected when the branch map of the junction U-Net reaches 0.6-0.7 at the crossing and the ink covers >= 0.8 of the 9 x 9 window there (`xcross.py`, `XC_JCT`; on the labelled crossings of the training pages 66 of 75 right against 62 for the dot test alone) | edge F1 after the graph classifier 0.701 -> 0.699 | not run |
 | Re-scorer loss weighting the candidates that touch a reference pipe line by 2 or 4 (`REL_PIPEW` 1, 3) | symbols F1 0.879 -> 0.827 / 0.825; edge F1 after the graph classifier 0.701 -> 0.688 / 0.684 | not run |
 | Averaging several seeds or models (re-scorer, classifier) | stopped: no ensembles | - |
@@ -118,10 +121,11 @@ LINES_UNET=pipe_seg_r34 JCT_MAPS=pipe_seg_jct python graph_clean.py train ../res
 CLS_ARCH=convnext_tiny python train_classifier_train_pages.py --cache WORK/clf_cache --save WORK/classifier_train_pages_convnext.pt
 python branch_trace.py pipe_seg_jct <train lines dir> ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <traced train lines dir> train 0.5 20
 LINES_UNET=pipe_seg_r34 JCT_MAPS=pipe_seg_jct python graph_clean.py train ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <traced train lines dir> WORK/graph_clean/rescorer_frs0_light_graph_r34_jct_bt.pkl
-LINES_UNET=pipe_seg_r34 PIPE_COORD=1 PIPE_ENC=34 JCT_MAPS=pipe_seg_jct BRANCH_TRACE=pipe_seg_jct GRAPH_CLEAN=WORK/graph_clean/rescorer_frs0_light_graph_r34_jct_bt.pkl \
+# add "contract": True to the model file -> WORK/graph_clean/rescorer_frs0_light_graph_r34_jct_bt_c.pkl
+LINES_UNET=pipe_seg_r34 PIPE_COORD=1 PIPE_ENC=34 JCT_MAPS=pipe_seg_jct BRANCH_TRACE=pipe_seg_jct GRAPH_CLEAN=WORK/graph_clean/rescorer_frs0_light_graph_r34_jct_bt_c.pkl \
   python pipeline.py --test-pages --v2 --light --symbols ../results/symbol_detection/test_predictions_rescorer_frs0_light_graph.json --out ../results/pipeline_v3
 LINES_UNET=pipe_seg_r34 JCT_MAPS=pipe_seg_jct python ../eval/score.py graph --symbols ../results/symbol_detection/test_predictions_rescorer_frs0_light_graph.json \
-  --lines ../results/pipeline_v3 --xcross --light --clean WORK/graph_clean/rescorer_frs0_light_graph_r34_jct_bt.pkl
+  --lines ../results/pipeline_v3 --xcross --light --clean WORK/graph_clean/rescorer_frs0_light_graph_r34_jct_bt_c.pkl
 ```
 
 `scores/` holds the JSON of the `eval/score.py` runs above (per page and mean); `scores/symbols.json` is the symbol

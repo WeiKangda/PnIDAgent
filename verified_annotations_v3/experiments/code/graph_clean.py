@@ -9,6 +9,9 @@ features) the pipe U-Net probability 3-12 and 12-40 px beyond the loose end and 
 (WORK/$LINES_UNET/<page>.png) and the score of the symbol at the other end; (models with 20 features, a U-Net with
 PIPE_JCT=1) the line-end, branch and symbol maps at the loose end and the branch map at the other end
 (WORK/$JCT_MAPS/<page>_jct.png, default $LINES_UNET).
+With "contract" in the model file (third version), the junctions with exactly two links before the classifier are
+then merged (A - J - B -> A - B): on the training pages, out of fold, edge F1 0.701 -> 0.714; merging every junction
+left with two links (also those a dropped edge leaves behind) lowers it to 0.694.
 Label: the edge is in the reference graph (ends matched as in eval/score.py: symbols at IoU >= 0.5, junctions within 20 px).
 Model: gradient-boosted trees, out of fold on the training pages over the 4 detector folds; the threshold is chosen on
 the training pages (graph edge F1, out of fold); the test pages use the model on all 40 training pages.
@@ -92,9 +95,40 @@ def rejected(n, nodes, edges, syms, g, M, scores=None):
     p = M["model"].predict_proba(X[:, :M["model"].n_features_in_])[:, 1]; return {idx for (idx, _, _), q in zip(keys, p) if q < M["thr"]}
 
 
+def contract(nodes, edges, paths=None, only=None):
+    """Merge the junctions with exactly two links into one link (A - J - B -> A - B; the reference graphs have almost no
+    junction of degree 2); only: the junctions that may be merged. Returns (nodes, edges[, paths])."""
+    E = [(u, v) for u, v, *_ in edges]; Pt = [list(p) for p in paths] if paths is not None else None
+    while True:
+        nb = collections.defaultdict(list)
+        for i, (u, v) in enumerate(E): nb[u].append(i); nb[v].append(i)
+        j = next((k for k, l in nb.items() if k[0] == "jct" and len(l) == 2 and (only is None or k in only)
+                  and len({x for i in l for x in E[i]} - {k}) == 2), None)
+        if j is None: break
+        i1, i2 = nb[j]; a = E[i1][0] if E[i1][1] == j else E[i1][1]; b = E[i2][0] if E[i2][1] == j else E[i2][1]
+        if Pt is not None:
+            p1 = Pt[i1] if E[i1][1] == j else [list(q[2:]) + list(q[:2]) for q in Pt[i1][::-1]]
+            p2 = Pt[i2] if E[i2][0] == j else [list(q[2:]) + list(q[:2]) for q in Pt[i2][::-1]]
+            newp = p1 + p2
+        keep = [i for i in range(len(E)) if i not in (i1, i2)]
+        E = [E[i] for i in keep] + [(a, b)]
+        if Pt is not None: Pt = [Pt[i] for i in keep] + [newp]
+    used = {x for e in E for x in e}; nodes = {k: v for k, v in nodes.items() if k[0] != "jct" or k in used}
+    ed = [(u, v, "solid") for u, v in E]
+    return (nodes, ed, Pt) if paths is not None else (nodes, ed)
+
+
+def degree2(edges):
+    d = collections.Counter()
+    for u, v, *_ in edges: d[u] += 1; d[v] += 1
+    return {k for k, c in d.items() if k[0] == "jct" and c == 2}
+
+
 def clean(n, nodes, edges, syms, g, M, scores=None):
-    bad = rejected(n, nodes, edges, syms, g, M, scores)
-    return nodes, [e for i, e in enumerate(edges) if i not in bad]
+    """Drop the rejected dangling edges; with M["contract"], then merge the junctions that had two links before."""
+    d2 = degree2(edges); bad = rejected(n, nodes, edges, syms, g, M, scores)
+    edges = [e for i, e in enumerate(edges) if i not in bad]
+    return contract(nodes, edges, only=d2) if M.get("contract") else (nodes, edges)
 
 
 def model():

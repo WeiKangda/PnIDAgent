@@ -38,7 +38,7 @@ branch lines; a ConvNeXt-Tiny symbol classifier.
 
 | Third version | Symbols P / R / F1 | Class F1 / fault-tree type F1 | Lines F1 | Edge P / R / F1 | Pair P / R / F1 |
 |---|---|---|---|---|---|
-| test pages | 0.957 / 0.870 / **0.906** | 0.678 / 0.675 | 0.848 | 0.758 / 0.712 / **0.730** | 0.815 / 0.696 / **0.733** |
+| test pages | 0.957 / 0.870 / **0.906** | 0.678 / 0.675 | 0.848 | 0.762 / 0.713 / **0.732** | 0.815 / 0.696 / **0.733** |
 | same pipeline, Faster R-CNN symbols alone (variant) | 0.914 / 0.882 / 0.895 | - | 0.829 | 0.709 | 0.710 |
 | fusion with the Faster R-CNN boxes (variant, two detectors combined) | 0.919 / 0.909 / 0.912 | 0.676 / 0.673 | 0.845 | 0.742 | 0.730 |
 
