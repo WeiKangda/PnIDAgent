@@ -123,7 +123,7 @@ env $E python export_selection_ext.py frs0_light v3_frs0_light full=v3_frs0_ligh
 PIPE_TAG=_r34T PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_ENC=34 PIPE_COORD=1 PIPE_T=1024 PIPE_BS=4 PIPE_IT=12000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
 PIPE_TAG=_jct PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_ENC=34 PIPE_COORD=1 PIPE_JCT=1 PIPE_T=640 PIPE_IT=10000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
 python export_lines_v2.py WORK/pipe_seg_r34T ../results/symbol_detection/oof_predictions_rescorer_v2.json <train lines dir> train
-LINES_UNET=pipe_seg_r34T JCT_MAPS=pipe_seg_jct python graph_clean.py train ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <train lines dir> WORK/graph_clean/rescorer_frs0_light_graph_r34_jct.pkl
+LINES_UNET=pipe_seg_r34T JCT_MAPS=pipe_seg_jct python graph_clean.py train ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <train lines dir> WORK/graph_clean/rescorer_frs0_light_graph_r34T_jct.pkl
 CLS_ARCH=convnext_tiny python train_classifier_train_pages.py --cache WORK/clf_cache --save WORK/classifier_train_pages_convnext.pt
 python branch_trace.py pipe_seg_jct <train lines dir> ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <traced train lines dir> train 0.5 20
 LINES_UNET=pipe_seg_r34T JCT_MAPS=pipe_seg_jct python graph_clean.py train ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <traced train lines dir> WORK/graph_clean/rescorer_frs0_light_graph_r34T_jct_bt.pkl
