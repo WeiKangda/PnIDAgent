@@ -74,6 +74,23 @@ end; `JCT_MAPS=pipe_seg_jct`) they raise the training edge F1 after the classifi
 edge F1 from 0.735 to 0.742. Extending dangling line ends to a junction peak ahead (`jct_repair.py`) extended 4 to 24
 ends on the 40 training pages and left the edge F1 unchanged (0.670); not used.
 
+## Symbol classes and the version without fusion (8 December 2026)
+
+Symbol classifier (`symbol_classifier/`, class + actuator, with the text in and around the box): a ConvNeXt-Tiny
+backbone (`CLS_ARCH=convnext_tiny`) instead of ResNet-18, chosen on the training pages (4 folds by document, reference
+boxes): class accuracy 0.844 (ResNet-18), 0.867 (ResNet-50), 0.872 (ConvNeXt-Tiny); macro-F1 0.412, 0.397, 0.429. Trained
+on the 40 training pages (`train_classifier_train_pages.py`). Test pages, class F1 (the box must match and have the
+reference class) and fault-tree type F1 (class and actuator; earlier rows of `test_set_summary.md` had no actuator):
+
+| Boxes | Box F1 | Class F1, ResNet-18 | Class F1, ConvNeXt-Tiny | Fault-tree type F1, ConvNeXt-Tiny |
+|---|---|---|---|---|
+| third version (`fusion_frs0L_frcnnL`) | 0.912 | 0.668 | 0.676 | 0.673 |
+| the re-scorer on the Faster R-CNN candidates, no fusion (`rescorer_frs0_light`) | 0.906 | 0.674 | 0.678 | 0.675 |
+
+The version without the fusion step (one detection pipeline: Faster R-CNN proposes, the relational re-scorer decides),
+with the same lines and graph classifier (trained on its own training-page predictions): symbols 0.906, lines 0.845,
+edge F1 0.715, pair F1 0.712.
+
 ## Tried and not used
 
 | Idea | Training pages (out of fold) | Test pages |
@@ -88,6 +105,8 @@ ends on the 40 training pages and left the edge F1 unchanged (0.670); not used.
 | The re-scorer threshold chosen by the graph edge F1 (0.07 instead of 0.2) | edge F1 0.663 -> 0.669, pair F1 0.698 -> 0.715 | edge F1 0.725 -> 0.723, pair F1 0.735 -> 0.736 |
 | A third detector in the fusion (`rescorer_full_ext_light` boxes >= 0.8) | symbols F1 0.889 -> 0.890 | symbols F1 0.912 -> 0.914 |
 | The graph classifier applied twice | edge F1 0.686 -> 0.684 | not used |
+| Test-time augmentation of the U-Net (8 rotations / flips, `PIPE_TTA=8`; line threshold re-chosen: 40) | before the graph classifier: lines 0.822 -> 0.825, edge 0.670 -> 0.673, pair 0.695 -> 0.700; after it: edge 0.700 -> 0.695 | not run |
+| The graph classifier trained on the dangling edges of four line variants pooled | edge F1 0.700 -> 0.699 | not run |
 | The ResNet34 U-Net trained for 20000 iterations instead of 10000 (`pipe_seg_r34L`) | before the graph classifier: edge F1 0.670 -> 0.672, pair F1 0.695 -> 0.708; after it (the full pipeline): edge F1 0.694 -> 0.690 | edge F1 0.735 -> 0.724, pair F1 0.730 -> 0.736, lines 0.845 -> 0.843 |
 
 ## Commands (from `experiments/code/`)

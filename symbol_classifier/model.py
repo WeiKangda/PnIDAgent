@@ -1,3 +1,4 @@
+import os
 """The network: ResNet-18 (ImageNet weights) on the grey symbol crop, with three heads (class, actuator, normal position).
 
 Each head adds a linear term of the context vector (common.context_features) to its image logits. During training the
@@ -19,10 +20,13 @@ STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 class Net(nn.Module):
     def __init__(self, n_cls, n_act, ctx_dim, pretrained=True):
         super().__init__()
-        m = tvm.resnet18(weights=tvm.ResNet18_Weights.IMAGENET1K_V1 if pretrained else None)
-        m.fc = nn.Identity()
+        arch = os.environ.get("CLS_ARCH", "resnet18")     # backbone: resnet18 (default), resnet50 or convnext_tiny (ImageNet weights)
+        if arch == "convnext_tiny":
+            m = tvm.convnext_tiny(weights="DEFAULT" if pretrained else None); m.classifier = nn.Sequential(m.classifier[0], m.classifier[1]); F_ = 768
+        else:
+            m = getattr(tvm, arch)(weights="DEFAULT" if pretrained else None); F_ = m.fc.in_features; m.fc = nn.Identity()
         self.backbone, self.drop = m, nn.Dropout(0.2)
-        self.cls, self.act, self.pos = nn.Linear(512, n_cls), nn.Linear(512, n_act), nn.Linear(512, 2)
+        self.cls, self.act, self.pos = nn.Linear(F_, n_cls), nn.Linear(F_, n_act), nn.Linear(F_, 2)
         self.ctx_cls, self.ctx_act, self.ctx_pos = nn.Linear(ctx_dim, n_cls), nn.Linear(ctx_dim, n_act), nn.Linear(ctx_dim, 2)
         self.ctx_drop = nn.Dropout(0.1)
 

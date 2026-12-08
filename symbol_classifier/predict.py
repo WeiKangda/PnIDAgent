@@ -56,6 +56,7 @@ def load_text(path):
 
 def load_model(path):
     ck = torch.load(path, map_location="cpu", weights_only=False)
+    os.environ["CLS_ARCH"] = ck.get("arch", "resnet18")      # the backbone the checkpoint was trained with
     net = Net(len(ck["classes"]), len(ck["actuators"]), ck["ctx_dim"], pretrained=False)
     net.load_state_dict({k: (v.float() if v.is_floating_point() else v) for k, v in ck["state_dict"].items()})
     return net.to(DEV).eval(), ck

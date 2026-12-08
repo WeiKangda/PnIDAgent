@@ -20,6 +20,8 @@ TT, IT_ = int(os.environ.get("PIPE_T", 512)), int(os.environ.get("PIPE_IT", 4000
 ENC = os.environ.get("PIPE_ENC", "18")      # ResNet encoder depth: 18 or 34 (same channel widths)
 JCT = os.environ.get("PIPE_JCT") == "1"      # three more output maps: line ends, branch junctions (3+ links) and the points where a
 NOUT = 4 if JCT else 1                       # pipe meets a symbol, from the reference graphs (topology_verified/<page>.json); Gaussian targets
+TTA = [(0, False), (0, True), (2, False), (2, True), (1, False), (1, True), (3, False), (3, True)]
+TTA_N = int(os.environ.get("PIPE_TTA", 1))    # 1: no test-time augmentation; 2, 4 or 8 of the eight rotations / flips
 FOLDS = json.load(open(cfg.FOLDS_DET if FOLD4 else cfg.FOLDS_PIPE))
 
 
@@ -133,8 +135,12 @@ def infer(m, g, dev, T=1024, S=896, heads=False):
     ys = list(range(0, max(1, H - T), S)) + [max(0, H - T)]; xs = list(range(0, max(1, W - T), S)) + [max(0, W - T)]
     for y0 in sorted(set(ys)):
         for x0 in sorted(set(xs)):
-            a = g[y0:y0 + T, x0:x0 + T]; h, w = a.shape
-            p = torch.sigmoid(m(torch.tensor(to_in(a, *coords(x0, y0, h, w, W, H))[None], device=dev)))[0].cpu().numpy().reshape(NOUT, h, w)
+            a = g[y0:y0 + T, x0:x0 + T]; h, w = a.shape; inp = to_in(a, *coords(x0, y0, h, w, W, H)); p = 0
+            for k, fl in TTA[:TTA_N]:          # PIPE_TTA: mean over rotations / flips of the window (coordinates move with the pixels)
+                t = np.rot90(inp, k, axes=(1, 2)); t = t[:, :, ::-1] if fl else t
+                o = torch.sigmoid(m(torch.tensor(np.ascontiguousarray(t)[None], device=dev)))[0].cpu().numpy().reshape(NOUT, *t.shape[1:])
+                o = o[:, :, ::-1] if fl else o; p = p + np.rot90(o, -k, axes=(1, 2))
+            p = p / TTA_N
             acc[:, y0:y0 + h, x0:x0 + w] += p; cnt[y0:y0 + h, x0:x0 + w] += 1
     acc /= np.maximum(cnt, 1)
     return (acc[0], acc[1:]) if heads and JCT else acc[0]

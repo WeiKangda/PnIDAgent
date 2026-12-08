@@ -3,6 +3,9 @@ only, for the node categories of the pipeline on the test pages (the released fi
 
   python ../../../symbol_classifier/build_cache.py --out CACHE
   python train_classifier_train_pages.py --cache CACHE --save WORK/classifier_train_pages.pt
+  CLS_ARCH=convnext_tiny python train_classifier_train_pages.py --cache CACHE --save WORK/classifier_train_pages_convnext.pt
+      (ConvNeXt-Tiny backbone; chosen on the training pages, 4 folds by document: class accuracy 0.872 against 0.844
+      for ResNet-18 and 0.867 for ResNet-50; added 8 December 2026, reported apart)
 """
 import argparse, json, os, sys
 import numpy as np, torch
@@ -24,6 +27,6 @@ torch.save({"state_dict": {k: (v.half() if v.is_floating_point() else v) for k, 
             "classes": meta["classes"], "actuators": meta["actuators"], "positions": meta["positions"],
             "act_classes": [meta["classes"][c] for c in act_classes], "pos_classes": [meta["classes"][c] for c in pos_classes],
             "ft_types": ft_types(), "pra_modeled": {c: r["pra_modeled"] for c, r in load_classes()[1].items()},
-            "crop": CROP, "hash_dim": HASH_DIM, "ctx_dim": CTX_DIM, "epochs": T.EPOCHS,
+            "crop": CROP, "hash_dim": HASH_DIM, "ctx_dim": CTX_DIM, "epochs": T.EPOCHS, "arch": os.environ.get("CLS_ARCH", "resnet18"),
             "trained_on": f"verified_annotations_v3 training pages only: {int(keep.sum())} boxes + legend symbols"}, a.save)
 print("saved", a.save)

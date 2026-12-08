@@ -9,11 +9,12 @@
 Lengths are at the 3300 px scale. Training pages, out-of-fold maps of the U-Net with rotated tiles, reference symbols:
 line F1 0.781 (first version) -> 0.818, graph edge F1 0.656 -> 0.749.
 """
-import numpy as np
+import os, numpy as np
 from structure import segments
 from lines_vec import vectorize
 
 THR, LMM, DTHR, DMIN, PRUNE_D, PRUNE_LEN = 20, 25, 64, 40, 15, 120
+THR = int(os.environ.get("LINES_THR", THR))     # LINES_THR: another threshold, e.g. 40 for the averaged maps of PIPE_TTA=8
 
 
 def _segdist(p, s):
