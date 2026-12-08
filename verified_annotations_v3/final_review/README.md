@@ -8,12 +8,14 @@ Fill the yellow columns: *ok*, or *change* and the right value.
 
 | Sheet | Rows | Question |
 |---|---:|---|
-| `fan_or_pump` | 48 | Fan, or which pump? |
-| `normal_position` | 361 | Is the normal position right? |
+| `normal_position` | 103 | Valve body shaded (dotted or grey), not solid black: normally open or normally closed? |
 | `auto_split` | 9 | Is the pump class right? |
 | `other` | 20 | Which class fits, if any? |
 | `uncertain` | 52 | Are the class and the actuator right? |
 | `crossings` | 7 | Two pipes cross with no dot: are they connected? |
+
+We decided the clear cases ourselves: all fans, and every valve or damper drawn solid black as normally closed,
+55 of them labeled open until now (list and reasons in [`code/prechecked.csv`](code/prechecked.csv)).
 
 **2. Look over every page.** [`pages.md`](pages.md) lists the 65 pages, each with four images: symbols and classes,
 pipes, connections, and text (left: the text boxes; right: what was read). Each image explains its colours at the top.

@@ -5,9 +5,11 @@ operator of valves, dampers and pumps, the normal position of valves and dampers
 whether the component is typically modeled in a PRA.
 
 **Status: in review.** The classes were labeled by eye page by page, checked class by class and by independent
-reviewers, and then refined to the classes below. The 479 boxes that need a person's
-decision are in the final review ([`../final_review/`](../final_review/)); 52 of them are
-marked `uncertain = yes` (drawn ambiguously, no legend on their page).
+reviewers, and then refined to the classes below. Of the 479 boxes flagged for a
+decision, 356 were decided by eye beforehand ([`../final_review/code/prechecked.csv`](../final_review/code/prechecked.csv));
+the other 123 are in the final review ([`../final_review/`](../final_review/)), among them the 52 marked
+`uncertain = yes` (drawn ambiguously, no legend on their page). The final review also asks about 52 valves labeled open
+whose body is drawn shaded, and 55 valves labeled open but drawn solid black become normally closed.
 
 **Start here: [index.md](index.md)**, one overview image per page with every box, its id and its class.
 **To check the classes themselves**, see [Classes](#classes) below: one picture per class with the legend symbols it
@@ -462,8 +464,9 @@ without a fault-tree role have no type.
 
 ## Review
 
-The final review in [`../final_review/`](../final_review/) asks about the same 479 boxes, with larger images, the seven
-plain crossings and a look over every page. `review.xlsx` here is its first version: a README sheet, the class list, and one sheet per decision, every row with a crop of the box on its
+The final review in [`../final_review/`](../final_review/) asks about 123 of these boxes and 52 valves drawn shaded,
+with larger images, the seven plain crossings and a look over every page; the fans and the valves and dampers drawn solid
+black were decided by eye beforehand (`../final_review/code/prechecked.csv`). `review.xlsx` here is its first version: a README sheet, the class list, and one sheet per decision, every row with a crop of the box on its
 drawing (red frame = the box), the proposal and empty columns for the decision:
 
 | sheet | boxes | decision |

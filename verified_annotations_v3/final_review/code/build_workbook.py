@@ -2,7 +2,8 @@
 """Build the review workbook, the context images it links to, and pages.md.
 
 usage: build_workbook.py <verified_annotations_v3> <final_review dir>
-Needs <final_review>/code/pages.json from build_overlays.py. Checks the result and stops on any error.
+Needs <final_review>/code/pages.json from build_overlays.py, and code/prechecked.csv and code/added.csv from precheck.py.
+Checks the result and stops on any error.
 """
 import csv, io, json, os, sys, tempfile
 from urllib.parse import quote
@@ -18,7 +19,8 @@ FD = '/System/Library/Fonts/Supplemental/'
 SHEETS = [  # sheet, rows' review tag, what to decide, correction columns
     ('fan_or_pump', 'Fans and pumps can share the same round symbol on HVAC drawings. Is it a fan? If not, give the pump class.',
      [('correct class', 'class')]),
-    ('normal_position', 'Normally closed valves and dampers, and four whose position could not be read. Is the normal position right?',
+    ('normal_position', 'Valves whose body is shaded (dotted or grey), not solid black or hollow: is the valve normally open '
+     'or normally closed? "normal position" is its label now. (We decided the solid black valves ourselves: normally closed.)',
      [('correct position', 'position')]),
     ('auto_split', 'The pump class of these symbols comes only from a match to a legend symbol. Is the class right?',
      [('correct class', 'class')]),
@@ -42,6 +44,28 @@ WRAP = Alignment(wrap_text=True, vertical='top'); TOP = Alignment(vertical='top'
 
 
 def url(path): return RAW + quote(path)
+
+
+def prechecked():
+    pf = f'{OUT}/code/prechecked.csv'
+    return {(r['sheet'], r['page'], r['box_id']) for r in csv.DictReader(open(pf))} if os.path.exists(pf) else set()
+
+
+def added():
+    """Boxes with no review tag that we added to a sheet (code/added.csv), with why."""
+    pf = f'{OUT}/code/added.csv'
+    return {(r['sheet'], r['page'], r['box_id']): r['why'] for r in csv.DictReader(open(pf))} if os.path.exists(pf) else {}
+
+
+def review_rows(rows):
+    """sheet -> the rows it asks about: review tags not decided beforehand, plus the added boxes."""
+    pre, add, idx, tag = prechecked(), added(), {(r['page'], r['box_id']): r for r in rows}, {}
+    for r in rows:
+        for t in filter(None, r['review'].split(';')):
+            if (t, r['page'], r['box_id']) not in pre: tag.setdefault(t, []).append(r)
+    for (t, page, b) in add:
+        if idx[(page, b)] not in tag.get(t, []): tag.setdefault(t, []).append(idx[(page, b)])
+    return tag
 
 
 def load():
@@ -104,9 +128,7 @@ def link(cell, target, text='open'):
 def main():
     pages, by_page, rows, classes = load()
     os.makedirs(f'{OUT}/boxes', exist_ok=True)
-    tag = {}
-    for r in rows:
-        for t in filter(None, r['review'].split(';')): tag.setdefault(t, []).append(r)
+    tag, pre, add = review_rows(rows), prechecked(), added()
     order = {p['page']: p['nn'] for p in pages}
     wb = Workbook(); ws0 = wb.active; ws0.title = 'README'
     nclass = len(classes)
@@ -114,7 +136,8 @@ def main():
                 'actuator': '"' + ','.join(ACTUATORS) + '"', 'class': f'classes!$A$2:$A${nclass + 1}'}
     written = {}
     for sheet, task, corr in SHEETS:
-        items = sorted(tag[sheet], key=lambda r: (order[r['page']], int(r['box_id'])))
+        items = sorted(tag.get(sheet, []), key=lambda r: (order[r['page']], int(r['box_id'])))
+        if not items: continue
         ws = wb.create_sheet(sheet)
         names = ['symbol', 'larger', 'page no.', 'page', 'symbol no.', 'class', 'actuator', 'normal position', 'lock',
                  'why this class', 'why this position', 'legend symbol it matched', 'note', 'decision: ok or change'] + \
@@ -133,9 +156,10 @@ def main():
                 pos = {'closed': ', normally closed', 'open': ', normally open', 'unknown': ', position unknown', 'not shown': ', position not shown'}.get(r['normal_position'], '')
                 crop_context(r['page'], b, [f'Page {p["nn"]:02d}  {p["display"]}', f'Symbol {r["box_id"]}: {lab}{pos}'], f'{OUT}/{ctx}')
             link(ws.cell(row, 2), url(f'final_review/{ctx}'))
-            other = [t for t in r['review'].split(';') if t and t != sheet]
+            other = [t for t in r['review'].split(';') if t and t != sheet and (t, r['page'], r['box_id']) not in pre]
             note = r['note'] + (f'  [Also in sheet {", ".join(other)}.]' if other else '')
             if (r['page'], r['box_id']) in HINTS: note += '  [' + HINTS[(r['page'], r['box_id'])] + ']'
+            if (sheet, r['page'], r['box_id']) in add: note += '  [' + add[(sheet, r['page'], r['box_id'])] + ']'
             vals = [p['nn'], p['display'], int(r['box_id']), r['class'], r['actuator'], r['normal_position'], r['locked'],
                     r['class_evidence'], r['position_evidence'], r['legend_entry'], note.strip()]
             for j, v in enumerate(vals, 3):
@@ -201,8 +225,9 @@ def main():
         if os.path.exists(f'{V3}/{ref}'): link(ws.cell(i, 6), url(ref))
 
     # README sheet
+    present = [s for s, _, _ in SHEETS if s in wb.sheetnames]
     lines = ['Final review of the annotated P&ID pages', '',
-             'Task 1. Sheets fan_or_pump, normal_position, auto_split, other, uncertain and crossings: one row per symbol or crossing.',
+             f'Task 1. Sheets {", ".join(present)} and crossings: one row per symbol or crossing.',
              'Look at the crop ("larger" shows it with its surroundings) and fill the yellow columns: ok, or change and the right value.',
              'Task 2. Sheet pages: look over the four images of every page and mark each ok or problem.',
              'The sheet classes lists the 63 classes, each with a reference image.', '',
@@ -227,11 +252,13 @@ def check(pages, rows, written):
     wb = load_workbook(f'{OUT}/review.xlsx'); errors = []
     idx = {(r['page'], r['box_id']): r for r in rows}
     disp = {p['display']: p['page'] for p in pages}
-    want = {}
-    for r in rows:
-        for t in filter(None, r['review'].split(';')): want[t] = want.get(t, 0) + 1
+    pre, tag = prechecked(), review_rows(rows)
+    want = {t: len(v) for t, v in tag.items()}
     boxes = set()
     for sheet, _, corr in SHEETS:
+        if sheet not in wb.sheetnames:
+            if want.get(sheet): errors.append(f'{sheet}: sheet missing, {want[sheet]} rows expected')
+            continue
         ws = wb[sheet]; n = 0
         for row in ws.iter_rows(min_row=3, values_only=True):
             if row[2] is None: continue
@@ -243,7 +270,10 @@ def check(pages, rows, written):
         if n != want[sheet]: errors.append(f'{sheet}: {n} rows, the data has {want[sheet]}')
         if len(ws._images) != n: errors.append(f'{sheet}: {len(ws._images)} crops for {n} rows')
         if len(ws.data_validations.dataValidation) != 1 + len(corr): errors.append(f'{sheet}: lists missing')
-    if len(boxes) != 479: errors.append(f'{len(boxes)} distinct symbols, expected 479')
+    expect = {(r['page'], r['box_id']) for v in tag.values() for r in v}
+    changed = {(r['page'], r['box_id']) for r in csv.DictReader(open(f'{OUT}/code/prechecked.csv')) if r['decision'].startswith('change')}
+    if changed & expect: errors.append(f'{len(changed & expect)} symbols both decided beforehand and asked about')
+    if boxes != expect: errors.append(f'{len(boxes)} distinct symbols in the workbook, the data asks about {len(expect)}')
     links = 0
     for ws in wb.worksheets:
         for row in ws.iter_rows():
@@ -254,7 +284,8 @@ def check(pages, rows, written):
                 from urllib.parse import unquote
                 rel = unquote(target[len(RAW):])
                 if not os.path.exists(os.path.join(V3, rel)): errors.append(f'{ws.title}!{c.coordinate}: missing {rel}')
-    print(f'checked: {len(boxes)} symbols, {links} links, {sum(len(wb[s]._images) for s, _, _ in SHEETS) + len(wb["crossings"]._images)} crops')
+    print(f'checked: {len(boxes)} symbols in {", ".join(f"{s} {want.get(s, 0)}" for s, _, _ in SHEETS)}; {links} links, '
+          f'{sum(len(wb[s]._images) for s, _, _ in SHEETS if s in wb.sheetnames) + len(wb["crossings"]._images)} crops; prechecked {len(pre)}')
     if errors:
         print('\n'.join(errors[:40])); sys.exit(1)
     print('workbook OK')

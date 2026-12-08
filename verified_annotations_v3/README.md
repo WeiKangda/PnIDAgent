@@ -12,8 +12,10 @@ five layers:
 - **text lines** with their transcription and reading direction;
 - **connectivity**: which symbols are joined by pipes.
 
-**Status:** boxes, lines, text and connectivity are verified. The symbol classes are in review: the 479 boxes that need
-a person's decision are in the final review, [`final_review/`](final_review/).
+**Status:** boxes, lines, text and connectivity are verified. The symbol classes are in review: of the 479 boxes flagged
+for a decision, 356 were decided by eye beforehand ([`final_review/code/prechecked.csv`](final_review/code/prechecked.csv))
+and the other 123 are in the final review, [`final_review/`](final_review/), with 52 more valves labeled open whose body
+is drawn shaded. The same check found 55 valves labeled open but drawn solid black: they become normally closed.
 
 ## Numbers
 

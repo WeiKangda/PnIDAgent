@@ -7,6 +7,8 @@
 
 usage: build_overlays.py <verified_annotations_v3> <final_review dir> [page name ...]
 Also writes <final_review>/code/pages.json (the page list with counts), used by build_workbook.py.
+Reads code/prechecked.csv and code/added.csv from precheck.py: yellow = in the workbook; a change decided beforehand
+shows its new value.
 """
 import csv, json, os, re, sys
 from collections import defaultdict
@@ -130,6 +132,13 @@ def main():
     for r in csv.DictReader(open(f'{V3}/symbol_classes/symbol_classes.csv')): rows[r['page']].append(r)
     pages = sorted(os.path.basename(p)[:-4] for p in os.listdir(f'{V3}/topology_verified/images') if p.endswith('.png'))
     os.makedirs(f'{OUT}/pages', exist_ok=True); os.makedirs(f'{OUT}/code', exist_ok=True)
+    pf, af = f'{OUT}/code/prechecked.csv', f'{OUT}/code/added.csv'
+    prows = list(csv.DictReader(open(pf))) if os.path.exists(pf) else []
+    pre = {(r['sheet'], r['page'], r['box_id']) for r in prows}
+    # decided beforehand to change (e.g. 'change: closed'): the labels show the new value
+    new_pos = {(r['page'], r['box_id']): r['decision'][8:] for r in prows if r['decision'].startswith('change: ')}
+    add = {(r['page'], r['box_id']) for r in csv.DictReader(open(af))} if os.path.exists(af) else set()
+    inwb = lambda r: (r['page'], r['box_id']) in add or any((t, r['page'], r['box_id']) not in pre for t in r['review'].split(';') if t)
     listing = []
     for nn, page in enumerate(pages, 1):
         stem = f'{nn:02d}_{slug(page)}'
@@ -142,7 +151,7 @@ def main():
         special = [(k + 1, x, y) for k, (p, x, y) in enumerate(SPECIAL) if p == page]
         info = dict(nn=nn, page=page, display=display(page), stem=stem, symbols=len(syms),
                     solid=len(lines.get('solid', [])), dashed=len(lines.get('dashed', [])), text=len(texts), pairs=pairs,
-                    in_workbook=sum(1 for r in syms if r['review']), crossings_not_joined=sum(1 for c in crossings if not c['connected']),
+                    in_workbook=sum(1 for r in syms if inwb(r)), crossings_not_joined=sum(1 for c in crossings if not c['connected']),
                     special=[f'X{k}' for k, _, _ in special])
         listing.append(info)
         if ONLY and page not in ONLY: continue
@@ -162,15 +171,16 @@ def main():
                          'No actuator in a label: none drawn, or the class has none.', items)
         layer = Image.new('RGBA', cv.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(layer)
         for r, b in zip(syms, boxes):
-            if r['review']: dl.rectangle([b[0], b[1] + dy, b[2], b[3] + dy], fill=(255, 214, 0, 95))
+            if inwb(r): dl.rectangle([b[0], b[1] + dy, b[2], b[3] + dy], fill=(255, 214, 0, 95))
         cv = Image.alpha_composite(cv.convert('RGBA'), layer).convert('RGB'); d = ImageDraw.Draw(cv)
         fl = F('Arial Narrow Bold.ttf', lab); px, py = .28 * lab, .14 * lab
         labels = []
         for r in syms:
             t = f"{r['box_id']} {r['class']}"
             if r['actuator'] not in ('NONE', '-', ''): t += '/' + r['actuator']
-            if r['normal_position'] == 'closed': t += ' NC'
-            elif r['normal_position'] in ('unknown', 'not shown'): t += ' NO/NC?'
+            pos = new_pos.get((r['page'], r['box_id']), r['normal_position'])
+            if pos == 'closed': t += ' NC'
+            elif pos in ('unknown', 'not shown'): t += ' NO/NC?'
             if r['locked']: t += ' ' + r['locked']
             labels.append(t)
         sizes = [(fl.getlength(t) + 2 * px, lab * 1.15 + 2 * py) for t in labels]
