@@ -56,6 +56,37 @@ candidates, the relational re-scorer beats Faster R-CNN on the training pages (0
 pages (0.886 against 0.879; with the light-line correction on both, 0.906 against 0.895), with far fewer false
 positives (65 against 238). Faster R-CNN features in the re-scorer (`rescorer_frs`, flag `det`) did not help (0.872).
 
+## Pooled scores
+
+Next to the macro average over the 25 test pages (each page counts once), the pooled score sums TP, FP and FN over all
+pages and computes one F1 (large pages count more). `eval/score.py` now writes both (edge counts added on 8 December
+2026; the macro values are unchanged). Text: read rate over all reference lines.
+
+| Task | First version pooled / macro | Second version pooled / macro | Third version pooled / macro |
+|---|---|---|---|
+| Symbols F1 | 0.872 / 0.861 | 0.870 / 0.853 | **0.880 / 0.906** |
+| Class F1 | 0.704 / 0.679 | 0.702 / 0.678 | 0.677 / 0.678 |
+| Fault-tree type F1 | 0.317 / 0.286 | 0.315 / 0.287 | **0.695 / 0.675** |
+| Lines F1 | 0.693 / 0.710 | 0.747 / 0.737 | **0.829 / 0.846** |
+| Graph edge F1 | 0.496 / 0.519 | 0.542 / 0.570 | **0.669 / 0.724** |
+| Graph pair F1 | 0.461 / 0.535 | 0.520 / 0.612 | **0.614 / 0.730** |
+| Text read rate | 0.856 / 0.873 | 0.856 / 0.873 | 0.856 / 0.873 |
+
+| Symbols / lines | Edge F1 pooled / macro | Pair F1 pooled / macro |
+|---|---|---|
+| Faster R-CNN (light) in the same pipeline (ResNet18 page-position U-Net, 12-feature graph classifier) | 0.647 / 0.709 | 0.594 / 0.710 |
+| Third version | **0.669 / 0.724** | **0.614 / 0.730** |
+| Reference symbols, third-version lines | 0.730 / 0.774 | 0.775 / 0.854 |
+| Third-version graph symbols, reference lines | 0.757 / 0.819 | 0.761 / 0.824 |
+| Both reference | 0.914 / 0.951 | 0.932 / 0.960 |
+
+Symbol detection, pooled / macro F1: soup5 0.703 / 0.704, soup5 fine-tuned 0.732 / 0.728, YOLO11x 0.842 / 0.877,
+Faster R-CNN 0.840 / 0.879, Faster R-CNN with the light-line correction 0.849 / 0.895, third version 0.880 / 0.906.
+The pooled graph scores are lower than the macro ones because the pages with the most reference pairs are among the
+hardest (CCWS_APR1400 717 pairs, pair F1 0.475; RCS-POSRV 453, 0.273; AC Power 315, 0.068; SWS 251, 0.342: 43 % of
+the 4,004 pairs; median page 99 pairs). VLM baseline B3 (reference symbols marked on the page), best model
+InternVL3.5-8B: pair F1 pooled 0.184, macro 0.262; the third-version assembler on the reference symbols: 0.775 / 0.854.
+
 ## Variants reported apart
 
 | Variant | Symbols F1 | Lines F1 | Edge F1 | Pair F1 |

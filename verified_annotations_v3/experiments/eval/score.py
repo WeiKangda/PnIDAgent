@@ -101,7 +101,7 @@ def match_center(pr_boxes, gt_boxes):
     return m
 
 
-def graph_score(gt_nodes, gt_edges, gt_boxes, pr_nodes, pr_edges, pr_boxes, sym_iou=0.5, jct_tol=20.0):
+def graph_score(gt_nodes, gt_edges, gt_boxes, pr_nodes, pr_edges, pr_boxes, sym_iou=0.5, jct_tol=20.0, with_counts=False):
     """Edge metric of the paper's rescoring script (eval_tools/eval_graph.score): symbols matched at IoU >= 0.5, junctions
     within 20 px; an edge is correct when both ends are matched and the matched pair is a reference edge.
     Returns P, R, F1 and sheet-exact (1.0 when every reference edge is found and there is no extra edge)."""
@@ -124,6 +124,7 @@ def graph_score(gt_nodes, gt_edges, gt_boxes, pr_nodes, pr_edges, pr_boxes, sym_
             e = tuple(sorted([m[u], m[v]], key=str))
             if e in G and e not in mapped: mapped.add(e); tp += 1
     P = tp / len(Pe) if Pe else 0.0; R = tp / len(G) if G else 0.0; F = 2 * P * R / (P + R) if P + R else 0.0
+    if with_counts: return P, R, F, float(tp == len(G) == len(Pe)), (tp, len(Pe) - tp, len(G) - tp)
     return P, R, F, float(tp == len(G) == len(Pe))
 
 
@@ -380,6 +381,7 @@ def cmd_symbols(a, ds):
     names = list(next(iter(per.values())).keys())
     mean = {v: {k: mean_of([r[v][k] for r in per.values()])[0] for k in ("P", "R", "F1")} for v in names}
     tot = {v: {k: int(sum(r[v][k] for r in per.values())) for k in ("tp", "fp", "fn")} for v in names}
+    for v in names: tot[v].update(zip(("P_pooled", "R_pooled", "F1_pooled"), prf(tot[v]["tp"], tot[v]["fp"], tot[v]["fn"])))
     print_table(f"symbols, {a.pages} pages ({len(per)}), IoU >= 0.5, macro over pages; TP/FP/FN summed",
                 ["P", "R", "F1", "TP", "FP", "FN"],
                 [(v, [mean[v]["P"], mean[v]["R"], mean[v]["F1"], tot[v]["tp"], tot[v]["fp"], tot[v]["fn"]]) for v in names])
@@ -457,11 +459,15 @@ def cmd_lines(a, ds):
         f = find_file(a.pred, n, "lines.json")
         if f is None: missing.append(n)
         gt, ps = ds.gt_lines(n), load_lines(f)
-        P, R, F = count_scores(gt, ps); per[n] = {"P": P, "R": R, "F1": F, "n_gt": len(gt), "n_pred": len(ps)}
+        P, R, F = count_scores(gt, ps); per[n] = {"P": P, "R": R, "F1": F, "n_gt": len(gt), "n_pred": len(ps),
+                                                  "found_gt": round(R * len(gt)), "correct_pred": round(P * len(ps))}
     mean = {k: mean_of([r[k] for r in per.values()])[0] for k in ("P", "R", "F1")}
-    tot = {k: int(sum(r[k] for r in per.values())) for k in ("n_gt", "n_pred")}
+    tot = {k: int(sum(r[k] for r in per.values())) for k in ("n_gt", "n_pred", "found_gt", "correct_pred")}
+    Pp, Rp = tot["correct_pred"] / max(1, tot["n_pred"]), tot["found_gt"] / max(1, tot["n_gt"])
+    tot["pooled"] = {"P": Pp, "R": Rp, "F1": 2 * Pp * Rp / (Pp + Rp) if Pp + Rp else 0.0}
     print_table(f"lines, {a.pages} pages ({len(per)}), count F1 at 8 px / 10 deg / half the length, macro over pages",
-                ["P", "R", "F1", "ref", "pred"], [("lines", [mean["P"], mean["R"], mean["F1"], tot["n_gt"], tot["n_pred"]])])
+                ["P", "R", "F1", "ref", "pred"], [("lines", [mean["P"], mean["R"], mean["F1"], tot["n_gt"], tot["n_pred"]]),
+                                                  ("pooled", [tot["pooled"][k] for k in ("P", "R", "F1")] + [None, None])])
     finish(a, "lines", per, mean, tot, missing, {"pred": os.path.basename(os.path.normpath(a.pred))})
 
 
@@ -516,16 +522,17 @@ def cmd_graph(a, ds):
             if not hasattr(a, "_clean"): xcross_mod(ds); import graph_clean, pickle; a._clean = (graph_clean, pickle.load(open(a.clean, "rb")))
             nodes, edges = a._clean[0].clean(n, nodes, edges, syms, g, a._clean[1], {i: p["score"] for i, p in enumerate(pr)} if spred is not None else None)
         boxes = {i: b for i, b in syms}
-        P, R, F, X = graph_score(gn, ge, gb, nodes, [(u, v) for u, v, _ in edges], boxes)
+        P, R, F, X, (etp, efp, efn) = graph_score(gn, ge, gb, nodes, [(u, v) for u, v, _ in edges], boxes, with_counts=True)
         m = match_iou(boxes, gb)
-        per[n] = {"edge": {"P": P, "R": R, "F1": F, "exact": X},
+        per[n] = {"edge": {"P": P, "R": R, "F1": F, "exact": X, "tp": etp, "fp": efp, "fn": efn},
                   "pair": pair_counts(pairs_from_edges(bc, syms, edges), m, gpairs),
                   "symbol": counts(len(m), len(boxes) - len(m), len(gb) - len(m)), "seconds": round(time.time() - t0, 2)}
         print(f"{time.time() - t_all:6.0f}s  {n[len(PREFIX):][:60]:60s} edge F1 {F:.3f}  pair F1 {per[n]['pair']['F1']:.3f}", file=sys.stderr, flush=True)
     mean = {"edge": {k: mean_of([r["edge"][k] for r in per.values()])[0] for k in ("P", "R", "F1", "exact")}}
     for v in ("pair", "symbol"): mean[v] = {k: mean_of([r[v][k] for r in per.values()])[0] for k in ("P", "R", "F1")}
     tot = {"exact_pages": int(sum(r["edge"]["exact"] for r in per.values())), "seconds": round(time.time() - t_all, 1)}
-    for v in ("pair", "symbol"): tot[v] = {k: int(sum(r[v][k] for r in per.values())) for k in ("tp", "fp", "fn")}
+    for v in ("edge", "pair", "symbol"): tot[v] = {k: int(sum(r[v][k] for r in per.values())) for k in ("tp", "fp", "fn")}
+    tot["pooled"] = {v: dict(zip(("P", "R", "F1"), prf(tot[v]["tp"], tot[v]["fp"], tot[v]["fn"]))) for v in ("edge", "pair", "symbol")}
     asm = "pnid_graph_upstream.build_topology (no dot test)" if a.no_dot else ("topo.build + xcross.py" if a.xcross else "topo.build")
     if getattr(a, "clean", None): asm += " + graph_clean.py"
     print_table(f"graph, {a.pages} pages ({len(per)}), symbols {a.symbols if a.symbols == 'gt' else os.path.basename(a.symbols)}, "
@@ -535,6 +542,7 @@ def cmd_graph(a, ds):
                  ("symbol pairs", [mean["pair"][k] for k in ("P", "R", "F1")] + [None]),
                  ("symbols", [mean["symbol"][k] for k in ("P", "R", "F1")] + [None])], first=14)
     print(f"sheet-exact pages: {tot['exact_pages']} of {len(per)}; time {tot['seconds']:.0f} s")
+    print("pooled over all pages (TP, FP, FN summed): " + "; ".join(f"{v} P {tot['pooled'][v]['P']:.3f} R {tot['pooled'][v]['R']:.3f} F1 {tot['pooled'][v]['F1']:.3f}" for v in ("edge", "pair", "symbol")))
     finish(a, "graph", per, mean, tot, missing, {"symbols": a.symbols if a.symbols == "gt" else os.path.basename(a.symbols),
                                                 "lines": a.lines if a.lines == "gt" else os.path.basename(os.path.normpath(a.lines)),
                                                 "assembler": asm})
