@@ -4,9 +4,11 @@ was extracted too short, a piece of a non-pipe line, a line broken by a gap.
 
 Features of a dangling edge: its length and direction; whether the other end is a symbol, and its degree; whether the
 ink goes on beyond the loose end (the line was cut short) 3-12 and 12-40 px; ink around the loose end (arrowheads);
-distance of the loose end to the nearest text box, symbol box, other loose end and the page border; and (models with 16
+distance of the loose end to the nearest text box, symbol box, other loose end and the page border; (models with 16
 features) the pipe U-Net probability 3-12 and 12-40 px beyond the loose end and 3-30 px back along the edge
-(WORK/$LINES_UNET/<page>.png) and the score of the symbol at the other end.
+(WORK/$LINES_UNET/<page>.png) and the score of the symbol at the other end; (models with 20 features, a U-Net with
+PIPE_JCT=1) the line-end, branch and symbol maps at the loose end and the branch map at the other end
+(WORK/$JCT_MAPS/<page>_jct.png, default $LINES_UNET).
 Label: the edge is in the reference graph (ends matched as in eval/score.py: symbols at IoU >= 0.5, junctions within 20 px).
 Model: gradient-boosted trees, out of fold on the training pages over the 4 detector folds; the threshold is chosen on
 the training pages (graph edge F1, out of fold); the test pages use the model on all 40 training pages.
@@ -39,6 +41,10 @@ def feats(n, nodes, edges, syms, g, scores=None):
     H, W = g.shape; ink = g < 160; SB = dict(syms); scores = scores or {}
     import cv2
     P = cv2.imread(f"{cfg.WORK}/{MAPS}/{n}.png", 0); P = P.astype(np.float32) / 255 if P is not None and P.shape == g.shape else np.zeros(g.shape, np.float32)
+    J = cv2.imread(f"{cfg.WORK}/{os.environ.get('JCT_MAPS', MAPS)}/{n}_jct.png"); J = J.astype(np.float32) / 255 if J is not None and J.shape[:2] == g.shape else np.zeros(g.shape + (3,), np.float32)
+    def jv(x, y, r=6):
+        x, y = int(round(x)), int(round(y)); w = J[max(0, y - r):y + r + 1, max(0, x - r):x + r + 1]
+        return list(w.reshape(-1, 3).max(0)) if w.size else [0.0, 0.0, 0.0]
     texts = [t["box"] for t in json.load(open(f"{TEXT}/{n}.json"))["items"]]
     deg = collections.Counter()
     for u, v, *_ in edges: deg[u] += 1; deg[v] += 1
@@ -61,9 +67,10 @@ def feats(n, nodes, edges, syms, g, scores=None):
                 v = [P[int(round(ay + uy * d)), int(round(ax + ux * d))] for d in range(d0, d1) if 0 <= int(round(ay + uy * d)) < H and 0 <= int(round(ax + ux * d)) < W]
                 return float(np.mean(v)) if v else 0.0
             rows.append([np.log(L), float(b[0] == "sym"), deg[b], inkfrac(3, 12), inkfrac(12, 40), disc, np.log1p(dt), np.log1p(dsym), np.log1p(de), bd,
-                         float(abs(uy) < 0.1), float(abs(ux) < 0.1), pm(3, 12), pm(12, 40), pm(-30, -3), scores.get(b[1], 1.0) if b[0] == "sym" else 1.0])
+                         float(abs(uy) < 0.1), float(abs(ux) < 0.1), pm(3, 12), pm(12, 40), pm(-30, -3), scores.get(b[1], 1.0) if b[0] == "sym" else 1.0]
+                        + jv(ax, ay) + [jv(bx, by)[1] if b[0] == "jct" else 0.0])
             keys.append((idx, a, b))
-    return np.array(rows, np.float32).reshape(-1, 16), keys
+    return np.array(rows, np.float32).reshape(-1, 20), keys
 
 
 def labels(ds, n, nodes, edges, syms, keys):

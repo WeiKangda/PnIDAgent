@@ -31,11 +31,12 @@ the standard detectors' test scores were seen, every choice still on the trainin
 
 Third version of the pipeline (added 7 December 2026, reported apart; [`pipeline_v3/README.md`](pipeline_v3/README.md)):
 the relational re-scorer on the Faster R-CNN candidates, plus the Faster R-CNN boxes it lacks, with the light-line
-correction for the detectors; a ResNet34 U-Net with page-position inputs; a classifier that drops dangling graph edges.
+correction for the detectors; a ResNet34 U-Net with page-position inputs; a classifier that drops dangling graph edges, with the junction maps of a
+second U-Net among its features.
 
 | Third version | Symbols P / R / F1 | Lines F1 | Edge P / R / F1 | Pair P / R / F1 |
 |---|---|---|---|---|
-| test pages | 0.919 / 0.909 / **0.912** | 0.845 | 0.779 / 0.704 / **0.735** | 0.821 / 0.690 / **0.730** |
+| test pages | 0.919 / 0.909 / **0.912** | 0.845 | 0.779 / 0.715 / **0.742** | 0.821 / 0.690 / **0.730** |
 | same pipeline, Faster R-CNN symbols alone | 0.914 / 0.882 / 0.895 | 0.829 | 0.709 | 0.710 |
 | same pipeline, the re-scorer on the Faster R-CNN candidates alone | 0.957 / 0.870 / 0.906 | 0.827 | 0.701 | 0.714 |
 
