@@ -268,6 +268,93 @@ def b3(name, npages):
         preds["pages"][short(n)] = {"connections": pairs}; json.dump(preds, open(out, "w")); print("B3", short(n), len(pairs), "pairs", flush=True)
 
 
+# ---------------- B6 / B7 / B8: symbols, pipe lines and text from the model, on tiles of the page ----------------
+def page_tiles(W, H, T=1280, ov=0.1):
+    """Tile origins and sizes covering a W x H page with tiles of at most T px overlapping by ov."""
+    def axis(L):
+        n = max(1, int(np.ceil((L - T * ov) / (T * (1 - ov))))); size = min(L, T)
+        return [int(round(i * (L - size) / max(1, n - 1))) if n > 1 else 0 for i in range(n)], size
+    xs, tw = axis(W); ys, th = axis(H); return [(x, y, tw, th) for y in ys for x in xs]
+
+
+def coord_mode(name):
+    """How the model writes boxes: Qwen2.5-VL in pixels of its (resized) input image, the others in a 0-1000 scale."""
+    return os.environ.get("VLM_COORD") or ("abs" if "Qwen2.5" in name else "rel1000")
+
+
+def tile_image(g, x, y, w, h, mode):
+    im = g.crop((x, y, x + w, y + h))
+    if mode == "abs":                    # sizes that are multiples of 28, so that the processor does not resize again
+        nw, nh = max(28, w // 28 * 28), max(28, h // 28 * 28); im = im.resize((nw, nh), Image.LANCZOS)
+    return im
+
+
+def to_page(v, x, y, w, h, im, mode):
+    """Model coordinates of a tile -> page pixels."""
+    if mode == "abs": sx, sy = w / im.width, h / im.height
+    else: sx, sy = w / 1000.0, h / 1000.0
+    return [x + v[0] * sx, y + v[1] * sy, x + v[2] * sx, y + v[3] * sy]
+
+
+COORD_TEXT = {"abs": "in pixels of this image (x from the left edge, y from the top edge)",
+              "rel1000": "on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right)"}
+
+
+def grounded(res):
+    """[(box, item)] from an answer in the grounding format of Qwen-VL ([{"bbox_2d": [...], ...}]) or plain [x1,y1,x2,y2] lists."""
+    out = []
+    for r_ in res or []:
+        try:
+            b = r_.get("bbox_2d", r_.get("box", r_.get("bbox"))) if isinstance(r_, dict) else r_
+            v = [float(q) for q in b[:4]]
+            if len(v) == 4: out.append((v, r_ if isinstance(r_, dict) else {}))     # answers with fewer than 4 numbers are skipped
+        except Exception: pass
+    return out
+
+
+def b678(name, task, npages):
+    """B6 symbols, B7 pipe lines, B8 text lines with boxes, from the model on 640 px tiles of the page (larger tiles gave
+    one box for the whole tile with both Qwen models); the grounding prompt of Qwen-VL. Pipe segments are asked as boxes:
+    a box wider than tall is a horizontal segment through its middle, else a vertical one."""
+    mode = coord_mode(name); T = int(os.environ.get("VLM_TILE", 640))
+    prompt = {
+        "b6": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+        "b7": "Locate every straight segment of pipe line in this piping and instrumentation diagram (solid horizontal or vertical lines that carry the process fluid; not dashed signal lines, not the drawing border, not text), output the bbox coordinates of each segment in JSON format.",
+        "b8": 'Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{"bbox_2d": [x1, y1, x2, y2], "text": "..."}]'}[task]
+    if "Qwen" not in name: prompt += f" The coordinates are {COORD_TEXT[mode]}."     # models without Qwen's grounding format
+    out = os.path.join(R, task, tag(name)); os.makedirs(out, exist_ok=True); fo = f"{out}/pred.json"
+    preds = json.load(open(fo)) if os.path.exists(fo) else {"pages": {}}
+    for n in SP["B_test"][:npages]:
+        g = Image.open(f"{cfg.IMG}/{n}.png").convert("RGB"); W, H = g.size; items = []
+        for k, (x, y, w, h) in enumerate(page_tiles(W, H, T)):
+            im = tile_image(g, x, y, w, h, mode)
+            if np.asarray(im.convert("L")).min() > 200: continue          # blank tile
+            for b, it in grounded(run(name, task, short(n), k, [im], prompt, "items", 2048)):
+                b = to_page(b, x, y, w, h, im, mode); b = [min(b[0], b[2]), min(b[1], b[3]), max(b[0], b[2]), max(b[1], b[3])]
+                if b[2] - b[0] >= w * 0.9 and b[3] - b[1] >= h * 0.9: continue    # a box of the whole tile
+                if task == "b6": items.append([round(v, 1) for v in b])
+                elif task == "b7":
+                    if b[2] - b[0] >= b[3] - b[1]: items.append([round(b[0], 1), round((b[1] + b[3]) / 2, 1), round(b[2], 1), round((b[1] + b[3]) / 2, 1)])
+                    else: items.append([round((b[0] + b[2]) / 2, 1), round(b[1], 1), round((b[0] + b[2]) / 2, 1), round(b[3], 1)])
+                else: items.append({"box": [round(v, 1) for v in b], "text": str(it.get("text", "")), "rot": "cw" if b[3] - b[1] > 1.5 * (b[2] - b[0]) else "0"})
+        if task == "b6":                                     # duplicates from the tile overlaps: keep one box (IoU >= 0.5)
+            keep = []
+            for b in items:
+                if b[2] - b[0] < 2 or b[3] - b[1] < 2: continue
+                def iou(a, q):
+                    ix, iy = min(a[2], q[2]) - max(a[0], q[0]), min(a[3], q[3]) - max(a[1], q[1])
+                    if ix <= 0 or iy <= 0: return 0.0
+                    return ix * iy / ((a[2] - a[0]) * (a[3] - a[1]) + (q[2] - q[0]) * (q[3] - q[1]) - ix * iy)
+                if all(iou(b, q) < 0.5 for q in keep): keep.append(b)
+            preds["pages"][short(n)] = [b + [1.0] for b in keep]
+        elif task == "b7": preds["pages"][short(n)] = {"solid": items, "dashed": []}
+        else: preds["pages"][short(n)] = {"items": items}
+        json.dump(preds, open(fo, "w")); print(task.upper(), short(n), len(items), flush=True)
+    if task in ("b7", "b8"):                                 # one file per page for eval/score.py lines / text
+        d = f"{out}/pages"; os.makedirs(d, exist_ok=True)
+        for k, v in preds["pages"].items(): json.dump(v, open(f"{d}/pseudo_{k}.json", "w"))
+
+
 # ---------------- scores of B1 ----------------
 def score_b1(path):
     rows = {(r["page"], int(r["box_id"])): r for r in csv.DictReader(open(os.path.join(cfg.RELEASE, "symbol_classes", "symbol_classes.csv")))}
@@ -299,4 +386,5 @@ if __name__ == "__main__":
     if a.task == "b4": b4(a.model, a.pages)
     elif a.task == "b1": b1(a.model, a.setting, a.pages)
     elif a.task == "b3": b3(a.model, a.pages)
+    elif a.task in ("b6", "b7", "b8"): b678(a.model, a.task, a.pages)
     elif a.task == "score" and a.which == "b1": score_b1(os.path.join(R, f"b1_{a.setting}", tag(a.model), "pred.json"))

@@ -6,6 +6,8 @@ Cross-fitting: A1 model predicts A2 pages, A2 model predicts A1 pages, B uses th
 With PIPE_FOLDS=4 the folds are those of the detectors (detectors_4folds.json): model -F<k> is trained on the training
 pages outside fold k and predicts fold k; model A is trained on all 40 training pages and predicts the test pages.
   PIPE_FOLDS=4 python pipe_seg.py train <-F0|-F1|-F2|-F3|A> <gpu>;  PIPE_FOLDS=4 python pipe_seg.py predict <gpu>
+  PIPE_EXT=WORK/ext_pipes PIPE_FOLDS=4 python pipe_seg.py train ext <gpu>     # pretraining on the external pages (ext_pipes.py)
+  PIPE_INIT=WORK/pipe_seg<tag>/unet_ext.pt ... train <fold> <gpu>               # then each model starts from it
   python pipe_seg.py check            # compare with human pipes (held-out half), vs rule-based extraction"""
 import glob, json, os, sys, random
 import cfg
@@ -89,12 +91,18 @@ def heat(P, x0, y0, S, sig=3.0):
 def train(name, dev):
     random.seed(0); torch.manual_seed(0)
     if not FOLD4: pages = FOLDS[name]
-    elif name == "A": pages = list(sp["A_train"])
+    elif name in ("A", "ext"): pages = list(sp["A_train"])
     else: pages = [n for n in sp["A_train"] if n not in FOLDS[name[1:]]]
     D = []
+    if name == "ext":            # PIPE_EXT: pretraining on the external pages of ext_pipes.py only (no page of this release)
+        for f in sorted(glob.glob(f"{os.environ['PIPE_EXT']}/*_t.png")):
+            g = cv2.imread(f[:-6] + ".png", 0); t = (cv2.imread(f, 0) > 0).astype(np.uint8); D.append((g, (g < 160).astype(np.uint8), t, None))
+        pages = []
     for n in pages:
         g, ink = page(n); D.append((g, ink, target(n, g, ink), jpoints(n) if JCT else None))
-    m = UNet().to(dev); opt = torch.optim.AdamW(m.parameters(), 3e-4, weight_decay=1e-4); IT = IT_; bs = int(os.environ.get("PIPE_BS", 8)); T = TT
+    m = UNet().to(dev)
+    if os.environ.get("PIPE_INIT"): m.load_state_dict(torch.load(os.environ["PIPE_INIT"], map_location=dev))   # e.g. the model pretrained with PIPE_EXT
+    opt = torch.optim.AdamW(m.parameters(), 3e-4, weight_decay=1e-4); IT = IT_; bs = int(os.environ.get("PIPE_BS", 8)); T = TT
     sch = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-4, total_steps=IT)
     for it in range(IT):
         xs, ys, ws, hs = [], [], [], []

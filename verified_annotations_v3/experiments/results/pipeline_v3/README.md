@@ -162,6 +162,7 @@ ends on the 40 training pages and left the edge F1 unchanged (0.670); not used.
 | Test-time augmentation of the U-Net (8 rotations / flips, `PIPE_TTA=8`; line threshold re-chosen: 40) | before the graph classifier: lines 0.822 -> 0.825, edge 0.670 -> 0.673, pair 0.695 -> 0.700; after it: edge 0.700 -> 0.695 | not run |
 | The graph classifier trained on the dangling edges of four line variants pooled | edge F1 0.700 -> 0.699 | not run |
 | The ResNet34 U-Net trained for 20000 iterations instead of 10000 (`pipe_seg_r34L`) | before the graph classifier: edge F1 0.670 -> 0.672, pair F1 0.695 -> 0.708; after it (the full pipeline): edge F1 0.694 -> 0.690 | edge F1 0.735 -> 0.724, pair F1 0.730 -> 0.736, lines 0.845 -> 0.843 |
+| The pipe U-Net pretrained on the external PID2Graph pages (762 pages: the 12 real OPEN100 pages, Dataset PID 500 and PID2Graph Synthetic 250, their solid links drawn as pipe targets by `ext_pipes.py`; `pipe_seg.py train ext`, 10000 iterations), then fine-tuned on the training pages as `pipe_seg_r34` (640 px tiles, 10000 iterations; `PIPE_INIT`) | lines 0.822 -> 0.803; edge F1 after the graph classifier and the degree-2 merge 0.714 -> 0.697, pair F1 0.709 -> 0.712 (third version, 1024 px U-Net: 0.717 / 0.722); not used | not run |
 
 ## Commands (from `experiments/code/`)
 
