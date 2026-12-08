@@ -94,7 +94,7 @@ def train(name, dev):
     D = []
     for n in pages:
         g, ink = page(n); D.append((g, ink, target(n, g, ink), jpoints(n) if JCT else None))
-    m = UNet().to(dev); opt = torch.optim.AdamW(m.parameters(), 3e-4, weight_decay=1e-4); IT = IT_; bs = 8; T = TT
+    m = UNet().to(dev); opt = torch.optim.AdamW(m.parameters(), 3e-4, weight_decay=1e-4); IT = IT_; bs = int(os.environ.get("PIPE_BS", 8)); T = TT
     sch = torch.optim.lr_scheduler.OneCycleLR(opt, 3e-4, total_steps=IT)
     for it in range(IT):
         xs, ys, ws, hs = [], [], [], []

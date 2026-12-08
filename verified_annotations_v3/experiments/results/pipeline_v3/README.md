@@ -99,6 +99,7 @@ ends on the 40 training pages and left the edge F1 unchanged (0.670); not used.
 | Merging every junction left with two links after the classifier (also those a dropped edge leaves behind) | edge F1 0.701 -> 0.694 | not run |
 | The re-scorer's candidate boxes instead of its refined boxes | symbols F1 0.876 -> 0.875, mean IoU of the matches 0.920 -> 0.931 | not run |
 | A classifier of the degree-3 junctions (90 of 724 without a reference junction within 20 px; out-of-fold AUC 0.82); the branch of a rejected T dropped and the junction merged | edge F1 0.714 -> 0.707 to 0.687 | not run |
+| A classifier of every edge after the third version (path ink, lengths, degrees, symbol scores, the dangling-edge features), edges below 0.2 dropped | edge F1 0.714 -> 0.715, pair F1 0.709 -> 0.715 | edge F1 0.732 -> 0.734, pair F1 0.733 -> 0.709; not used |
 | X crossings: also connected when the branch map of the junction U-Net reaches 0.6-0.7 at the crossing and the ink covers >= 0.8 of the 9 x 9 window there (`xcross.py`, `XC_JCT`; on the labelled crossings of the training pages 66 of 75 right against 62 for the dot test alone) | edge F1 after the graph classifier 0.701 -> 0.699 | not run |
 | Re-scorer loss weighting the candidates that touch a reference pipe line by 2 or 4 (`REL_PIPEW` 1, 3) | symbols F1 0.879 -> 0.827 / 0.825; edge F1 after the graph classifier 0.701 -> 0.688 / 0.684 | not run |
 | Averaging several seeds or models (re-scorer, classifier) | stopped: no ensembles | - |
