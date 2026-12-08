@@ -12,8 +12,9 @@ five layers:
 - **text lines** with their transcription and reading direction;
 - **connectivity**: which symbols are joined by pipes.
 
-**Status:** boxes, lines, text and connectivity are verified. The symbol classes are in review: the 479 boxes that need
-a person's decision are listed in [`symbol_classes/review.xlsx`](symbol_classes/README.md#review).
+**Status:** boxes, lines, text and connectivity are verified. The symbol classes are reviewed: the 479 boxes that needed
+a person's decision ([`symbol_classes/review.xlsx`](symbol_classes/README.md#review)) were decided on 8 December 2026
+(30 field changes, `symbol_classes/review_decisions.csv`).
 
 ## Numbers
 
@@ -22,7 +23,7 @@ a person's decision are listed in [`symbol_classes/review.xlsx`](symbol_classes/
 | Pages | 65 |
 | Symbol boxes | 3493 |
 | Symbol classes | 63 (56 occur on the pages) |
-| Valves and dampers normally closed | 357 |
+| Valves and dampers normally closed | 360 |
 | Symbols of components typically modeled in a PRA | 3066 |
 | Pipe line segments | 6389 (50 dashed) |
 | Text lines | 6061 |
@@ -34,11 +35,11 @@ a person's decision are listed in [`symbol_classes/review.xlsx`](symbol_classes/
 
 | group | classes (boxes) |
 |---|---|
-| Valves and dampers | `VLV_GATE` 1298, `VLV_GLOBE` 132, `VLV_BUTTERFLY` 92, `VLV_BALL` 0, `VLV_PLUG` 0, `VLV_NEEDLE` 0, `VLV_DIAPHRAGM` 0, `VLV_ANGLE` 5, `VLV_3WAY` 9, `VLV_CHECK` 494, `VLV_STOP_CHECK` 37, `VLV_SAFETY_RELIEF` 39, `VLV_PILOT_RELIEF` 12, `VLV_VACUUM_BREAKER` 0, `VLV_REGULATOR` 2, `DAMPER_MOTOR` 0, `DAMPER_PNEUMATIC` 27, `DAMPER_EH` 30, `DAMPER_NO_OPERATOR` 15 |
-| Equipment | `PUMP_CENTRIFUGAL` 113, `PUMP_TURBINE_DRIVEN` 22, `PUMP_VERTICAL` 13, `COMPRESSOR` 12, `FAN` 48, `TURBINE` 22, `TANK` 76, `HX` 124, `CONDENSER` 11, `COIL` 40, `CHILLER` 11, `HUMIDIFIER` 4, `AHU` 9, `STEAM_GEN` 73, `REACTOR` 1, `PRESSURIZER` 1, `FILTER` 68, `STRAINER` 16, `CARBON_ADSORBER` 12, `MOISTURE_SEPARATOR` 12, `AIR_SEPARATOR` 1, `DEMIN` 10, `DRYER` 5, `ORIFICE` 107, `HEATER` 4, `SPRAY` 21, `SUMP` 1, `TRAP` 0, `ENGINE` 1 |
+| Valves and dampers | `VLV_GATE` 1293, `VLV_GLOBE` 133, `VLV_BUTTERFLY` 92, `VLV_BALL` 0, `VLV_PLUG` 0, `VLV_NEEDLE` 0, `VLV_DIAPHRAGM` 0, `VLV_ANGLE` 5, `VLV_3WAY` 9, `VLV_CHECK` 494, `VLV_STOP_CHECK` 41, `VLV_SAFETY_RELIEF` 39, `VLV_PILOT_RELIEF` 12, `VLV_VACUUM_BREAKER` 0, `VLV_REGULATOR` 2, `DAMPER_MOTOR` 0, `DAMPER_PNEUMATIC` 27, `DAMPER_EH` 30, `DAMPER_NO_OPERATOR` 15 |
+| Equipment | `PUMP_CENTRIFUGAL` 114, `PUMP_TURBINE_DRIVEN` 22, `PUMP_VERTICAL` 12, `COMPRESSOR` 12, `FAN` 48, `TURBINE` 22, `TANK` 76, `HX` 124, `CONDENSER` 11, `COIL` 40, `CHILLER` 11, `HUMIDIFIER` 4, `AHU` 9, `STEAM_GEN` 73, `REACTOR` 1, `PRESSURIZER` 1, `FILTER` 68, `STRAINER` 16, `CARBON_ADSORBER` 12, `MOISTURE_SEPARATOR` 12, `AIR_SEPARATOR` 1, `DEMIN` 10, `DRYER` 5, `ORIFICE` 107, `HEATER` 4, `SPRAY` 21, `SUMP` 1, `TRAP` 0, `ENGINE` 1 |
 | Instruments | `INSTR` 78 |
 | Electrical | `BREAKER` 181, `TRANSFORMER` 37, `GENERATOR` 10, `MOTOR` 17, `BATTERY` 3, `CHARGER` 3, `INVERTER` 6, `SWITCH` 5, `PANEL` 7 |
-| Other | `RUPTURE_DISC` 2, `PENETRATION` 18, `OFFPAGE` 58, `BLOCK` 18, `OTHER` 20 |
+| Other | `RUPTURE_DISC` 2, `PENETRATION` 18, `OFFPAGE` 58, `BLOCK` 24, `OTHER` 14 |
 
 Valves keep one class per body symbol, with the operator in `actuator` (`MOTOR`, `AIR`, `SOLENOID`, `HYDRAULIC`, `EH`,
 `NONE`, `UNSPEC`), so a fault-tree component type (MOV, AOV, SOV, HOV, CKV, XVM, SRV, PORV, VBV, ...) follows from class +

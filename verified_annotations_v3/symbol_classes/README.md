@@ -4,9 +4,10 @@ A class for every one of the 3493 symbol boxes of [`../labels/`](../labels/) (sa
 operator of valves, dampers and pumps, the normal position of valves and dampers, the fault-tree component type, and
 whether the component is typically modeled in a PRA.
 
-**Status: in review.** The classes were labeled by eye page by page, checked class by class and by independent
-reviewers, and then refined to the classes below. The 479 boxes that need a person's
-decision are listed in `review.xlsx` ([Review](#review)); 52 rows are
+**Status: reviewed.** The classes were labeled by eye page by page, checked class by class and by independent
+reviewers, and then refined to the classes below. The 479 boxes that needed a person's decision (`review.xlsx`,
+[Review](#review)) were decided on 8 December 2026: the decisions were proposed with Claude Code from crops of the
+drawings and approved by the author; 30 field changes on 26 boxes, listed in `review_decisions.csv`. 52 rows are
 marked `uncertain = yes` (drawn ambiguously, no legend on their page).
 
 **Start here: [index.md](index.md)**, one overview image per page with every box, its id and its class.
@@ -32,8 +33,8 @@ All classes at a glance: the most-cited legend symbol of each of the 57 classes 
 
 | class | definition | legend symbol | modeled in PRA | boxes |
 |---|---|---|---|---:|
-| [`VLV_GATE`](#vlv_gate) | Gate valve / generic two-way valve (plain bowtie) | yes | yes | 1298 (25 uncertain) |
-| [`VLV_GLOBE`](#vlv_globe) | Globe valve (bowtie with a dot at the waist) | yes | yes | 132 |
+| [`VLV_GATE`](#vlv_gate) | Gate valve / generic two-way valve (plain bowtie) | yes | yes | 1293 (25 uncertain) |
+| [`VLV_GLOBE`](#vlv_globe) | Globe valve (bowtie with a dot at the waist) | yes | yes | 133 |
 | [`VLV_BUTTERFLY`](#vlv_butterfly) | Butterfly valve | yes | yes | 92 |
 | [`VLV_BALL`](#vlv_ball) | Ball valve | yes | yes | 0 |
 | [`VLV_PLUG`](#vlv_plug) | Plug valve | yes | yes | 0 |
@@ -42,7 +43,7 @@ All classes at a glance: the most-cited legend symbol of each of the 57 classes 
 | [`VLV_ANGLE`](#vlv_angle) | Angle valve | yes | yes | 5 |
 | [`VLV_3WAY`](#vlv_3way) | Three-way / four-way valve | yes | yes | 9 |
 | [`VLV_CHECK`](#vlv_check) | Check valve (swing, tilting disc, non-return) | yes | yes | 494 (4 uncertain) |
-| [`VLV_STOP_CHECK`](#vlv_stop_check) | Stop-check valve (check valve with a stem, manual or powered) | yes | yes | 37 (4 uncertain) |
+| [`VLV_STOP_CHECK`](#vlv_stop_check) | Stop-check valve (check valve with a stem, manual or powered) | yes | yes | 41 (4 uncertain) |
 | [`VLV_SAFETY_RELIEF`](#vlv_safety_relief) | Spring safety or relief valve (the symbol does not tell safety from relief; the tag does) | yes | yes | 39 |
 | [`VLV_PILOT_RELIEF`](#vlv_pilot_relief) | Pilot-operated safety relief valve and its pilot (POSRV, PORV) | yes | yes | 12 |
 | [`VLV_VACUUM_BREAKER`](#vlv_vacuum_breaker) | Vacuum breaker / vacuum relief valve | yes | yes | 0 |
@@ -132,9 +133,9 @@ All classes at a glance: the most-cited legend symbol of each of the 57 classes 
 
 | class | definition | legend symbol | modeled in PRA | boxes |
 |---|---|---|---|---:|
-| [`PUMP_CENTRIFUGAL`](#pump_centrifugal) | Centrifugal pump (incl. horizontal centrifugal); the driver is the actuator | yes | yes | 113 |
+| [`PUMP_CENTRIFUGAL`](#pump_centrifugal) | Centrifugal pump (incl. horizontal centrifugal); the driver is the actuator | yes | yes | 114 |
 | [`PUMP_TURBINE_DRIVEN`](#pump_turbine_driven) | Turbine-driven pump | yes | yes | 22 |
-| [`PUMP_VERTICAL`](#pump_vertical) | Vertical pump (canned / wet pit / sump) | yes | yes | 13 |
+| [`PUMP_VERTICAL`](#pump_vertical) | Vertical pump (canned / wet pit / sump) | yes | yes | 12 |
 | [`COMPRESSOR`](#compressor) | Compressor | yes | yes | 12 |
 | [`FAN`](#fan) | Fan / blower | yes | yes | 48 |
 | [`TURBINE`](#turbine) | Turbine (incl. turbine-generator) | yes | yes | 22 |
@@ -345,8 +346,8 @@ All classes at a glance: the most-cited legend symbol of each of the 57 classes 
 | [`RUPTURE_DISC`](#rupture_disc) | Rupture disc | yes | no | 2 |
 | [`PENETRATION`](#penetration) | Containment penetration (box on the containment boundary, e.g. 'PC') | yes | no | 18 |
 | [`OFFPAGE`](#offpage) | Off-page connector / system interface | yes | no | 58 |
-| [`BLOCK`](#block) | Labelled equipment block (named by its text) | no | no | 18 |
-| [`OTHER`](#other) | Other | no | no | 20 (9 uncertain) |
+| [`BLOCK`](#block) | Labelled equipment block (named by its text) | no | no | 24 |
+| [`OTHER`](#other) | Other | no | no | 14 (9 uncertain) |
 
 #### RUPTURE_DISC
 
@@ -439,7 +440,7 @@ diesel) and `UNSPEC` show examples as drawn. `NONE` (no operator drawn) and `-` 
 | `legend_entry` | the legend entry the box is tied to (`../legend_library/`) |
 | `note` | the labelers' note |
 
-Counts: normal position `open` 1269, `closed` 357, `not shown` 15, `unknown` 4; locked `LO` 155, `LC` 20; `pra_modeled = no` 427.
+Counts: normal position `open` 1269, `closed` 360, `not shown` 15, `unknown` 1; locked `LO` 147, `LC` 28; `pra_modeled = no` 427.
 
 ## How the class is decided
 
@@ -465,15 +466,21 @@ without a fault-tree role have no type.
 `review.xlsx`: a README sheet, the class list, and one sheet per decision, every row with a crop of the box on its
 drawing (red frame = the box), the proposal and empty columns for the decision:
 
-| sheet | boxes | decision |
-|---|---:|---|
-| `fan_or_pump` | 48 | fans and pumps can share the circular symbol on HVAC drawings: fan, or which pump |
-| `normal_position` | 361 | the normally closed valves and dampers, and the ones whose position could not be read |
-| `auto_split` | 9 | the class rests only on the automatic legend match |
-| `other` | 20 | boxes of class `OTHER`: a class where one fits |
-| `uncertain` | 52 | the rows marked uncertain |
+| sheet | boxes | decision | changed |
+|---|---:|---|---:|
+| `fan_or_pump` | 48 | fans and pumps can share the circular symbol on HVAC drawings: fan, or which pump | 0 |
+| `normal_position` | 361 | the normally closed valves and dampers, and the ones whose position could not be read | 5 |
+| `auto_split` | 9 | the class rests only on the automatic legend match | 1 |
+| `other` | 20 | boxes of class `OTHER`: a class where one fits | 6 |
+| `uncertain` | 52 | the rows marked uncertain | 5 |
 
-The decisions will be applied to `symbol_classes.csv` and the files of this folder rebuilt.
+Decisions (8 December 2026): 473 of the 490 rows kept, 17 changed. Thirteen further corrections were found during the
+review: the eight solid pilot isolation valves of RCS-POSRV (APR1400) are marked LC.FL on the drawing (printed upside
+down), not LO.FL; box 32 of CSS (APR1400) is a globe valve; boxes 24, 33, 38 and 39 of AFW (South Texas) are
+motor-operated stop-check valves. All 30 field changes, with their reasons, are in `review_decisions.csv`;
+`code/apply_review.py` applies them to `symbol_classes.csv` and the files that follow from it. The images of
+`class_reference/` were not redrawn (they were made with another font on another machine), so their box counts per
+legend symbol predate the review.
 
 ## Files
 
@@ -485,7 +492,9 @@ The decisions will be applied to `symbol_classes.csv` and the files of this fold
 - `class_reference/<CLASS>.png`, `class_reference/actuator_<ACTUATOR>.png`, `class_reference/overview.png`: the images of
   [Classes](#classes) and [Actuators](#actuators).
 - `overlay/<page>.jpg`, `index.md`: one overview per page.
-- `review.xlsx`: the review workbook.
+- `review.xlsx`: the review workbook; `review_decisions.csv`: the changes it led to (page, box_id, field, current,
+  corrected, sheet, reason).
 - `code/`: `derive_classes.py` (the classes, normal positions and the files above from the earlier class labels and the
   legend links), `update_legend_classes.py` (the classes in `../legend_library/derived/`), `make_class_reference.py`
-  (`class_reference/`), `render_overlays.py` (`overlay/`, `index.md`), `make_review.py` (`review.xlsx`).
+  (`class_reference/`), `render_overlays.py` (`overlay/`, `index.md`), `make_review.py` (`review.xlsx`),
+  `apply_review.py` (the review decisions).
