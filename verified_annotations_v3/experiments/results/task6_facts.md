@@ -15,12 +15,12 @@ human-drawn box of the 65 pages; the later stages add synthetic pages made from 
 Suggested sentence: *"The base detector is a weight average of five YOLO11x models initialized from the COCO-pretrained
 checkpoint and trained on synthetic P&IDs (Digitize-PID and legend-based renderings) and on the 65 real pages with pseudo
 labels from two teacher detectors (a YOLO11x detector on pseudo-labeled real pages and a detector trained on legend-based
-synthetic pages); no human box of the 65 pages was used."* **[TO CONFIRM]** the description of `yolo_cleaned_v1`.
+synthetic pages); no human box of the 65 pages was used."* (The description of `yolo_cleaned_v1` was confirmed by the author.)
 
 ## 2. Who did which part of the annotation work
 
 All three parts below were done with Claude Code (Anthropic; model Claude Opus), run on the author's server and directed
-by the author **[TO CONFIRM: name, background]**. The AI read the drawings as images (full pages, zoomed crops and
+by the author, Xinqi Su (Ph.D. student in computer science). The AI read the drawings as images (full pages, zoomed crops and
 overlays drawn by scripts), wrote and ran the scripts, and reported every change; the author decided the labeling rules,
 reviewed the results and approved every published change.
 
