@@ -38,7 +38,7 @@ branch lines; a ConvNeXt-Tiny symbol classifier.
 
 | Third version | Symbols P / R / F1 | Class F1 / fault-tree type F1 | Lines F1 | Edge P / R / F1 | Pair P / R / F1 |
 |---|---|---|---|---|---|
-| test pages | 0.957 / 0.870 / **0.906** | 0.678 / 0.675 | 0.846 | 0.757 / 0.701 / **0.724** | 0.827 / 0.689 / **0.730** |
+| test pages | 0.957 / 0.870 / **0.906** | 0.678 / 0.671 | 0.846 | 0.757 / 0.701 / **0.724** | 0.827 / 0.689 / **0.730** |
 | same pipeline, Faster R-CNN symbols alone (variant) | 0.914 / 0.882 / 0.895 | - | 0.829 | 0.709 | 0.710 |
 | fusion with the Faster R-CNN boxes (variant, two detectors combined) | 0.919 / 0.909 / 0.912 | 0.676 / 0.673 | 0.845 | 0.742 | 0.730 |
 
@@ -50,8 +50,10 @@ pipeline gives no actuator, so the fault-tree type of a box is known only when i
 
 | Pipeline | box F1 | class P | class R | class F1 | fault-tree type F1 |
 |---|---|---|---|---|---|
-| first version | 0.861 | 0.730 | 0.647 | **0.679** | 0.286 |
-| v2 | 0.853 | 0.724 | 0.650 | **0.678** | 0.287 |
+| first version | 0.861 | 0.730 | 0.647 | **0.679** | 0.291 |
+| v2 | 0.853 | 0.724 | 0.650 | **0.678** | 0.291 |
+
+Class and fault-tree type scores re-scored on 8 December 2026 against the reviewed symbol classes (`../../symbol_classes/review_decisions.csv`).
 
 ## Text (PP-OCRv5 on the pages, task 3)
 
@@ -100,7 +102,7 @@ Details in [`llm/README.md`](llm/README.md). Same prompts, images and scoring fo
 | InternVL3.5-8B | 0.421 | 0.464 | 0.128 / 0.084 | 0.498 / 0.573 | 0.466 / 0.191 / 0.262 |
 | Gemma-3-12B | 0.530 | 0.363 | 0.165 / 0.074 | 0.424 / 0.166 | 0.233 / 0.137 / 0.164 |
 | LLaVA-OneVision-7B | 0.070 | 0.927 | 0.003 / 0.008 | 0.101 / 0.137 | 0.029 / 0.008 / 0.013 |
-| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.002 / 0.011 | 0.005 / 0.017 | 0.073 / 0.031 / 0.042 |
+| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.002 / 0.011 | 0.005 / 0.016 | 0.073 / 0.031 / 0.042 |
 | PP-OCRv5 on the B4 crops | 0.914 | 0.035 | | | |
 | this pipeline's assembler on the reference symbols and lines | | | | | 0.865 / 0.968 / 0.907 |
 

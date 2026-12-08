@@ -40,11 +40,12 @@ pages, and the differences are within the run-to-run variation.
 | | First version | Second version | Second version + light lines | Third version |
 |---|---|---|---|---|
 | Symbols P / R / F1 | 0.943 / 0.809 / 0.861 | 0.940 / 0.805 / 0.853 | 0.940 / 0.805 / 0.853 | 0.957 / 0.870 / **0.906** |
-| Class F1 / fault-tree type F1 | 0.679 / 0.286 | 0.678 / 0.287 | - | **0.678** / **0.675** |
+| Class F1 / fault-tree type F1 | 0.679 / 0.291 | 0.678 / 0.291 | - | **0.678** / **0.671** |
 | Lines F1 | 0.710 | 0.737 | 0.842 | **0.846** |
 | Graph edge P / R / F1 | 0.516 / 0.533 / 0.519 | 0.554 / 0.596 / 0.570 | 0.604 / 0.646 / 0.620 | 0.757 / 0.701 / **0.724** |
 | Graph pair P / R / F1 | 0.691 / 0.487 / 0.535 | 0.721 / 0.562 / 0.612 | 0.809 / 0.584 / 0.646 | 0.827 / 0.689 / **0.730** |
 
+Class scores re-scored on 8 December 2026 against the reviewed symbol classes (`../../symbol_classes/review_decisions.csv`, 30 field changes on 26 boxes): fault-tree type F1 of the third version 0.675 -> 0.671 (pooled 0.695 -> 0.693), of the first and second versions 0.286 / 0.287 -> 0.291; class F1 unchanged. The classifier was trained before the review (10 of the changed boxes are on training pages).
 The fault-tree type of the earlier versions was scored without an actuator (the pipeline did not pass it on). The
 graph's symbols (score >= 0.02) score F1 0.916 on the test pages; the symbol output is the one at 0.2, chosen in advance
 on the symbol F1. With reference inputs (third-version assembler, no graph classifier): reference symbols and
@@ -66,7 +67,7 @@ pages and computes one F1 (large pages count more). `eval/score.py` now writes b
 |---|---|---|---|
 | Symbols F1 | 0.872 / 0.861 | 0.870 / 0.853 | **0.880 / 0.906** |
 | Class F1 | 0.704 / 0.679 | 0.702 / 0.678 | 0.677 / 0.678 |
-| Fault-tree type F1 | 0.317 / 0.286 | 0.315 / 0.287 | **0.695 / 0.675** |
+| Fault-tree type F1 | 0.320 / 0.291 | 0.318 / 0.291 | **0.693 / 0.671** |
 | Lines F1 | 0.693 / 0.710 | 0.747 / 0.737 | **0.829 / 0.846** |
 | Graph edge F1 | 0.496 / 0.519 | 0.542 / 0.570 | **0.669 / 0.724** |
 | Graph pair F1 | 0.461 / 0.535 | 0.520 / 0.612 | **0.614 / 0.730** |

@@ -40,7 +40,7 @@ Results (test pages; B4 and B3 scored with `eval/score.py`, B1 with `vlm_baselin
 | InternVL3.5-8B | 0.421 | 0.464 | 0.631 | 0.128 / 0.084 | 0.498 / 0.573 | 0.466 / 0.191 / 0.262 | 20 / 25 | 6.2 |
 | Gemma-3-12B | 0.530 | 0.363 | 0.595 | 0.165 / 0.074 | 0.424 / 0.166 | 0.233 / 0.137 / 0.164 | 15 / 25 | 11.4 |
 | LLaVA-OneVision-7B | 0.070 | 0.927 | 0.414 | 0.003 / 0.008 | 0.101 / 0.137 | 0.029 / 0.008 / 0.013 | 7 / 25 | 5.5 |
-| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.471 | 0.002 / 0.011 | 0.005 / 0.017 | 0.073 / 0.031 / 0.042 | 12 / 25 | 36.3 |
+| Llama-3.2-11B-Vision | 0.062 | 0.892 | 0.471 | 0.002 / 0.011 | 0.005 / 0.016 | 0.073 / 0.031 / 0.042 | 12 / 25 | 36.3 |
 
 Notes:
 - Qwen2.5-VL often answers names outside the given lists, e.g. VALV_GLOBE (339 times) and M instead of MOTOR (347
