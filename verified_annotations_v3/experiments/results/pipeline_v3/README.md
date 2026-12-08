@@ -15,7 +15,7 @@ models are averaged or fused; the training pages are predicted by the fold model
 | Symbol candidates | soup5 (5 views) + large-equipment + tile detector | the Faster R-CNN baseline (5 views, `baselines_det.py`) + large-equipment + tile detector | `fr_views.py`, `rel_prep_full.py fr` |
 | Symbol re-scorer | 5 seeds x 5 fold models, averaged | the same relational re-scorer, one model on all 40 training pages (`rescorer_frs0_light`); score >= 0.2 for the symbol output (chosen on the 4 folds by the symbol F1), >= 0.02 for the graph (chosen by the graph edge F1 after the graph classifier) | `rel_model2.py fold full`, `export_selection_ext.py` |
 | Symbol classes | ResNet-18 classifier, no actuator passed on | ConvNeXt-Tiny classifier, class and actuator | `symbol_classifier/` (`CLS_ARCH`) |
-| Pipe U-Net | ResNet18, rotated training tiles | ResNet34, plus the pixel's page position as input channels 2 and 3, 640 px tiles, 10000 iterations | `pipe_seg.py` (`PIPE_ENC=34 PIPE_COORD=1 PIPE_T=640 PIPE_IT=10000`) |
+| Pipe U-Net | ResNet18, rotated training tiles | ResNet34, plus the pixel's page position as input channels 2 and 3, 1024 px tiles (batch 4), 12000 iterations | `pipe_seg.py` (`PIPE_ENC=34 PIPE_COORD=1 PIPE_T=1024 PIPE_BS=4 PIPE_IT=12000`) |
 | Missing branch lines | none | traced along the ink from branch peaks of the junction U-Net that lie on a segment without a T (branch map >= 0.5, traces >= 20 px) | `branch_trace.py` |
 | Graph | `topo.build` + X-crossing decisions | plus a classifier that drops dangling edges (an edge to a junction with no other edge; 20 features, including the U-Net probability beyond the loose end, the score of the symbol at the other end, and the line-end / branch / symbol maps of a second U-Net trained on the junctions of the reference graphs); then the junctions that had exactly two links are merged (A - J - B -> A - B) | `graph_clean.py`, `pipe_seg.py` (`PIPE_JCT=1`) |
 
@@ -25,12 +25,15 @@ models are averaged or fused; the training pages are predicted by the fold model
 |---|---|---|
 | Symbols F1 | 0.843 (`oof_predictions_rescorer_v2.json`) | 0.879 (`oof_predictions_rescorer_frs0_light.json`) |
 | Lines F1 | 0.814 (U-Net of the second version) | 0.822 (before the branch tracing) |
-| Graph, pipeline symbols and lines: edge F1 | 0.608 | 0.667 before the graph classifier, 0.697 after (symbols at 0.02); with the branch tracing 0.672 and 0.701; merging the degree-2 junctions 0.714 |
+| Graph, pipeline symbols and lines: edge F1 | 0.608 | 0.667 before the graph classifier, 0.697 after (symbols at 0.02); with the branch tracing 0.672 and 0.701; merging the degree-2 junctions 0.714; with the 1024 px U-Net 0.717 (pair F1 0.709 -> 0.722) |
 
 The re-scorer's threshold for the graph (training pages, graph edge F1 after the graph classifier; symbols F1 in
 brackets): 0.2: 0.685 (0.879); 0.1: 0.695 (0.877); 0.05: 0.696 (0.862); 0.02: 0.697 (0.833). The U-Net was chosen in two
 steps on the end-to-end edge F1: page-position inputs with ResNet18 (line F1 0.814 -> 0.810, edge F1 0.657 -> 0.665),
-then ResNet34 with 10000 iterations (line F1 0.810 -> 0.822, edge F1 0.663 -> 0.670).
+then ResNet34 with 10000 iterations (line F1 0.810 -> 0.822, edge F1 0.663 -> 0.670), then 1024 px tiles (whole third
+version, out of fold: edge F1 0.714 -> 0.717, pair F1 0.709 -> 0.722). The last step lowered the test scores (lines
+0.848 -> 0.846, edge F1 0.732 -> 0.724, pair F1 0.733 -> 0.730); it is kept because every choice is made on the training
+pages, and the differences are within the run-to-run variation.
 
 ## Test pages (25), scored once
 
@@ -38,14 +41,14 @@ then ResNet34 with 10000 iterations (line F1 0.810 -> 0.822, edge F1 0.663 -> 0.
 |---|---|---|---|---|
 | Symbols P / R / F1 | 0.943 / 0.809 / 0.861 | 0.940 / 0.805 / 0.853 | 0.940 / 0.805 / 0.853 | 0.957 / 0.870 / **0.906** |
 | Class F1 / fault-tree type F1 | 0.679 / 0.286 | 0.678 / 0.287 | - | **0.678** / **0.675** |
-| Lines F1 | 0.710 | 0.737 | 0.842 | **0.848** |
-| Graph edge P / R / F1 | 0.516 / 0.533 / 0.519 | 0.554 / 0.596 / 0.570 | 0.604 / 0.646 / 0.620 | 0.762 / 0.713 / **0.732** |
-| Graph pair P / R / F1 | 0.691 / 0.487 / 0.535 | 0.721 / 0.562 / 0.612 | 0.809 / 0.584 / 0.646 | 0.815 / 0.696 / **0.733** |
+| Lines F1 | 0.710 | 0.737 | 0.842 | **0.846** |
+| Graph edge P / R / F1 | 0.516 / 0.533 / 0.519 | 0.554 / 0.596 / 0.570 | 0.604 / 0.646 / 0.620 | 0.757 / 0.701 / **0.724** |
+| Graph pair P / R / F1 | 0.691 / 0.487 / 0.535 | 0.721 / 0.562 / 0.612 | 0.809 / 0.584 / 0.646 | 0.827 / 0.689 / **0.730** |
 
 The fault-tree type of the earlier versions was scored without an actuator (the pipeline did not pass it on). The
 graph's symbols (score >= 0.02) score F1 0.916 on the test pages; the symbol output is the one at 0.2, chosen in advance
 on the symbol F1. With reference inputs (third-version assembler, no graph classifier): reference symbols and
-third-version lines, edge F1 0.787, pair F1 0.857; third-version graph symbols and reference lines, edge F1 0.819, pair
+third-version lines, edge F1 0.774, pair F1 0.854; third-version graph symbols and reference lines, edge F1 0.819, pair
 F1 0.824; both reference, 0.951 / 0.960 (second version, unchanged).
 
 Symbol detection alone ([`../symbol_detection/README.md`](../symbol_detection/README.md)): with the Faster R-CNN
@@ -96,6 +99,7 @@ ends on the 40 training pages and left the edge F1 unchanged (0.670); not used.
 | Branch junctions moved to the nearest branch peak of the junction U-Net (10 to 45 px) | edge F1 0.667 -> 0.664 to 0.667 | not run |
 | Before the branch tracing (third version without it) | - | lines 0.845, edge F1 0.730, pair F1 0.729 |
 | Before merging the degree-2 junctions | - | edge F1 0.730, pair F1 0.733 |
+| The 640 px U-Net (`pipe_seg_r34`) instead of the 1024 px one, everything else the same | edge F1 0.714, pair F1 0.709 | lines 0.848, edge F1 0.732, pair F1 0.733 |
 | Merging every junction left with two links after the classifier (also those a dropped edge leaves behind) | edge F1 0.701 -> 0.694 | not run |
 | The re-scorer's candidate boxes instead of its refined boxes | symbols F1 0.876 -> 0.875, mean IoU of the matches 0.920 -> 0.931 | not run |
 | A classifier of the degree-3 junctions (90 of 724 without a reference junction within 20 px; out-of-fold AUC 0.82); the branch of a rejected T dropped and the junction merged | edge F1 0.714 -> 0.707 to 0.687 | not run |
@@ -116,18 +120,18 @@ env $E python rel_model2.py fold <0..3|full> 0 v3_frs0 wpre stages=2
 env $E python frs_light.py v3_frs0 0
 env $E python export_selection_ext.py frs0_light v3_frs0_light full=v3_frs0_light     # symbol output (score >= 0.2)
 # graph operating point: the same predictions at score >= 0.02 -> {oof,test}_predictions_rescorer_frs0_light_graph.json
-PIPE_TAG=_r34 PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_ENC=34 PIPE_COORD=1 PIPE_T=640 PIPE_IT=10000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
+PIPE_TAG=_r34T PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_ENC=34 PIPE_COORD=1 PIPE_T=1024 PIPE_BS=4 PIPE_IT=12000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
 PIPE_TAG=_jct PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_ENC=34 PIPE_COORD=1 PIPE_JCT=1 PIPE_T=640 PIPE_IT=10000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
-python export_lines_v2.py WORK/pipe_seg_r34 ../results/symbol_detection/oof_predictions_rescorer_v2.json <train lines dir> train
-LINES_UNET=pipe_seg_r34 JCT_MAPS=pipe_seg_jct python graph_clean.py train ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <train lines dir> WORK/graph_clean/rescorer_frs0_light_graph_r34_jct.pkl
+python export_lines_v2.py WORK/pipe_seg_r34T ../results/symbol_detection/oof_predictions_rescorer_v2.json <train lines dir> train
+LINES_UNET=pipe_seg_r34T JCT_MAPS=pipe_seg_jct python graph_clean.py train ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <train lines dir> WORK/graph_clean/rescorer_frs0_light_graph_r34_jct.pkl
 CLS_ARCH=convnext_tiny python train_classifier_train_pages.py --cache WORK/clf_cache --save WORK/classifier_train_pages_convnext.pt
 python branch_trace.py pipe_seg_jct <train lines dir> ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <traced train lines dir> train 0.5 20
-LINES_UNET=pipe_seg_r34 JCT_MAPS=pipe_seg_jct python graph_clean.py train ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <traced train lines dir> WORK/graph_clean/rescorer_frs0_light_graph_r34_jct_bt.pkl
-# add "contract": True to the model file -> WORK/graph_clean/rescorer_frs0_light_graph_r34_jct_bt_c.pkl
-LINES_UNET=pipe_seg_r34 PIPE_COORD=1 PIPE_ENC=34 JCT_MAPS=pipe_seg_jct BRANCH_TRACE=pipe_seg_jct GRAPH_CLEAN=WORK/graph_clean/rescorer_frs0_light_graph_r34_jct_bt_c.pkl \
+LINES_UNET=pipe_seg_r34T JCT_MAPS=pipe_seg_jct python graph_clean.py train ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <traced train lines dir> WORK/graph_clean/rescorer_frs0_light_graph_r34T_jct_bt.pkl
+# add "contract": True to the model file -> WORK/graph_clean/rescorer_frs0_light_graph_r34T_jct_bt_c.pkl
+LINES_UNET=pipe_seg_r34T PIPE_COORD=1 PIPE_ENC=34 JCT_MAPS=pipe_seg_jct BRANCH_TRACE=pipe_seg_jct GRAPH_CLEAN=WORK/graph_clean/rescorer_frs0_light_graph_r34T_jct_bt_c.pkl \
   python pipeline.py --test-pages --v2 --light --symbols ../results/symbol_detection/test_predictions_rescorer_frs0_light_graph.json --out ../results/pipeline_v3
-LINES_UNET=pipe_seg_r34 JCT_MAPS=pipe_seg_jct python ../eval/score.py graph --symbols ../results/symbol_detection/test_predictions_rescorer_frs0_light_graph.json \
-  --lines ../results/pipeline_v3 --xcross --light --clean WORK/graph_clean/rescorer_frs0_light_graph_r34_jct_bt_c.pkl
+LINES_UNET=pipe_seg_r34T JCT_MAPS=pipe_seg_jct python ../eval/score.py graph --symbols ../results/symbol_detection/test_predictions_rescorer_frs0_light_graph.json \
+  --lines ../results/pipeline_v3 --xcross --light --clean WORK/graph_clean/rescorer_frs0_light_graph_r34T_jct_bt_c.pkl
 ```
 
 `scores/` holds the JSON of the `eval/score.py` runs above (per page and mean); `scores/symbols.json` is the symbol

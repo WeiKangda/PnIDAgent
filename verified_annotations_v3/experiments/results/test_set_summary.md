@@ -32,13 +32,13 @@ the standard detectors' test scores were seen, every choice still on the trainin
 Third version of the pipeline (added 7-8 December 2026, reported apart; [`pipeline_v3/README.md`](pipeline_v3/README.md)):
 one model per component, no averaging or fusion of models. The relational re-scorer decides on the Faster R-CNN
 candidates (symbol output at score >= 0.2, the graph's symbols at >= 0.02, both chosen on the training pages), with the
-light-line correction for the detector; a ResNet34 U-Net with page-position inputs; a classifier that drops dangling
+light-line correction for the detector; a ResNet34 U-Net with page-position inputs and 1024 px training tiles; a classifier that drops dangling
 graph edges, with the junction maps of a second U-Net among its features, which also guide the tracing of missing
 branch lines; a ConvNeXt-Tiny symbol classifier.
 
 | Third version | Symbols P / R / F1 | Class F1 / fault-tree type F1 | Lines F1 | Edge P / R / F1 | Pair P / R / F1 |
 |---|---|---|---|---|---|
-| test pages | 0.957 / 0.870 / **0.906** | 0.678 / 0.675 | 0.848 | 0.762 / 0.713 / **0.732** | 0.815 / 0.696 / **0.733** |
+| test pages | 0.957 / 0.870 / **0.906** | 0.678 / 0.675 | 0.846 | 0.757 / 0.701 / **0.724** | 0.827 / 0.689 / **0.730** |
 | same pipeline, Faster R-CNN symbols alone (variant) | 0.914 / 0.882 / 0.895 | - | 0.829 | 0.709 | 0.710 |
 | fusion with the Faster R-CNN boxes (variant, two detectors combined) | 0.919 / 0.909 / 0.912 | 0.676 / 0.673 | 0.845 | 0.742 | 0.730 |
 
