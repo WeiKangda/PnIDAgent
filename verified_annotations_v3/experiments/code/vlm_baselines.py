@@ -131,14 +131,15 @@ def parse(s, key):
 
 def run(name, base, page, k, images, text, key, max_new=2048):
     d = os.path.join(R, base, tag(name), page); os.makedirs(d, exist_ok=True); f = f"{d}/{k:04d}.json"
+    NT = int(os.environ.get("VLM_TRIES", 3))     # VLM_TRIES=1: only the first (greedy) answer counts, no re-asking (B6-B8)
     if os.path.exists(f):
-        c = json.load(open(f)); p = c["parsed"]
-        for t in (c.get("tries") or []) if p is None else []:                        # re-read with the current parser:
+        c = json.load(open(f)); p = c["parsed"] if NT >= 3 else None
+        for t in (c.get("tries") or [])[:NT] if p is None else []:                   # re-read with the current parser:
             p = None if t.get("stopped_loop") else parse(t["response"], key)          # the first try that parses
             if p is not None: break
         return p[key] if isinstance(p, dict) else p
     tries = []
-    for t in range(3):
+    for t in range(NT):
         t0 = time.time(); out, nin, nout = ask(name, images, text, max_new, sample=t > 0)
         tries.append({"response": out, "tokens_in": nin, "tokens_out": nout, "seconds": round(time.time() - t0, 1), "stopped_loop": ASK_LOOP[0]})
         res = None if ASK_LOOP[0] else parse(out, key)          # an answer stopped in a loop counts as unparsed, as it would at the limit
