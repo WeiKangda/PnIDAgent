@@ -302,11 +302,16 @@ COORD_TEXT = {"abs": "in pixels of this image (x from the left edge, y from the 
 
 
 def grounded(res):
-    """[(box, item)] from an answer in the grounding format of Qwen-VL ([{"bbox_2d": [...], ...}]) or plain [x1,y1,x2,y2] lists."""
+    """[(box, item)] from an answer in the grounding format of Qwen-VL ([{"bbox_2d": [...], ...}]), plain [x1,y1,x2,y2] lists,
+    or objects with x1 / y1 / x2 / y2 or x / y / width / height (LLaVA-OneVision, InternVL)."""
     out = []
     for r_ in res or []:
         try:
             b = r_.get("bbox_2d", r_.get("box", r_.get("bbox"))) if isinstance(r_, dict) else r_
+            if b is None and isinstance(r_, dict):                                      # other box keys some models use
+                if all(k in r_ for k in ("x1", "y1", "x2", "y2")): b = [r_["x1"], r_["y1"], r_["x2"], r_["y2"]]
+                elif all(k in r_ for k in ("x", "y", "width", "height")):
+                    x, y = float(r_["x"]), float(r_["y"]); b = [x, y, x + float(r_["width"]), y + float(r_["height"])]
             v = [float(q) for q in b[:4]]
             if len(v) == 4: out.append((v, r_ if isinstance(r_, dict) else {}))     # answers with fewer than 4 numbers are skipped
         except Exception: pass
