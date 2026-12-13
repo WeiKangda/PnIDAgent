@@ -1,0 +1,528 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [74, 530, 150, 620], \"label\": \"valves\"},\n\t{\"bbox_2d\": [220, 530, 296, 620], \"label\": \"valves\"},\n\t{\"bbox_2d\": [480, 660, 556, 750], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [800, 660, 876, 750], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [556, 660, 632, 750], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [632, 660, 708, 750], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [708, 660, 784, 750], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [784, 660, 860, 750], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [860, 660, 936, 750], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [936, 660, 1012, 750], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [632, 750, 708, 840], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [708, 750, 784, 840], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [784, 750, 860, 840], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [860, 750, 936, 840], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [936, 750, 1012, 840], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [480, 660, 556, 750], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [556, 660, 632, 750], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [632, 660, 708, 750], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [708, 660, 784, 750], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [784, 660, 860, 750], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [860, 660, 936, 750], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [936, 660, 1012, 750], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [632, 750, 708, 840], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [708, 750, 784, 840], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [784, 750, 860, 840], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [860, 750, 936, 840], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [936, 750, 1012, 840], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [632, 660, 708, 750], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [708, 660, 784, 750], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [784, 660, 860, 750], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [860, 660, 936, 750], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [936, 660, 1012, 750], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [632, 750, 708, 840], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [708, 750, 784, 840], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [784, 750, 860, 840], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [860, 750, 936, 840], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [936, 750, 1012, 840], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [632, 660, 708, 750], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [708, 660, 784, 750], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [784, 660, 860, 750], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [860, 660, 936, 750], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [936, 660, 1012, 750], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [632, 750, 708, 840], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [708, 750, 784, 840], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [784, 750, 860, 840], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [860, 750, 936, 840], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [936, 750, 1012, 840], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [632, 660, 708, 750], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [708, 660, 784, 750], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [784, 660, 860, 750], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [860, 660, 936, 750], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [936, 660, 1012, 750], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [632, 750, 708, 840], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [708, 750, 784, 840], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [784, 750, 860, 840], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [860, 750, 936, 840], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [936, 750, 1012, 840], \"label\": \"check valves\"}\n]\n```",
+   "tokens_in": 461,
+   "tokens_out": 1969,
+   "seconds": 76.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    74,
+    530,
+    150,
+    620
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    220,
+    530,
+    296,
+    620
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    480,
+    660,
+    556,
+    750
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    800,
+    660,
+    876,
+    750
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    556,
+    660,
+    632,
+    750
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    632,
+    660,
+    708,
+    750
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    708,
+    660,
+    784,
+    750
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    784,
+    660,
+    860,
+    750
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    860,
+    660,
+    936,
+    750
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    936,
+    660,
+    1012,
+    750
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    632,
+    750,
+    708,
+    840
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    708,
+    750,
+    784,
+    840
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    784,
+    750,
+    860,
+    840
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    860,
+    750,
+    936,
+    840
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    936,
+    750,
+    1012,
+    840
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    480,
+    660,
+    556,
+    750
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    556,
+    660,
+    632,
+    750
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    632,
+    660,
+    708,
+    750
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    708,
+    660,
+    784,
+    750
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    784,
+    660,
+    860,
+    750
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    860,
+    660,
+    936,
+    750
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    936,
+    660,
+    1012,
+    750
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    632,
+    750,
+    708,
+    840
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    708,
+    750,
+    784,
+    840
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    784,
+    750,
+    860,
+    840
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    860,
+    750,
+    936,
+    840
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    936,
+    750,
+    1012,
+    840
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    632,
+    660,
+    708,
+    750
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    708,
+    660,
+    784,
+    750
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    784,
+    660,
+    860,
+    750
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    860,
+    660,
+    936,
+    750
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    936,
+    660,
+    1012,
+    750
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    632,
+    750,
+    708,
+    840
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    708,
+    750,
+    784,
+    840
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    784,
+    750,
+    860,
+    840
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    860,
+    750,
+    936,
+    840
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    936,
+    750,
+    1012,
+    840
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    632,
+    660,
+    708,
+    750
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    708,
+    660,
+    784,
+    750
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    784,
+    660,
+    860,
+    750
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    860,
+    660,
+    936,
+    750
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    936,
+    660,
+    1012,
+    750
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    632,
+    750,
+    708,
+    840
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    708,
+    750,
+    784,
+    840
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    784,
+    750,
+    860,
+    840
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    860,
+    750,
+    936,
+    840
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    936,
+    750,
+    1012,
+    840
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    632,
+    660,
+    708,
+    750
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    708,
+    660,
+    784,
+    750
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    784,
+    660,
+    860,
+    750
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    860,
+    660,
+    936,
+    750
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    936,
+    660,
+    1012,
+    750
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    632,
+    750,
+    708,
+    840
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    708,
+    750,
+    784,
+    840
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    784,
+    750,
+    860,
+    840
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    860,
+    750,
+    936,
+    840
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    936,
+    750,
+    1012,
+    840
+   ],
+   "label": "check valves"
+  }
+ ]
+}

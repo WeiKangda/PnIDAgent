@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided P&ID image:\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"LP Heater\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"To Cond\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"CFWS\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"TG\"},\n    {\"bbox_2d\": [900, 100, 1000, 150], \"text\": \"CFWS\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"Gland\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"Steam Condenser\"},\n    {\"bbox_2d\": [300, 300, 400, 350], \"text\": \"To Cond\"},\n    {\"bbox_2d\": [500, 300, 600, 350], \"text\": \"To Cond\"},\n    {\"bbox_2d\": [700, 300, 800, 350], \"text\": \"CFWS\"},\n    {\"bbox_2d\": [900, 300, 1000, 350], \"text\": \"NuScale\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 426,
+   "seconds": 17.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "LP Heater"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "To Cond"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "TG"
+  },
+  {
+   "bbox_2d": [
+    900,
+    100,
+    1000,
+    150
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "Gland"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "Steam Condenser"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    350
+   ],
+   "text": "To Cond"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    350
+   ],
+   "text": "To Cond"
+  },
+  {
+   "bbox_2d": [
+    700,
+    300,
+    800,
+    350
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    900,
+    300,
+    1000,
+    350
+   ],
+   "text": "NuScale"
+  }
+ ]
+}

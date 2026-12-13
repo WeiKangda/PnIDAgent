@@ -1,0 +1,258 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [125, 750, 175, 800]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [225, 725, 275, 775]},\n  {\"symbol\": \"Pump\", \"bbox\": [325, 750, 375, 800]},\n  {\"symbol\": \"Valve\", \"bbox\": [425, 750, 475, 800]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [525, 725, 575, 775]},\n  {\"symbol\": \"Pump\", \"bbox\": [625, 750, 675, 800]},\n  {\"symbol\": \"Valve\", \"bbox\": [725, 750, 775, 800]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [825, 725, 875, 775]},\n  {\"symbol\": \"Valve\", \"bbox\": [925, 750, 975, 800]},\n  {\"symbol\": \"Valve\", \"bbox\": [125, 600, 175, 650]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [225, 575, 275, 625]},\n  {\"symbol\": \"Pump\", \"bbox\": [325, 600, 375, 650]},\n  {\"symbol\": \"Valve\", \"bbox\": [425, 600, 475, 650]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [525, 575, 575, 625]},\n  {\"symbol\": \"Pump\", \"bbox\": [625, 600, 675, 650]},\n  {\"symbol\": \"Valve\", \"bbox\": [725, 600, 775, 650]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [825, 575, 875, 625]},\n  {\"symbol\": \"Valve\", \"bbox\": [925, 600, 975, 650]},\n  {\"symbol\": \"Valve\", \"bbox\": [125, 450, 175, 500]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [225, 425, 275, 475]},\n  {\"symbol\": \"Pump\", \"bbox\": [325, 450, 375, 500]},\n  {\"symbol\": \"Valve\", \"bbox\": [425, 450, 475, 500]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [525, 425, 575, 475]},\n  {\"symbol\": \"Pump\", \"bbox\": [625, 450, 675, 500]},\n  {\"symbol\": \"Valve\", \"bbox\": [725, 450, 775, 500]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [825, 425, 875, 475]},\n  {\"symbol\": \"Valve\", \"bbox\": [925, 450, 975, 500]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 855,
+   "seconds": 80.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    125,
+    750,
+    175,
+    800
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    225,
+    725,
+    275,
+    775
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    325,
+    750,
+    375,
+    800
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    425,
+    750,
+    475,
+    800
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    525,
+    725,
+    575,
+    775
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    625,
+    750,
+    675,
+    800
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    725,
+    750,
+    775,
+    800
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    825,
+    725,
+    875,
+    775
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    925,
+    750,
+    975,
+    800
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    125,
+    600,
+    175,
+    650
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    225,
+    575,
+    275,
+    625
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    325,
+    600,
+    375,
+    650
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    425,
+    600,
+    475,
+    650
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    525,
+    575,
+    575,
+    625
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    625,
+    600,
+    675,
+    650
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    725,
+    600,
+    775,
+    650
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    825,
+    575,
+    875,
+    625
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    925,
+    600,
+    975,
+    650
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    125,
+    450,
+    175,
+    500
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    225,
+    425,
+    275,
+    475
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    325,
+    450,
+    375,
+    500
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    425,
+    450,
+    475,
+    500
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    525,
+    425,
+    575,
+    475
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    625,
+    450,
+    675,
+    500
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    725,
+    450,
+    775,
+    500
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    825,
+    425,
+    875,
+    475
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    925,
+    450,
+    975,
+    500
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [256, 0, 293, 28], \"text\": \"H\"},\n\t{\"bbox_2d\": [478, 0, 587, 28], \"text\": \"CONNECTION\"},\n\t{\"bbox_2d\": [478, 28, 587, 46], \"text\": \"BOX FOR\"},\n\t{\"bbox_2d\": [478, 46, 587, 64], \"text\": \"480V MOBILE\"},\n\t{\"bbox_2d\": [478, 64, 587, 82], \"text\": \"GTG\"},\n\t{\"bbox_2d\": [214, 188, 270, 210], \"text\": \"DIV.II\"},\n\t{\"bbox_2d\": [21, 228, 587, 270], \"text\": \"AC Electrical Power Distrib\"},\n\t{\"bbox_2d\": [214, 368, 270, 400], \"text\": \"2.6-16\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 276,
+   "seconds": 8.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    256,
+    0,
+    293,
+    28
+   ],
+   "text": "H"
+  },
+  {
+   "bbox_2d": [
+    478,
+    0,
+    587,
+    28
+   ],
+   "text": "CONNECTION"
+  },
+  {
+   "bbox_2d": [
+    478,
+    28,
+    587,
+    46
+   ],
+   "text": "BOX FOR"
+  },
+  {
+   "bbox_2d": [
+    478,
+    46,
+    587,
+    64
+   ],
+   "text": "480V MOBILE"
+  },
+  {
+   "bbox_2d": [
+    478,
+    64,
+    587,
+    82
+   ],
+   "text": "GTG"
+  },
+  {
+   "bbox_2d": [
+    214,
+    188,
+    270,
+    210
+   ],
+   "text": "DIV.II"
+  },
+  {
+   "bbox_2d": [
+    21,
+    228,
+    587,
+    270
+   ],
+   "text": "AC Electrical Power Distrib"
+  },
+  {
+   "bbox_2d": [
+    214,
+    368,
+    270,
+    400
+   ],
+   "text": "2.6-16"
+  }
+ ]
+}

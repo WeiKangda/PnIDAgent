@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [340, 45, 467, 89], \"text\": \"Diesel\"},\n\t{\"bbox_2d\": [208, 189, 350, 228], \"text\": \"Service Air\"},\n\t{\"bbox_2d\": [208, 228, 350, 266], \"text\": \"Compressors\"},\n\t{\"bbox_2d\": [1, 260, 120, 298], \"text\": \"Shared\"},\n\t{\"bbox_2d\": [1, 298, 120, 336], \"text\": \"A Dryer\"},\n\t{\"bbox_2d\": [280, 350, 390, 388], \"text\": \"SA Dryer\"},\n\t{\"bbox_2d\": [280, 458, 390, 496], \"text\": \"SA Dryer\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 242,
+   "seconds": 7.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    340,
+    45,
+    467,
+    89
+   ],
+   "text": "Diesel"
+  },
+  {
+   "bbox_2d": [
+    208,
+    189,
+    350,
+    228
+   ],
+   "text": "Service Air"
+  },
+  {
+   "bbox_2d": [
+    208,
+    228,
+    350,
+    266
+   ],
+   "text": "Compressors"
+  },
+  {
+   "bbox_2d": [
+    1,
+    260,
+    120,
+    298
+   ],
+   "text": "Shared"
+  },
+  {
+   "bbox_2d": [
+    1,
+    298,
+    120,
+    336
+   ],
+   "text": "A Dryer"
+  },
+  {
+   "bbox_2d": [
+    280,
+    350,
+    390,
+    388
+   ],
+   "text": "SA Dryer"
+  },
+  {
+   "bbox_2d": [
+    280,
+    458,
+    390,
+    496
+   ],
+   "text": "SA Dryer"
+  }
+ ]
+}

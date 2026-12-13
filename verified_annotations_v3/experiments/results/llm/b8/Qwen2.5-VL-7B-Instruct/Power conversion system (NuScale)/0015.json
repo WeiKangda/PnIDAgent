@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 46, 53, 78], \"text\": \"ter\"},\n\t{\"bbox_2d\": [0, 279, 40, 303], \"text\": \"TGS\"},\n\t{\"bbox_2d\": [162, 280, 224, 303], \"text\": \"CFWS\"},\n\t{\"bbox_2d\": [394, 200, 424, 222], \"text\": \"TGS\"},\n\t{\"bbox_2d\": [394, 258, 424, 280], \"text\": \"CFWS\"},\n\t{\"bbox_2d\": [0, 460, 34, 484], \"text\": \"Duct\"},\n\t{\"bbox_2d\": [504, 374, 588, 406], \"text\": \"To Cool\"},\n\t{\"bbox_2d\": [504, 538, 588, 570], \"text\": \"From C\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 267,
+   "seconds": 10.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    46,
+    53,
+    78
+   ],
+   "text": "ter"
+  },
+  {
+   "bbox_2d": [
+    0,
+    279,
+    40,
+    303
+   ],
+   "text": "TGS"
+  },
+  {
+   "bbox_2d": [
+    162,
+    280,
+    224,
+    303
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    394,
+    200,
+    424,
+    222
+   ],
+   "text": "TGS"
+  },
+  {
+   "bbox_2d": [
+    394,
+    258,
+    424,
+    280
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    0,
+    460,
+    34,
+    484
+   ],
+   "text": "Duct"
+  },
+  {
+   "bbox_2d": [
+    504,
+    374,
+    588,
+    406
+   ],
+   "text": "To Cool"
+  },
+  {
+   "bbox_2d": [
+    504,
+    538,
+    588,
+    570
+   ],
+   "text": "From C"
+  }
+ ]
+}

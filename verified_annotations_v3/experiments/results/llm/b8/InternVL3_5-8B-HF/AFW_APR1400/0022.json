@@ -1,0 +1,447 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"ER\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"PC\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"PC\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"PC\"},\n    {\"bbox_2d\": [900, 100, 1000, 150], \"text\": \"SG2\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"V1008B\"},\n    {\"bbox_2d\": [300, 200, 400, 250], \"text\": \"CAVITATING VENTURI\"},\n    {\"bbox_2d\": [500, 200, 600, 250], \"text\": \"PC\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"PC\"},\n    {\"bbox_2d\": [300, 300, 400, 350], \"text\": \"V1007B\"},\n    {\"bbox_2d\": [500, 300, 600, 350], \"text\": \"INSIDE CONTAINMENT\"},\n    {\"bbox_2d\": [700, 300, 800, 350], \"text\": \"INSIDE\"},\n    {\"bbox_2d\": [900, 300, 1000, 350], \"text\": \"CONTAINMENT\"},\n    {\"bbox_2d\": [100, 400, 200, 450], \"text\": \"PC\"},\n    {\"bbox_2d\": [300, 400, 400, 450], \"text\": \"PC\"},\n    {\"bbox_2d\": [500, 400, 600, 450], \"text\": \"PC\"},\n    {\"bbox_2d\": [700, 400, 800, 450], \"text\": \"PC\"},\n    {\"bbox_2d\": [900, 400, 1000, 450], \"text\": \"PC\"},\n    {\"bbox_2d\": [100, 500, 200, 550], \"text\": \"PC\"},\n    {\"bbox_2d\": [300, 500, 400, 550], \"text\": \"PC\"},\n    {\"bbox_2d\": [500, 500, 600, 550], \"text\": \"PC\"},\n    {\"bbox_2d\": [700, 500, 800, 550], \"text\": \"PC\"},\n    {\"bbox_2d\": [900, 500, 1000, 550], \"text\": \"PC\"},\n    {\"bbox_2d\": [100, 600, 200, 650], \"text\": \"PC\"},\n    {\"bbox_2d\": [300, 600, 400, 650], \"text\": \"PC\"},\n    {\"bbox_2d\": [500, 600, 600, 650], \"text\": \"PC\"},\n    {\"bbox_2d\": [700, 600, 800, 650], \"text\": \"PC\"},\n    {\"bbox_2d\": [900, 600, 1000, 650], \"text\": \"PC\"},\n    {\"bbox_2d\": [100, 700, 200, 750], \"text\": \"PC\"},\n    {\"bbox_2d\": [300, 700, 400, 750], \"text\": \"PC\"},\n    {\"bbox_2d\": [500, 700, 600, 750], \"text\": \"PC\"},\n    {\"bbox_2d\": [700, 700, 800, 750], \"text\": \"PC\"},\n    {\"bbox_2d\": [900, 700, 1000, 750], \"text\": \"PC\"},\n    {\"bbox_2d\": [100, 800, 200, 850], \"text\": \"PC\"},\n    {\"bbox_2d\": [300, 800, 400, 850], \"text\": \"PC\"},\n    {\"bbox_2d\": [500, 800, 600, 850], \"text\": \"PC\"},\n    {\"bbox_2d\": [700, 800, 800, 850], \"text\": \"PC\"},\n    {\"bbox_2d\": [900, 800, 1000, 850], \"text\": \"PC\"},\n    {\"bbox_2d\": [100, 900, 200, 950], \"text\": \"PC\"},\n    {\"bbox_2d\": [300, 900, 400, 950], \"text\": \"PC\"},\n    {\"bbox_2d\": [500, 900, 600, 950], \"text\": \"PC\"},\n    {\"bbox_2d\": [700, 900, 800, 950], \"text\": \"PC\"},\n    {\"bbox_2d\": [900, 900, 1000, 950], \"text\": \"PC\"},\n    {\"bbox_2d\": [100, 1000, 200, 1050], \"text\": \"PC\"},\n    {\"bbox_2d\": [300, 1000, 400, 1050], \"text\": \"PC\"},\n    {\"bbox_2d\": [500, 1000, 600, 1050], \"text\": \"PC\"},\n    {\"bbox_2d\": [700, 1000, 800, 1050], \"text\": \"PC\"},\n    {\"bbox_2d\": [900, 1000, 1000, 1050], \"text\": \"PC\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise image analysis.",
+   "tokens_in": 370,
+   "tokens_out": 1685,
+   "seconds": 79.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "ER"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    900,
+    100,
+    1000,
+    150
+   ],
+   "text": "SG2"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "V1008B"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    400,
+    250
+   ],
+   "text": "CAVITATING VENTURI"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    600,
+    250
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    350
+   ],
+   "text": "V1007B"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    350
+   ],
+   "text": "INSIDE CONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    700,
+    300,
+    800,
+    350
+   ],
+   "text": "INSIDE"
+  },
+  {
+   "bbox_2d": [
+    900,
+    300,
+    1000,
+    350
+   ],
+   "text": "CONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    450
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    400,
+    450
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    400,
+    600,
+    450
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    700,
+    400,
+    800,
+    450
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    900,
+    400,
+    1000,
+    450
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    200,
+    550
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    300,
+    500,
+    400,
+    550
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    550
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    700,
+    500,
+    800,
+    550
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    900,
+    500,
+    1000,
+    550
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    200,
+    650
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    300,
+    600,
+    400,
+    650
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    650
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    700,
+    600,
+    800,
+    650
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    900,
+    600,
+    1000,
+    650
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    200,
+    750
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    300,
+    700,
+    400,
+    750
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    700,
+    600,
+    750
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    700,
+    700,
+    800,
+    750
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    900,
+    700,
+    1000,
+    750
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    800,
+    200,
+    850
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    300,
+    800,
+    400,
+    850
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    800,
+    600,
+    850
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    700,
+    800,
+    800,
+    850
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    900,
+    800,
+    1000,
+    850
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    900,
+    200,
+    950
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    300,
+    900,
+    400,
+    950
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    900,
+    600,
+    950
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    700,
+    900,
+    800,
+    950
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    900,
+    900,
+    1000,
+    950
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    1000,
+    200,
+    1050
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    300,
+    1000,
+    400,
+    1050
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    1000,
+    600,
+    1050
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    700,
+    1000,
+    800,
+    1050
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    900,
+    1000,
+    1000,
+    1050
+   ],
+   "text": "PC"
+  }
+ ]
+}

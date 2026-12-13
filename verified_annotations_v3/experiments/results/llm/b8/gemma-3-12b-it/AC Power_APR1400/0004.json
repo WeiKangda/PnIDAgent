@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [171, 150, 829, 250], \"text\": \"APR1400 DCD TIER 1\"},\n  {\"bbox_2d\": [171, 350, 350, 400], \"text\": \"SWITCHYARD\"},\n  {\"bbox_2d\": [400, 300, 550, 350], \"text\": \"MAIN XFMR\"},\n  {\"bbox_2d\": [650, 350, 829, 400], \"text\": \"TO UNIT AUX. XFMR (DIV.II)\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 171,
+   "seconds": 15.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    171,
+    150,
+    829,
+    250
+   ],
+   "text": "APR1400 DCD TIER 1"
+  },
+  {
+   "bbox_2d": [
+    171,
+    350,
+    350,
+    400
+   ],
+   "text": "SWITCHYARD"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    550,
+    350
+   ],
+   "text": "MAIN XFMR"
+  },
+  {
+   "bbox_2d": [
+    650,
+    350,
+    829,
+    400
+   ],
+   "text": "TO UNIT AUX. XFMR (DIV.II)"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [170, 100, 220, 150], \"text\": \"NG\"},\n  {\"bbox_2d\": [170, 170, 220, 220], \"text\": \"R\"},\n  {\"bbox_2d\": [170, 240, 280, 300], \"text\": \"VICE WATER\"},\n  {\"bbox_2d\": [170, 330, 220, 380], \"text\": \"S\"},\n  {\"bbox_2d\": [600, 100, 720, 150], \"text\": \"MER MECHANICAL EQUIPMENT ROOM\"},\n  {\"bbox_2d\": [600, 170, 650, 220], \"text\": \"PP PUMP\"},\n  {\"bbox_2d\": [600, 240, 680, 290], \"text\": \"RS RECIRC SPRAY\"},\n  {\"bbox_2d\": [600, 330, 730, 380], \"text\": \"RWMU RIVER WATER MAKE UP\"},\n  {\"bbox_2d\": [600, 420, 650, 470], \"text\": \"S STRAINER\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 333,
+   "seconds": 29.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    100,
+    220,
+    150
+   ],
+   "text": "NG"
+  },
+  {
+   "bbox_2d": [
+    170,
+    170,
+    220,
+    220
+   ],
+   "text": "R"
+  },
+  {
+   "bbox_2d": [
+    170,
+    240,
+    280,
+    300
+   ],
+   "text": "VICE WATER"
+  },
+  {
+   "bbox_2d": [
+    170,
+    330,
+    220,
+    380
+   ],
+   "text": "S"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    720,
+    150
+   ],
+   "text": "MER MECHANICAL EQUIPMENT ROOM"
+  },
+  {
+   "bbox_2d": [
+    600,
+    170,
+    650,
+    220
+   ],
+   "text": "PP PUMP"
+  },
+  {
+   "bbox_2d": [
+    600,
+    240,
+    680,
+    290
+   ],
+   "text": "RS RECIRC SPRAY"
+  },
+  {
+   "bbox_2d": [
+    600,
+    330,
+    730,
+    380
+   ],
+   "text": "RWMU RIVER WATER MAKE UP"
+  },
+  {
+   "bbox_2d": [
+    600,
+    420,
+    650,
+    470
+   ],
+   "text": "S STRAINER"
+  }
+ ]
+}

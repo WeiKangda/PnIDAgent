@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 150, 50], \"text\": \"ITION\"},\n    {\"bbox_2d\": [160, 10, 250, 50], \"text\": \"UNIT AUX. XFM R 1M\"},\n    {\"bbox_2d\": [30, 100, 100, 140], \"text\": \"13.8KV\"},\n    {\"bbox_2d\": [105, 100, 145, 140], \"text\": \"4.16KV\"},\n    {\"bbox_2d\": [150, 100, 200, 140], \"text\": \"NO\"},\n    {\"bbox_2d\": [210, 100, 300, 140], \"text\": \"PERMANENT NON-SAFETY\"},\n    {\"bbox_2d\": [310, 100, 400, 140], \"text\": \"4.16KV SWGR 1M\"},\n    {\"bbox_2d\": [410, 100, 490, 140], \"text\": \"NO\"},\n    {\"bbox_2d\": [500, 100, 580, 140], \"text\": \"TO AAC SV\"},\n    {\"bbox_2d\": [600, 100, 680, 140], \"text\": \"M\"},\n    {\"bbox_2d\": [70, 200, 150, 240], \"text\": \"CONDENSATE PUMP\"},\n    {\"bbox_2d\": [70, 250, 150, 290], \"text\": \"W BOOSTER A C\"}\n]\n```\n\nThese coordinates and texts are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 493,
+   "seconds": 19.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    50
+   ],
+   "text": "ITION"
+  },
+  {
+   "bbox_2d": [
+    160,
+    10,
+    250,
+    50
+   ],
+   "text": "UNIT AUX. XFM R 1M"
+  },
+  {
+   "bbox_2d": [
+    30,
+    100,
+    100,
+    140
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    105,
+    100,
+    145,
+    140
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    150,
+    100,
+    200,
+    140
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    210,
+    100,
+    300,
+    140
+   ],
+   "text": "PERMANENT NON-SAFETY"
+  },
+  {
+   "bbox_2d": [
+    310,
+    100,
+    400,
+    140
+   ],
+   "text": "4.16KV SWGR 1M"
+  },
+  {
+   "bbox_2d": [
+    410,
+    100,
+    490,
+    140
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    580,
+    140
+   ],
+   "text": "TO AAC SV"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    680,
+    140
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    70,
+    200,
+    150,
+    240
+   ],
+   "text": "CONDENSATE PUMP"
+  },
+  {
+   "bbox_2d": [
+    70,
+    250,
+    150,
+    290
+   ],
+   "text": "W BOOSTER A C"
+  }
+ ]
+}

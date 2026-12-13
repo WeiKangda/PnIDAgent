@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [230, 800, 320, 830], \"text\": \"5134\"},\n  {\"bbox_2d\": [230, 850, 250, 880], \"text\": \"046\"},\n  {\"bbox_2d\": [330, 800, 350, 830], \"text\": \"5137\"},\n  {\"bbox_2d\": [330, 850, 350, 880], \"text\": \"043\"},\n  {\"bbox_2d\": [430, 800, 450, 830], \"text\": \"5139\"},\n  {\"bbox_2d\": [430, 850, 450, 880], \"text\": \"046\"},\n  {\"bbox_2d\": [200, 750, 250, 770], \"text\": \"4\\\"\"},\n  {\"bbox_2d\": [300, 750, 350, 770], \"text\": \"4\\\"\"},\n  {\"bbox_2d\": [400, 750, 450, 770], \"text\": \"4\\\"\"},\n  {\"bbox_2d\": [600, 700, 700, 750], \"text\": \"(1) CHECK\\nFLAP HAS\\nBEEN\"},\n  {\"bbox_2d\": [600, 750, 700, 770], \"text\": \"7926-2\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality and potential distortions.\n*   The text extraction is based on the visible characters in the image.",
+   "tokens_in": 371,
+   "tokens_out": 477,
+   "seconds": 44.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    800,
+    320,
+    830
+   ],
+   "text": "5134"
+  },
+  {
+   "bbox_2d": [
+    230,
+    850,
+    250,
+    880
+   ],
+   "text": "046"
+  },
+  {
+   "bbox_2d": [
+    330,
+    800,
+    350,
+    830
+   ],
+   "text": "5137"
+  },
+  {
+   "bbox_2d": [
+    330,
+    850,
+    350,
+    880
+   ],
+   "text": "043"
+  },
+  {
+   "bbox_2d": [
+    430,
+    800,
+    450,
+    830
+   ],
+   "text": "5139"
+  },
+  {
+   "bbox_2d": [
+    430,
+    850,
+    450,
+    880
+   ],
+   "text": "046"
+  },
+  {
+   "bbox_2d": [
+    200,
+    750,
+    250,
+    770
+   ],
+   "text": "4\""
+  },
+  {
+   "bbox_2d": [
+    300,
+    750,
+    350,
+    770
+   ],
+   "text": "4\""
+  },
+  {
+   "bbox_2d": [
+    400,
+    750,
+    450,
+    770
+   ],
+   "text": "4\""
+  },
+  {
+   "bbox_2d": [
+    600,
+    700,
+    700,
+    750
+   ],
+   "text": "(1) CHECK\nFLAP HAS\nBEEN"
+  },
+  {
+   "bbox_2d": [
+    600,
+    750,
+    700,
+    770
+   ],
+   "text": "7926-2"
+  }
+ ]
+}

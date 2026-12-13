@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 150, 50], \"text\": \"VENT\"},\n    {\"bbox_2d\": [10, 60, 150, 100], \"text\": \"N\u2082\"},\n    {\"bbox_2d\": [400, 150, 500, 190], \"text\": \"EDG LOAD SEQ.\"},\n    {\"bbox_2d\": [400, 190, 500, 230], \"text\": \"LOW DISCH. PRESSURE\"},\n    {\"bbox_2d\": [400, 230, 500, 270], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [550, 150, 600, 190], \"text\": \"V1001\"},\n    {\"bbox_2d\": [400, 350, 500, 390], \"text\": \"CCW PUMP\"},\n    {\"bbox_2d\": [400, 390, 500, 430], \"text\": \"PP01A\"},\n    {\"bbox_2d\": [400, 430, 500, 470], \"text\": \"EDG LOAD SEQ.\"},\n    {\"bbox_2d\": [400, 470, 500, 510], \"text\": \"LOW DISCH. PRESSURE\"},\n    {\"bbox_2d\": [400, 510, 500, 550], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [550, 350, 600, 390], \"text\": \"V1003\"},\n    {\"bbox_2d\": [400, 570, 500, 610], \"text\": \"CCW PUMP\"},\n    {\"bbox_2d\": [400, 610, 500, 650], \"text\": \"PP02A\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 558,
+   "seconds": 22.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    50
+   ],
+   "text": "VENT"
+  },
+  {
+   "bbox_2d": [
+    10,
+    60,
+    150,
+    100
+   ],
+   "text": "N\u2082"
+  },
+  {
+   "bbox_2d": [
+    400,
+    150,
+    500,
+    190
+   ],
+   "text": "EDG LOAD SEQ."
+  },
+  {
+   "bbox_2d": [
+    400,
+    190,
+    500,
+    230
+   ],
+   "text": "LOW DISCH. PRESSURE"
+  },
+  {
+   "bbox_2d": [
+    400,
+    230,
+    500,
+    270
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    550,
+    150,
+    600,
+    190
+   ],
+   "text": "V1001"
+  },
+  {
+   "bbox_2d": [
+    400,
+    350,
+    500,
+    390
+   ],
+   "text": "CCW PUMP"
+  },
+  {
+   "bbox_2d": [
+    400,
+    390,
+    500,
+    430
+   ],
+   "text": "PP01A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    430,
+    500,
+    470
+   ],
+   "text": "EDG LOAD SEQ."
+  },
+  {
+   "bbox_2d": [
+    400,
+    470,
+    500,
+    510
+   ],
+   "text": "LOW DISCH. PRESSURE"
+  },
+  {
+   "bbox_2d": [
+    400,
+    510,
+    500,
+    550
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    550,
+    350,
+    600,
+    390
+   ],
+   "text": "V1003"
+  },
+  {
+   "bbox_2d": [
+    400,
+    570,
+    500,
+    610
+   ],
+   "text": "CCW PUMP"
+  },
+  {
+   "bbox_2d": [
+    400,
+    610,
+    500,
+    650
+   ],
+   "text": "PP02A"
+  }
+ ]
+}

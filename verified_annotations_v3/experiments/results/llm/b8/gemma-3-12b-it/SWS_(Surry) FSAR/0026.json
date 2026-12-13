@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [100, 100, 250, 150], \"text\": \"Legend\"},\n  {\"bbox_2d\": [100, 180, 250, 220], \"text\": \"BC BEARING COOLING\"},\n  {\"bbox_2d\": [100, 230, 250, 270], \"text\": \"CC COMPONENT COOLING\"},\n  {\"bbox_2d\": [100, 280, 250, 320], \"text\": \"CW CIRCULATING WATER\"},\n  {\"bbox_2d\": [100, 330, 250, 370], \"text\": \"ESW EMERGENCY SERVICE WATER\"},\n  {\"bbox_2d\": [100, 380, 250, 420], \"text\": \"HXS HEAT EXCHANGERS\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 234,
+   "seconds": 21.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    250,
+    150
+   ],
+   "text": "Legend"
+  },
+  {
+   "bbox_2d": [
+    100,
+    180,
+    250,
+    220
+   ],
+   "text": "BC BEARING COOLING"
+  },
+  {
+   "bbox_2d": [
+    100,
+    230,
+    250,
+    270
+   ],
+   "text": "CC COMPONENT COOLING"
+  },
+  {
+   "bbox_2d": [
+    100,
+    280,
+    250,
+    320
+   ],
+   "text": "CW CIRCULATING WATER"
+  },
+  {
+   "bbox_2d": [
+    100,
+    330,
+    250,
+    370
+   ],
+   "text": "ESW EMERGENCY SERVICE WATER"
+  },
+  {
+   "bbox_2d": [
+    100,
+    380,
+    250,
+    420
+   ],
+   "text": "HXS HEAT EXCHANGERS"
+  }
+ ]
+}

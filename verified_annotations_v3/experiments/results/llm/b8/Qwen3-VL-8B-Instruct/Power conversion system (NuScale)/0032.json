@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [732, 58, 832, 97], \"text\": \"MSS\"},\n\t{\"bbox_2d\": [532, 163, 692, 197], \"text\": \"From HP\"},\n\t{\"bbox_2d\": [557, 204, 667, 240], \"text\": \"Heater\"},\n\t{\"bbox_2d\": [712, 230, 862, 266], \"text\": \"CFWS\"},\n\t{\"bbox_2d\": [472, 440, 712, 476], \"text\": \"IP Heater\"},\n\t{\"bbox_2d\": [292, 786, 552, 822], \"text\": \"LP Heater\"},\n\t{\"bbox_2d\": [682, 962, 802, 998], \"text\": \"CFWS\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 243,
+   "seconds": 9.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    732,
+    58,
+    832,
+    97
+   ],
+   "text": "MSS"
+  },
+  {
+   "bbox_2d": [
+    532,
+    163,
+    692,
+    197
+   ],
+   "text": "From HP"
+  },
+  {
+   "bbox_2d": [
+    557,
+    204,
+    667,
+    240
+   ],
+   "text": "Heater"
+  },
+  {
+   "bbox_2d": [
+    712,
+    230,
+    862,
+    266
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    472,
+    440,
+    712,
+    476
+   ],
+   "text": "IP Heater"
+  },
+  {
+   "bbox_2d": [
+    292,
+    786,
+    552,
+    822
+   ],
+   "text": "LP Heater"
+  },
+  {
+   "bbox_2d": [
+    682,
+    962,
+    802,
+    998
+   ],
+   "text": "CFWS"
+  }
+ ]
+}

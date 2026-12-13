@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [280, 645, 375, 675], \"text\": \"NOTE:\"},\n\t{\"bbox_2d\": [278, 715, 999, 747], \"text\": \"1. ECWS CONSISTS OF TWO MECHANICAL DIVI\"},\n\t{\"bbox_2d\": [298, 757, 925, 787], \"text\": \"ONLY ONE OF TWO DIVISIONS IS SHOWN.\"},\n\t{\"bbox_2d\": [285, 823, 999, 855], \"text\": \"2. THE PARENTHESES INDICATE THE OTHER\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 172,
+   "seconds": 6.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    280,
+    645,
+    375,
+    675
+   ],
+   "text": "NOTE:"
+  },
+  {
+   "bbox_2d": [
+    278,
+    715,
+    999,
+    747
+   ],
+   "text": "1. ECWS CONSISTS OF TWO MECHANICAL DIVI"
+  },
+  {
+   "bbox_2d": [
+    298,
+    757,
+    925,
+    787
+   ],
+   "text": "ONLY ONE OF TWO DIVISIONS IS SHOWN."
+  },
+  {
+   "bbox_2d": [
+    285,
+    823,
+    999,
+    855
+   ],
+   "text": "2. THE PARENTHESES INDICATE THE OTHER"
+  }
+ ]
+}

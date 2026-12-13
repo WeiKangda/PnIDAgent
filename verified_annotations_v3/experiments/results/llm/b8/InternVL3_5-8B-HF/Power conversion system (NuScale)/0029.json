@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided P&ID image:\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"Removable Spool Pieces\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"Safety\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"SR\"},\n    {\"bbox_2d\": [600, 100, 700, 150], \"text\": \"NS\"},\n    {\"bbox_2d\": [800, 100, 900, 150], \"text\": \"PDT\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"Feedwater\"},\n    {\"bbox_2d\": [300, 200, 400, 250], \"text\": \"Regulating Valve\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"down Valves\"},\n    {\"bbox_2d\": [500, 300, 600, 350], \"text\": \"on Valves\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 359,
+   "seconds": 14.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "Removable Spool Pieces"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "Safety"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "SR"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    700,
+    150
+   ],
+   "text": "NS"
+  },
+  {
+   "bbox_2d": [
+    800,
+    100,
+    900,
+    150
+   ],
+   "text": "PDT"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "Feedwater"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    400,
+    250
+   ],
+   "text": "Regulating Valve"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "down Valves"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    350
+   ],
+   "text": "on Valves"
+  }
+ ]
+}

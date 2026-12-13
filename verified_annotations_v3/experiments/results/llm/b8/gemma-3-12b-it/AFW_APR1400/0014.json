@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [170, 100, 220, 130], \"text\": \"V1014A\"},\n  {\"bbox_2d\": [350, 400, 400, 430], \"text\": \"MOTOR DRIVEN\"},\n  {\"bbox_2d\": [350, 430, 400, 460], \"text\": \"AF PUMP\"},\n  {\"bbox_2d\": [350, 460, 400, 490], \"text\": \"PP02A\"},\n  {\"bbox_2d\": [170, 350, 220, 380], \"text\": \"V1012A\"},\n  {\"bbox_2d\": [100, 600, 150, 630], \"text\": \"M RWT\"},\n  {\"bbox_2d\": [550, 600, 580, 630], \"text\": \"ATM\"},\n  {\"bbox_2d\": [750, 600, 800, 630], \"text\": \"FO\"},\n  {\"bbox_2d\": [750, 580, 800, 600], \"text\": \"AT-V010\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 339,
+   "seconds": 30.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    100,
+    220,
+    130
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    350,
+    400,
+    400,
+    430
+   ],
+   "text": "MOTOR DRIVEN"
+  },
+  {
+   "bbox_2d": [
+    350,
+    430,
+    400,
+    460
+   ],
+   "text": "AF PUMP"
+  },
+  {
+   "bbox_2d": [
+    350,
+    460,
+    400,
+    490
+   ],
+   "text": "PP02A"
+  },
+  {
+   "bbox_2d": [
+    170,
+    350,
+    220,
+    380
+   ],
+   "text": "V1012A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    150,
+    630
+   ],
+   "text": "M RWT"
+  },
+  {
+   "bbox_2d": [
+    550,
+    600,
+    580,
+    630
+   ],
+   "text": "ATM"
+  },
+  {
+   "bbox_2d": [
+    750,
+    600,
+    800,
+    630
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    750,
+    580,
+    800,
+    600
+   ],
+   "text": "AT-V010"
+  }
+ ]
+}

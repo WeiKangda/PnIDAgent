@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image:\n\n```json\n[\n  {\"bbox_2d\": [230, 100, 280, 150], \"text\": \"DD/SG-IC\"},\n  {\"bbox_2d\": [600, 100, 650, 150], \"text\": \"6\"},\n  {\"bbox_2d\": [600, 200, 650, 250], \"text\": \"1\"},\n  {\"bbox_2d\": [600, 300, 650, 350], \"text\": \"2\"},\n  {\"bbox_2d\": [600, 400, 650, 450], \"text\": \"3\"},\n  {\"bbox_2d\": [600, 500, 650, 550], \"text\": \"4\"},\n  {\"bbox_2d\": [600, 600, 650, 650], \"text\": \"5\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality and potential distortions.\n*   I've focused on the clearly legible text elements within the image.",
+   "tokens_in": 371,
+   "tokens_out": 308,
+   "seconds": 27.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    280,
+    150
+   ],
+   "text": "DD/SG-IC"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    650,
+    150
+   ],
+   "text": "6"
+  },
+  {
+   "bbox_2d": [
+    600,
+    200,
+    650,
+    250
+   ],
+   "text": "1"
+  },
+  {
+   "bbox_2d": [
+    600,
+    300,
+    650,
+    350
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    600,
+    400,
+    650,
+    450
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    600,
+    500,
+    650,
+    550
+   ],
+   "text": "4"
+  },
+  {
+   "bbox_2d": [
+    600,
+    600,
+    650,
+    650
+   ],
+   "text": "5"
+  }
+ ]
+}

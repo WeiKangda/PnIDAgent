@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided P&ID image:\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 200, 50], \"text\": \"ESW\"},\n    {\"bbox_2d\": [200, 10, 300, 50], \"text\": \"PUMP\"},\n    {\"bbox_2d\": [300, 10, 400, 50], \"text\": \"PP01A\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"V1001\"},\n    {\"bbox_2d\": [600, 100, 700, 150], \"text\": \"M\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"V0045\"},\n    {\"bbox_2d\": [100, 500, 200, 550], \"text\": \"ESW\"},\n    {\"bbox_2d\": [200, 500, 300, 550], \"text\": \"PUMP\"},\n    {\"bbox_2d\": [500, 500, 600, 550], \"text\": \"V1003\"},\n    {\"bbox_2d\": [600, 500, 700, 550], \"text\": \"M\"},\n    {\"bbox_2d\": [700, 500, 800, 550], \"text\": \"V0047\"}\n]\n```\n\nNote: The coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 441,
+   "seconds": 17.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    200,
+    50
+   ],
+   "text": "ESW"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    300,
+    50
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    400,
+    50
+   ],
+   "text": "PP01A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "V1001"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    700,
+    150
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "V0045"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    200,
+    550
+   ],
+   "text": "ESW"
+  },
+  {
+   "bbox_2d": [
+    200,
+    500,
+    300,
+    550
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    550
+   ],
+   "text": "V1003"
+  },
+  {
+   "bbox_2d": [
+    600,
+    500,
+    700,
+    550
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    700,
+    500,
+    800,
+    550
+   ],
+   "text": "V0047"
+  }
+ ]
+}

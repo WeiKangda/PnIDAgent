@@ -1,0 +1,64 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"valve\",\n        \"x\": 147,\n        \"y\": 147,\n        \"width\": 20,\n        \"height\": 20\n    },\n    {\n        \"type\": \"check_valve\",\n        \"x\": 127,\n        \"y\": 147,\n        \"width\": 20,\n        \"height\": 20\n    },\n    {\n        \"type\": \"pump\",\n        \"x\": 107,\n        \"y\": 147,\n        \"width\": 20,\n        \"height\": 20\n    },\n    {\n        \"type\": \"heat_exchanger\",\n        \"x\": 87,\n        \"y\": 147,\n        \"width\": 20,\n        \"height\": 20\n    },\n    {\n        \"type\": \"tank\",\n        \"x\": 67,\n        \"y\": 147,\n        \"width\": 20,\n        \"height\": 20\n    },\n    {\n        \"type\": \"reducer\",\n        \"x\": 47,\n        \"y\": 147,\n        \"width\": 20,\n        \"height\": 20\n    },\n    {\n        \"type\": \"flange\",\n        \"x\": 27,\n        \"y\": 147,\n        \"width\": 20,\n        \"height\": 20\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 326,
+   "seconds": 11.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "valve",
+   "x": 147,
+   "y": 147,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "type": "check_valve",
+   "x": 127,
+   "y": 147,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "type": "pump",
+   "x": 107,
+   "y": 147,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "type": "heat_exchanger",
+   "x": 87,
+   "y": 147,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "type": "tank",
+   "x": 67,
+   "y": 147,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "type": "reducer",
+   "x": 47,
+   "y": 147,
+   "width": 20,
+   "height": 20
+  },
+  {
+   "type": "flange",
+   "x": 27,
+   "y": 147,
+   "width": 20,
+   "height": 20
+  }
+ ]
+}

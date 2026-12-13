@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [200, 200, 300, 300]},\n  {\"symbol\": \"tank\", \"bbox\": [400, 200, 500, 300]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [600, 200, 700, 300]},\n  {\"symbol\": \"valve\", \"bbox\": [200, 400, 250, 450]},\n  {\"symbol\": \"valve\", \"bbox\": [400, 400, 450, 450]},\n  {\"symbol\": \"valve\", \"bbox\": [600, 400, 650, 450]},\n  {\"symbol\": \"instrument\", \"bbox\": [200, 600, 250, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [400, 600, 450, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [600, 600, 650, 650]},\n  {\"symbol\": \"flange\", \"bbox\": [200, 800, 250, 850]},\n  {\"symbol\": \"flange\", \"bbox\": [400, 800, 450, 850]},\n  {\"symbol\": \"flange\", \"bbox\": [600, 800, 650, 850]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 385,
+   "seconds": 36.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    200,
+    200,
+    300,
+    300
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    400,
+    200,
+    500,
+    300
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    600,
+    200,
+    700,
+    300
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    200,
+    400,
+    250,
+    450
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    400,
+    400,
+    450,
+    450
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    600,
+    400,
+    650,
+    450
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    200,
+    600,
+    250,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    400,
+    600,
+    450,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    600,
+    600,
+    650,
+    650
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    200,
+    800,
+    250,
+    850
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    400,
+    800,
+    450,
+    850
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    600,
+    800,
+    650,
+    850
+   ]
+  }
+ ]
+}

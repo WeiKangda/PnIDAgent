@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [778, 288, 838, 348], \"label\": \"valves\"},\n\t{\"bbox_2d\": [778, 620, 838, 680], \"label\": \"valves\"},\n\t{\"bbox_2d\": [548, 300, 608, 360], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [548, 632, 608, 692], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [448, 300, 508, 360], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [448, 632, 508, 692], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [0, 220, 68, 560], \"label\": \"tanks\"}\n]\n```",
+   "tokens_in": 461,
+   "tokens_out": 242,
+   "seconds": 9.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    778,
+    288,
+    838,
+    348
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    778,
+    620,
+    838,
+    680
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    548,
+    300,
+    608,
+    360
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    548,
+    632,
+    608,
+    692
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    448,
+    300,
+    508,
+    360
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    448,
+    632,
+    508,
+    692
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    0,
+    220,
+    68,
+    560
+   ],
+   "label": "tanks"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [340, 165, 407, 189], \"text\": \"TGB CCW\"},\n\t{\"bbox_2d\": [340, 189, 407, 209], \"text\": \"PUMP 2\"},\n\t{\"bbox_2d\": [220, 248, 308, 266], \"text\": \"4160-480V\"},\n\t{\"bbox_2d\": [220, 266, 262, 284], \"text\": \"TR\"},\n\t{\"bbox_2d\": [220, 332, 288, 350], \"text\": \"480V LC\"},\n\t{\"bbox_2d\": [220, 422, 262, 440], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [220, 478, 262, 496], \"text\": \"H\"},\n\t{\"bbox_2d\": [472, 218, 500, 234], \"text\": \"41\"},\n\t{\"bbox_2d\": [472, 234, 500, 252], \"text\": \"TR\"},\n\t{\"bbox_2d\": [472, 388, 500, 406], \"text\": \"NO\"},\n\t{\"bbox_2d\": [472, 452, 500, 470], \"text\": \"CONNECTION\"},\n\t{\"bbox_2d\": [472, 470, 500, 488], \"text\": \"BOX FOR\"},\n\t{\"bbox_2d\": [472, 488, 500, 506], \"text\": \"480V\"},\n\t{\"bbox_2d\": [472, 506, 500, 524], \"text\": \"MOBILE\"},\n\t{\"bbox_2d\": [472, 524, 500, 542], \"text\": \"GTG\"},\n\t{\"bbox_2d\": [172, 0, 280, 16], \"text\": \"4.16KV SWGR\"},\n\t{\"bbox_2d\": [535, 0, 597, 16], \"text\": \"4.16KV\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 599,
+   "seconds": 22.0,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [187, 0, 365, 14], \"text\": \"4.16KV SWGR\"},\n\t{\"bbox_2d\": [595, 0, 728, 14], \"text\": \"4.16KV\"},\n\t{\"bbox_2d\": [367, 165, 461, 196], \"text\": \"TGB CCW\"},\n\t{\"bbox_2d\": [368, 196, 461, 220], \"text\": \"PUMP 2\"},\n\t{\"bbox_2d\": [212, 246, 303, 263], \"text\": \"4160-480V\"},\n\t{\"bbox_2d\": [212, 263, 303, 280], \"text\": \"TR\"},\n\t{\"bbox_2d\": [209, 303, 303, 322], \"text\": \"480V LC\"},\n\t{\"bbox_2d\": [209, 345, 303, 364], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [209, 386, 303, 405], \"text\": \"H\"},\n\t{\"bbox_2d\": [475, 218, 503, 232], \"text\": \"4160\"},\n\t{\"bbox_2d\": [475, 232, 503, 247], \"text\": \"TR\"},\n\t{\"bbox_2d\": [475, 247, 503, 262], \"text\": \"480V\"},\n\t{\"bbox_2d\": [475, 262, 503, 277], \"text\": \"LC\"},\n\t{\"bbox_2d\": [475, 300, 503, 315], \"text\": \"NO\"},\n\t{\"bbox_2d\": [475, 350, 503, 365], \"text\": \"CONNECTION\"},\n\t{\"bbox_2d\": [475, 365, 503, 380], \"text\": \"BOX FOR\"},\n\t{\"bbox_2d\": [475, 380, 503, 395], \"text\": \"480V\"},\n\t{\"bbox_2d\": [475, 395, 503, 410], \"text\": \"MOBILE\"},\n\t{\"bbox_2d\": [475, 410, 503, 425], \"text\": \"GTG\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 670,
+   "seconds": 25.0,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [345, 160, 424, 183], \"text\": \"TGB CCW\"},\n\t{\"bbox_2d\": [347, 183, 423, 201], \"text\": \"PUMP 2\"},\n\t{\"bbox_2d\": [196, 220, 278, 236], \"text\": \"4160-480V\"},\n\t{\"bbox_2d\": [278, 220, 306, 236], \"text\": \"TR\"},\n\t{\"bbox_2d\": [196, 336, 278, 353], \"text\": \"480V LC\"},\n\t{\"bbox_2d\": [196, 450, 278, 467], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [345, 479, 378, 496], \"text\": \"H\"},\n\t{\"bbox_2d\": [485, 220, 510, 236], \"text\": \"4160\"},\n\t{\"bbox_2d\": [485, 236, 510, 252], \"text\": \"TR\"},\n\t{\"bbox_2d\": [485, 336, 510, 353], \"text\": \"480V\"},\n\t{\"bbox_2d\": [485, 417, 510, 433], \"text\": \"NO\"},\n\t{\"bbox_2d\": [485, 450, 570, 467], \"text\": \"CONNECTION\"},\n\t{\"bbox_2d\": [485, 467, 570, 484], \"text\": \"BOX FOR\"},\n\t{\"bbox_2d\": [485, 484, 570, 502], \"text\": \"480V MOBILE\"},\n\t{\"bbox_2d\": [485, 502, 570, 519], \"text\": \"GTG\"},\n\t{\"bbox_2d\": [196, 4, 306, 15], \"text\": \"4.16KV SWGR\"},\n\t{\"bbox_2d\": [485, 4, 570, 15], \"text\": \"4.16KV\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 605,
+   "seconds": 22.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

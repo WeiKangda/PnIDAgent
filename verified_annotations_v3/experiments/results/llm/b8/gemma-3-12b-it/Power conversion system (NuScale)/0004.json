@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [176, 666, 266, 713], \"text\": \"SSVs\"},\n  {\"bbox_2d\": [666, 666, 756, 713], \"text\": \"Turbine\"},\n  {\"bbox_2d\": [666, 716, 756, 763], \"text\": \"Bypass\"},\n  {\"bbox_2d\": [666, 766, 756, 813], \"text\": \"Valve\"},\n  {\"bbox_2d\": [216, 10, 416, 136], \"text\": \"Power Conversion System Block\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 184,
+   "seconds": 16.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    176,
+    666,
+    266,
+    713
+   ],
+   "text": "SSVs"
+  },
+  {
+   "bbox_2d": [
+    666,
+    666,
+    756,
+    713
+   ],
+   "text": "Turbine"
+  },
+  {
+   "bbox_2d": [
+    666,
+    716,
+    756,
+    763
+   ],
+   "text": "Bypass"
+  },
+  {
+   "bbox_2d": [
+    666,
+    766,
+    756,
+    813
+   ],
+   "text": "Valve"
+  },
+  {
+   "bbox_2d": [
+    216,
+    10,
+    416,
+    136
+   ],
+   "text": "Power Conversion System Block"
+  }
+ ]
+}

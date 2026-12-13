@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located at different positions on the diagram, and it includes labels, tags, and notes.\n\nHere are the coordinates and text for each line of text in the image:\n\n*   **FROM HPI**: The text \"FROM HPI\" is located at the top-left corner of the diagram. The coordinates are (0, 0) to (100, 50).\n*   **HOT LEG**: The text \"HOT LEG\" is located at the top-center of the diagram. The coordinates are (200, 0) to (400, 50).\n*   **LEG**: The text \"LEG\" is located at the top-right corner of the diagram. The coordinates are (600, 0) to (800, 50).\n*   **HPI**: The text \"HPI\" is located at the bottom-left corner of the diagram. The coordinates are (0, 950) to (100, 1000).\n*   **HOT LEG**: The text \"HOT LEG\" is located at the bottom-center of the diagram. The coordinates are (200, 950) to (400, 1000).\n*   **LEG**: The text \"LEG\" is located at the bottom-right corner of the diagram. The coordinates are (600, 950) to (800, 1000).\n\nHere is the JSON output for the above data:\n\n```json\n[\n  {\n    \"bbox_2d\": [0, 0, 100, 50],\n    \"text\": \"FROM HPI\"\n  },\n  {\n    \"bbox_2d\": [200, 0, 400, 50],\n    \"text\": \"HOT LEG\"\n  },\n  {\n    \"bbox_2d\": [600, 0, 800, 50],\n    \"text\": \"LEG\"\n  },\n  {\n    \"bbox_2d\": [0, 950, 100, 1000],\n    \"text\": \"HPI\"\n  },\n  {\n    \"bbox_2d\": [200, 950, 400, 1000],\n    \"text\": \"HOT LEG\"\n  },\n  {\n    \"bbox_2d\": [600, 950, 800, 1000],\n    \"text\": \"LEG\"\n  }\n]\n```",
+   "tokens_in": 108,
+   "tokens_out": 494,
+   "seconds": 27.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    50
+   ],
+   "text": "FROM HPI"
+  },
+  {
+   "bbox_2d": [
+    200,
+    0,
+    400,
+    50
+   ],
+   "text": "HOT LEG"
+  },
+  {
+   "bbox_2d": [
+    600,
+    0,
+    800,
+    50
+   ],
+   "text": "LEG"
+  },
+  {
+   "bbox_2d": [
+    0,
+    950,
+    100,
+    1000
+   ],
+   "text": "HPI"
+  },
+  {
+   "bbox_2d": [
+    200,
+    950,
+    400,
+    1000
+   ],
+   "text": "HOT LEG"
+  },
+  {
+   "bbox_2d": [
+    600,
+    950,
+    800,
+    1000
+   ],
+   "text": "LEG"
+  }
+ ]
+}

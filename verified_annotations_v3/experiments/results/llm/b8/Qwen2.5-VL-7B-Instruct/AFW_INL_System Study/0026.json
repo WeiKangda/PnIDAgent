@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [78, 10, 193, 24], \"text\": \"Catawba 2\"},\n\t{\"bbox_2d\": [78, 65, 220, 80], \"text\": \"Comanche Peak 1\"},\n\t{\"bbox_2d\": [78, 123, 220, 138], \"text\": \"Comanche Peak 2\"},\n\t{\"bbox_2d\": [78, 180, 140, 195], \"text\": \"Cook 1\"},\n\t{\"bbox_2d\": [78, 237, 140, 252], \"text\": \"Cook 2\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 180,
+   "seconds": 5.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    78,
+    10,
+    193,
+    24
+   ],
+   "text": "Catawba 2"
+  },
+  {
+   "bbox_2d": [
+    78,
+    65,
+    220,
+    80
+   ],
+   "text": "Comanche Peak 1"
+  },
+  {
+   "bbox_2d": [
+    78,
+    123,
+    220,
+    138
+   ],
+   "text": "Comanche Peak 2"
+  },
+  {
+   "bbox_2d": [
+    78,
+    180,
+    140,
+    195
+   ],
+   "text": "Cook 1"
+  },
+  {
+   "bbox_2d": [
+    78,
+    237,
+    140,
+    252
+   ],
+   "text": "Cook 2"
+  }
+ ]
+}

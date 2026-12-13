@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [530, 478, 644, 519], \"text\": \"MOTOR\"},\n\t{\"bbox_2d\": [530, 519, 644, 555], \"text\": \"PUMP\"},\n\t{\"bbox_2d\": [530, 555, 644, 591], \"text\": \"A\"},\n\t{\"bbox_2d\": [0, 0, 36, 36], \"text\": \"CY\"},\n\t{\"bbox_2d\": [0, 225, 36, 261], \"text\": \"CY\"},\n\t{\"bbox_2d\": [0, 422, 36, 458], \"text\": \"CY\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 195,
+   "seconds": 5.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    530,
+    478,
+    644,
+    519
+   ],
+   "text": "MOTOR"
+  },
+  {
+   "bbox_2d": [
+    530,
+    519,
+    644,
+    555
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    530,
+    555,
+    644,
+    591
+   ],
+   "text": "A"
+  },
+  {
+   "bbox_2d": [
+    0,
+    0,
+    36,
+    36
+   ],
+   "text": "CY"
+  },
+  {
+   "bbox_2d": [
+    0,
+    225,
+    36,
+    261
+   ],
+   "text": "CY"
+  },
+  {
+   "bbox_2d": [
+    0,
+    422,
+    36,
+    458
+   ],
+   "text": "CY"
+  }
+ ]
+}

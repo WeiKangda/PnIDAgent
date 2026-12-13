@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 150, 30], \"text\": \"13.8kV SWGR\"},\n    {\"bbox_2d\": [200, 10, 250, 30], \"text\": \"4.16kV SWGR\"},\n    {\"bbox_2d\": [300, 10, 350, 30], \"text\": \"COOLING TOWER FAN GROUP\"},\n    {\"bbox_2d\": [400, 10, 450, 30], \"text\": \"CONDENSATE PUMP B, C\"},\n    {\"bbox_2d\": [500, 10, 550, 30], \"text\": \"FW BOOSTER PUMP B, D\"},\n    {\"bbox_2d\": [600, 10, 650, 30], \"text\": \"CW PUMP B, D, F\"},\n    {\"bbox_2d\": [700, 10, 750, 30], \"text\": \"START-UP FW PUMP\"},\n    {\"bbox_2d\": [800, 10, 850, 30], \"text\": \"MCC\"},\n    {\"bbox_2d\": [900, 10, 950, 30], \"text\": \"480V LC\"},\n    {\"bbox_2d\": [100, 40, 150, 60], \"text\": \"C PUMP B, 2B\"},\n    {\"bbox_2d\": [200, 40, 250, 60], \"text\": \"13800-480V TR\"}\n]\n```\n\nNote: The coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 477,
+   "seconds": 18.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    150,
+    30
+   ],
+   "text": "13.8kV SWGR"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    250,
+    30
+   ],
+   "text": "4.16kV SWGR"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    350,
+    30
+   ],
+   "text": "COOLING TOWER FAN GROUP"
+  },
+  {
+   "bbox_2d": [
+    400,
+    10,
+    450,
+    30
+   ],
+   "text": "CONDENSATE PUMP B, C"
+  },
+  {
+   "bbox_2d": [
+    500,
+    10,
+    550,
+    30
+   ],
+   "text": "FW BOOSTER PUMP B, D"
+  },
+  {
+   "bbox_2d": [
+    600,
+    10,
+    650,
+    30
+   ],
+   "text": "CW PUMP B, D, F"
+  },
+  {
+   "bbox_2d": [
+    700,
+    10,
+    750,
+    30
+   ],
+   "text": "START-UP FW PUMP"
+  },
+  {
+   "bbox_2d": [
+    800,
+    10,
+    850,
+    30
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    900,
+    10,
+    950,
+    30
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    40,
+    150,
+    60
+   ],
+   "text": "C PUMP B, 2B"
+  },
+  {
+   "bbox_2d": [
+    200,
+    40,
+    250,
+    60
+   ],
+   "text": "13800-480V TR"
+  }
+ ]
+}

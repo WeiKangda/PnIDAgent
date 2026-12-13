@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [131, 733, 186, 756], \"text\": \"XV132\"},\n  {\"bbox_2d\": [266, 733, 321, 756], \"text\": \"XV165\"},\n  {\"bbox_2d\": [131, 621, 186, 644], \"text\": \"XV131\"},\n  {\"bbox_2d\": [266, 621, 321, 644], \"text\": \"XV167\"},\n  {\"bbox_2d\": [10, 521, 166, 556], \"text\": \"EDIATE\\nBOILERS\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 195,
+   "seconds": 18.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    131,
+    733,
+    186,
+    756
+   ],
+   "text": "XV132"
+  },
+  {
+   "bbox_2d": [
+    266,
+    733,
+    321,
+    756
+   ],
+   "text": "XV165"
+  },
+  {
+   "bbox_2d": [
+    131,
+    621,
+    186,
+    644
+   ],
+   "text": "XV131"
+  },
+  {
+   "bbox_2d": [
+    266,
+    621,
+    321,
+    644
+   ],
+   "text": "XV167"
+  },
+  {
+   "bbox_2d": [
+    10,
+    521,
+    166,
+    556
+   ],
+   "text": "EDIATE\nBOILERS"
+  }
+ ]
+}

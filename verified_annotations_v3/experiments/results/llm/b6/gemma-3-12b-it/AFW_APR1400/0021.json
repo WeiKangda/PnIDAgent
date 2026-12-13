@@ -1,0 +1,285 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [160, 250, 220, 300]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 250, 440, 300]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [160, 430, 220, 480]},\n  {\"symbol\": \"Flow Control Valve\", \"bbox\": [160, 580, 220, 630]},\n  {\"symbol\": \"Flow Control Valve\", \"bbox\": [380, 580, 440, 630]},\n  {\"symbol\": \"Pump\", \"bbox\": [160, 730, 220, 810]},\n  {\"symbol\": \"Pump\", \"bbox\": [380, 730, 440, 810]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 900, 220, 950]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 900, 440, 950]},\n  {\"symbol\": \"Flow Control Valve\", \"bbox\": [160, 20, 220, 70]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 100, 220, 150]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 170, 220, 220]},\n  {\"symbol\": \"Flow Control Valve\", \"bbox\": [160, 320, 220, 370]},\n  {\"symbol\": \"Flow Control Valve\", \"bbox\": [160, 400, 220, 450]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 520, 220, 570]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 650, 220, 700]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 820, 220, 870]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 980, 220, 1030]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 100, 440, 150]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 170, 440, 220]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 320, 440, 370]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 400, 440, 450]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 520, 440, 570]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 650, 440, 700]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 820, 440, 870]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 980, 440, 1030]},\n  {\"symbol\": \"Flow Control Valve\", \"bbox\": [160, 280, 220, 330]},\n  {\"symbol\": \"Flow Control Valve\", \"bbox\": [380, 280, 440, 330]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 1000, 220, 1050]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 1000, 440, 1050]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 958,
+   "seconds": 86.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    250,
+    220,
+    300
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    250,
+    440,
+    300
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    160,
+    430,
+    220,
+    480
+   ]
+  },
+  {
+   "symbol": "Flow Control Valve",
+   "bbox": [
+    160,
+    580,
+    220,
+    630
+   ]
+  },
+  {
+   "symbol": "Flow Control Valve",
+   "bbox": [
+    380,
+    580,
+    440,
+    630
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    160,
+    730,
+    220,
+    810
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    380,
+    730,
+    440,
+    810
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    900,
+    220,
+    950
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    900,
+    440,
+    950
+   ]
+  },
+  {
+   "symbol": "Flow Control Valve",
+   "bbox": [
+    160,
+    20,
+    220,
+    70
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    100,
+    220,
+    150
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    170,
+    220,
+    220
+   ]
+  },
+  {
+   "symbol": "Flow Control Valve",
+   "bbox": [
+    160,
+    320,
+    220,
+    370
+   ]
+  },
+  {
+   "symbol": "Flow Control Valve",
+   "bbox": [
+    160,
+    400,
+    220,
+    450
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    520,
+    220,
+    570
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    650,
+    220,
+    700
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    820,
+    220,
+    870
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    980,
+    220,
+    1030
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    100,
+    440,
+    150
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    170,
+    440,
+    220
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    320,
+    440,
+    370
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    400,
+    440,
+    450
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    520,
+    440,
+    570
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    650,
+    440,
+    700
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    820,
+    440,
+    870
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    980,
+    440,
+    1030
+   ]
+  },
+  {
+   "symbol": "Flow Control Valve",
+   "bbox": [
+    160,
+    280,
+    220,
+    330
+   ]
+  },
+  {
+   "symbol": "Flow Control Valve",
+   "bbox": [
+    380,
+    280,
+    440,
+    330
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    1000,
+    220,
+    1050
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    1000,
+    440,
+    1050
+   ]
+  }
+ ]
+}

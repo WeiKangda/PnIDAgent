@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [117, 483, 170, 575], \"label\": \"valves\"},\n\t{\"bbox_2d\": [117, 666, 170, 758], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [297, 637, 350, 873], \"label\": \"instruments\"}\n]\n```",
+   "tokens_in": 461,
+   "tokens_out": 109,
+   "seconds": 4.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    117,
+    483,
+    170,
+    575
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    117,
+    666,
+    170,
+    758
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    297,
+    637,
+    350,
+    873
+   ],
+   "label": "instruments"
+  }
+ ]
+}

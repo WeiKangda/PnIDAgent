@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n* \"ATCHYARD\" is located at (0, 0.2) with a width of 0.2 and a height of 0.1.\n* \"230 KV\" is located at (0.2, 0.3) with a width of 0.2 and a height of 0.1.\n* \"22 KV\" is located at (0.2, 0.4) with a width of 0.2 and a height of 0.1.\n\nThe text is written in a simple font and is not bolded or italicized. The text is also not rotated or skewed in any way.\n\nHere is the JSON output for the text and their corresponding bounding box coordinates:\n\n[{\"bbox_2d\": [0, 0.2, 0.2, 0.1], \"text\": \"ATCHYARD\"}, {\"bbox_2d\": [0.2, 0.3, 0.2, 0.1], \"text\": \"230 KV\"}, {\"bbox_2d\": [0.2, 0.4, 0.2, 0.1], \"text\": \"22 KV\"}]",
+   "tokens_in": 108,
+   "tokens_out": 272,
+   "seconds": 15.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0.2,
+    0.2,
+    0.1
+   ],
+   "text": "ATCHYARD"
+  },
+  {
+   "bbox_2d": [
+    0.2,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "text": "230 KV"
+  },
+  {
+   "bbox_2d": [
+    0.2,
+    0.4,
+    0.2,
+    0.1
+   ],
+   "text": "22 KV"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 11, 189, 56], \"text\": \"STEAM\"},\n  {\"bbox_2d\": [116, 86, 189, 121], \"text\": \"MFW\"},\n  {\"bbox_2d\": [116, 171, 189, 206], \"text\": \"SG1\"},\n  {\"bbox_2d\": [235, 226, 261, 251], \"text\": \"V1008A\"},\n  {\"bbox_2d\": [235, 353, 261, 378], \"text\": \"V1007A\"},\n  {\"bbox_2d\": [316, 11, 342, 46], \"text\": \"WATER\"},\n  {\"bbox_2d\": [316, 171, 342, 206], \"text\": \"INSIDE\"},\n  {\"bbox_2d\": [316, 226, 342, 251], \"text\": \"OUTSIDE\"},\n  {\"bbox_2d\": [412, 11, 438, 46], \"text\": \"5\"},\n  {\"bbox_2d\": [412, 171, 438, 206], \"text\": \"3\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 356,
+   "seconds": 31.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    11,
+    189,
+    56
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    116,
+    86,
+    189,
+    121
+   ],
+   "text": "MFW"
+  },
+  {
+   "bbox_2d": [
+    116,
+    171,
+    189,
+    206
+   ],
+   "text": "SG1"
+  },
+  {
+   "bbox_2d": [
+    235,
+    226,
+    261,
+    251
+   ],
+   "text": "V1008A"
+  },
+  {
+   "bbox_2d": [
+    235,
+    353,
+    261,
+    378
+   ],
+   "text": "V1007A"
+  },
+  {
+   "bbox_2d": [
+    316,
+    11,
+    342,
+    46
+   ],
+   "text": "WATER"
+  },
+  {
+   "bbox_2d": [
+    316,
+    171,
+    342,
+    206
+   ],
+   "text": "INSIDE"
+  },
+  {
+   "bbox_2d": [
+    316,
+    226,
+    342,
+    251
+   ],
+   "text": "OUTSIDE"
+  },
+  {
+   "bbox_2d": [
+    412,
+    11,
+    438,
+    46
+   ],
+   "text": "5"
+  },
+  {
+   "bbox_2d": [
+    412,
+    171,
+    438,
+    206
+   ],
+   "text": "3"
+  }
+ ]
+}

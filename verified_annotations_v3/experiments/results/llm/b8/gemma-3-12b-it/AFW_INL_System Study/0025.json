@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [100, 100, 200, 200], \"text\": \"Class 3\"},\n  {\"bbox_2d\": [300, 100, 400, 200], \"text\": \"Cataw\"},\n  {\"bbox_2d\": [100, 250, 200, 350], \"text\": \"Class 3\"},\n  {\"bbox_2d\": [300, 250, 400, 350], \"text\": \"Coma\"},\n  {\"bbox_2d\": [100, 400, 200, 500], \"text\": \"Class 3\"},\n  {\"bbox_2d\": [300, 400, 400, 500], \"text\": \"Coma\"},\n  {\"bbox_2d\": [100, 550, 200, 650], \"text\": \"Class 3\"},\n  {\"bbox_2d\": [300, 550, 400, 650], \"text\": \"Cook\"},\n  {\"bbox_2d\": [100, 700, 200, 800], \"text\": \"Class 3\"},\n  {\"bbox_2d\": [300, 700, 400, 800], \"text\": \"Cook\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 363,
+   "seconds": 33.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "Class 3"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    200
+   ],
+   "text": "Cataw"
+  },
+  {
+   "bbox_2d": [
+    100,
+    250,
+    200,
+    350
+   ],
+   "text": "Class 3"
+  },
+  {
+   "bbox_2d": [
+    300,
+    250,
+    400,
+    350
+   ],
+   "text": "Coma"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    500
+   ],
+   "text": "Class 3"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    400,
+    500
+   ],
+   "text": "Coma"
+  },
+  {
+   "bbox_2d": [
+    100,
+    550,
+    200,
+    650
+   ],
+   "text": "Class 3"
+  },
+  {
+   "bbox_2d": [
+    300,
+    550,
+    400,
+    650
+   ],
+   "text": "Cook"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    200,
+    800
+   ],
+   "text": "Class 3"
+  },
+  {
+   "bbox_2d": [
+    300,
+    700,
+    400,
+    800
+   ],
+   "text": "Cook"
+  }
+ ]
+}

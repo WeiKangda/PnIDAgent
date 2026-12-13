@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text extracted from the image:\n\n```json\n[\n    {\"bbox_2d\": [230, 300, 300, 350], \"text\": \"MAIN\"},\n    {\"bbox_2d\": [230, 350, 300, 400], \"text\": \"XFMR#1\"},\n    {\"bbox_2d\": [400, 300, 500, 350], \"text\": \"TO SWITCHYARD\"},\n    {\"bbox_2d\": [550, 300, 650, 350], \"text\": \"230 KV\"},\n    {\"bbox_2d\": [550, 350, 650, 400], \"text\": \"22 KV\"}\n]\n```\n\nNote: The coordinates are approximations based on visual inspection. Adjust them as needed for precision.",
+   "tokens_in": 370,
+   "tokens_out": 220,
+   "seconds": 8.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    300,
+    300,
+    350
+   ],
+   "text": "MAIN"
+  },
+  {
+   "bbox_2d": [
+    230,
+    350,
+    300,
+    400
+   ],
+   "text": "XFMR#1"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    500,
+    350
+   ],
+   "text": "TO SWITCHYARD"
+  },
+  {
+   "bbox_2d": [
+    550,
+    300,
+    650,
+    350
+   ],
+   "text": "230 KV"
+  },
+  {
+   "bbox_2d": [
+    550,
+    350,
+    650,
+    400
+   ],
+   "text": "22 KV"
+  }
+ ]
+}

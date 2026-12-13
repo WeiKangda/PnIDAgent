@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [236, 150, 323, 226], \"text\": \"Valves\"},\n  {\"bbox_2d\": [432, 200, 519, 286], \"text\": \"HP Heater\"},\n  {\"bbox_2d\": [432, 320, 519, 386], \"text\": \"To IP\"},\n  {\"bbox_2d\": [432, 390, 519, 456], \"text\": \"Heater\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 149,
+   "seconds": 13.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    236,
+    150,
+    323,
+    226
+   ],
+   "text": "Valves"
+  },
+  {
+   "bbox_2d": [
+    432,
+    200,
+    519,
+    286
+   ],
+   "text": "HP Heater"
+  },
+  {
+   "bbox_2d": [
+    432,
+    320,
+    519,
+    386
+   ],
+   "text": "To IP"
+  },
+  {
+   "bbox_2d": [
+    432,
+    390,
+    519,
+    456
+   ],
+   "text": "Heater"
+  }
+ ]
+}

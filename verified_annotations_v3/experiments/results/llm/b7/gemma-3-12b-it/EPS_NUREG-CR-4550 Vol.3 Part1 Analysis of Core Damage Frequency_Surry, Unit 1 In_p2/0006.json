@@ -1,0 +1,79 @@
+{
+ "prompt": "Locate every straight segment of pipe line in this piping and instrumentation diagram (solid horizontal or vertical lines that carry the process fluid; not dashed signal lines, not the drawing border, not text), output the bbox coordinates of each segment in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [170, 170, 170, 360]},\n  {\"bbox\": [170, 360, 360, 360]},\n  {\"bbox\": [360, 360, 360, 530]},\n  {\"bbox\": [360, 530, 630, 530]},\n  {\"bbox\": [630, 530, 630, 680]},\n  {\"bbox\": [630, 680, 820, 680]},\n  {\"bbox\": [820, 680, 820, 780]},\n  {\"bbox\": [820, 780, 970, 780]}\n]\n```",
+   "tokens_in": 358,
+   "tokens_out": 209,
+   "seconds": 19.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    170,
+    170,
+    170,
+    360
+   ]
+  },
+  {
+   "bbox": [
+    170,
+    360,
+    360,
+    360
+   ]
+  },
+  {
+   "bbox": [
+    360,
+    360,
+    360,
+    530
+   ]
+  },
+  {
+   "bbox": [
+    360,
+    530,
+    630,
+    530
+   ]
+  },
+  {
+   "bbox": [
+    630,
+    530,
+    630,
+    680
+   ]
+  },
+  {
+   "bbox": [
+    630,
+    680,
+    820,
+    680
+   ]
+  },
+  {
+   "bbox": [
+    820,
+    680,
+    820,
+    780
+   ]
+  },
+  {
+   "bbox": [
+    820,
+    780,
+    970,
+    780
+   ]
+  }
+ ]
+}

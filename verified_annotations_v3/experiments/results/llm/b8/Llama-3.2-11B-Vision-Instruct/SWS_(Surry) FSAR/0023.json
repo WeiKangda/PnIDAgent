@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various labels, tags, and notes. The diagram is divided into two sections: the top-left section contains a cloud-shaped box labeled \"TB SW\" with an arrow pointing to the right, and the bottom-left section contains a rectangle with the text \"Low Level Intake (8) CW PPS (3) ESW PPS\" inside it.\n\nHere are the coordinates and text for each line of text in the diagram:\n\n*   **TB SW**: \n    *   Bounding box coordinates: [0, 0, 100, 100]\n    *   Text: \"TB SW\"\n*   **MU PP**: \n    *   Bounding box coordinates: [0, 0, 100, 100]\n    *   Text: \"MU PP\"\n*   **Low Level Intake (8) CW PPS (3) ESW PPS**: \n    *   Bounding box coordinates: [0, 0, 100, 100]\n    *   Text: \"Low Level Intake (8) CW PPS (3) ESW PPS\"\n*   **SPS UFSAR**: \n    *   Bounding box coordinates: [0, 0, 100, 100]\n    *   Text: \"SPS UFSAR\"\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"TB SW\"}, {\"bbox_2d\": [0, 0, 100, 100], \"text\": \"MU PP\"}, {\"bbox_2d\": [0, 0, 100, 100], \"text\": \"Low Level Intake (8) CW PPS (3) ESW PPS\"}, {\"bbox_2d\": [0, 0, 100, 100], \"text\": \"SPS UFSAR\"}]",
+   "tokens_in": 108,
+   "tokens_out": 402,
+   "seconds": 21.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

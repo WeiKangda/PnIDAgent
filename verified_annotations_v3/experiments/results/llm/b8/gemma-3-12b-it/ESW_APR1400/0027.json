@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [150, 100, 350, 200], \"text\": \"FILTER\\nFT03B\"},\n  {\"bbox_2d\": [150, 220, 350, 300], \"text\": \"DIVISION II\"},\n  {\"bbox_2d\": [100, 340, 250, 400], \"text\": \"7.2.1-1\"},\n  {\"bbox_2d\": [300, 340, 650, 450], \"text\": \"Essential Service Wat\"},\n  {\"bbox_2d\": [150, 480, 350, 560], \"text\": \"2.7-82\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 199,
+   "seconds": 18.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    100,
+    350,
+    200
+   ],
+   "text": "FILTER\nFT03B"
+  },
+  {
+   "bbox_2d": [
+    150,
+    220,
+    350,
+    300
+   ],
+   "text": "DIVISION II"
+  },
+  {
+   "bbox_2d": [
+    100,
+    340,
+    250,
+    400
+   ],
+   "text": "7.2.1-1"
+  },
+  {
+   "bbox_2d": [
+    300,
+    340,
+    650,
+    450
+   ],
+   "text": "Essential Service Wat"
+  },
+  {
+   "bbox_2d": [
+    150,
+    480,
+    350,
+    560
+   ],
+   "text": "2.7-82"
+  }
+ ]
+}

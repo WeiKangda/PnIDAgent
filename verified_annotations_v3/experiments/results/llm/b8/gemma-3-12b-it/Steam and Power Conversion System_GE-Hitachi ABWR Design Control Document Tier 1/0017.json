@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [230, 100, 280, 130], \"text\": \"2H\"},\n  {\"bbox_2d\": [10, 200, 60, 230], \"text\": \"1H\"},\n  {\"bbox_2d\": [10, 350, 100, 380], \"text\": \"USER\"},\n  {\"bbox_2d\": [10, 450, 60, 480], \"text\": \"C.W.\"},\n  {\"bbox_2d\": [10, 550, 100, 580], \"text\": \"Rev. 0\"}\n]\n```\n\n**Explanation of the JSON format:**\n\n*   `bbox_2d`:  An array of four numbers `[x1, y1, x2, y2]` representing the top-left and bottom-right coordinates of the bounding box around the text.\n*   `text`: The actual text string extracted from the image.\n\n**Note:** The coordinates are based on the provided image and scaled to a 0-1000 range.",
+   "tokens_in": 371,
+   "tokens_out": 299,
+   "seconds": 27.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

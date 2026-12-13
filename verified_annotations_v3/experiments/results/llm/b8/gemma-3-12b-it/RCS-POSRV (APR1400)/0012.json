@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 100, 350, 150], \"text\": \"CVCS AUX. SPRAY LINE\"},\n  {\"bbox_2d\": [400, 100, 430, 130], \"text\": \"V244\"},\n  {\"bbox_2d\": [400, 200, 430, 230], \"text\": \"COLD LEG LOOP2A\"},\n  {\"bbox_2d\": [400, 300, 430, 330], \"text\": \"COLD LEG LOOP2B\"},\n  {\"bbox_2d\": [100, 400, 130, 430], \"text\": \"PT 102D\"},\n  {\"bbox_2d\": [126, 50, 156, 80], \"text\": \"126\"},\n  {\"bbox_2d\": [127, 50, 157, 80], \"text\": \"127\"},\n  {\"bbox_2d\": [139, 50, 169, 80], \"text\": \"139\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 305,
+   "seconds": 29.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    350,
+    150
+   ],
+   "text": "CVCS AUX. SPRAY LINE"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    430,
+    130
+   ],
+   "text": "V244"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    430,
+    230
+   ],
+   "text": "COLD LEG LOOP2A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    430,
+    330
+   ],
+   "text": "COLD LEG LOOP2B"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    130,
+    430
+   ],
+   "text": "PT 102D"
+  },
+  {
+   "bbox_2d": [
+    126,
+    50,
+    156,
+    80
+   ],
+   "text": "126"
+  },
+  {
+   "bbox_2d": [
+    127,
+    50,
+    157,
+    80
+   ],
+   "text": "127"
+  },
+  {
+   "bbox_2d": [
+    139,
+    50,
+    169,
+    80
+   ],
+   "text": "139"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here are the bounding box coordinates for the symbols in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\n        \"type\": \"valves\",\n        \"bbox\": [\n            {\"x1\": 400, \"y1\": 800, \"x2\": 500, \"y2\": 850},\n            {\"x1\": 200, \"y1\": 700, \"x2\": 300, \"y2\": 750}\n        ]\n    },\n    {\n        \"type\": \"check valves\",\n        \"bbox\": [\n            {\"x1\": 350, \"y1\": 850, \"x2\": 450, \"y2\": 900}\n        ]\n    },\n    {\n        \"type\": \"pumps\",\n        \"bbox\": [\n            {\"x1\": 550, \"y1\": 750, \"x2\": 650, \"y2\": 800}\n        ]\n    },\n    {\n        \"type\": \"tanks\",\n        \"bbox\": [\n            {\"x1\": 700, \"y1\": 100, \"x2\": 800, \"y2\": 200}\n        ]\n    },\n    {\n        \"type\": \"heat exchangers\",\n        \"bbox\": []\n    },\n    {\n        \"type\": \"instruments\",\n        \"bbox\": [\n            {\"x1\": 100, \"y1\": 50, \"x2\": 150, \"y2\": 100}\n        ]\n    },\n    {\n        \"type\": \"reducers\",\n        \"bbox\": []\n    },\n    {\n        \"type\": \"flanges\",\n        \"bbox\": []\n    },\n    {\n        \"type\": \"other equipment symbols\",\n        \"bbox\": []\n    }\n]\n```\n\nPlease note that the bounding box coordinates are approximations based on the visual inspection of the image. Adjustments may be necessary for precise alignment.",
+   "tokens_in": 358,
+   "tokens_out": 445,
+   "seconds": 17.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "valves",
+   "bbox": [
+    {
+     "x1": 400,
+     "y1": 800,
+     "x2": 500,
+     "y2": 850
+    },
+    {
+     "x1": 200,
+     "y1": 700,
+     "x2": 300,
+     "y2": 750
+    }
+   ]
+  },
+  {
+   "type": "check valves",
+   "bbox": [
+    {
+     "x1": 350,
+     "y1": 850,
+     "x2": 450,
+     "y2": 900
+    }
+   ]
+  },
+  {
+   "type": "pumps",
+   "bbox": [
+    {
+     "x1": 550,
+     "y1": 750,
+     "x2": 650,
+     "y2": 800
+    }
+   ]
+  },
+  {
+   "type": "tanks",
+   "bbox": [
+    {
+     "x1": 700,
+     "y1": 100,
+     "x2": 800,
+     "y2": 200
+    }
+   ]
+  },
+  {
+   "type": "heat exchangers",
+   "bbox": []
+  },
+  {
+   "type": "instruments",
+   "bbox": [
+    {
+     "x1": 100,
+     "y1": 50,
+     "x2": 150,
+     "y2": 100
+    }
+   ]
+  },
+  {
+   "type": "reducers",
+   "bbox": []
+  },
+  {
+   "type": "flanges",
+   "bbox": []
+  },
+  {
+   "type": "other equipment symbols",
+   "bbox": []
+  }
+ ]
+}

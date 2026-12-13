@@ -1,0 +1,204 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [350, 100, 450, 130], \"text\": \"NC/FAI\"},\n    {\"bbox_2d\": [450, 100, 550, 130], \"text\": \"5\"},\n    {\"bbox_2d\": [550, 100, 650, 130], \"text\": \"1890B\"},\n    {\"bbox_2d\": [650, 100, 750, 130], \"text\": \"CV228\"},\n    {\"bbox_2d\": [750, 100, 850, 130], \"text\": \"6\\\"-SI-4\"},\n    {\"bbox_2d\": [350, 250, 450, 280], \"text\": \"POWER\"},\n    {\"bbox_2d\": [350, 280, 450, 310], \"text\": \"REMOVED\"},\n    {\"bbox_2d\": [350, 310, 450, 340], \"text\": \"NO/FAI\"},\n    {\"bbox_2d\": [450, 250, 550, 280], \"text\": \"1890C\"},\n    {\"bbox_2d\": [550, 250, 650, 280], \"text\": \"PS36\"},\n    {\"bbox_2d\": [350, 400, 450, 430], \"text\": \"POWER\"},\n    {\"bbox_2d\": [350, 430, 450, 460], \"text\": \"REMOVED\"},\n    {\"bbox_2d\": [350, 460, 450, 490], \"text\": \"NC/FAI\"},\n    {\"bbox_2d\": [450, 400, 550, 430], \"text\": \"1890A\"},\n    {\"bbox_2d\": [550, 400, 650, 430], \"text\": \"PS46\"},\n    {\"bbox_2d\": [650, 400, 750, 430], \"text\": \"6\\\"-SI-1\"},\n    {\"bbox_2d\": [750, 400, 850, 430], \"text\": \"1502\"},\n    {\"bbox_2d\": [350, 550, 450, 580], \"text\": \"1890A\"},\n    {\"bbox_2d\": [450, 550, 550, 580], \"text\": \"CV229\"},\n    {\"bbox_2d\": [350, 650, 450, 680], \"text\": \"1864A\"},\n    {\"bbox_2d\": [350, 750, 450, 780], \"text\": \"1864B\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 813,
+   "seconds": 31.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    350,
+    100,
+    450,
+    130
+   ],
+   "text": "NC/FAI"
+  },
+  {
+   "bbox_2d": [
+    450,
+    100,
+    550,
+    130
+   ],
+   "text": "5"
+  },
+  {
+   "bbox_2d": [
+    550,
+    100,
+    650,
+    130
+   ],
+   "text": "1890B"
+  },
+  {
+   "bbox_2d": [
+    650,
+    100,
+    750,
+    130
+   ],
+   "text": "CV228"
+  },
+  {
+   "bbox_2d": [
+    750,
+    100,
+    850,
+    130
+   ],
+   "text": "6\"-SI-4"
+  },
+  {
+   "bbox_2d": [
+    350,
+    250,
+    450,
+    280
+   ],
+   "text": "POWER"
+  },
+  {
+   "bbox_2d": [
+    350,
+    280,
+    450,
+    310
+   ],
+   "text": "REMOVED"
+  },
+  {
+   "bbox_2d": [
+    350,
+    310,
+    450,
+    340
+   ],
+   "text": "NO/FAI"
+  },
+  {
+   "bbox_2d": [
+    450,
+    250,
+    550,
+    280
+   ],
+   "text": "1890C"
+  },
+  {
+   "bbox_2d": [
+    550,
+    250,
+    650,
+    280
+   ],
+   "text": "PS36"
+  },
+  {
+   "bbox_2d": [
+    350,
+    400,
+    450,
+    430
+   ],
+   "text": "POWER"
+  },
+  {
+   "bbox_2d": [
+    350,
+    430,
+    450,
+    460
+   ],
+   "text": "REMOVED"
+  },
+  {
+   "bbox_2d": [
+    350,
+    460,
+    450,
+    490
+   ],
+   "text": "NC/FAI"
+  },
+  {
+   "bbox_2d": [
+    450,
+    400,
+    550,
+    430
+   ],
+   "text": "1890A"
+  },
+  {
+   "bbox_2d": [
+    550,
+    400,
+    650,
+    430
+   ],
+   "text": "PS46"
+  },
+  {
+   "bbox_2d": [
+    650,
+    400,
+    750,
+    430
+   ],
+   "text": "6\"-SI-1"
+  },
+  {
+   "bbox_2d": [
+    750,
+    400,
+    850,
+    430
+   ],
+   "text": "1502"
+  },
+  {
+   "bbox_2d": [
+    350,
+    550,
+    450,
+    580
+   ],
+   "text": "1890A"
+  },
+  {
+   "bbox_2d": [
+    450,
+    550,
+    550,
+    580
+   ],
+   "text": "CV229"
+  },
+  {
+   "bbox_2d": [
+    350,
+    650,
+    450,
+    680
+   ],
+   "text": "1864A"
+  },
+  {
+   "bbox_2d": [
+    350,
+    750,
+    450,
+    780
+   ],
+   "text": "1864B"
+  }
+ ]
+}

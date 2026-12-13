@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [136, 666, 226, 713], \"text\": \"LC PUMP B, 2B\"},\n  {\"bbox_2d\": [666, 666, 756, 713], \"text\": \"CONDENSATE PUMP B, C\"},\n  {\"bbox_2d\": [136, 736, 226, 783], \"text\": \"13800-480V\"},\n  {\"bbox_2d\": [666, 736, 756, 783], \"text\": \"FW BOOSTER B\"},\n  {\"bbox_2d\": [136, 796, 226, 843], \"text\": \"TR\"},\n  {\"bbox_2d\": [666, 796, 756, 843], \"text\": \"CW PUMP B, D, F\"},\n  {\"bbox_2d\": [286, 536, 414, 583], \"text\": \"COOLING TOWER FAN GROUP\"},\n  {\"bbox_2d\": [666, 846, 756, 893], \"text\": \"START-UP FW PUMP\"},\n  {\"bbox_2d\": [286, 436, 414, 483], \"text\": \"480V LC\"},\n  {\"bbox_2d\": [136, 366, 226, 413], \"text\": \"13.8KV SWGR\"},\n  {\"bbox_2d\": [666, 366, 756, 413], \"text\": \"4.16KV SWGR\"},\n  {\"bbox_2d\": [386, 266, 414, 313], \"text\": \"M\"},\n  {\"bbox_2d\": [386, 896, 414, 943], \"text\": \"MCC\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 511,
+   "seconds": 47.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    136,
+    666,
+    226,
+    713
+   ],
+   "text": "LC PUMP B, 2B"
+  },
+  {
+   "bbox_2d": [
+    666,
+    666,
+    756,
+    713
+   ],
+   "text": "CONDENSATE PUMP B, C"
+  },
+  {
+   "bbox_2d": [
+    136,
+    736,
+    226,
+    783
+   ],
+   "text": "13800-480V"
+  },
+  {
+   "bbox_2d": [
+    666,
+    736,
+    756,
+    783
+   ],
+   "text": "FW BOOSTER B"
+  },
+  {
+   "bbox_2d": [
+    136,
+    796,
+    226,
+    843
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    666,
+    796,
+    756,
+    843
+   ],
+   "text": "CW PUMP B, D, F"
+  },
+  {
+   "bbox_2d": [
+    286,
+    536,
+    414,
+    583
+   ],
+   "text": "COOLING TOWER FAN GROUP"
+  },
+  {
+   "bbox_2d": [
+    666,
+    846,
+    756,
+    893
+   ],
+   "text": "START-UP FW PUMP"
+  },
+  {
+   "bbox_2d": [
+    286,
+    436,
+    414,
+    483
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    136,
+    366,
+    226,
+    413
+   ],
+   "text": "13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    666,
+    366,
+    756,
+    413
+   ],
+   "text": "4.16KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    386,
+    266,
+    414,
+    313
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    386,
+    896,
+    414,
+    943
+   ],
+   "text": "MCC"
+  }
+ ]
+}

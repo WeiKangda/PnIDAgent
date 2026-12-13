@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [308, 0, 375, 16], \"text\": \"XFMR\"},\n\t{\"bbox_2d\": [409, 0, 458, 16], \"text\": \"#1\"},\n\t{\"bbox_2d\": [500, 0, 572, 20], \"text\": \"22 KV\"},\n\t{\"bbox_2d\": [308, 264, 375, 282], \"text\": \"22 KV\"},\n\t{\"bbox_2d\": [308, 282, 375, 300], \"text\": \"4160 V\"},\n\t{\"bbox_2d\": [409, 275, 458, 300], \"text\": \"GEN\"},\n\t{\"bbox_2d\": [409, 300, 458, 325], \"text\": \"1\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 238,
+   "seconds": 7.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    308,
+    0,
+    375,
+    16
+   ],
+   "text": "XFMR"
+  },
+  {
+   "bbox_2d": [
+    409,
+    0,
+    458,
+    16
+   ],
+   "text": "#1"
+  },
+  {
+   "bbox_2d": [
+    500,
+    0,
+    572,
+    20
+   ],
+   "text": "22 KV"
+  },
+  {
+   "bbox_2d": [
+    308,
+    264,
+    375,
+    282
+   ],
+   "text": "22 KV"
+  },
+  {
+   "bbox_2d": [
+    308,
+    282,
+    375,
+    300
+   ],
+   "text": "4160 V"
+  },
+  {
+   "bbox_2d": [
+    409,
+    275,
+    458,
+    300
+   ],
+   "text": "GEN"
+  },
+  {
+   "bbox_2d": [
+    409,
+    300,
+    458,
+    325
+   ],
+   "text": "1"
+  }
+ ]
+}

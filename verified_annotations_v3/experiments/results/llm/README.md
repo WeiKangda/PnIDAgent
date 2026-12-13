@@ -100,6 +100,40 @@ with the sheet as the last image, named as a legend in the prompt (the row above
 
 The legend sheet does not raise the class accuracy of this model (0.267 against 0.277). For comparison, the symbol classifier of `symbol_classifier/` reaches 71.8% class accuracy on a document family it has not seen and 84.4% on new pages of known families (its README; cross-validated on all 65 pages, not this split).
 
+## B6, B7, B8: symbols, pipe lines and text from the whole page (8 to 12 December 2026)
+
+Input: each test page cut into 640 px tiles (10% overlap, about 30 per page; blank tiles skipped), one request per tile
+with the grounding prompt of Qwen-VL for the task (`vlm_baselines.py b6|b7|b8`): B6 every symbol as a box, B7 every
+straight pipe segment as a box (a box wider than tall becomes a horizontal segment through its middle, else a vertical
+one), B8 every text line as a box with its reading. Qwen2.5-VL answers in pixels of the tile (resized to multiples of
+28), the other models on a 0-1000 scale of the tile, stated in the prompt. One answer per tile: the first, greedy one
+(`VLM_TRIES=1`; with up to three tries per tile the six models would have needed about a week; the tiles first run with
+three tries were re-read with their first answer only). A box is read from `bbox_2d`, `bbox` or `box`, a plain
+`[x1, y1, x2, y2]`, or an object with `x1 / y1 / x2 / y2` or `x / y / width / height`; a box of the whole tile is
+dropped; B6 boxes of overlapping tiles are merged at IoU 0.5. Scored with `eval/score.py symbols / lines / text`, as the
+pipeline. Folders `b6/<model>/`, `b7/<model>/`, `b8/<model>/` (`pred.json`, `pages/`, `score.json`, one answer file
+per tile).
+
+| Model | Tiles with a box: B6 / B7 / B8 | B6 symbols: pooled F1 (P / R) | B6 macro F1 | B7 lines: P / R / F1 (pooled F1) | B8 text: det P / R | B8 read rate (pooled) |
+|---|---|---|---|---|---|---|
+| Qwen2.5-VL-7B | 401 / 683 / 600 of 771 | 0.075 (0.081 / 0.069) | 0.096 | 0.107 / 0.073 / 0.076 (0.075) | 0.112 / 0.165 | 0.222 (0.156) |
+| Qwen3-VL-8B | 332 / 352 / 668 of 772 | 0.105 (0.106 / 0.103) | 0.122 | 0.074 / 0.106 / 0.071 (0.070) | 0.165 / 0.312 | 0.394 (0.281) |
+| InternVL3.5-8B | 5 / 98 / 377 of 772 | 0.000 (0.000 / 0.000) | 0.000 | 0.020 / 0.011 / 0.011 (0.015) | 0.006 / 0.009 | 0.011 (0.012) |
+| Gemma-3-12B | 730 / 659 / 662 of 772 | 0.003 (0.002 / 0.010) | 0.003 | 0.021 / 0.080 / 0.032 (0.035) | 0.000 / 0.001 | 0.001 (0.002) |
+| LLaVA-OneVision-7B | 287 / 480 / 50 of 772 | 0.003 (0.003 / 0.004) | 0.002 | 0.027 / 0.089 / 0.038 (0.043) | 0.000 / 0.000 | 0.001 (0.001) |
+| Llama-3.2-11B-Vision | 2 / 301 / 241 of 772 | 0.000 (0.000 / 0.000) | 0.000 | 0.018 / 0.013 / 0.008 (0.014) | 0.000 / 0.000 | 0.005 (0.005) |
+| The pipeline (third version; PP-OCRv5 for text) | - | 0.880 (0.957 / 0.815) | 0.906 | 0.847 / 0.868 / 0.846 (0.829) | 0.485 / 0.845 | 0.873 (0.856) |
+
+Notes:
+- Many boxes are not looked up on the drawing but written out as templates: InternVL3.5 gives boxes such as
+  [100, 100, 150, 150], [200, 200, 250, 250] or describes the drawing in prose; Gemma-3 drew 8,398 symbol boxes, all on
+  multiples of 50 and mostly 50 x 50 (17 match); LLaVA-OneVision lists evenly spaced lines; Llama-3.2-Vision answers
+  almost every symbol request in prose (2 tiles with boxes).
+- Gemma-3 reads many text lines (e.g. "GEN. CIRCUIT BRK.") but its boxes do not match the lines (its coordinates are on
+  the requested 0-1000 scale: 99th percentile 989).
+- The box keys `x1 / y1 / x2 / y2` and `x / y / width / height` were added to the parser after the first LLaVA-OneVision
+  run (its B7 answers had scored 0); all models were then re-read with the same parser.
+
 ## Tokens and time
 
 The model runs locally, so there is no API cost; the tokens (all tries, including retries) and the GPU time on one RTX 3090 instead:

@@ -1,0 +1,110 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [168, 7, 204, 23], \"text\": \"ATM\"},\n\t{\"bbox_2d\": [359, 108, 400, 120], \"text\": \"FO\"},\n\t{\"bbox_2d\": [359, 120, 400, 132], \"text\": \"AT-V009\"},\n\t{\"bbox_2d\": [558, 256, 576, 268], \"text\": \"V1\"},\n\t{\"bbox_2d\": [558, 454, 576, 466], \"text\": \"V\"},\n\t{\"bbox_2d\": [558, 478, 576, 490], \"text\": \"V\"},\n\t{\"bbox_2d\": [168, 368, 358, 386], \"text\": \"TURBINE DRIVEN\"},\n\t{\"bbox_2d\": [168, 386, 358, 404], \"text\": \"AF PUMP\"},\n\t{\"bbox_2d\": [168, 404, 358, 422], \"text\": \"PP01A\"},\n\t{\"bbox_2d\": [168, 482, 250, 494], \"text\": \"V1014A\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 355,
+   "seconds": 10.1,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [195, 4, 236, 20], \"text\": \"ATM\"},\n\t{\"bbox_2d\": [378, 103, 407, 117], \"text\": \"FO\"},\n\t{\"bbox_2d\": [378, 117, 419, 132], \"text\": \"AT-V009\"},\n\t{\"bbox_2d\": [378, 259, 423, 276], \"text\": \"V1014A\"},\n\t{\"bbox_2d\": [378, 457, 423, 474], \"text\": \"V1014B\"},\n\t{\"bbox_2d\": [195, 340, 392, 358], \"text\": \"TURBINE DRIVEN\"},\n\t{\"bbox_2d\": [195, 358, 392, 376], \"text\": \"AF PUMP\"},\n\t{\"bbox_2d\": [195, 376, 305, 394], \"text\": \"PP01A\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 293,
+   "seconds": 8.6,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [165, 7, 203, 24], \"text\": \"ATM\"},\n\t{\"bbox_2d\": [408, 94, 434, 106], \"text\": \"FO\"},\n\t{\"bbox_2d\": [409, 106, 461, 118], \"text\": \"AT-V009\"},\n\t{\"bbox_2d\": [582, 265, 609, 277], \"text\": \"V1\"},\n\t{\"bbox_2d\": [582, 456, 609, 468], \"text\": \"V\"},\n\t{\"bbox_2d\": [582, 471, 609, 484], \"text\": \"1014A\"},\n\t{\"bbox_2d\": [301, 340, 449, 365], \"text\": \"TURBINE DRIVEN\"},\n\t{\"bbox_2d\": [301, 365, 449, 387], \"text\": \"AF PUMP\"},\n\t{\"bbox_2d\": [301, 387, 400, 409], \"text\": \"PP01A\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 320,
+   "seconds": 9.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    165,
+    7,
+    203,
+    24
+   ],
+   "text": "ATM"
+  },
+  {
+   "bbox_2d": [
+    408,
+    94,
+    434,
+    106
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    409,
+    106,
+    461,
+    118
+   ],
+   "text": "AT-V009"
+  },
+  {
+   "bbox_2d": [
+    582,
+    265,
+    609,
+    277
+   ],
+   "text": "V1"
+  },
+  {
+   "bbox_2d": [
+    582,
+    456,
+    609,
+    468
+   ],
+   "text": "V"
+  },
+  {
+   "bbox_2d": [
+    582,
+    471,
+    609,
+    484
+   ],
+   "text": "1014A"
+  },
+  {
+   "bbox_2d": [
+    301,
+    340,
+    449,
+    365
+   ],
+   "text": "TURBINE DRIVEN"
+  },
+  {
+   "bbox_2d": [
+    301,
+    365,
+    449,
+    387
+   ],
+   "text": "AF PUMP"
+  },
+  {
+   "bbox_2d": [
+    301,
+    387,
+    400,
+    409
+   ],
+   "text": "PP01A"
+  }
+ ]
+}

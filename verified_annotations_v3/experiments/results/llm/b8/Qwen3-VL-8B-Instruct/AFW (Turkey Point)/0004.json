@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [212, 117, 596, 202], \"text\": \"Appendix D\"},\n\t{\"bbox_2d\": [377, 450, 432, 788], \"text\": \"Denotes segment\"},\n\t{\"bbox_2d\": [400, 520, 472, 800], \"text\": \"boundary\"},\n\t{\"bbox_2d\": [472, 720, 552, 999], \"text\": \"p Suction\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 145,
+   "seconds": 5.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    212,
+    117,
+    596,
+    202
+   ],
+   "text": "Appendix D"
+  },
+  {
+   "bbox_2d": [
+    377,
+    450,
+    432,
+    788
+   ],
+   "text": "Denotes segment"
+  },
+  {
+   "bbox_2d": [
+    400,
+    520,
+    472,
+    800
+   ],
+   "text": "boundary"
+  },
+  {
+   "bbox_2d": [
+    472,
+    720,
+    552,
+    999
+   ],
+   "text": "p Suction"
+  }
+ ]
+}

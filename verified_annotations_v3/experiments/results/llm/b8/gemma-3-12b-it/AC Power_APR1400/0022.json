@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 21, 211, 83], \"text\": \"4160-480V\"},\n  {\"bbox_2d\": [116, 94, 183, 132], \"text\": \"TR\"},\n  {\"bbox_2d\": [333, 21, 428, 111], \"text\": \"TGB CCW\"},\n  {\"bbox_2d\": [333, 114, 428, 174], \"text\": \"PUMP 1\"},\n  {\"bbox_2d\": [486, 21, 581, 111], \"text\": \"ADMIN BLDG\"},\n  {\"bbox_2d\": [225, 161, 289, 211], \"text\": \"480V LC\"},\n  {\"bbox_2d\": [116, 251, 211, 301], \"text\": \"MCC\"},\n  {\"bbox_2d\": [621, 21, 687, 111], \"text\": \"DIV.I\"},\n  {\"bbox_2d\": [721, 21, 787, 111], \"text\": \"NO\"},\n  {\"bbox_2d\": [721, 161, 787, 211], \"text\": \"CONNECT\"},\n  {\"bbox_2d\": [721, 221, 787, 271], \"text\": \"BOX FOR\"},\n  {\"bbox_2d\": [721, 281, 787, 331], \"text\": \"480V MO\"},\n  {\"bbox_2d\": [721, 341, 787, 391], \"text\": \"GTG\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 471,
+   "seconds": 43.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    21,
+    211,
+    83
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    116,
+    94,
+    183,
+    132
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    333,
+    21,
+    428,
+    111
+   ],
+   "text": "TGB CCW"
+  },
+  {
+   "bbox_2d": [
+    333,
+    114,
+    428,
+    174
+   ],
+   "text": "PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    486,
+    21,
+    581,
+    111
+   ],
+   "text": "ADMIN BLDG"
+  },
+  {
+   "bbox_2d": [
+    225,
+    161,
+    289,
+    211
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    116,
+    251,
+    211,
+    301
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    621,
+    21,
+    687,
+    111
+   ],
+   "text": "DIV.I"
+  },
+  {
+   "bbox_2d": [
+    721,
+    21,
+    787,
+    111
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    721,
+    161,
+    787,
+    211
+   ],
+   "text": "CONNECT"
+  },
+  {
+   "bbox_2d": [
+    721,
+    221,
+    787,
+    271
+   ],
+   "text": "BOX FOR"
+  },
+  {
+   "bbox_2d": [
+    721,
+    281,
+    787,
+    331
+   ],
+   "text": "480V MO"
+  },
+  {
+   "bbox_2d": [
+    721,
+    341,
+    787,
+    391
+   ],
+   "text": "GTG"
+  }
+ ]
+}

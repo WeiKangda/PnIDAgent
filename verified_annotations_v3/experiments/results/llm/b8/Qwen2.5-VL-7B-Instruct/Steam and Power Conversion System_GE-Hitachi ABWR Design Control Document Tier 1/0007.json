@@ -1,0 +1,121 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [468, 309, 578, 345], \"text\": \"REACTOR\"},\n\t{\"bbox_2d\": [468, 345, 578, 377], \"text\": \"FED\"},\n\t{\"bbox_2d\": [468, 377, 578, 409], \"text\": \"PUMP\"},\n\t{\"bbox_2d\": [0, 552, 120, 588], \"text\": \"TANK\"},\n\t{\"bbox_2d\": [0, 588, 120, 620], \"text\": \"WATER DRAIN\"},\n\t{\"bbox_2d\": [12, 1, 100, 26], \"text\": \"MSV\"},\n\t{\"bbox_2d\": [12, 56, 60, 78], \"text\": \"CV\"},\n\t{\"bbox_2d\": [12, 206, 36, 228], \"text\": \"Y\"},\n\t{\"bbox_2d\": [12, 228, 36, 250], \"text\": \"X\"},\n\t{\"bbox_2d\": [12, 366, 36, 388], \"text\": \"Y\"},\n\t{\"bbox_2d\": [12, 388, 36, 410], \"text\": \"X\"},\n\t{\"bbox_2d\": [12, 440, 60, 462], \"text\": \"6A\"},\n\t{\"bbox_2d\": [12, 520, 60, 542], \"text\": \"5A\"},\n\t{\"bbox_2d\": [12, 600, 60, 622], \"text\": \"M\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 454,
+   "seconds": 13.1,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [470, 296, 583, 320], \"text\": \"REACTOR\"},\n\t{\"bbox_2d\": [470, 315, 583, 340], \"text\": \"FED\"},\n\t{\"bbox_2d\": [470, 335, 583, 360], \"text\": \"PUMP\"},\n\t{\"bbox_2d\": [1, 544, 119, 574], \"text\": \"WATER\"},\n\t{\"bbox_2d\": [1, 568, 119, 595], \"text\": \"DRAIN\"},\n\t{\"bbox_2d\": [1, 591, 119, 618], \"text\": \"TANK\"},\n\t{\"bbox_2d\": [1, 35, 42, 64], \"text\": \"MS\"},\n\t{\"bbox_2d\": [1, 60, 36, 88], \"text\": \"CV\"},\n\t{\"bbox_2d\": [1, 240, 42, 267], \"text\": \"6A\"},\n\t{\"bbox_2d\": [1, 300, 42, 327], \"text\": \"5A\"},\n\t{\"bbox_2d\": [1, 475, 42, 502], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 354,
+   "seconds": 10.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    470,
+    296,
+    583,
+    320
+   ],
+   "text": "REACTOR"
+  },
+  {
+   "bbox_2d": [
+    470,
+    315,
+    583,
+    340
+   ],
+   "text": "FED"
+  },
+  {
+   "bbox_2d": [
+    470,
+    335,
+    583,
+    360
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    1,
+    544,
+    119,
+    574
+   ],
+   "text": "WATER"
+  },
+  {
+   "bbox_2d": [
+    1,
+    568,
+    119,
+    595
+   ],
+   "text": "DRAIN"
+  },
+  {
+   "bbox_2d": [
+    1,
+    591,
+    119,
+    618
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    1,
+    35,
+    42,
+    64
+   ],
+   "text": "MS"
+  },
+  {
+   "bbox_2d": [
+    1,
+    60,
+    36,
+    88
+   ],
+   "text": "CV"
+  },
+  {
+   "bbox_2d": [
+    1,
+    240,
+    42,
+    267
+   ],
+   "text": "6A"
+  },
+  {
+   "bbox_2d": [
+    1,
+    300,
+    42,
+    327
+   ],
+   "text": "5A"
+  },
+  {
+   "bbox_2d": [
+    1,
+    475,
+    42,
+    502
+   ],
+   "text": "M"
+  }
+ ]
+}

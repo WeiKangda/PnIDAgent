@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [17, 832, 45, 999], \"text\": \"CLOSED LOOP\"},\n\t{\"bbox_2d\": [45, 832, 73, 999], \"text\": \"URGE TANK\"},\n\t{\"bbox_2d\": [73, 897, 91, 999], \"text\": \"TK03\"},\n\t{\"bbox_2d\": [107, 897, 125, 999], \"text\": \"V2216\"},\n\t{\"bbox_2d\": [225, 673, 243, 750], \"text\": \"V4001\"},\n\t{\"bbox_2d\": [225, 783, 243, 847], \"text\": \"ST03\"},\n\t{\"bbox_2d\": [243, 967, 261, 999], \"text\": \"MP\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 249,
+   "seconds": 10.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    17,
+    832,
+    45,
+    999
+   ],
+   "text": "CLOSED LOOP"
+  },
+  {
+   "bbox_2d": [
+    45,
+    832,
+    73,
+    999
+   ],
+   "text": "URGE TANK"
+  },
+  {
+   "bbox_2d": [
+    73,
+    897,
+    91,
+    999
+   ],
+   "text": "TK03"
+  },
+  {
+   "bbox_2d": [
+    107,
+    897,
+    125,
+    999
+   ],
+   "text": "V2216"
+  },
+  {
+   "bbox_2d": [
+    225,
+    673,
+    243,
+    750
+   ],
+   "text": "V4001"
+  },
+  {
+   "bbox_2d": [
+    225,
+    783,
+    243,
+    847
+   ],
+   "text": "ST03"
+  },
+  {
+   "bbox_2d": [
+    243,
+    967,
+    261,
+    999
+   ],
+   "text": "MP"
+  }
+ ]
+}

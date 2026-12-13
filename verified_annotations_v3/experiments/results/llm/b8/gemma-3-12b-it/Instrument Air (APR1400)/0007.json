@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each label in the provided piping and instrumentation diagram:\n\n```json\n[\n  {\"bbox_2d\": [231, 231, 263, 256], \"text\": \"V1042\"},\n  {\"bbox_2d\": [353, 231, 386, 256], \"text\": \"V1036\"},\n  {\"bbox_2d\": [475, 231, 508, 256], \"text\": \"V1037\"},\n  {\"bbox_2d\": [588, 231, 621, 256], \"text\": \"CLOSED LOOP\"},\n  {\"bbox_2d\": [588, 257, 621, 282], \"text\": \"SURGE TANK\"},\n  {\"bbox_2d\": [588, 283, 621, 308], \"text\": \"TK03\"},\n  {\"bbox_2d\": [723, 231, 756, 256], \"text\": \"V2216\"},\n  {\"bbox_2d\": [833, 231, 866, 256], \"text\": \"V\"},\n  {\"bbox_2d\": [231, 731, 263, 756], \"text\": \"V1042\"},\n  {\"bbox_2d\": [353, 731, 386, 756], \"text\": \"V1036\"},\n  {\"bbox_2d\": [475, 731, 508, 756], \"text\": \"V1037\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are based on the provided image and scaled to a 0-1000 range.\n*   The bounding boxes are approximate and may vary slightly depending on the method used for detection.",
+   "tokens_in": 371,
+   "tokens_out": 490,
+   "seconds": 44.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    231,
+    231,
+    263,
+    256
+   ],
+   "text": "V1042"
+  },
+  {
+   "bbox_2d": [
+    353,
+    231,
+    386,
+    256
+   ],
+   "text": "V1036"
+  },
+  {
+   "bbox_2d": [
+    475,
+    231,
+    508,
+    256
+   ],
+   "text": "V1037"
+  },
+  {
+   "bbox_2d": [
+    588,
+    231,
+    621,
+    256
+   ],
+   "text": "CLOSED LOOP"
+  },
+  {
+   "bbox_2d": [
+    588,
+    257,
+    621,
+    282
+   ],
+   "text": "SURGE TANK"
+  },
+  {
+   "bbox_2d": [
+    588,
+    283,
+    621,
+    308
+   ],
+   "text": "TK03"
+  },
+  {
+   "bbox_2d": [
+    723,
+    231,
+    756,
+    256
+   ],
+   "text": "V2216"
+  },
+  {
+   "bbox_2d": [
+    833,
+    231,
+    866,
+    256
+   ],
+   "text": "V"
+  },
+  {
+   "bbox_2d": [
+    231,
+    731,
+    263,
+    756
+   ],
+   "text": "V1042"
+  },
+  {
+   "bbox_2d": [
+    353,
+    731,
+    386,
+    756
+   ],
+   "text": "V1036"
+  },
+  {
+   "bbox_2d": [
+    475,
+    731,
+    508,
+    756
+   ],
+   "text": "V1037"
+  }
+ ]
+}

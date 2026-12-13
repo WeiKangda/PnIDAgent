@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [136, 115, 253, 186], \"text\": \"Safety\"},\n  {\"bbox_2d\": [136, 192, 163, 225], \"text\": \"SR\"},\n  {\"bbox_2d\": [163, 192, 198, 225], \"text\": \"NS\"},\n  {\"bbox_2d\": [283, 115, 400, 186], \"text\": \"Main Steam\"},\n  {\"bbox_2d\": [283, 192, 366, 225], \"text\": \"Isolation Valves\"},\n  {\"bbox_2d\": [533, 115, 650, 186], \"text\": \"Secondary Main\"},\n  {\"bbox_2d\": [533, 192, 650, 225], \"text\": \"Steam Isolation\"},\n  {\"bbox_2d\": [383, 286, 426, 326], \"text\": \"RIT\"},\n  {\"bbox_2d\": [683, 286, 726, 326], \"text\": \"RIT\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 321,
+   "seconds": 29.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    136,
+    115,
+    253,
+    186
+   ],
+   "text": "Safety"
+  },
+  {
+   "bbox_2d": [
+    136,
+    192,
+    163,
+    225
+   ],
+   "text": "SR"
+  },
+  {
+   "bbox_2d": [
+    163,
+    192,
+    198,
+    225
+   ],
+   "text": "NS"
+  },
+  {
+   "bbox_2d": [
+    283,
+    115,
+    400,
+    186
+   ],
+   "text": "Main Steam"
+  },
+  {
+   "bbox_2d": [
+    283,
+    192,
+    366,
+    225
+   ],
+   "text": "Isolation Valves"
+  },
+  {
+   "bbox_2d": [
+    533,
+    115,
+    650,
+    186
+   ],
+   "text": "Secondary Main"
+  },
+  {
+   "bbox_2d": [
+    533,
+    192,
+    650,
+    225
+   ],
+   "text": "Steam Isolation"
+  },
+  {
+   "bbox_2d": [
+    383,
+    286,
+    426,
+    326
+   ],
+   "text": "RIT"
+  },
+  {
+   "bbox_2d": [
+    683,
+    286,
+    726,
+    326
+   ],
+   "text": "RIT"
+  }
+ ]
+}

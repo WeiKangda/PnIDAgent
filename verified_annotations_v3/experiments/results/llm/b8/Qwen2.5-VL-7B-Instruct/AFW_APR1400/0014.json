@@ -1,0 +1,121 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [108, 34, 175, 46], \"text\": \"V1014A\"},\n\t{\"bbox_2d\": [390, 100, 410, 110], \"text\": \"V\"},\n\t{\"bbox_2d\": [410, 100, 420, 110], \"text\": \"1\"},\n\t{\"bbox_2d\": [420, 100, 430, 110], \"text\": \"0\"},\n\t{\"bbox_2d\": [430, 100, 440, 110], \"text\": \"1\"},\n\t{\"bbox_2d\": [440, 100, 450, 110], \"text\": \"2\"},\n\t{\"bbox_2d\": [450, 100, 460, 110], \"text\": \"A\"},\n\t{\"bbox_2d\": [254, 162, 387, 178], \"text\": \"MOTOR DRIVEN\"},\n\t{\"bbox_2d\": [254, 178, 387, 194], \"text\": \"AF PUMP\"},\n\t{\"bbox_2d\": [254, 194, 322, 209], \"text\": \"PP02A\"},\n\t{\"bbox_2d\": [108, 322, 160, 334], \"text\": \"M RWT\"},\n\t{\"bbox_2d\": [108, 372, 140, 384], \"text\": \"ATM\"},\n\t{\"bbox_2d\": [362, 458, 410, 470], \"text\": \"FO\"},\n\t{\"bbox_2d\": [362, 470, 410, 482], \"text\": \"AT-V010\"},\n\t{\"bbox_2d\": [108, 482, 140, 494], \"text\": \"ATM\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 521,
+   "seconds": 14.8,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [95, 30, 167, 44], \"text\": \"V1014A\"},\n\t{\"bbox_2d\": [381, 109, 417, 119], \"text\": \"V1\"},\n\t{\"bbox_2d\": [258, 163, 387, 182], \"text\": \"MOTOR DRIVEN\"},\n\t{\"bbox_2d\": [258, 187, 387, 204], \"text\": \"AF PUMP\"},\n\t{\"bbox_2d\": [258, 207, 387, 226], \"text\": \"PP02A\"},\n\t{\"bbox_2d\": [105, 325, 157, 335], \"text\": \"RWT\"},\n\t{\"bbox_2d\": [105, 342, 138, 355], \"text\": \"M\"},\n\t{\"bbox_2d\": [105, 361, 138, 373], \"text\": \"ATM\"},\n\t{\"bbox_2d\": [381, 461, 417, 471], \"text\": \"FO\"},\n\t{\"bbox_2d\": [381, 478, 434, 489], \"text\": \"AT-V010\"},\n\t{\"bbox_2d\": [105, 494, 138, 507], \"text\": \"V1012A\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 392,
+   "seconds": 11.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    95,
+    30,
+    167,
+    44
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    381,
+    109,
+    417,
+    119
+   ],
+   "text": "V1"
+  },
+  {
+   "bbox_2d": [
+    258,
+    163,
+    387,
+    182
+   ],
+   "text": "MOTOR DRIVEN"
+  },
+  {
+   "bbox_2d": [
+    258,
+    187,
+    387,
+    204
+   ],
+   "text": "AF PUMP"
+  },
+  {
+   "bbox_2d": [
+    258,
+    207,
+    387,
+    226
+   ],
+   "text": "PP02A"
+  },
+  {
+   "bbox_2d": [
+    105,
+    325,
+    157,
+    335
+   ],
+   "text": "RWT"
+  },
+  {
+   "bbox_2d": [
+    105,
+    342,
+    138,
+    355
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    105,
+    361,
+    138,
+    373
+   ],
+   "text": "ATM"
+  },
+  {
+   "bbox_2d": [
+    381,
+    461,
+    417,
+    471
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    381,
+    478,
+    434,
+    489
+   ],
+   "text": "AT-V010"
+  },
+  {
+   "bbox_2d": [
+    105,
+    494,
+    138,
+    507
+   ],
+   "text": "V1012A"
+  }
+ ]
+}

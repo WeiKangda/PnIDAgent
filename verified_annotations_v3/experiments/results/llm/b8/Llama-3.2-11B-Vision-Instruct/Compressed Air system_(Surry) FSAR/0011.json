@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image contains the following text:\n\n* \"53\" (at the top)\n* \"Updated Online 09/30/21\" (vertically aligned on the right side)\n\nThe bounding box coordinates for each text are as follows:\n\n* \"53\": [0, 0, 53, 53]\n* \"Updated Online 09/30/21\": [0, 53, 1000, 1000]\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 53, 53], \"text\": \"53\"}, {\"bbox_2d\": [0, 53, 1000, 1000], \"text\": \"Updated Online 09/30/21\"}]",
+   "tokens_in": 108,
+   "tokens_out": 154,
+   "seconds": 8.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

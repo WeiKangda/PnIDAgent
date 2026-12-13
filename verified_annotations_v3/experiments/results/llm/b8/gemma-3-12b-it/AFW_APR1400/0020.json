@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 880, 280, 910], \"text\": \"V1014B\"},\n  {\"bbox_2d\": [230, 650, 280, 680], \"text\": \"V1012B\"},\n  {\"bbox_2d\": [230, 30, 280, 60], \"text\": \"AT-V010\"},\n  {\"bbox_2d\": [320, 10, 380, 40], \"text\": \"TO\"},\n  {\"bbox_2d\": [420, 200, 480, 240], \"text\": \"TURBINE DRIVEN\"},\n  {\"bbox_2d\": [420, 160, 480, 190], \"text\": \"AF PUMP\"},\n  {\"bbox_2d\": [420, 250, 480, 290], \"text\": \"PP01B\"},\n  {\"bbox_2d\": [650, 200, 710, 240], \"text\": \"MOTOR DRIVEN\"},\n  {\"bbox_2d\": [650, 160, 710, 190], \"text\": \"AF PUMP\"},\n  {\"bbox_2d\": [650, 250, 710, 290], \"text\": \"PP02B\"},\n  {\"bbox_2d\": [10, 10, 100, 40], \"text\": \"V?\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 408,
+   "seconds": 37.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    880,
+    280,
+    910
+   ],
+   "text": "V1014B"
+  },
+  {
+   "bbox_2d": [
+    230,
+    650,
+    280,
+    680
+   ],
+   "text": "V1012B"
+  },
+  {
+   "bbox_2d": [
+    230,
+    30,
+    280,
+    60
+   ],
+   "text": "AT-V010"
+  },
+  {
+   "bbox_2d": [
+    320,
+    10,
+    380,
+    40
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    420,
+    200,
+    480,
+    240
+   ],
+   "text": "TURBINE DRIVEN"
+  },
+  {
+   "bbox_2d": [
+    420,
+    160,
+    480,
+    190
+   ],
+   "text": "AF PUMP"
+  },
+  {
+   "bbox_2d": [
+    420,
+    250,
+    480,
+    290
+   ],
+   "text": "PP01B"
+  },
+  {
+   "bbox_2d": [
+    650,
+    200,
+    710,
+    240
+   ],
+   "text": "MOTOR DRIVEN"
+  },
+  {
+   "bbox_2d": [
+    650,
+    160,
+    710,
+    190
+   ],
+   "text": "AF PUMP"
+  },
+  {
+   "bbox_2d": [
+    650,
+    250,
+    710,
+    290
+   ],
+   "text": "PP02B"
+  },
+  {
+   "bbox_2d": [
+    10,
+    10,
+    100,
+    40
+   ],
+   "text": "V?"
+  }
+ ]
+}

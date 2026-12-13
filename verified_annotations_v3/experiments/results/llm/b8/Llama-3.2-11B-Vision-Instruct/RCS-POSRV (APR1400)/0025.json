@@ -1,0 +1,186 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The diagram shows a piping and instrumentation diagram (P&ID) with various components and labels. The labels are located throughout the diagram and include:\n\n* \"P-101\": located at the top left corner of the diagram, with coordinates (0, 0) to (100, 100)\n* \"P-102\": located below \"P-101\", with coordinates (0, 100) to (100, 200)\n* \"P-103\": located to the right of \"P-102\", with coordinates (100, 100) to (200, 200)\n* \"P-104\": located below \"P-103\", with coordinates (100, 200) to (200, 300)\n* \"P-105\": located to the right of \"P-104\", with coordinates (200, 200) to (300, 300)\n* \"P-106\": located below \"P-105\", with coordinates (200, 300) to (300, 400)\n* \"P-107\": located to the right of \"P-106\", with coordinates (300, 300) to (400, 400)\n* \"P-108\": located below \"P-107\", with coordinates (300, 400) to (400, 500)\n* \"P-109\": located to the right of \"P-108\", with coordinates (400, 400) to (500, 500)\n* \"P-110\": located below \"P-109\", with coordinates (400, 500) to (500, 600)\n* \"P-111\": located to the right of \"P-110\", with coordinates (500, 500) to (600, 600)\n* \"P-112\": located below \"P-111\", with coordinates (500, 600) to (600, 700)\n* \"P-113\": located to the right of \"P-112\", with coordinates (600, 600) to (700, 700)\n* \"P-114\": located below \"P-113\", with coordinates (600, 700) to (700, 800)\n* \"P-115\": located to the right of \"P-114\", with coordinates (700, 700) to (800, 800)\n* \"P-116\": located below \"P-115\", with coordinates (700, 800) to (800, 900)\n* \"P-117\": located to the right of \"P-116\", with coordinates (800, 800) to (900, 900)\n* \"P-118\": located below \"P-117\", with coordinates (800, 900) to (900, 1000)\n* \"P-119\": located to the right of \"P-118\", with coordinates (900, 900) to (1000, 1000)\n\nThe JSON output for the above information is:\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"P-101\"}, {\"bbox_2d\": [0, 100, 100, 200], \"text\": \"P-102\"}, {\"bbox_2d\": [100, 100, 200, 200], \"text\": \"P-103\"}, {\"bbox_2d\": [100, 200, 200, 300], \"text\": \"P-104\"}, {\"bbox_2d\": [200, 200, 300, 300], \"text\": \"P-105\"}, {\"bbox_2d\": [200, 300, 300, 400], \"text\": \"P-106\"}, {\"bbox_2d\": [300, 300, 400, 400], \"text\": \"P-107\"}, {\"bbox_2d\": [300, 400, 400, 500], \"text\": \"P-108\"}, {\"bbox_2d\": [400, 400, 500, 500], \"text\": \"P-109\"}, {\"bbox_2d\": [400, 500, 500, 600], \"text\": \"P-110\"}, {\"bbox_2d\": [500, 500, 600, 600], \"text\": \"P-111\"}, {\"bbox_2d\": [500, 600, 600, 700], \"text\": \"P-112\"}, {\"bbox_2d\": [600, 600, 700, 700], \"text\": \"P-113\"}, {\"bbox_2d\": [600, 700, 700, 800], \"text\": \"P-114\"}, {\"bbox_2d\": [700, 700, 800, 800], \"text\": \"P-115\"}, {\"bbox_2d\": [700, 800, 800, 900], \"text\": \"P-116\"}, {\"bbox_2d\": [800, 800, 900, 900], \"text\": \"P-117\"}, {\"bbox_2d\": [800, 900, 900, 1000], \"text\": \"P-118\"}, {\"bbox_2d\": [900, 900, 1000, 1000], \"text\": \"P-119\"}]",
+   "tokens_in": 108,
+   "tokens_out": 1103,
+   "seconds": 60.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "text": "P-101"
+  },
+  {
+   "bbox_2d": [
+    0,
+    100,
+    100,
+    200
+   ],
+   "text": "P-102"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "P-103"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    300
+   ],
+   "text": "P-104"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    300,
+    300
+   ],
+   "text": "P-105"
+  },
+  {
+   "bbox_2d": [
+    200,
+    300,
+    300,
+    400
+   ],
+   "text": "P-106"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    400
+   ],
+   "text": "P-107"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    400,
+    500
+   ],
+   "text": "P-108"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    500,
+    500
+   ],
+   "text": "P-109"
+  },
+  {
+   "bbox_2d": [
+    400,
+    500,
+    500,
+    600
+   ],
+   "text": "P-110"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    600
+   ],
+   "text": "P-111"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    700
+   ],
+   "text": "P-112"
+  },
+  {
+   "bbox_2d": [
+    600,
+    600,
+    700,
+    700
+   ],
+   "text": "P-113"
+  },
+  {
+   "bbox_2d": [
+    600,
+    700,
+    700,
+    800
+   ],
+   "text": "P-114"
+  },
+  {
+   "bbox_2d": [
+    700,
+    700,
+    800,
+    800
+   ],
+   "text": "P-115"
+  },
+  {
+   "bbox_2d": [
+    700,
+    800,
+    800,
+    900
+   ],
+   "text": "P-116"
+  },
+  {
+   "bbox_2d": [
+    800,
+    800,
+    900,
+    900
+   ],
+   "text": "P-117"
+  },
+  {
+   "bbox_2d": [
+    800,
+    900,
+    900,
+    1000
+   ],
+   "text": "P-118"
+  },
+  {
+   "bbox_2d": [
+    900,
+    900,
+    1000,
+    1000
+   ],
+   "text": "P-119"
+  }
+ ]
+}

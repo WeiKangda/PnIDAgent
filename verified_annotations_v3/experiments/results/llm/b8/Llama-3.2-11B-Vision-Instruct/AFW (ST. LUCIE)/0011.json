@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components and labels. The diagram is divided into sections, each representing a different part of the system.\n\nHere are the coordinates and text for each section:\n\n*   **TD-ST**: \n    *   Bounding box: [0, 0, 100, 100]\n    *   Text: \"TD-ST\"\n*   **FEED/CHK**: \n    *   Bounding box: [0, 100, 200, 200]\n    *   Text: \"FEED/CHK\"\n*   **STEAM GENERATOR A**: \n    *   Bounding box: [0, 200, 400, 400]\n    *   Text: \"STEAM GENERATOR A\"\n*   **Z**: \n    *   Bounding box: [0, 400, 100, 500]\n    *   Text: \"Z\"\n*   **2**: \n    *   Bounding box: [0, 500, 100, 600]\n    *   Text: \"2\"\n\nThe diagram shows a complex system with multiple components and connections. The labels and tags provide information about the different parts of the system, such as the feed/checkout point and the steam generator. The diagram is likely used to plan and design the system, as well as to troubleshoot any issues that may arise.\n\n**Answer**: [{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"TD-ST\"}, {\"bbox_2d\": [0, 100, 200, 200], \"text\": \"FEED/CHK\"}, {\"bbox_2d\": [0, 200, 400, 400], \"text\": \"STEAM GENERATOR A\"}, {\"bbox_2d\": [0, 400, 100, 500], \"text\": \"Z\"}, {\"bbox_2d\": [0, 500, 100, 600], \"text\": \"2\"}]",
+   "tokens_in": 108,
+   "tokens_out": 416,
+   "seconds": 23.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

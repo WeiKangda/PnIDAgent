@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components, including valves, pumps, and heat exchangers. The diagram is labeled with text that provides information about the system's operation and functionality.\n\nHere are the locations and text of the labels in the image:\n\n*   **IP CONDENSER**: Located at the bottom left corner of the diagram, this label indicates the location of the condenser.\n*   **IP CONDENSER**: Located at the bottom right corner of the diagram, this label indicates the location of the condenser.\n*   **4L**: Located in the center of the diagram, this label indicates the flow rate of the liquid.\n*   **1L**: Located in the center of the diagram, this label indicates the flow rate of the liquid.\n*   **4L**: Located in the center of the diagram, this label indicates the flow rate of the liquid.\n*   **2L**: Located in the center of the diagram, this label indicates the flow rate of the liquid.\n*   **3L**: Located in the center of the diagram, this label indicates the flow rate of the liquid.\n*   **4L**: Located in the center of the diagram, this label indicates the flow rate of the liquid.\n\nTo find the bounding box coordinates for each label, we can use the following steps:\n\n1.  Identify the location of each label in the diagram.\n2.  Measure the x and y coordinates of each label relative to the top-left corner of the diagram.\n3.  Calculate the width and height of each label.\n\nHere are the bounding box coordinates for each label:\n\n*   **IP CONDENSER**:\n    *   x1: 200\n    *   y1: 900\n    *   x2: 400\n    *   y2: 1000\n*   **IP CONDENSER**:\n    *   x1: 600\n    *   y1: 900\n    *   x2: 800\n    *   y2: 1000\n*   **4L**:\n    *   x1: 300\n    *   y1: 400\n    *   x2: 400\n    *   y2: 500\n*   **1L**:\n    *   x1: 500\n    *   y1: 400\n    *   x2: 600\n    *   y2: 500\n*   **4L**:\n    *   x1: 700\n    *   y1: 400\n    *   x2: 800\n    *   y2: 500\n*   **2L**:\n    *   x1: 300\n    *   y1: 600\n    *   x2: 400\n    *   y2: 700\n*   **3L**:\n    *   x1: 500\n    *   y1: 600\n    *   x2: 600\n    *   y2: 700\n*   **4L**:\n    *   x1: 700\n    *   y1: 600\n    *   x2: 800\n    *   y2: 700\n\nHere is the JSON output with the bounding box coordinates and text for each label:\n\n[{\"bbox_2d\": [200, 900, 400, 1000], \"text\": \"IP CONDENSER\"}, {\"bbox_2d\": [600, 900, 800, 1000], \"text\": \"IP CONDENSER\"}, {\"bbox_2d\": [300, 400, 400, 500], \"text\": \"4L\"}, {\"bbox_2d\": [500, 400, 600, 500], \"text\": \"1L\"}, {\"bbox_2d\": [700, 400, 800, 500], \"text\": \"4L\"}, {\"bbox_2d\": [300, 600, 400, 700], \"text\": \"2L\"}, {\"bbox_2d\": [500, 600, 600, 700], \"text\": \"3L\"}, {\"bbox_2d\": [700, 600, 800, 700], \"text\": \"4L\"}]",
+   "tokens_in": 108,
+   "tokens_out": 908,
+   "seconds": 48.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    200,
+    900,
+    400,
+    1000
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    600,
+    900,
+    800,
+    1000
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    400,
+    500
+   ],
+   "text": "4L"
+  },
+  {
+   "bbox_2d": [
+    500,
+    400,
+    600,
+    500
+   ],
+   "text": "1L"
+  },
+  {
+   "bbox_2d": [
+    700,
+    400,
+    800,
+    500
+   ],
+   "text": "4L"
+  },
+  {
+   "bbox_2d": [
+    300,
+    600,
+    400,
+    700
+   ],
+   "text": "2L"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    700
+   ],
+   "text": "3L"
+  },
+  {
+   "bbox_2d": [
+    700,
+    600,
+    800,
+    700
+   ],
+   "text": "4L"
+  }
+ ]
+}

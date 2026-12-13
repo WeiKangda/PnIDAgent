@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [154, 812, 552, 999], \"text\": \"Gland Steam\\nExhauster\\nPump\"},\n\t{\"bbox_2d\": [537, 597, 737, 652], \"text\": \"To Atm\"},\n\t{\"bbox_2d\": [758, 707, 837, 747], \"text\": \"RT\"},\n\t{\"bbox_2d\": [894, 97, 999, 147], \"text\": \"TGS\"},\n\t{\"bbox_2d\": [894, 287, 999, 337], \"text\": \"MSS\"},\n\t{\"bbox_2d\": [0, 687, 137, 797], \"text\": \"Other\\nits\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 217,
+   "seconds": 8.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    154,
+    812,
+    552,
+    999
+   ],
+   "text": "Gland Steam\nExhauster\nPump"
+  },
+  {
+   "bbox_2d": [
+    537,
+    597,
+    737,
+    652
+   ],
+   "text": "To Atm"
+  },
+  {
+   "bbox_2d": [
+    758,
+    707,
+    837,
+    747
+   ],
+   "text": "RT"
+  },
+  {
+   "bbox_2d": [
+    894,
+    97,
+    999,
+    147
+   ],
+   "text": "TGS"
+  },
+  {
+   "bbox_2d": [
+    894,
+    287,
+    999,
+    337
+   ],
+   "text": "MSS"
+  },
+  {
+   "bbox_2d": [
+    0,
+    687,
+    137,
+    797
+   ],
+   "text": "Other\nits"
+  }
+ ]
+}

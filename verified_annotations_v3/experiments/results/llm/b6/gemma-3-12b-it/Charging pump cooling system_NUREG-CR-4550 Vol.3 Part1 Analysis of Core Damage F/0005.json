@@ -1,0 +1,519 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [216, 111, 266, 151], \"label\": \"Pump\"},\n  {\"bbox\": [326, 111, 376, 151], \"label\": \"Valve\"},\n  {\"bbox\": [426, 111, 476, 151], \"label\": \"Valve\"},\n  {\"bbox\": [526, 111, 576, 151], \"label\": \"Valve\"},\n  {\"bbox\": [626, 111, 676, 151], \"label\": \"Valve\"},\n  {\"bbox\": [726, 111, 776, 151], \"label\": \"Valve\"},\n  {\"bbox\": [826, 111, 876, 151], \"label\": \"Valve\"},\n  {\"bbox\": [216, 211, 266, 251], \"label\": \"Tank\"},\n  {\"bbox\": [326, 211, 376, 251], \"label\": \"Tank\"},\n  {\"bbox\": [426, 211, 476, 251], \"label\": \"Tank\"},\n  {\"bbox\": [526, 211, 576, 251], \"label\": \"Tank\"},\n  {\"bbox\": [626, 211, 676, 251], \"label\": \"Tank\"},\n  {\"bbox\": [726, 211, 776, 251], \"label\": \"Tank\"},\n  {\"bbox\": [826, 211, 876, 251], \"label\": \"Tank\"},\n  {\"bbox\": [216, 311, 266, 351], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [326, 311, 376, 351], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [426, 311, 476, 351], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [526, 311, 576, 351], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [626, 311, 676, 351], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [726, 311, 776, 351], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [826, 311, 876, 351], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [216, 411, 266, 451], \"label\": \"Valve\"},\n  {\"bbox\": [326, 411, 376, 451], \"label\": \"Valve\"},\n  {\"bbox\": [426, 411, 476, 451], \"label\": \"Valve\"},\n  {\"bbox\": [526, 411, 576, 451], \"label\": \"Valve\"},\n  {\"bbox\": [626, 411, 676, 451], \"label\": \"Valve\"},\n  {\"bbox\": [726, 411, 776, 451], \"label\": \"Valve\"},\n  {\"bbox\": [826, 411, 876, 451], \"label\": \"Valve\"},\n  {\"bbox\": [216, 511, 266, 551], \"label\": \"Tank\"},\n  {\"bbox\": [326, 511, 376, 551], \"label\": \"Tank\"},\n  {\"bbox\": [426, 511, 476, 551], \"label\": \"Tank\"},\n  {\"bbox\": [526, 511, 576, 551], \"label\": \"Tank\"},\n  {\"bbox\": [626, 511, 676, 551], \"label\": \"Tank\"},\n  {\"bbox\": [726, 511, 776, 551], \"label\": \"Tank\"},\n  {\"bbox\": [826, 511, 876, 551], \"label\": \"Tank\"},\n  {\"bbox\": [216, 611, 266, 651], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [326, 611, 376, 651], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [426, 611, 476, 651], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [526, 611, 576, 651], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [626, 611, 676, 651], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [726, 611, 776, 651], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [826, 611, 876, 651], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [216, 711, 266, 751], \"label\": \"Valve\"},\n  {\"bbox\": [326, 711, 376, 751], \"label\": \"Valve\"},\n  {\"bbox\": [426, 711, 476, 751], \"label\": \"Valve\"},\n  {\"bbox\": [526, 711, 576, 751], \"label\": \"Valve\"},\n  {\"bbox\": [626, 711, 676, 751], \"label\": \"Valve\"},\n  {\"bbox\": [726, 711, 776, 751], \"label\": \"Valve\"},\n  {\"bbox\": [826, 711, 876, 751], \"label\": \"Valve\"},\n  {\"bbox\": [216, 811, 266, 851], \"label\": \"Tank\"},\n  {\"bbox\": [326, 811, 376, 851], \"label\": \"Tank\"},\n  {\"bbox\": [426, 811, 476, 851], \"label\": \"Tank\"},\n  {\"bbox\": [526, 811, 576, 851], \"label\": \"Tank\"},\n  {\"bbox\": [626, 811, 676, 851], \"label\": \"Tank\"},\n  {\"bbox\": [726, 811, 776, 851], \"label\": \"Tank\"},\n  {\"bbox\": [826, 811, 876, 851], \"label\": \"Tank\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1773,
+   "seconds": 174.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    216,
+    111,
+    266,
+    151
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    326,
+    111,
+    376,
+    151
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    426,
+    111,
+    476,
+    151
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    526,
+    111,
+    576,
+    151
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    626,
+    111,
+    676,
+    151
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    726,
+    111,
+    776,
+    151
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    826,
+    111,
+    876,
+    151
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    216,
+    211,
+    266,
+    251
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    326,
+    211,
+    376,
+    251
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    426,
+    211,
+    476,
+    251
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    526,
+    211,
+    576,
+    251
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    626,
+    211,
+    676,
+    251
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    726,
+    211,
+    776,
+    251
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    826,
+    211,
+    876,
+    251
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    216,
+    311,
+    266,
+    351
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    326,
+    311,
+    376,
+    351
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    426,
+    311,
+    476,
+    351
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    526,
+    311,
+    576,
+    351
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    626,
+    311,
+    676,
+    351
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    726,
+    311,
+    776,
+    351
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    826,
+    311,
+    876,
+    351
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    216,
+    411,
+    266,
+    451
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    326,
+    411,
+    376,
+    451
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    426,
+    411,
+    476,
+    451
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    526,
+    411,
+    576,
+    451
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    626,
+    411,
+    676,
+    451
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    726,
+    411,
+    776,
+    451
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    826,
+    411,
+    876,
+    451
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    216,
+    511,
+    266,
+    551
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    326,
+    511,
+    376,
+    551
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    426,
+    511,
+    476,
+    551
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    526,
+    511,
+    576,
+    551
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    626,
+    511,
+    676,
+    551
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    726,
+    511,
+    776,
+    551
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    826,
+    511,
+    876,
+    551
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    216,
+    611,
+    266,
+    651
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    326,
+    611,
+    376,
+    651
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    426,
+    611,
+    476,
+    651
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    526,
+    611,
+    576,
+    651
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    626,
+    611,
+    676,
+    651
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    726,
+    611,
+    776,
+    651
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    826,
+    611,
+    876,
+    651
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    216,
+    711,
+    266,
+    751
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    326,
+    711,
+    376,
+    751
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    426,
+    711,
+    476,
+    751
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    526,
+    711,
+    576,
+    751
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    626,
+    711,
+    676,
+    751
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    726,
+    711,
+    776,
+    751
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    826,
+    711,
+    876,
+    751
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    216,
+    811,
+    266,
+    851
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    326,
+    811,
+    376,
+    851
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    426,
+    811,
+    476,
+    851
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    526,
+    811,
+    576,
+    851
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    626,
+    811,
+    676,
+    851
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    726,
+    811,
+    776,
+    851
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    826,
+    811,
+    876,
+    851
+   ],
+   "label": "Tank"
+  }
+ ]
+}

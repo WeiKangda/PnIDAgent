@@ -1,0 +1,28 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [203, 56, 274, 70], \"text\": \"RC PUMP\"},\n\t{\"bbox_2d\": [280, 56, 309, 70], \"text\": \"1A,\"},\n\t{\"bbox_2d\": [203, 70, 274, 84], \"text\": \"2A\"},\n\t{\"bbox_2d\": [203, 84, 274, 98], \"text\": \"13800-480V\"},\n\t{\"bbox_2d\": [203, 98, 274, 112], \"text\": \"TR\"},\n\t{\"bbox_2d\": [374, 56, 472, 70], \"text\": \"COOLING\"},\n\t{\"bbox_2d\": [374, 70, 472, 84], \"text\": \"TOWER\"},\n\t{\"bbox_2d\": [374, 84, 472, 98], \"text\": \"FAN GROUP\"},\n\t{\"bbox_2d\": [532, 56, 608, 70], \"text\": \"CONDENS,\"},\n\t{\"bbox_2d\": [532, 70, 608, 84], \"text\": \"FW BOOST,\"},\n\t{\"bbox_2d\": [532, 84, 608, 98], \"text\": \"CW PUMP\"},\n\t{\"bbox_2d\": [100, 254, 160, 268], \"text\": \"480V LC\"},\n\t{\"bbox_2d\": [100, 372, 144, 386], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [100, 534, 220, 548], \"text\": \"TO MAIN\"},\n\t{\"bbox_2d\": [100, 548, 220, 562], \"text\": \"GENERATOR\"},\n\t{\"bbox_2d\": [100, 562, 160, 576], \"text\": \"(DIV I)\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 547,
+   "seconds": 16.8,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [165, 53, 249, 70], \"text\": \"RC PUMP\"},\n\t{\"bbox_2d\": [165, 70, 208, 86], \"text\": \"1A,\"},\n\t{\"bbox_2d\": [210, 70, 249, 86], \"text\": \"2A\"},\n\t{\"bbox_2d\": [165, 86, 249, 103], \"text\": \"13800-480V\"},\n\t{\"bbox_2d\": [165, 103, 249, 120], \"text\": \"TR\"},\n\t{\"bbox_2d\": [330, 98, 440, 114], \"text\": \"COOLING\"},\n\t{\"bbox_2d\": [330, 114, 440, 130], \"text\": \"TOWER\"},\n\t{\"bbox_2d\": [330, 130, 440, 146], \"text\": \"FAN GROUP\"},\n\t{\"bbox_2d\": [532, 53, 629, 70], \"text\": \"CONDENS.\"},\n\t{\"bbox_2d\": [532, 70, 629, 86], \"text\": \"FW BOOST\"},\n\t{\"bbox_2d\": [532, 86, 629, 103], \"text\": \"CW PUMP\"},\n\t{\"bbox_2d\": [165, 223, 249, 239], \"text\": \"480V LC\"},\n\t{\"bbox_2d\": [330, 223, 440, 239], \"text\": \"480V LC\"},\n\t{\"bbox_2d\": [165, 342, 249, 358], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [330, 342, 440, 358], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [165, 530, 330, 546], \"text\": \"TO MAIN\"},\n\t{\"bbox_2d\": [165, 546, 330, 562], \"text\": \"GENERATOR\"},\n\t{\"bbox_2d\": [165, 562, 249, 578], \"text\": \"(DIV I)\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 624,
+   "seconds": 18.3,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [203, 58, 296, 74], \"text\": \"RC PUMP 1A,\"},\n\t{\"bbox_2d\": [203, 74, 296, 89], \"text\": \"2A\"},\n\t{\"bbox_2d\": [203, 89, 296, 105], \"text\": \"13800-480V\"},\n\t{\"bbox_2d\": [203, 105, 296, 120], \"text\": \"TR\"},\n\t{\"bbox_2d\": [379, 105, 502, 120], \"text\": \"COOLING\"},\n\t{\"bbox_2d\": [379, 120, 502, 136], \"text\": \"TOWER\"},\n\t{\"bbox_2d\": [379, 136, 502, 151], \"text\": \"FAN GROUP\"},\n\t{\"bbox_2d\": [673, 58, 801, 74], \"text\": \"CONDENS,\"},\n\t{\"bbox_2d\": [673, 74, 801, 89], \"text\": \"FW BOOST,\"},\n\t{\"bbox_2d\": [673, 89, 801, 105], \"text\": \"CW PUMP\"},\n\t{\"bbox_2d\": [15, 281, 72, 296], \"text\": \"480V LC\"},\n\t{\"bbox_2d\": [15, 376, 72, 392], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [379, 281, 436, 296], \"text\": \"480V LC\"},\n\t{\"bbox_2d\": [379, 376, 436, 392], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [15, 534, 155, 550], \"text\": \"TO MAIN\"},\n\t{\"bbox_2d\": [15, 550, 155, 566], \"text\": \"GENERATOR\"},\n\t{\"bbox_2d\": [15, 566, 155, 582], \"text\": \"(DIV I)\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 591,
+   "seconds": 17.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

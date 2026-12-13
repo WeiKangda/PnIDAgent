@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [792, 7, 962, 31], \"text\": \"MAIN GEN.\"},\n\t{\"bbox_2d\": [877, 612, 977, 637], \"text\": \"NON-\"},\n\t{\"bbox_2d\": [877, 641, 977, 666], \"text\": \"13.8KV\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 109,
+   "seconds": 4.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    792,
+    7,
+    962,
+    31
+   ],
+   "text": "MAIN GEN."
+  },
+  {
+   "bbox_2d": [
+    877,
+    612,
+    977,
+    637
+   ],
+   "text": "NON-"
+  },
+  {
+   "bbox_2d": [
+    877,
+    641,
+    977,
+    666
+   ],
+   "text": "13.8KV"
+  }
+ ]
+}

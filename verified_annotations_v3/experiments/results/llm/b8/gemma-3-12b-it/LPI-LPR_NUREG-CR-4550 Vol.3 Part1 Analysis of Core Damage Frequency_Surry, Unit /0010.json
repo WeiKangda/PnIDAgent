@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each line of text found in the provided piping and instrumentation diagram:\n\n```json\n[\n  {\"bbox_2d\": [231, 111, 286, 136], \"text\": \"FROM HPI\"},\n  {\"bbox_2d\": [231, 222, 286, 247], \"text\": \"FROM HPI\"},\n  {\"bbox_2d\": [231, 352, 286, 377], \"text\": \"FROM HPI\"},\n  {\"bbox_2d\": [111, 152, 166, 177], \"text\": \"6\\\"-SI-50-1502\"},\n  {\"bbox_2d\": [111, 182, 141, 202], \"text\": \"5 47\"},\n  {\"bbox_2d\": [111, 252, 166, 277], \"text\": \"6\\\"-SI-48-1502\"},\n  {\"bbox_2d\": [111, 282, 141, 302], \"text\": \"28\"},\n  {\"bbox_2d\": [111, 412, 166, 437], \"text\": \"PS43\"},\n  {\"bbox_2d\": [431, 122, 486, 147], \"text\": \"HOT LEG LOC\"},\n  {\"bbox_2d\": [431, 252, 486, 277], \"text\": \"HOT LEG LOC\"},\n  {\"bbox_2d\": [431, 382, 486, 407], \"text\": \"COLD LEG LOC\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are based on the provided image and scaled to a 0-1000 range.\n*   The text extraction is based on the visible text in the image.",
+   "tokens_in": 371,
+   "tokens_out": 496,
+   "seconds": 46.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    231,
+    111,
+    286,
+    136
+   ],
+   "text": "FROM HPI"
+  },
+  {
+   "bbox_2d": [
+    231,
+    222,
+    286,
+    247
+   ],
+   "text": "FROM HPI"
+  },
+  {
+   "bbox_2d": [
+    231,
+    352,
+    286,
+    377
+   ],
+   "text": "FROM HPI"
+  },
+  {
+   "bbox_2d": [
+    111,
+    152,
+    166,
+    177
+   ],
+   "text": "6\"-SI-50-1502"
+  },
+  {
+   "bbox_2d": [
+    111,
+    182,
+    141,
+    202
+   ],
+   "text": "5 47"
+  },
+  {
+   "bbox_2d": [
+    111,
+    252,
+    166,
+    277
+   ],
+   "text": "6\"-SI-48-1502"
+  },
+  {
+   "bbox_2d": [
+    111,
+    282,
+    141,
+    302
+   ],
+   "text": "28"
+  },
+  {
+   "bbox_2d": [
+    111,
+    412,
+    166,
+    437
+   ],
+   "text": "PS43"
+  },
+  {
+   "bbox_2d": [
+    431,
+    122,
+    486,
+    147
+   ],
+   "text": "HOT LEG LOC"
+  },
+  {
+   "bbox_2d": [
+    431,
+    252,
+    486,
+    277
+   ],
+   "text": "HOT LEG LOC"
+  },
+  {
+   "bbox_2d": [
+    431,
+    382,
+    486,
+    407
+   ],
+   "text": "COLD LEG LOC"
+  }
+ ]
+}

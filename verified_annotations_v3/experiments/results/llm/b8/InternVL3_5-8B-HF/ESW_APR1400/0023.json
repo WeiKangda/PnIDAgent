@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided piping and instrumentation diagram:\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"CCWS HX\"},\n    {\"bbox_2d\": [500, 150, 600, 200], \"text\": \"HE02B\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [100, 600, 200, 650], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [300, 600, 400, 650], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [500, 600, 600, 650], \"text\": \"CCWS HX\"},\n    {\"bbox_2d\": [500, 650, 600, 700], \"text\": \"HE03B\"},\n    {\"bbox_2d\": [700, 600, 800, 650], \"text\": \"CCWS\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 400,
+   "seconds": 15.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "CCWS HX"
+  },
+  {
+   "bbox_2d": [
+    500,
+    150,
+    600,
+    200
+   ],
+   "text": "HE02B"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    200,
+    650
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    300,
+    600,
+    400,
+    650
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    650
+   ],
+   "text": "CCWS HX"
+  },
+  {
+   "bbox_2d": [
+    500,
+    650,
+    600,
+    700
+   ],
+   "text": "HE03B"
+  },
+  {
+   "bbox_2d": [
+    700,
+    600,
+    800,
+    650
+   ],
+   "text": "CCWS"
+  }
+ ]
+}

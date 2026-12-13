@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Pump\", \"bbox\": [130, 50, 180, 150]},\n  {\"symbol\": \"Pump\", \"bbox\": [130, 350, 180, 450]},\n  {\"symbol\": \"Valve\", \"bbox\": [250, 100, 280, 130]},\n  {\"symbol\": \"Valve\", \"bbox\": [250, 380, 280, 410]},\n  {\"symbol\": \"PDIT Valve\", \"bbox\": [350, 100, 420, 180]},\n  {\"symbol\": \"PDIT Valve\", \"bbox\": [350, 380, 420, 460]},\n  {\"symbol\": \"Filter\", \"bbox\": [450, 150, 550, 300]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 100, 630, 130]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 380, 630, 410]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 291,
+   "seconds": 28.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Pump",
+   "bbox": [
+    130,
+    50,
+    180,
+    150
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    130,
+    350,
+    180,
+    450
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    250,
+    100,
+    280,
+    130
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    250,
+    380,
+    280,
+    410
+   ]
+  },
+  {
+   "symbol": "PDIT Valve",
+   "bbox": [
+    350,
+    100,
+    420,
+    180
+   ]
+  },
+  {
+   "symbol": "PDIT Valve",
+   "bbox": [
+    350,
+    380,
+    420,
+    460
+   ]
+  },
+  {
+   "symbol": "Filter",
+   "bbox": [
+    450,
+    150,
+    550,
+    300
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    100,
+    630,
+    130
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    380,
+    630,
+    410
+   ]
+  }
+ ]
+}

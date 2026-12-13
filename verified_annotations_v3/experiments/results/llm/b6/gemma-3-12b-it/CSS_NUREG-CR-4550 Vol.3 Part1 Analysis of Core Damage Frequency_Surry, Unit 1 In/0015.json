@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Check Valve\", \"bbox\": [160, 160, 240, 240]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [160, 320, 240, 400]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 160, 420, 220]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 420, 420, 480]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 640, 420, 700]},\n  {\"symbol\": \"Pressure Sensor\", \"bbox\": [200, 130, 240, 170]},\n  {\"symbol\": \"Pressure Sensor\", \"bbox\": [200, 300, 240, 340]},\n  {\"symbol\": \"Pressure Sensor\", \"bbox\": [360, 130, 400, 170]},\n  {\"symbol\": \"Pressure Sensor\", \"bbox\": [360, 300, 400, 340]},\n  {\"symbol\": \"Pressure Sensor\", \"bbox\": [360, 470, 400, 510]},\n  {\"symbol\": \"Drain\", \"bbox\": [450, 180, 500, 220]},\n  {\"symbol\": \"Drain\", \"bbox\": [450, 440, 500, 480]},\n  {\"symbol\": \"Drain\", \"bbox\": [450, 680, 500, 720]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 419,
+   "seconds": 40.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    160,
+    160,
+    240,
+    240
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    160,
+    320,
+    240,
+    400
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    160,
+    420,
+    220
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    420,
+    420,
+    480
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    640,
+    420,
+    700
+   ]
+  },
+  {
+   "symbol": "Pressure Sensor",
+   "bbox": [
+    200,
+    130,
+    240,
+    170
+   ]
+  },
+  {
+   "symbol": "Pressure Sensor",
+   "bbox": [
+    200,
+    300,
+    240,
+    340
+   ]
+  },
+  {
+   "symbol": "Pressure Sensor",
+   "bbox": [
+    360,
+    130,
+    400,
+    170
+   ]
+  },
+  {
+   "symbol": "Pressure Sensor",
+   "bbox": [
+    360,
+    300,
+    400,
+    340
+   ]
+  },
+  {
+   "symbol": "Pressure Sensor",
+   "bbox": [
+    360,
+    470,
+    400,
+    510
+   ]
+  },
+  {
+   "symbol": "Drain",
+   "bbox": [
+    450,
+    180,
+    500,
+    220
+   ]
+  },
+  {
+   "symbol": "Drain",
+   "bbox": [
+    450,
+    440,
+    500,
+    480
+   ]
+  },
+  {
+   "symbol": "Drain",
+   "bbox": [
+    450,
+    680,
+    500,
+    720
+   ]
+  }
+ ]
+}

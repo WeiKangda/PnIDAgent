@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image:\n\n```json\n[\n  {\"bbox_2d\": [135, 110, 223, 166], \"text\": \"BNL Figure 1\"},\n  {\"bbox_2d\": [323, 110, 411, 216], \"text\": \"AFWS\"},\n  {\"bbox_2d\": [533, 110, 688, 226], \"text\": \"FSAR FIGURE 10A-1\"},\n  {\"bbox_2d\": [10, 750, 120, 810], \"text\": \"FLAPP BEEN F\"},\n  {\"bbox_2d\": [10, 750, 120, 810], \"text\": \"FLAPP BEEN F\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are based on the provided image and scaled to a 0-1000 range.\n*   The text \"FLAPP BEEN F\" appears twice, so it's included twice in the JSON.",
+   "tokens_in": 371,
+   "tokens_out": 268,
+   "seconds": 25.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    135,
+    110,
+    223,
+    166
+   ],
+   "text": "BNL Figure 1"
+  },
+  {
+   "bbox_2d": [
+    323,
+    110,
+    411,
+    216
+   ],
+   "text": "AFWS"
+  },
+  {
+   "bbox_2d": [
+    533,
+    110,
+    688,
+    226
+   ],
+   "text": "FSAR FIGURE 10A-1"
+  },
+  {
+   "bbox_2d": [
+    10,
+    750,
+    120,
+    810
+   ],
+   "text": "FLAPP BEEN F"
+  },
+  {
+   "bbox_2d": [
+    10,
+    750,
+    120,
+    810
+   ],
+   "text": "FLAPP BEEN F"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The diagram is divided into sections, each representing a different part of the system. The text is located in the following areas:\n\n*   **Top-left corner:** The text \"P&ID\" is located in the top-left corner of the diagram. The bounding box coordinates for this text are [0, 0, 100, 100].\n*   **Top-center:** The text \"System\" is located in the top-center of the diagram. The bounding box coordinates for this text are [200, 0, 400, 100].\n*   **Middle-left:** The text \"Pump\" is located in the middle-left of the diagram. The bounding box coordinates for this text are [0, 200, 100, 400].\n*   **Middle-center:** The text \"Valve\" is located in the middle-center of the diagram. The bounding box coordinates for this text are [200, 200, 400, 400].\n*   **Bottom-left:** The text \"Drain\" is located in the bottom-left of the diagram. The bounding box coordinates for this text are [0, 600, 100, 800].\n*   **Bottom-center:** The text \"System\" is located in the bottom-center of the diagram. The bounding box coordinates for this text are [200, 600, 400, 800].\n*   **Bottom-right:** The text \"P&ID\" is located in the bottom-right corner of the diagram. The bounding box coordinates for this text are [600, 600, 800, 800].\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"P&ID\"}, {\"bbox_2d\": [200, 0, 400, 100], \"text\": \"System\"}, {\"bbox_2d\": [0, 200, 100, 400], \"text\": \"Pump\"}, {\"bbox_2d\": [200, 200, 400, 400], \"text\": \"Valve\"}, {\"bbox_2d\": [0, 600, 100, 800], \"text\": \"Drain\"}, {\"bbox_2d\": [200, 600, 400, 800], \"text\": \"System\"}, {\"bbox_2d\": [600, 600, 800, 800], \"text\": \"P&ID\"}]",
+   "tokens_in": 108,
+   "tokens_out": 520,
+   "seconds": 29.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [136, 761, 171, 786], \"text\": \"CVCS\"},\n  {\"bbox_2d\": [213, 761, 248, 786], \"text\": \"CHEMICAL AND VOLUME\"},\n  {\"bbox_2d\": [136, 788, 171, 813], \"text\": \"FCV\"},\n  {\"bbox_2d\": [213, 788, 248, 813], \"text\": \"FLOW CONTROL VALVE\"},\n  {\"bbox_2d\": [136, 815, 171, 840], \"text\": \"HCV\"},\n  {\"bbox_2d\": [213, 815, 248, 840], \"text\": \"HAND CONTROL VALVE\"},\n  {\"bbox_2d\": [136, 842, 171, 867], \"text\": \"RHR\"},\n  {\"bbox_2d\": [213, 842, 248, 867], \"text\": \"RESIDUAL HEAT REMOVA\"},\n  {\"bbox_2d\": [136, 869, 248, 894], \"text\": \"RH Heat Excha\"},\n  {\"bbox_2d\": [136, 651, 248, 676], \"text\": \"Legend\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 366,
+   "seconds": 33.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    136,
+    761,
+    171,
+    786
+   ],
+   "text": "CVCS"
+  },
+  {
+   "bbox_2d": [
+    213,
+    761,
+    248,
+    786
+   ],
+   "text": "CHEMICAL AND VOLUME"
+  },
+  {
+   "bbox_2d": [
+    136,
+    788,
+    171,
+    813
+   ],
+   "text": "FCV"
+  },
+  {
+   "bbox_2d": [
+    213,
+    788,
+    248,
+    813
+   ],
+   "text": "FLOW CONTROL VALVE"
+  },
+  {
+   "bbox_2d": [
+    136,
+    815,
+    171,
+    840
+   ],
+   "text": "HCV"
+  },
+  {
+   "bbox_2d": [
+    213,
+    815,
+    248,
+    840
+   ],
+   "text": "HAND CONTROL VALVE"
+  },
+  {
+   "bbox_2d": [
+    136,
+    842,
+    171,
+    867
+   ],
+   "text": "RHR"
+  },
+  {
+   "bbox_2d": [
+    213,
+    842,
+    248,
+    867
+   ],
+   "text": "RESIDUAL HEAT REMOVA"
+  },
+  {
+   "bbox_2d": [
+    136,
+    869,
+    248,
+    894
+   ],
+   "text": "RH Heat Excha"
+  },
+  {
+   "bbox_2d": [
+    136,
+    651,
+    248,
+    676
+   ],
+   "text": "Legend"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [230, 800, 320, 850], \"text\": \"STEAM\"},\n  {\"bbox_2d\": [350, 800, 440, 850], \"text\": \"GENERATOR\"},\n  {\"bbox_2d\": [20, 700, 100, 750], \"text\": \"FEED/SG2\"},\n  {\"bbox_2d\": [10, 50, 100, 100], \"text\": \"FEEDWATER\"},\n  {\"bbox_2d\": [10, 200, 100, 250], \"text\": \"CONDENSATE\"},\n  {\"bbox_2d\": [10, 350, 100, 400], \"text\": \"DEAREATOR\"},\n  {\"bbox_2d\": [10, 500, 100, 550], \"text\": \"BOILER\"},\n  {\"bbox_2d\": [10, 650, 100, 700], \"text\": \"STEAM\"},\n  {\"bbox_2d\": [10, 800, 100, 850], \"text\": \"STEAM\"},\n  {\"bbox_2d\": [10, 900, 100, 950], \"text\": \"STEAM\"},\n  {\"bbox_2d\": [10, 100, 100, 150], \"text\": \"MAKEUP\"},\n  {\"bbox_2d\": [10, 150, 100, 200], \"text\": \"MAKEUP\"},\n  {\"bbox_2d\": [10, 400, 100, 450], \"text\": \"MAKEUP\"},\n  {\"bbox_2d\": [10, 550, 100, 600], \"text\": \"MAKEUP\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality and potential distortions.\n*   I've tried to be as accurate as possible in identifying and extracting the text.",
+   "tokens_in": 371,
+   "tokens_out": 551,
+   "seconds": 51.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    800,
+    320,
+    850
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    350,
+    800,
+    440,
+    850
+   ],
+   "text": "GENERATOR"
+  },
+  {
+   "bbox_2d": [
+    20,
+    700,
+    100,
+    750
+   ],
+   "text": "FEED/SG2"
+  },
+  {
+   "bbox_2d": [
+    10,
+    50,
+    100,
+    100
+   ],
+   "text": "FEEDWATER"
+  },
+  {
+   "bbox_2d": [
+    10,
+    200,
+    100,
+    250
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    10,
+    350,
+    100,
+    400
+   ],
+   "text": "DEAREATOR"
+  },
+  {
+   "bbox_2d": [
+    10,
+    500,
+    100,
+    550
+   ],
+   "text": "BOILER"
+  },
+  {
+   "bbox_2d": [
+    10,
+    650,
+    100,
+    700
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    10,
+    800,
+    100,
+    850
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    10,
+    900,
+    100,
+    950
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    10,
+    100,
+    100,
+    150
+   ],
+   "text": "MAKEUP"
+  },
+  {
+   "bbox_2d": [
+    10,
+    150,
+    100,
+    200
+   ],
+   "text": "MAKEUP"
+  },
+  {
+   "bbox_2d": [
+    10,
+    400,
+    100,
+    450
+   ],
+   "text": "MAKEUP"
+  },
+  {
+   "bbox_2d": [
+    10,
+    550,
+    100,
+    600
+   ],
+   "text": "MAKEUP"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"transformer\", \"bbox\": [150, 150, 350, 450]},\n  {\"symbol\": \"pump\", \"bbox\": [100, 700, 200, 850]},\n  {\"symbol\": \"pump\", \"bbox\": [700, 700, 800, 850]},\n  {\"symbol\": \"valve\", \"bbox\": [250, 650, 275, 700]},\n  {\"symbol\": \"valve\", \"bbox\": [250, 750, 275, 800]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 650, 575, 700]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 750, 575, 800]},\n  {\"symbol\": \"check valve\", \"bbox\": [250, 550, 275, 600]},\n  {\"symbol\": \"check valve\", \"bbox\": [550, 550, 575, 600]},\n  {\"symbol\": \"switchgear\", \"bbox\": [350, 500, 650, 700]},\n  {\"symbol\": \"motor\", \"bbox\": [750, 750, 850, 850]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 353,
+   "seconds": 30.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "transformer",
+   "bbox": [
+    150,
+    150,
+    350,
+    450
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    100,
+    700,
+    200,
+    850
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    700,
+    700,
+    800,
+    850
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    250,
+    650,
+    275,
+    700
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    250,
+    750,
+    275,
+    800
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    650,
+    575,
+    700
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    750,
+    575,
+    800
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    250,
+    550,
+    275,
+    600
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    550,
+    550,
+    575,
+    600
+   ]
+  },
+  {
+   "symbol": "switchgear",
+   "bbox": [
+    350,
+    500,
+    650,
+    700
+   ]
+  },
+  {
+   "symbol": "motor",
+   "bbox": [
+    750,
+    750,
+    850,
+    850
+   ]
+  }
+ ]
+}

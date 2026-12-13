@@ -1,0 +1,366 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text for each label, tag, and note found in the provided Piping and Instrumentation Diagram (P&ID).\n\n```json\n[\n  {\"bbox_2d\": [230, 100, 260, 130], \"text\": \"106D\"},\n  {\"bbox_2d\": [280, 100, 295, 130], \"text\": \"101D\"},\n  {\"bbox_2d\": [330, 100, 345, 130], \"text\": \"102D\"},\n  {\"bbox_2d\": [130, 100, 155, 130], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 220, 155, 250], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 340, 155, 370], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 460, 155, 490], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 580, 155, 610], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 700, 155, 730], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 820, 155, 850], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 940, 155, 970], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 1060, 155, 1090], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 1180, 155, 1210], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 1300, 155, 1330], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 1420, 155, 1450], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 1540, 155, 1570], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 1660, 155, 1690], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 1780, 155, 1810], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 1900, 155, 1930], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 2020, 155, 2050], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 2140, 155, 2170], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 2260, 155, 2290], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 2380, 155, 2410], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 2500, 155, 2530], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 2620, 155, 2650], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 2740, 155, 2770], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 2860, 155, 2890], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 2980, 155, 3010], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 3100, 155, 3130], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 3220, 155, 3250], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 3340, 155, 3370], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 3460, 155, 3490], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 3580, 155, 3610], \"text\": \"PT\"},\n  {\"bbox_2d\": [130, 3700, 155, 3730], \"text\": \"C\"},\n  {\"bbox_2d\": [130, 370, 155, 390], \"text\": \"124\"},\n  {\"bbox_2d\": [130, 490, 155, 510], \"text\": \"125\"},\n  {\"bbox_2d\": [130, 610, 155, 630], \"text\": \"134\"},\n  {\"bbox_2d\": [130, 730, 155, 750], \"text\": \"132\"},\n  {\"bbox_2d\": [500, 600, 530, 650], \"text\": \"AUX\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality and potential distortions.\n*   I've focused on the most prominent and clear labels. Some very small or partially obscured text might have been missed.",
+   "tokens_in": 371,
+   "tokens_out": 1481,
+   "seconds": 143.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    260,
+    130
+   ],
+   "text": "106D"
+  },
+  {
+   "bbox_2d": [
+    280,
+    100,
+    295,
+    130
+   ],
+   "text": "101D"
+  },
+  {
+   "bbox_2d": [
+    330,
+    100,
+    345,
+    130
+   ],
+   "text": "102D"
+  },
+  {
+   "bbox_2d": [
+    130,
+    100,
+    155,
+    130
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    220,
+    155,
+    250
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    340,
+    155,
+    370
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    460,
+    155,
+    490
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    580,
+    155,
+    610
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    700,
+    155,
+    730
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    820,
+    155,
+    850
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    940,
+    155,
+    970
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    1060,
+    155,
+    1090
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    1180,
+    155,
+    1210
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    1300,
+    155,
+    1330
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    1420,
+    155,
+    1450
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    1540,
+    155,
+    1570
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    1660,
+    155,
+    1690
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    1780,
+    155,
+    1810
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    1900,
+    155,
+    1930
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    2020,
+    155,
+    2050
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    2140,
+    155,
+    2170
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    2260,
+    155,
+    2290
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    2380,
+    155,
+    2410
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    2500,
+    155,
+    2530
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    2620,
+    155,
+    2650
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    2740,
+    155,
+    2770
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    2860,
+    155,
+    2890
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    2980,
+    155,
+    3010
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    3100,
+    155,
+    3130
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    3220,
+    155,
+    3250
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    3340,
+    155,
+    3370
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    3460,
+    155,
+    3490
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    3580,
+    155,
+    3610
+   ],
+   "text": "PT"
+  },
+  {
+   "bbox_2d": [
+    130,
+    3700,
+    155,
+    3730
+   ],
+   "text": "C"
+  },
+  {
+   "bbox_2d": [
+    130,
+    370,
+    155,
+    390
+   ],
+   "text": "124"
+  },
+  {
+   "bbox_2d": [
+    130,
+    490,
+    155,
+    510
+   ],
+   "text": "125"
+  },
+  {
+   "bbox_2d": [
+    130,
+    610,
+    155,
+    630
+   ],
+   "text": "134"
+  },
+  {
+   "bbox_2d": [
+    130,
+    730,
+    155,
+    750
+   ],
+   "text": "132"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    530,
+    650
+   ],
+   "text": "AUX"
+  }
+ ]
+}

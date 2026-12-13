@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 100, 280, 130], \"text\": \"SIAS\"},\n  {\"bbox_2d\": [230, 130, 290, 160], \"text\": \"EDG START\"},\n  {\"bbox_2d\": [300, 100, 330, 130], \"text\": \"EDG-A\"},\n  {\"bbox_2d\": [300, 200, 330, 230], \"text\": \"SFPC HX\"},\n  {\"bbox_2d\": [300, 300, 360, 360], \"text\": \"ESSENTIAL CHILL\"},\n  {\"bbox_2d\": [300, 400, 330, 430], \"text\": \"SC MFHX\"},\n  {\"bbox_2d\": [300, 500, 330, 530], \"text\": \"SC HX\"},\n  {\"bbox_2d\": [200, 160, 230, 190], \"text\": \"V191\"},\n  {\"bbox_2d\": [200, 260, 230, 290], \"text\": \"V389\"},\n  {\"bbox_2d\": [200, 460, 230, 490], \"text\": \"V351\"},\n  {\"bbox_2d\": [190, 100, 210, 130], \"text\": \"M\"},\n  {\"bbox_2d\": [190, 230, 210, 260], \"text\": \"M\"},\n  {\"bbox_2d\": [190, 430, 210, 460], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 474,
+   "seconds": 42.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    280,
+    130
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    230,
+    130,
+    290,
+    160
+   ],
+   "text": "EDG START"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    330,
+    130
+   ],
+   "text": "EDG-A"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    330,
+    230
+   ],
+   "text": "SFPC HX"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    360,
+    360
+   ],
+   "text": "ESSENTIAL CHILL"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    330,
+    430
+   ],
+   "text": "SC MFHX"
+  },
+  {
+   "bbox_2d": [
+    300,
+    500,
+    330,
+    530
+   ],
+   "text": "SC HX"
+  },
+  {
+   "bbox_2d": [
+    200,
+    160,
+    230,
+    190
+   ],
+   "text": "V191"
+  },
+  {
+   "bbox_2d": [
+    200,
+    260,
+    230,
+    290
+   ],
+   "text": "V389"
+  },
+  {
+   "bbox_2d": [
+    200,
+    460,
+    230,
+    490
+   ],
+   "text": "V351"
+  },
+  {
+   "bbox_2d": [
+    190,
+    100,
+    210,
+    130
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    190,
+    230,
+    210,
+    260
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    190,
+    430,
+    210,
+    460
+   ],
+   "text": "M"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 63, 223, 116], \"text\": \"TO UNIT 2\"},\n  {\"bbox_2d\": [116, 132, 223, 185], \"text\": \"CH. PMP COOLING\"},\n  {\"bbox_2d\": [280, 10, 310, 40], \"text\": \"10A\"},\n  {\"bbox_2d\": [280, 45, 310, 85], \"text\": \"MDPSW10A\"},\n  {\"bbox_2d\": [373, 63, 433, 116], \"text\": \"CROSS CONNECT\"},\n  {\"bbox_2d\": [373, 132, 433, 185], \"text\": \"W/ UNIT 2\"},\n  {\"bbox_2d\": [516, 63, 586, 116], \"text\": \"CV113\"},\n  {\"bbox_2d\": [659, 63, 719, 116], \"text\": \"XV114\"},\n  {\"bbox_2d\": [792, 63, 852, 116], \"text\": \"CV268\"},\n  {\"bbox_2d\": [898, 63, 958, 116], \"text\": \"XV1\"},\n  {\"bbox_2d\": [116, 263, 223, 316], \"text\": \"TO UNIT 2\"},\n  {\"bbox_2d\": [116, 332, 223, 385], \"text\": \"CH. PMP COOLING\"},\n  {\"bbox_2d\": [280, 248, 310, 278], \"text\": \"10B\"},\n  {\"bbox_2d\": [280, 283, 310, 323], \"text\": \"MDPSW10B\"},\n  {\"bbox_2d\": [373, 263, 433, 316], \"text\": \"CROSSTIE\"},\n  {\"bbox_2d\": [373, 332, 433, 385], \"text\": \"W/ UNIT 2\"},\n  {\"bbox_2d\": [516, 248, 586, 278], \"text\": \"CV108\"},\n  {\"bbox_2d\": [659, 248, 719, 278], \"text\": \"XV109\"},\n  {\"bbox_2d\": [792, 248, 852, 278], \"text\": \"CV262\"},\n  {\"bbox_2d\": [898, 248, 958, 278], \"text\": \"XV11\"},\n  {\"bbox_2d\": [898, 363, 958, 393], \"text\": \"P?\"},\n  {\"bbox_2d\": [116, 453, 223, 493], \"text\": \"TR2A\"},\n  {\"bbox_2d\": [116, 513, 223, 553], \"text\": \"TR2B\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 847,
+   "seconds": 80.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    63,
+    223,
+    116
+   ],
+   "text": "TO UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    116,
+    132,
+    223,
+    185
+   ],
+   "text": "CH. PMP COOLING"
+  },
+  {
+   "bbox_2d": [
+    280,
+    10,
+    310,
+    40
+   ],
+   "text": "10A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    45,
+    310,
+    85
+   ],
+   "text": "MDPSW10A"
+  },
+  {
+   "bbox_2d": [
+    373,
+    63,
+    433,
+    116
+   ],
+   "text": "CROSS CONNECT"
+  },
+  {
+   "bbox_2d": [
+    373,
+    132,
+    433,
+    185
+   ],
+   "text": "W/ UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    516,
+    63,
+    586,
+    116
+   ],
+   "text": "CV113"
+  },
+  {
+   "bbox_2d": [
+    659,
+    63,
+    719,
+    116
+   ],
+   "text": "XV114"
+  },
+  {
+   "bbox_2d": [
+    792,
+    63,
+    852,
+    116
+   ],
+   "text": "CV268"
+  },
+  {
+   "bbox_2d": [
+    898,
+    63,
+    958,
+    116
+   ],
+   "text": "XV1"
+  },
+  {
+   "bbox_2d": [
+    116,
+    263,
+    223,
+    316
+   ],
+   "text": "TO UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    116,
+    332,
+    223,
+    385
+   ],
+   "text": "CH. PMP COOLING"
+  },
+  {
+   "bbox_2d": [
+    280,
+    248,
+    310,
+    278
+   ],
+   "text": "10B"
+  },
+  {
+   "bbox_2d": [
+    280,
+    283,
+    310,
+    323
+   ],
+   "text": "MDPSW10B"
+  },
+  {
+   "bbox_2d": [
+    373,
+    263,
+    433,
+    316
+   ],
+   "text": "CROSSTIE"
+  },
+  {
+   "bbox_2d": [
+    373,
+    332,
+    433,
+    385
+   ],
+   "text": "W/ UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    516,
+    248,
+    586,
+    278
+   ],
+   "text": "CV108"
+  },
+  {
+   "bbox_2d": [
+    659,
+    248,
+    719,
+    278
+   ],
+   "text": "XV109"
+  },
+  {
+   "bbox_2d": [
+    792,
+    248,
+    852,
+    278
+   ],
+   "text": "CV262"
+  },
+  {
+   "bbox_2d": [
+    898,
+    248,
+    958,
+    278
+   ],
+   "text": "XV11"
+  },
+  {
+   "bbox_2d": [
+    898,
+    363,
+    958,
+    393
+   ],
+   "text": "P?"
+  },
+  {
+   "bbox_2d": [
+    116,
+    453,
+    223,
+    493
+   ],
+   "text": "TR2A"
+  },
+  {
+   "bbox_2d": [
+    116,
+    513,
+    223,
+    553
+   ],
+   "text": "TR2B"
+  }
+ ]
+}

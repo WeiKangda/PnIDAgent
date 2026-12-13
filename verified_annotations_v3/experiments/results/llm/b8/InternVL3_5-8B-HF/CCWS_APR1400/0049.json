@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 150, 30], \"text\": \"38\"},\n    {\"bbox_2d\": [350, 10, 450, 30], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [460, 10, 510, 30], \"text\": \"EDG START\"},\n    {\"bbox_2d\": [520, 10, 580, 30], \"text\": \"EDG START\"},\n    {\"bbox_2d\": [590, 10, 650, 30], \"text\": \"EDG-D\"},\n    {\"bbox_2d\": [100, 350, 200, 370], \"text\": \"2.2-1\"},\n    {\"bbox_2d\": [210, 350, 500, 370], \"text\": \"Component Cooling Water\"},\n    {\"bbox_2d\": [400, 650, 500, 670], \"text\": \"2.7-103\"},\n    {\"bbox_2d\": [350, 150, 400, 170], \"text\": \"V182\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 361,
+   "seconds": 14.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    30
+   ],
+   "text": "38"
+  },
+  {
+   "bbox_2d": [
+    350,
+    10,
+    450,
+    30
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    460,
+    10,
+    510,
+    30
+   ],
+   "text": "EDG START"
+  },
+  {
+   "bbox_2d": [
+    520,
+    10,
+    580,
+    30
+   ],
+   "text": "EDG START"
+  },
+  {
+   "bbox_2d": [
+    590,
+    10,
+    650,
+    30
+   ],
+   "text": "EDG-D"
+  },
+  {
+   "bbox_2d": [
+    100,
+    350,
+    200,
+    370
+   ],
+   "text": "2.2-1"
+  },
+  {
+   "bbox_2d": [
+    210,
+    350,
+    500,
+    370
+   ],
+   "text": "Component Cooling Water"
+  },
+  {
+   "bbox_2d": [
+    400,
+    650,
+    500,
+    670
+   ],
+   "text": "2.7-103"
+  },
+  {
+   "bbox_2d": [
+    350,
+    150,
+    400,
+    170
+   ],
+   "text": "V182"
+  }
+ ]
+}

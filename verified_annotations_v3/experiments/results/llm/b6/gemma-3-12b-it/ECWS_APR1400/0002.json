@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [666, 253, 713, 313], \"label\": \"Valve\"},\n  {\"bbox\": [633, 233, 666, 253], \"label\": \"Flange\"},\n  {\"bbox\": [633, 253, 666, 273], \"label\": \"Flange\"},\n  {\"bbox\": [633, 273, 666, 293], \"label\": \"Flange\"},\n  {\"bbox\": [633, 293, 666, 313], \"label\": \"Flange\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 168,
+   "seconds": 16.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    666,
+    253,
+    713,
+    313
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    633,
+    233,
+    666,
+    253
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    633,
+    253,
+    666,
+    273
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    633,
+    273,
+    666,
+    293
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    633,
+    293,
+    666,
+    313
+   ],
+   "label": "Flange"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [230, 380, 260, 410]},\n  {\"symbol\": \"Valve\", \"bbox\": [230, 580, 260, 610]},\n  {\"symbol\": \"Cavitation Venturi\", \"bbox\": [450, 200, 650, 400]},\n  {\"symbol\": \"Tank\", \"bbox\": [750, 250, 850, 450]},\n  {\"symbol\": \"Pressure Controller\", \"bbox\": [150, 150, 200, 250]},\n  {\"symbol\": \"Pressure Controller\", \"bbox\": [350, 150, 400, 250]},\n  {\"symbol\": \"Pressure Controller\", \"bbox\": [550, 150, 600, 250]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 232,
+   "seconds": 24.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    230,
+    380,
+    260,
+    410
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    230,
+    580,
+    260,
+    610
+   ]
+  },
+  {
+   "symbol": "Cavitation Venturi",
+   "bbox": [
+    450,
+    200,
+    650,
+    400
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    750,
+    250,
+    850,
+    450
+   ]
+  },
+  {
+   "symbol": "Pressure Controller",
+   "bbox": [
+    150,
+    150,
+    200,
+    250
+   ]
+  },
+  {
+   "symbol": "Pressure Controller",
+   "bbox": [
+    350,
+    150,
+    400,
+    250
+   ]
+  },
+  {
+   "symbol": "Pressure Controller",
+   "bbox": [
+    550,
+    150,
+    600,
+    250
+   ]
+  }
+ ]
+}

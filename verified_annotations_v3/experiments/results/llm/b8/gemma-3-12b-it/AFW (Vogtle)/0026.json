@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image:\n\n```json\n[\n  {\"bbox_2d\": [280, 100, 320, 140], \"text\": \"LO\"},\n  {\"bbox_2d\": [220, 100, 260, 140], \"text\": \"T\"},\n  {\"bbox_2d\": [180, 100, 210, 140], \"text\": \"\u00d8\"},\n  {\"bbox_2d\": [140, 100, 170, 140], \"text\": \"\u00d8\"},\n  {\"bbox_2d\": [100, 100, 130, 140], \"text\": \"\u00d8\"},\n  {\"bbox_2d\": [50, 100, 90, 140], \"text\": \"\u00d8\"},\n  {\"bbox_2d\": [20, 100, 60, 140], \"text\": \"\u00d8\"},\n  {\"bbox_2d\": [10, 100, 40, 140], \"text\": \"\u00d8\"},\n  {\"bbox_2d\": [280, 200, 320, 240], \"text\": \"G\"},\n  {\"bbox_2d\": [220, 200, 260, 240], \"text\": \"Z\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality.\n*   I've tried to identify all the text elements, even the small ones.",
+   "tokens_in": 371,
+   "tokens_out": 399,
+   "seconds": 37.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    280,
+    100,
+    320,
+    140
+   ],
+   "text": "LO"
+  },
+  {
+   "bbox_2d": [
+    220,
+    100,
+    260,
+    140
+   ],
+   "text": "T"
+  },
+  {
+   "bbox_2d": [
+    180,
+    100,
+    210,
+    140
+   ],
+   "text": "\u00d8"
+  },
+  {
+   "bbox_2d": [
+    140,
+    100,
+    170,
+    140
+   ],
+   "text": "\u00d8"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    130,
+    140
+   ],
+   "text": "\u00d8"
+  },
+  {
+   "bbox_2d": [
+    50,
+    100,
+    90,
+    140
+   ],
+   "text": "\u00d8"
+  },
+  {
+   "bbox_2d": [
+    20,
+    100,
+    60,
+    140
+   ],
+   "text": "\u00d8"
+  },
+  {
+   "bbox_2d": [
+    10,
+    100,
+    40,
+    140
+   ],
+   "text": "\u00d8"
+  },
+  {
+   "bbox_2d": [
+    280,
+    200,
+    320,
+    240
+   ],
+   "text": "G"
+  },
+  {
+   "bbox_2d": [
+    220,
+    200,
+    260,
+    240
+   ],
+   "text": "Z"
+  }
+ ]
+}

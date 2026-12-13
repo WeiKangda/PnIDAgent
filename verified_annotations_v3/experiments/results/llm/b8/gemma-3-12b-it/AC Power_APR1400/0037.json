@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [130, 100, 223, 123], \"text\": \"13.8KV SWGR\"},\n  {\"bbox_2d\": [380, 120, 473, 143], \"text\": \"RC PUMP\"},\n  {\"bbox_2d\": [480, 120, 533, 143], \"text\": \"1B, 2B\"},\n  {\"bbox_2d\": [620, 100, 713, 123], \"text\": \"13800-480V\"},\n  {\"bbox_2d\": [720, 100, 763, 123], \"text\": \"TR\"},\n  {\"bbox_2d\": [130, 250, 223, 273], \"text\": \"480V LC\"},\n  {\"bbox_2d\": [380, 250, 473, 273], \"text\": \"13800\"},\n  {\"bbox_2d\": [620, 250, 713, 273], \"text\": \"TR\"},\n  {\"bbox_2d\": [130, 380, 223, 403], \"text\": \"MCC\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 345,
+   "seconds": 31.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    130,
+    100,
+    223,
+    123
+   ],
+   "text": "13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    380,
+    120,
+    473,
+    143
+   ],
+   "text": "RC PUMP"
+  },
+  {
+   "bbox_2d": [
+    480,
+    120,
+    533,
+    143
+   ],
+   "text": "1B, 2B"
+  },
+  {
+   "bbox_2d": [
+    620,
+    100,
+    713,
+    123
+   ],
+   "text": "13800-480V"
+  },
+  {
+   "bbox_2d": [
+    720,
+    100,
+    763,
+    123
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    130,
+    250,
+    223,
+    273
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    380,
+    250,
+    473,
+    273
+   ],
+   "text": "13800"
+  },
+  {
+   "bbox_2d": [
+    620,
+    250,
+    713,
+    273
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    130,
+    380,
+    223,
+    403
+   ],
+   "text": "MCC"
+  }
+ ]
+}

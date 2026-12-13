@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [53, 6, 90, 24], \"text\": \"VITAL\"},\n\t{\"bbox_2d\": [53, 32, 90, 48], \"text\": \"120 AC\"},\n\t{\"bbox_2d\": [53, 57, 77, 73], \"text\": \"1-I\"},\n\t{\"bbox_2d\": [412, 6, 449, 24], \"text\": \"VITAL\"},\n\t{\"bbox_2d\": [412, 32, 449, 48], \"text\": \"120 AC\"},\n\t{\"bbox_2d\": [412, 57, 449, 73], \"text\": \"1-III\"},\n\t{\"bbox_2d\": [522, 308, 580, 344], \"text\": \"Fig\"},\n\t{\"bbox_2d\": [464, 379, 580, 425], \"text\": \"EPS Sim\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 263,
+   "seconds": 8.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    53,
+    6,
+    90,
+    24
+   ],
+   "text": "VITAL"
+  },
+  {
+   "bbox_2d": [
+    53,
+    32,
+    90,
+    48
+   ],
+   "text": "120 AC"
+  },
+  {
+   "bbox_2d": [
+    53,
+    57,
+    77,
+    73
+   ],
+   "text": "1-I"
+  },
+  {
+   "bbox_2d": [
+    412,
+    6,
+    449,
+    24
+   ],
+   "text": "VITAL"
+  },
+  {
+   "bbox_2d": [
+    412,
+    32,
+    449,
+    48
+   ],
+   "text": "120 AC"
+  },
+  {
+   "bbox_2d": [
+    412,
+    57,
+    449,
+    73
+   ],
+   "text": "1-III"
+  },
+  {
+   "bbox_2d": [
+    522,
+    308,
+    580,
+    344
+   ],
+   "text": "Fig"
+  },
+  {
+   "bbox_2d": [
+    464,
+    379,
+    580,
+    425
+   ],
+   "text": "EPS Sim"
+  }
+ ]
+}

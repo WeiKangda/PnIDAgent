@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"Safety\"},\n    {\"bbox_2d\": [100, 150, 200, 200], \"text\": \"SR\"},\n    {\"bbox_2d\": [250, 100, 350, 150], \"text\": \"NS\"},\n    {\"bbox_2d\": [400, 300, 500, 350], \"text\": \"RIT\"},\n    {\"bbox_2d\": [550, 300, 650, 350], \"text\": \"RIT\"},\n    {\"bbox_2d\": [700, 300, 800, 350], \"text\": \"Secondary\"},\n    {\"bbox_2d\": [700, 350, 800, 400], \"text\": \"Steam\"},\n    {\"bbox_2d\": [700, 400, 800, 450], \"text\": \"Isolation\"},\n    {\"bbox_2d\": [100, 500, 200, 550], \"text\": \"Steam\"},\n    {\"bbox_2d\": [100, 550, 200, 600], \"text\": \"Train\"},\n    {\"bbox_2d\": [100, 600, 200, 650], \"text\": \"Valves\"},\n    {\"bbox_2d\": [400, 500, 500, 550], \"text\": \"I\"},\n    {\"bbox_2d\": [550, 500, 650, 550], \"text\": \"I\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise measurements from the image.",
+   "tokens_in": 370,
+   "tokens_out": 493,
+   "seconds": 19.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "Safety"
+  },
+  {
+   "bbox_2d": [
+    100,
+    150,
+    200,
+    200
+   ],
+   "text": "SR"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    350,
+    150
+   ],
+   "text": "NS"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    500,
+    350
+   ],
+   "text": "RIT"
+  },
+  {
+   "bbox_2d": [
+    550,
+    300,
+    650,
+    350
+   ],
+   "text": "RIT"
+  },
+  {
+   "bbox_2d": [
+    700,
+    300,
+    800,
+    350
+   ],
+   "text": "Secondary"
+  },
+  {
+   "bbox_2d": [
+    700,
+    350,
+    800,
+    400
+   ],
+   "text": "Steam"
+  },
+  {
+   "bbox_2d": [
+    700,
+    400,
+    800,
+    450
+   ],
+   "text": "Isolation"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    200,
+    550
+   ],
+   "text": "Steam"
+  },
+  {
+   "bbox_2d": [
+    100,
+    550,
+    200,
+    600
+   ],
+   "text": "Train"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    200,
+    650
+   ],
+   "text": "Valves"
+  },
+  {
+   "bbox_2d": [
+    400,
+    500,
+    500,
+    550
+   ],
+   "text": "I"
+  },
+  {
+   "bbox_2d": [
+    550,
+    500,
+    650,
+    550
+   ],
+   "text": "I"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [85, 312, 150, 380], \"label\": \"valves\"},\n\t{\"bbox_2d\": [412, 312, 477, 380], \"label\": \"valves\"},\n\t{\"bbox_2d\": [85, 572, 150, 640], \"label\": \"valves\"},\n\t{\"bbox_2d\": [412, 572, 477, 640], \"label\": \"valves\"},\n\t{\"bbox_2d\": [412, 312, 477, 380], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [85, 312, 150, 380], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [412, 572, 477, 640], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [85, 572, 150, 640], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [100, 380, 175, 568], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [412, 380, 487, 568], \"label\": \"pumps\"}\n]\n```",
+   "tokens_in": 461,
+   "tokens_out": 343,
+   "seconds": 13.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    85,
+    312,
+    150,
+    380
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    412,
+    312,
+    477,
+    380
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    85,
+    572,
+    150,
+    640
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    412,
+    572,
+    477,
+    640
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    412,
+    312,
+    477,
+    380
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    85,
+    312,
+    150,
+    380
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    412,
+    572,
+    477,
+    640
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    85,
+    572,
+    150,
+    640
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    100,
+    380,
+    175,
+    568
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    412,
+    380,
+    487,
+    568
+   ],
+   "label": "pumps"
+  }
+ ]
+}

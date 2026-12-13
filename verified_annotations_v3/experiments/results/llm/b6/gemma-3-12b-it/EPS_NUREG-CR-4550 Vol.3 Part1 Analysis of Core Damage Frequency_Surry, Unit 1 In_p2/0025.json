@@ -1,0 +1,393 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [231, 111, 266, 141, \"Pump\"]},\n  {\"bbox\": [321, 111, 356, 141, \"Pump\"]},\n  {\"bbox\": [471, 111, 506, 141, \"Pump\"]},\n  {\"bbox\": [621, 111, 656, 141, \"Pump\"]},\n  {\"bbox\": [771, 111, 806, 141, \"Pump\"]},\n  {\"bbox\": [886, 111, 921, 141, \"Pump\"]},\n  {\"bbox\": [231, 211, 266, 241, \"Tank\"]},\n  {\"bbox\": [321, 211, 356, 241, \"Tank\"]},\n  {\"bbox\": [471, 211, 506, 241, \"Tank\"]},\n  {\"bbox\": [621, 211, 656, 241, \"Tank\"]},\n  {\"bbox\": [771, 211, 806, 241, \"Tank\"]},\n  {\"bbox\": [886, 211, 921, 241, \"Tank\"]},\n  {\"bbox\": [231, 311, 266, 341, \"Heat Exchanger\"]},\n  {\"bbox\": [321, 311, 356, 341, \"Heat Exchanger\"]},\n  {\"bbox\": [471, 311, 506, 341, \"Heat Exchanger\"]},\n  {\"bbox\": [621, 311, 656, 341, \"Heat Exchanger\"]},\n  {\"bbox\": [771, 311, 806, 341, \"Heat Exchanger\"]},\n  {\"bbox\": [886, 311, 921, 341, \"Heat Exchanger\"]},\n  {\"bbox\": [231, 411, 266, 441, \"Valve\"]},\n  {\"bbox\": [321, 411, 356, 441, \"Valve\"]},\n  {\"bbox\": [471, 411, 506, 441, \"Valve\"]},\n  {\"bbox\": [621, 411, 656, 441, \"Valve\"]},\n  {\"bbox\": [771, 411, 806, 441, \"Valve\"]},\n  {\"bbox\": [886, 411, 921, 441, \"Valve\"]},\n  {\"bbox\": [231, 511, 266, 541, \"Check Valve\"]},\n  {\"bbox\": [321, 511, 356, 541, \"Check Valve\"]},\n  {\"bbox\": [471, 511, 506, 541, \"Check Valve\"]},\n  {\"bbox\": [621, 511, 656, 541, \"Check Valve\"]},\n  {\"bbox\": [771, 511, 806, 541, \"Check Valve\"]},\n  {\"bbox\": [886, 511, 921, 541, \"Check Valve\"]},\n  {\"bbox\": [231, 611, 266, 641, \"Reducer\"]},\n  {\"bbox\": [321, 611, 356, 641, \"Reducer\"]},\n  {\"bbox\": [471, 611, 506, 641, \"Reducer\"]},\n  {\"bbox\": [621, 611, 656, 641, \"Reducer\"]},\n  {\"bbox\": [771, 611, 806, 641, \"Reducer\"]},\n  {\"bbox\": [886, 611, 921, 641, \"Reducer\"]},\n  {\"bbox\": [231, 711, 266, 741, \"Flange\"]},\n  {\"bbox\": [321, 711, 356, 741, \"Flange\"]},\n  {\"bbox\": [471, 711, 506, 741, \"Flange\"]},\n  {\"bbox\": [621, 711, 656, 741, \"Flange\"]},\n  {\"bbox\": [771, 711, 806, 741, \"Flange\"]},\n  {\"bbox\": [886, 711, 921, 741, \"Flange\"]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1209,
+   "seconds": 115.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    231,
+    111,
+    266,
+    141,
+    "Pump"
+   ]
+  },
+  {
+   "bbox": [
+    321,
+    111,
+    356,
+    141,
+    "Pump"
+   ]
+  },
+  {
+   "bbox": [
+    471,
+    111,
+    506,
+    141,
+    "Pump"
+   ]
+  },
+  {
+   "bbox": [
+    621,
+    111,
+    656,
+    141,
+    "Pump"
+   ]
+  },
+  {
+   "bbox": [
+    771,
+    111,
+    806,
+    141,
+    "Pump"
+   ]
+  },
+  {
+   "bbox": [
+    886,
+    111,
+    921,
+    141,
+    "Pump"
+   ]
+  },
+  {
+   "bbox": [
+    231,
+    211,
+    266,
+    241,
+    "Tank"
+   ]
+  },
+  {
+   "bbox": [
+    321,
+    211,
+    356,
+    241,
+    "Tank"
+   ]
+  },
+  {
+   "bbox": [
+    471,
+    211,
+    506,
+    241,
+    "Tank"
+   ]
+  },
+  {
+   "bbox": [
+    621,
+    211,
+    656,
+    241,
+    "Tank"
+   ]
+  },
+  {
+   "bbox": [
+    771,
+    211,
+    806,
+    241,
+    "Tank"
+   ]
+  },
+  {
+   "bbox": [
+    886,
+    211,
+    921,
+    241,
+    "Tank"
+   ]
+  },
+  {
+   "bbox": [
+    231,
+    311,
+    266,
+    341,
+    "Heat Exchanger"
+   ]
+  },
+  {
+   "bbox": [
+    321,
+    311,
+    356,
+    341,
+    "Heat Exchanger"
+   ]
+  },
+  {
+   "bbox": [
+    471,
+    311,
+    506,
+    341,
+    "Heat Exchanger"
+   ]
+  },
+  {
+   "bbox": [
+    621,
+    311,
+    656,
+    341,
+    "Heat Exchanger"
+   ]
+  },
+  {
+   "bbox": [
+    771,
+    311,
+    806,
+    341,
+    "Heat Exchanger"
+   ]
+  },
+  {
+   "bbox": [
+    886,
+    311,
+    921,
+    341,
+    "Heat Exchanger"
+   ]
+  },
+  {
+   "bbox": [
+    231,
+    411,
+    266,
+    441,
+    "Valve"
+   ]
+  },
+  {
+   "bbox": [
+    321,
+    411,
+    356,
+    441,
+    "Valve"
+   ]
+  },
+  {
+   "bbox": [
+    471,
+    411,
+    506,
+    441,
+    "Valve"
+   ]
+  },
+  {
+   "bbox": [
+    621,
+    411,
+    656,
+    441,
+    "Valve"
+   ]
+  },
+  {
+   "bbox": [
+    771,
+    411,
+    806,
+    441,
+    "Valve"
+   ]
+  },
+  {
+   "bbox": [
+    886,
+    411,
+    921,
+    441,
+    "Valve"
+   ]
+  },
+  {
+   "bbox": [
+    231,
+    511,
+    266,
+    541,
+    "Check Valve"
+   ]
+  },
+  {
+   "bbox": [
+    321,
+    511,
+    356,
+    541,
+    "Check Valve"
+   ]
+  },
+  {
+   "bbox": [
+    471,
+    511,
+    506,
+    541,
+    "Check Valve"
+   ]
+  },
+  {
+   "bbox": [
+    621,
+    511,
+    656,
+    541,
+    "Check Valve"
+   ]
+  },
+  {
+   "bbox": [
+    771,
+    511,
+    806,
+    541,
+    "Check Valve"
+   ]
+  },
+  {
+   "bbox": [
+    886,
+    511,
+    921,
+    541,
+    "Check Valve"
+   ]
+  },
+  {
+   "bbox": [
+    231,
+    611,
+    266,
+    641,
+    "Reducer"
+   ]
+  },
+  {
+   "bbox": [
+    321,
+    611,
+    356,
+    641,
+    "Reducer"
+   ]
+  },
+  {
+   "bbox": [
+    471,
+    611,
+    506,
+    641,
+    "Reducer"
+   ]
+  },
+  {
+   "bbox": [
+    621,
+    611,
+    656,
+    641,
+    "Reducer"
+   ]
+  },
+  {
+   "bbox": [
+    771,
+    611,
+    806,
+    641,
+    "Reducer"
+   ]
+  },
+  {
+   "bbox": [
+    886,
+    611,
+    921,
+    641,
+    "Reducer"
+   ]
+  },
+  {
+   "bbox": [
+    231,
+    711,
+    266,
+    741,
+    "Flange"
+   ]
+  },
+  {
+   "bbox": [
+    321,
+    711,
+    356,
+    741,
+    "Flange"
+   ]
+  },
+  {
+   "bbox": [
+    471,
+    711,
+    506,
+    741,
+    "Flange"
+   ]
+  },
+  {
+   "bbox": [
+    621,
+    711,
+    656,
+    741,
+    "Flange"
+   ]
+  },
+  {
+   "bbox": [
+    771,
+    711,
+    806,
+    741,
+    "Flange"
+   ]
+  },
+  {
+   "bbox": [
+    886,
+    711,
+    921,
+    741,
+    "Flange"
+   ]
+  }
+ ]
+}

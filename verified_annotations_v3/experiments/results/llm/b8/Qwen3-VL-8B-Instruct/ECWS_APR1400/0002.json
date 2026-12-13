@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [492, 262, 999, 330], \"text\": \"APR1400 DCI\"},\n\t{\"bbox_2d\": [0, 907, 43, 935], \"text\": \"01A\"},\n\t{\"bbox_2d\": [0, 943, 57, 971], \"text\": \"001B)\"},\n\t{\"bbox_2d\": [73, 817, 88, 843], \"text\": \"3\"},\n\t{\"bbox_2d\": [103, 817, 118, 843], \"text\": \"N\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 176,
+   "seconds": 7.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    492,
+    262,
+    999,
+    330
+   ],
+   "text": "APR1400 DCI"
+  },
+  {
+   "bbox_2d": [
+    0,
+    907,
+    43,
+    935
+   ],
+   "text": "01A"
+  },
+  {
+   "bbox_2d": [
+    0,
+    943,
+    57,
+    971
+   ],
+   "text": "001B)"
+  },
+  {
+   "bbox_2d": [
+    73,
+    817,
+    88,
+    843
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    103,
+    817,
+    118,
+    843
+   ],
+   "text": "N"
+  }
+ ]
+}

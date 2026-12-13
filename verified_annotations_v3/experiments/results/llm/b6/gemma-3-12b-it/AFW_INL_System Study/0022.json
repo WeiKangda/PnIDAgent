@@ -1,0 +1,456 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [123, 123, 166, 166], \"label\": \"valve\"},\n  {\"bbox\": [223, 123, 266, 166], \"label\": \"valve\"},\n  {\"bbox\": [323, 123, 366, 166], \"label\": \"valve\"},\n  {\"bbox\": [423, 123, 466, 166], \"label\": \"valve\"},\n  {\"bbox\": [523, 123, 566, 166], \"label\": \"valve\"},\n  {\"bbox\": [623, 123, 666, 166], \"label\": \"valve\"},\n  {\"bbox\": [723, 123, 766, 166], \"label\": \"valve\"},\n  {\"bbox\": [123, 223, 166, 266], \"label\": \"tank\"},\n  {\"bbox\": [223, 223, 266, 266], \"label\": \"tank\"},\n  {\"bbox\": [323, 223, 366, 266], \"label\": \"tank\"},\n  {\"bbox\": [423, 223, 466, 266], \"label\": \"tank\"},\n  {\"bbox\": [523, 223, 566, 266], \"label\": \"tank\"},\n  {\"bbox\": [623, 223, 666, 266], \"label\": \"tank\"},\n  {\"bbox\": [723, 223, 766, 266], \"label\": \"tank\"},\n  {\"bbox\": [123, 323, 166, 366], \"label\": \"heat exchanger\"},\n  {\"bbox\": [223, 323, 266, 366], \"label\": \"heat exchanger\"},\n  {\"bbox\": [323, 323, 366, 366], \"label\": \"heat exchanger\"},\n  {\"bbox\": [423, 323, 466, 366], \"label\": \"heat exchanger\"},\n  {\"bbox\": [523, 323, 566, 366], \"label\": \"heat exchanger\"},\n  {\"bbox\": [623, 323, 666, 366], \"label\": \"heat exchanger\"},\n  {\"bbox\": [723, 323, 766, 366], \"label\": \"heat exchanger\"},\n  {\"bbox\": [123, 423, 166, 466], \"label\": \"pump\"},\n  {\"bbox\": [223, 423, 266, 466], \"label\": \"pump\"},\n  {\"bbox\": [323, 423, 366, 466], \"label\": \"pump\"},\n  {\"bbox\": [423, 423, 466, 466], \"label\": \"pump\"},\n  {\"bbox\": [523, 423, 566, 466], \"label\": \"pump\"},\n  {\"bbox\": [623, 423, 666, 466], \"label\": \"pump\"},\n  {\"bbox\": [723, 423, 766, 466], \"label\": \"pump\"},\n  {\"bbox\": [123, 523, 166, 566], \"label\": \"instrument\"},\n  {\"bbox\": [223, 523, 266, 566], \"label\": \"instrument\"},\n  {\"bbox\": [323, 523, 366, 566], \"label\": \"instrument\"},\n  {\"bbox\": [423, 523, 466, 566], \"label\": \"instrument\"},\n  {\"bbox\": [523, 523, 566, 566], \"label\": \"instrument\"},\n  {\"bbox\": [623, 523, 666, 566], \"label\": \"instrument\"},\n  {\"bbox\": [723, 523, 766, 566], \"label\": \"instrument\"},\n  {\"bbox\": [123, 623, 166, 666], \"label\": \"reducer\"},\n  {\"bbox\": [223, 623, 266, 666], \"label\": \"reducer\"},\n  {\"bbox\": [323, 623, 366, 666], \"label\": \"reducer\"},\n  {\"bbox\": [423, 623, 466, 666], \"label\": \"reducer\"},\n  {\"bbox\": [523, 623, 566, 666], \"label\": \"reducer\"},\n  {\"bbox\": [623, 623, 666, 666], \"label\": \"reducer\"},\n  {\"bbox\": [723, 623, 766, 666], \"label\": \"reducer\"},\n  {\"bbox\": [123, 723, 166, 766], \"label\": \"flange\"},\n  {\"bbox\": [223, 723, 266, 766], \"label\": \"flange\"},\n  {\"bbox\": [323, 723, 366, 766], \"label\": \"flange\"},\n  {\"bbox\": [423, 723, 466, 766], \"label\": \"flange\"},\n  {\"bbox\": [523, 723, 566, 766], \"label\": \"flange\"},\n  {\"bbox\": [623, 723, 666, 766], \"label\": \"flange\"},\n  {\"bbox\": [723, 723, 766, 766], \"label\": \"flange\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1542,
+   "seconds": 151.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    123,
+    123,
+    166,
+    166
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox": [
+    223,
+    123,
+    266,
+    166
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox": [
+    323,
+    123,
+    366,
+    166
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox": [
+    423,
+    123,
+    466,
+    166
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox": [
+    523,
+    123,
+    566,
+    166
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox": [
+    623,
+    123,
+    666,
+    166
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox": [
+    723,
+    123,
+    766,
+    166
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox": [
+    123,
+    223,
+    166,
+    266
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    223,
+    223,
+    266,
+    266
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    323,
+    223,
+    366,
+    266
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    423,
+    223,
+    466,
+    266
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    523,
+    223,
+    566,
+    266
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    623,
+    223,
+    666,
+    266
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    723,
+    223,
+    766,
+    266
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    123,
+    323,
+    166,
+    366
+   ],
+   "label": "heat exchanger"
+  },
+  {
+   "bbox": [
+    223,
+    323,
+    266,
+    366
+   ],
+   "label": "heat exchanger"
+  },
+  {
+   "bbox": [
+    323,
+    323,
+    366,
+    366
+   ],
+   "label": "heat exchanger"
+  },
+  {
+   "bbox": [
+    423,
+    323,
+    466,
+    366
+   ],
+   "label": "heat exchanger"
+  },
+  {
+   "bbox": [
+    523,
+    323,
+    566,
+    366
+   ],
+   "label": "heat exchanger"
+  },
+  {
+   "bbox": [
+    623,
+    323,
+    666,
+    366
+   ],
+   "label": "heat exchanger"
+  },
+  {
+   "bbox": [
+    723,
+    323,
+    766,
+    366
+   ],
+   "label": "heat exchanger"
+  },
+  {
+   "bbox": [
+    123,
+    423,
+    166,
+    466
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox": [
+    223,
+    423,
+    266,
+    466
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox": [
+    323,
+    423,
+    366,
+    466
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox": [
+    423,
+    423,
+    466,
+    466
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox": [
+    523,
+    423,
+    566,
+    466
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox": [
+    623,
+    423,
+    666,
+    466
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox": [
+    723,
+    423,
+    766,
+    466
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox": [
+    123,
+    523,
+    166,
+    566
+   ],
+   "label": "instrument"
+  },
+  {
+   "bbox": [
+    223,
+    523,
+    266,
+    566
+   ],
+   "label": "instrument"
+  },
+  {
+   "bbox": [
+    323,
+    523,
+    366,
+    566
+   ],
+   "label": "instrument"
+  },
+  {
+   "bbox": [
+    423,
+    523,
+    466,
+    566
+   ],
+   "label": "instrument"
+  },
+  {
+   "bbox": [
+    523,
+    523,
+    566,
+    566
+   ],
+   "label": "instrument"
+  },
+  {
+   "bbox": [
+    623,
+    523,
+    666,
+    566
+   ],
+   "label": "instrument"
+  },
+  {
+   "bbox": [
+    723,
+    523,
+    766,
+    566
+   ],
+   "label": "instrument"
+  },
+  {
+   "bbox": [
+    123,
+    623,
+    166,
+    666
+   ],
+   "label": "reducer"
+  },
+  {
+   "bbox": [
+    223,
+    623,
+    266,
+    666
+   ],
+   "label": "reducer"
+  },
+  {
+   "bbox": [
+    323,
+    623,
+    366,
+    666
+   ],
+   "label": "reducer"
+  },
+  {
+   "bbox": [
+    423,
+    623,
+    466,
+    666
+   ],
+   "label": "reducer"
+  },
+  {
+   "bbox": [
+    523,
+    623,
+    566,
+    666
+   ],
+   "label": "reducer"
+  },
+  {
+   "bbox": [
+    623,
+    623,
+    666,
+    666
+   ],
+   "label": "reducer"
+  },
+  {
+   "bbox": [
+    723,
+    623,
+    766,
+    666
+   ],
+   "label": "reducer"
+  },
+  {
+   "bbox": [
+    123,
+    723,
+    166,
+    766
+   ],
+   "label": "flange"
+  },
+  {
+   "bbox": [
+    223,
+    723,
+    266,
+    766
+   ],
+   "label": "flange"
+  },
+  {
+   "bbox": [
+    323,
+    723,
+    366,
+    766
+   ],
+   "label": "flange"
+  },
+  {
+   "bbox": [
+    423,
+    723,
+    466,
+    766
+   ],
+   "label": "flange"
+  },
+  {
+   "bbox": [
+    523,
+    723,
+    566,
+    766
+   ],
+   "label": "flange"
+  },
+  {
+   "bbox": [
+    623,
+    723,
+    666,
+    766
+   ],
+   "label": "flange"
+  },
+  {
+   "bbox": [
+    723,
+    723,
+    766,
+    766
+   ],
+   "label": "flange"
+  }
+ ]
+}

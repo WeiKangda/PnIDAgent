@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"compressor\", \"bbox\": [170, 750, 280, 880]},\n  {\"symbol\": \"filter/dryer\", \"bbox\": [350, 500, 550, 700]},\n  {\"symbol\": \"tank\", \"bbox\": [600, 300, 800, 500]},\n  {\"symbol\": \"tank\", \"bbox\": [600, 700, 800, 900]},\n  {\"symbol\": \"valve\", \"bbox\": [150, 780, 180, 810]},\n  {\"symbol\": \"valve\", \"bbox\": [280, 750, 310, 780]},\n  {\"symbol\": \"valve\", \"bbox\": [350, 450, 380, 480]},\n  {\"symbol\": \"valve\", \"bbox\": [350, 750, 380, 780]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 350, 580, 380]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 750, 580, 780]},\n  {\"symbol\": \"valve\", \"bbox\": [800, 300, 830, 330]},\n  {\"symbol\": \"valve\", \"bbox\": [800, 700, 830, 730]},\n  {\"symbol\": \"motor\", \"bbox\": [170, 890, 280, 980]},\n  {\"symbol\": \"valve\", \"bbox\": [280, 880, 310, 910]},\n  {\"symbol\": \"valve\", \"bbox\": [150, 810, 180, 840]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 478,
+   "seconds": 45.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "compressor",
+   "bbox": [
+    170,
+    750,
+    280,
+    880
+   ]
+  },
+  {
+   "symbol": "filter/dryer",
+   "bbox": [
+    350,
+    500,
+    550,
+    700
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    600,
+    300,
+    800,
+    500
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    600,
+    700,
+    800,
+    900
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    150,
+    780,
+    180,
+    810
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    280,
+    750,
+    310,
+    780
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    350,
+    450,
+    380,
+    480
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    350,
+    750,
+    380,
+    780
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    350,
+    580,
+    380
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    750,
+    580,
+    780
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    800,
+    300,
+    830,
+    330
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    800,
+    700,
+    830,
+    730
+   ]
+  },
+  {
+   "symbol": "motor",
+   "bbox": [
+    170,
+    890,
+    280,
+    980
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    280,
+    880,
+    310,
+    910
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    150,
+    810,
+    180,
+    840
+   ]
+  }
+ ]
+}

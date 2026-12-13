@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Flange\", \"bbox\": [10, 10, 30, 30]},\n  {\"symbol\": \"Reducer\", \"bbox\": [10, 100, 30, 120]},\n  {\"symbol\": \"Valve\", \"bbox\": [10, 200, 30, 220]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [10, 300, 30, 320]},\n  {\"symbol\": \"Pump\", \"bbox\": [10, 400, 30, 420]},\n  {\"symbol\": \"Tank\", \"bbox\": [10, 500, 30, 520]},\n  {\"symbol\": \"Heat Exchanger\", \"bbox\": [10, 600, 30, 620]},\n  {\"symbol\": \"Instrument\", \"bbox\": [10, 700, 30, 720]},\n  {\"symbol\": \"Flange\", \"bbox\": [10, 800, 30, 820]},\n  {\"symbol\": \"Valve\", \"bbox\": [10, 900, 30, 920]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 302,
+   "seconds": 27.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Flange",
+   "bbox": [
+    10,
+    10,
+    30,
+    30
+   ]
+  },
+  {
+   "symbol": "Reducer",
+   "bbox": [
+    10,
+    100,
+    30,
+    120
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    10,
+    200,
+    30,
+    220
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    10,
+    300,
+    30,
+    320
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    10,
+    400,
+    30,
+    420
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    10,
+    500,
+    30,
+    520
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    10,
+    600,
+    30,
+    620
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    10,
+    700,
+    30,
+    720
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    10,
+    800,
+    30,
+    820
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    10,
+    900,
+    30,
+    920
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [72, 93, 220, 152], \"text\": \"RHR\"},\n\t{\"bbox_2d\": [72, 152, 200, 211], \"text\": \"Heat\"},\n\t{\"bbox_2d\": [0, 211, 320, 270], \"text\": \"Exchangers\"},\n\t{\"bbox_2d\": [0, 807, 512, 843], \"text\": \"O VOLUME CONTROL SYSTEM\"},\n\t{\"bbox_2d\": [0, 843, 152, 879], \"text\": \"OL VALVE\"},\n\t{\"bbox_2d\": [0, 879, 152, 915], \"text\": \"OL VALVE\"},\n\t{\"bbox_2d\": [0, 915, 172, 951], \"text\": \"T REMOVAL\"},\n\t{\"bbox_2d\": [0, 951, 320, 987], \"text\": \"ATER STORAGE TANK\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 273,
+   "seconds": 10.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    72,
+    93,
+    220,
+    152
+   ],
+   "text": "RHR"
+  },
+  {
+   "bbox_2d": [
+    72,
+    152,
+    200,
+    211
+   ],
+   "text": "Heat"
+  },
+  {
+   "bbox_2d": [
+    0,
+    211,
+    320,
+    270
+   ],
+   "text": "Exchangers"
+  },
+  {
+   "bbox_2d": [
+    0,
+    807,
+    512,
+    843
+   ],
+   "text": "O VOLUME CONTROL SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    0,
+    843,
+    152,
+    879
+   ],
+   "text": "OL VALVE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    879,
+    152,
+    915
+   ],
+   "text": "OL VALVE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    915,
+    172,
+    951
+   ],
+   "text": "T REMOVAL"
+  },
+  {
+   "bbox_2d": [
+    0,
+    951,
+    320,
+    987
+   ],
+   "text": "ATER STORAGE TANK"
+  }
+ ]
+}

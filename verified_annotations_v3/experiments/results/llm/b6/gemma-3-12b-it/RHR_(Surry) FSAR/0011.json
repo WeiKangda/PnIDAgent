@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here are the bounding box coordinates for the symbols detected in the image, formatted as a JSON array:\n\n```json\n[\n  {\"bbox\": [53, 150, 80, 250]}\n]\n```\n\n**Explanation:**\n\n*   **`{\"bbox\": [x1, y1, x2, y2]}`**:  Represents a single bounding box.\n    *   `x1`: x-coordinate of the top-left corner.\n    *   `y1`: y-coordinate of the top-left corner.\n    *   `x2`: x-coordinate of the bottom-right corner.\n    *   `y2`: y-coordinate of the bottom-right corner.\n\n**Note:**\n\n*   The coordinates are based on the provided image and scaled to a 0-1000 range.\n*   The image contains only one symbol that can be identified as a number.",
+   "tokens_in": 357,
+   "tokens_out": 205,
+   "seconds": 18.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

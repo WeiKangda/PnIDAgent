@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following locations:\n\n*   **HCV**: Located at the top left corner of the diagram, this text is part of a valve symbol.\n*   **HCV**: Located below the first HCV, this text is also part of a valve symbol.\n*   **Legend**: Located at the bottom center of the diagram, this text is a title for the list of abbreviations below it.\n*   **CVCS**: Located below the Legend, this text is part of a list of abbreviations.\n*   **FCV**: Located below CVCS, this text is part of a list of abbreviations.\n*   **HCV**: Located below FCV, this text is part of a list of abbreviations.\n*   **RHR**: Located below HCV, this text is part of a list of abbreviations.\n*   **RESIDUAL HEAT REMOVAL**: Located below RHR, this text is part of a list of abbreviations.\n*   **DWST**: Located below RESIDUAL HEAT REMOVAL, this text is part of a list of abbreviations.\n*   **REFUELING WATER STO**: Located below DWST, this text is part of a list of abbreviations.\n*   **CHEMICAL AND VOLUME**: Located below REFUELING WATER STO, this text is part of a list of abbreviations.\n*   **FLOW CONTROL VALVE**: Located below CHEMICAL AND VOLUME, this text is part of a list of abbreviations.\n*   **HAND CONTROL VALVE**: Located below FLOW CONTROL VALVE, this text is part of a list of abbreviations.\n*   **RH Heat Excha**: Located at the top right corner of the diagram, this text is part of a valve symbol.\n\nThe following is the JSON output for the text and their corresponding 2D bounding box coordinates:\n\n[{\"bbox_2d\": [0, 0, 100, 50], \"text\": \"HCV\"}, {\"bbox_2d\": [0, 150, 100, 200], \"text\": \"HCV\"}, {\"bbox_2d\": [0, 300, 100, 350], \"text\": \"Legend\"}, {\"bbox_2d\": [0, 400, 100, 450], \"text\": \"CVCS\"}, {\"bbox_2d\": [0, 450, 100, 500], \"text\": \"FCV\"}, {\"bbox_2d\": [0, 500, 100, 550], \"text\": \"HCV\"}, {\"bbox_2d\": [0, 550, 100, 600], \"text\": \"RHR\"}, {\"bbox_2d\": [0, 600, 100, 650], \"text\": \"RESIDUAL HEAT REMOVAL\"}, {\"bbox_2d\": [0, 650, 100, 700], \"text\": \"DWST\"}, {\"bbox_2d\": [0, 700, 100, 750], \"text\": \"REFUELING WATER STO\"}, {\"bbox_2d\": [0, 750, 100, 800], \"text\": \"CHEMICAL AND VOLUME\"}, {\"bbox_2d\": [0, 800, 100, 850], \"text\": \"FLOW CONTROL VALVE\"}, {\"bbox_2d\": [0, 850, 100, 900], \"text\": \"HAND CONTROL VALVE\"}, {\"bbox_2d\": [0, 900, 100, 950], \"text\": \"RH Heat Excha\"}]",
+   "tokens_in": 108,
+   "tokens_out": 772,
+   "seconds": 42.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    50
+   ],
+   "text": "HCV"
+  },
+  {
+   "bbox_2d": [
+    0,
+    150,
+    100,
+    200
+   ],
+   "text": "HCV"
+  },
+  {
+   "bbox_2d": [
+    0,
+    300,
+    100,
+    350
+   ],
+   "text": "Legend"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    100,
+    450
+   ],
+   "text": "CVCS"
+  },
+  {
+   "bbox_2d": [
+    0,
+    450,
+    100,
+    500
+   ],
+   "text": "FCV"
+  },
+  {
+   "bbox_2d": [
+    0,
+    500,
+    100,
+    550
+   ],
+   "text": "HCV"
+  },
+  {
+   "bbox_2d": [
+    0,
+    550,
+    100,
+    600
+   ],
+   "text": "RHR"
+  },
+  {
+   "bbox_2d": [
+    0,
+    600,
+    100,
+    650
+   ],
+   "text": "RESIDUAL HEAT REMOVAL"
+  },
+  {
+   "bbox_2d": [
+    0,
+    650,
+    100,
+    700
+   ],
+   "text": "DWST"
+  },
+  {
+   "bbox_2d": [
+    0,
+    700,
+    100,
+    750
+   ],
+   "text": "REFUELING WATER STO"
+  },
+  {
+   "bbox_2d": [
+    0,
+    750,
+    100,
+    800
+   ],
+   "text": "CHEMICAL AND VOLUME"
+  },
+  {
+   "bbox_2d": [
+    0,
+    800,
+    100,
+    850
+   ],
+   "text": "FLOW CONTROL VALVE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    850,
+    100,
+    900
+   ],
+   "text": "HAND CONTROL VALVE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    900,
+    100,
+    950
+   ],
+   "text": "RH Heat Excha"
+  }
+ ]
+}

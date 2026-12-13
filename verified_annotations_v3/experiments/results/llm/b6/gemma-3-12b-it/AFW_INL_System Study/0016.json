@@ -1,0 +1,285 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [216, 216, 266, 266], \"label\": \"Tank\"},\n  {\"bbox\": [326, 216, 376, 266], \"label\": \"Tank\"},\n  {\"bbox\": [436, 216, 486, 266], \"label\": \"Tank\"},\n  {\"bbox\": [550, 216, 600, 266], \"label\": \"Tank\"},\n  {\"bbox\": [676, 216, 726, 266], \"label\": \"Tank\"},\n  {\"bbox\": [216, 336, 266, 386], \"label\": \"Pump\"},\n  {\"bbox\": [326, 336, 376, 386], \"label\": \"Pump\"},\n  {\"bbox\": [436, 336, 486, 386], \"label\": \"Pump\"},\n  {\"bbox\": [550, 336, 600, 386], \"label\": \"Pump\"},\n  {\"bbox\": [676, 336, 726, 386], \"label\": \"Pump\"},\n  {\"bbox\": [216, 456, 266, 506], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [326, 456, 376, 506], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [436, 456, 486, 506], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [550, 456, 600, 506], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [676, 456, 726, 506], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [216, 576, 266, 626], \"label\": \"Tank\"},\n  {\"bbox\": [326, 576, 376, 626], \"label\": \"Tank\"},\n  {\"bbox\": [436, 576, 486, 626], \"label\": \"Tank\"},\n  {\"bbox\": [550, 576, 600, 626], \"label\": \"Tank\"},\n  {\"bbox\": [676, 576, 726, 626], \"label\": \"Tank\"},\n  {\"bbox\": [216, 696, 266, 746], \"label\": \"Pump\"},\n  {\"bbox\": [326, 696, 376, 746], \"label\": \"Pump\"},\n  {\"bbox\": [436, 696, 486, 746], \"label\": \"Pump\"},\n  {\"bbox\": [550, 696, 600, 746], \"label\": \"Pump\"},\n  {\"bbox\": [676, 696, 726, 746], \"label\": \"Pump\"},\n  {\"bbox\": [216, 816, 266, 866], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [326, 816, 376, 866], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [436, 816, 486, 866], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [550, 816, 600, 866], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [676, 816, 726, 866], \"label\": \"Heat Exchanger\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 959,
+   "seconds": 89.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    216,
+    216,
+    266,
+    266
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    326,
+    216,
+    376,
+    266
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    436,
+    216,
+    486,
+    266
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    550,
+    216,
+    600,
+    266
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    676,
+    216,
+    726,
+    266
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    216,
+    336,
+    266,
+    386
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    326,
+    336,
+    376,
+    386
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    436,
+    336,
+    486,
+    386
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    550,
+    336,
+    600,
+    386
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    676,
+    336,
+    726,
+    386
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    216,
+    456,
+    266,
+    506
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    326,
+    456,
+    376,
+    506
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    436,
+    456,
+    486,
+    506
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    550,
+    456,
+    600,
+    506
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    676,
+    456,
+    726,
+    506
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    216,
+    576,
+    266,
+    626
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    326,
+    576,
+    376,
+    626
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    436,
+    576,
+    486,
+    626
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    550,
+    576,
+    600,
+    626
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    676,
+    576,
+    726,
+    626
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    216,
+    696,
+    266,
+    746
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    326,
+    696,
+    376,
+    746
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    436,
+    696,
+    486,
+    746
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    550,
+    696,
+    600,
+    746
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    676,
+    696,
+    726,
+    746
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    216,
+    816,
+    266,
+    866
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    326,
+    816,
+    376,
+    866
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    436,
+    816,
+    486,
+    866
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    550,
+    816,
+    600,
+    866
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    676,
+    816,
+    726,
+    866
+   ],
+   "label": "Heat Exchanger"
+  }
+ ]
+}

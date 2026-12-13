@@ -1,0 +1,33 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 519, 547, 587], \"text\": \"lock Flow Diagram\"},\n\t{\"bbox_2d\": [599, 873, 906, 923], \"text\": \"Feedwater\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 74,
+   "seconds": 3.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    519,
+    547,
+    587
+   ],
+   "text": "lock Flow Diagram"
+  },
+  {
+   "bbox_2d": [
+    599,
+    873,
+    906,
+    923
+   ],
+   "text": "Feedwater"
+  }
+ ]
+}

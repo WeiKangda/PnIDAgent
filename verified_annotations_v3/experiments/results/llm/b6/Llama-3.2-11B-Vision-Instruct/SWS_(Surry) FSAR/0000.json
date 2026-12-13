@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The diagram contains the following symbols:\n\n*   A pump (P) at (0, 0)\n*   A tank (T) at (0, 250)\n*   A heat exchanger (H) at (0, 500)\n*   A valve (V) at (0, 750)\n*   A check valve (CV) at (0, 1000)\n*   A reducer (R) at (0, 1000)\n*   A flange (F) at (0, 1000)\n*   An instrument (I) at (0, 1000)\n\nThe bounding box coordinates for each symbol are as follows:\n\n*   Pump (P): (0, 0, 100, 100)\n*   Tank (T): (0, 250, 100, 350)\n*   Heat exchanger (H): (0, 500, 100, 600)\n*   Valve (V): (0, 750, 100, 850)\n*   Check valve (CV): (0, 1000, 100, 1100)\n*   Reducer (R): (0, 1000, 100, 1100)\n*   Flange (F): (0, 1000, 100, 1100)\n*   Instrument (I): (0, 1000, 100, 1100)\n\nNote that the coordinates are in the format (x, y, width, height), where (x, y) is the top-left corner of the symbol and (width, height) is the size of the symbol. The coordinates are on a 0-1000 scale, where 0,0 is the top-left corner of the diagram and 1000,1000 is the bottom-right corner.",
+   "tokens_in": 96,
+   "tokens_out": 378,
+   "seconds": 21.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

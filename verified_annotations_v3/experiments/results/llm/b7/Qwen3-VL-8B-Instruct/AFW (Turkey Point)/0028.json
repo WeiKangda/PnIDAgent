@@ -1,0 +1,490 @@
+{
+ "prompt": "Locate every straight segment of pipe line in this piping and instrumentation diagram (solid horizontal or vertical lines that carry the process fluid; not dashed signal lines, not the drawing border, not text), output the bbox coordinates of each segment in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [300, 330, 480, 350], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [750, 330, 930, 350], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [480, 350, 500, 480], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [930, 350, 950, 480], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [500, 480, 520, 520], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [950, 480, 970, 520], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [520, 520, 540, 560], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [970, 520, 990, 560], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [540, 560, 560, 600], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [990, 560, 1010, 600], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [560, 600, 580, 640], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1010, 600, 1030, 640], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [580, 640, 600, 680], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1030, 640, 1050, 680], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [600, 680, 620, 720], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1050, 680, 1070, 720], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [620, 720, 640, 760], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1070, 720, 1090, 760], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [640, 760, 660, 800], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1090, 760, 1110, 800], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [660, 800, 680, 840], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1110, 800, 1130, 840], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [680, 840, 700, 880], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1130, 840, 1150, 880], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [700, 880, 720, 920], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1150, 880, 1170, 920], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [720, 920, 740, 960], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1170, 920, 1190, 960], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [740, 960, 760, 1000], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1190, 960, 1210, 1000], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [760, 1000, 780, 1040], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1210, 1000, 1230, 1040], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [780, 1040, 800, 1080], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1230, 1040, 1250, 1080], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [800, 1080, 820, 1120], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1250, 1080, 1270, 1120], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [820, 1120, 840, 1160], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1270, 1120, 1290, 1160], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [840, 1160, 860, 1200], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1290, 1160, 1310, 1200], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [860, 1200, 880, 1240], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1310, 1200, 1330, 1240], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [880, 1240, 900, 1280], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1330, 1240, 1350, 1280], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [900, 1280, 920, 1320], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1350, 1280, 1370, 1320], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [920, 1320, 940, 1360], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1370, 1320, 1390, 1360], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [940, 1360, 960, 1400], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1390, 1360, 1410, 1400], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [960, 1400, 980, 1440], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [1410, 1400, 1430, 1440], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [980, 1440, 1000, 1480], \"",
+   "tokens_in": 460,
+   "tokens_out": 2048,
+   "seconds": 85.7,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [304, 337, 354, 388], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 337, 404, 388], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 337, 804, 388], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 337, 854, 388], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 388, 354, 438], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 388, 404, 438], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 388, 804, 438], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 388, 854, 438], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 438, 354, 488], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 438, 404, 488], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 438, 804, 488], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 438, 854, 488], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 488, 354, 538], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 488, 404, 538], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 488, 804, 538], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 488, 854, 538], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 538, 354, 588], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 538, 404, 588], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 538, 804, 588], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 538, 854, 588], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 588, 354, 638], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 588, 404, 638], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 588, 804, 638], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 588, 854, 638], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 638, 354, 688], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 638, 404, 688], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 638, 804, 688], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 638, 854, 688], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 688, 354, 738], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 688, 404, 738], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 688, 804, 738], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 688, 854, 738], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 738, 354, 788], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 738, 404, 788], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 738, 804, 788], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 738, 854, 788], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 788, 354, 838], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 788, 404, 838], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 788, 804, 838], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 788, 854, 838], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 838, 354, 888], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 838, 404, 888], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 838, 804, 888], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 838, 854, 888], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 888, 354, 938], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 888, 404, 938], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 888, 804, 938], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 888, 854, 938], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [304, 938, 354, 988], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [354, 938, 404, 988], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [754, 938, 804, 988], \"label\": \"straight segment of pipe line\"},\n\t{\"bbox_2d\": [804, 938, 854, 988], \"label\": \"straight segment of pipe line\"}\n]\n```",
+   "tokens_in": 460,
+   "tokens_out": 1931,
+   "seconds": 92.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    304,
+    337,
+    354,
+    388
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    337,
+    404,
+    388
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    337,
+    804,
+    388
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    337,
+    854,
+    388
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    388,
+    354,
+    438
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    388,
+    404,
+    438
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    388,
+    804,
+    438
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    388,
+    854,
+    438
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    438,
+    354,
+    488
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    438,
+    404,
+    488
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    438,
+    804,
+    488
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    438,
+    854,
+    488
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    488,
+    354,
+    538
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    488,
+    404,
+    538
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    488,
+    804,
+    538
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    488,
+    854,
+    538
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    538,
+    354,
+    588
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    538,
+    404,
+    588
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    538,
+    804,
+    588
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    538,
+    854,
+    588
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    588,
+    354,
+    638
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    588,
+    404,
+    638
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    588,
+    804,
+    638
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    588,
+    854,
+    638
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    638,
+    354,
+    688
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    638,
+    404,
+    688
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    638,
+    804,
+    688
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    638,
+    854,
+    688
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    688,
+    354,
+    738
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    688,
+    404,
+    738
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    688,
+    804,
+    738
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    688,
+    854,
+    738
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    738,
+    354,
+    788
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    738,
+    404,
+    788
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    738,
+    804,
+    788
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    738,
+    854,
+    788
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    788,
+    354,
+    838
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    788,
+    404,
+    838
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    788,
+    804,
+    838
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    788,
+    854,
+    838
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    838,
+    354,
+    888
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    838,
+    404,
+    888
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    838,
+    804,
+    888
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    838,
+    854,
+    888
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    888,
+    354,
+    938
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    888,
+    404,
+    938
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    888,
+    804,
+    938
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    888,
+    854,
+    938
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    304,
+    938,
+    354,
+    988
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    354,
+    938,
+    404,
+    988
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    754,
+    938,
+    804,
+    988
+   ],
+   "label": "straight segment of pipe line"
+  },
+  {
+   "bbox_2d": [
+    804,
+    938,
+    854,
+    988
+   ],
+   "label": "straight segment of pipe line"
+  }
+ ]
+}

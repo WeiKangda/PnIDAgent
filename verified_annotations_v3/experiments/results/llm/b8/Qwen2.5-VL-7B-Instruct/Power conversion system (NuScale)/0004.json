@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 340, 108, 456], \"text\": \"SSVs\"},\n\t{\"bbox_2d\": [337, 440, 490, 500], \"text\": \"Turbine\"},\n\t{\"bbox_2d\": [337, 500, 490, 559], \"text\": \"Bypass\"},\n\t{\"bbox_2d\": [337, 559, 490, 619], \"text\": \"Valve\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 142,
+   "seconds": 4.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    340,
+    108,
+    456
+   ],
+   "text": "SSVs"
+  },
+  {
+   "bbox_2d": [
+    337,
+    440,
+    490,
+    500
+   ],
+   "text": "Turbine"
+  },
+  {
+   "bbox_2d": [
+    337,
+    500,
+    490,
+    559
+   ],
+   "text": "Bypass"
+  },
+  {
+   "bbox_2d": [
+    337,
+    559,
+    490,
+    619
+   ],
+   "text": "Valve"
+  }
+ ]
+}

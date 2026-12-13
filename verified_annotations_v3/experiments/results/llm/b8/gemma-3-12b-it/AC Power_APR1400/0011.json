@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 11, 199, 86], \"text\": \"N GEN.\"},\n  {\"bbox_2d\": [253, 11, 346, 86], \"text\": \"GEN. CIRCUIT BRK.\"},\n  {\"bbox_2d\": [401, 11, 484, 86], \"text\": \"EXCITATION XFMR\"},\n  {\"bbox_2d\": [401, 92, 484, 157], \"text\": \"EXCITATION SYSTEM\"},\n  {\"bbox_2d\": [116, 226, 199, 301], \"text\": \"NON-CLASS 1E\\n13.8KV SWGR\"},\n  {\"bbox_2d\": [253, 226, 346, 301], \"text\": \"NON-CLASS 1E\\n13.8KV SWGR\"},\n  {\"bbox_2d\": [116, 386, 199, 451], \"text\": \"RC PUMP 1A,\\n2A\"},\n  {\"bbox_2d\": [253, 386, 346, 451], \"text\": \"CONDENSA.\\nFW BOOST\"},\n  {\"bbox_2d\": [116, 546, 199, 611], \"text\": \"NO\"},\n  {\"bbox_2d\": [253, 546, 346, 611], \"text\": \"NO\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 396,
+   "seconds": 36.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    11,
+    199,
+    86
+   ],
+   "text": "N GEN."
+  },
+  {
+   "bbox_2d": [
+    253,
+    11,
+    346,
+    86
+   ],
+   "text": "GEN. CIRCUIT BRK."
+  },
+  {
+   "bbox_2d": [
+    401,
+    11,
+    484,
+    86
+   ],
+   "text": "EXCITATION XFMR"
+  },
+  {
+   "bbox_2d": [
+    401,
+    92,
+    484,
+    157
+   ],
+   "text": "EXCITATION SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    116,
+    226,
+    199,
+    301
+   ],
+   "text": "NON-CLASS 1E\n13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    253,
+    226,
+    346,
+    301
+   ],
+   "text": "NON-CLASS 1E\n13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    116,
+    386,
+    199,
+    451
+   ],
+   "text": "RC PUMP 1A,\n2A"
+  },
+  {
+   "bbox_2d": [
+    253,
+    386,
+    346,
+    451
+   ],
+   "text": "CONDENSA.\nFW BOOST"
+  },
+  {
+   "bbox_2d": [
+    116,
+    546,
+    199,
+    611
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    253,
+    546,
+    346,
+    611
+   ],
+   "text": "NO"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [242, 1, 432, 51], \"text\": \"CC HXS\"},\n\t{\"bbox_2d\": [242, 51, 432, 86], \"text\": \"(Common)\"},\n\t{\"bbox_2d\": [342, 111, 372, 136], \"text\": \"(4)\"},\n\t{\"bbox_2d\": [48, 441, 222, 486], \"text\": \"Condenser\"},\n\t{\"bbox_2d\": [482, 206, 582, 241], \"text\": \"CCHX\"},\n\t{\"bbox_2d\": [482, 241, 582, 691], \"text\": \"Brominator\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 206,
+   "seconds": 8.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    242,
+    1,
+    432,
+    51
+   ],
+   "text": "CC HXS"
+  },
+  {
+   "bbox_2d": [
+    242,
+    51,
+    432,
+    86
+   ],
+   "text": "(Common)"
+  },
+  {
+   "bbox_2d": [
+    342,
+    111,
+    372,
+    136
+   ],
+   "text": "(4)"
+  },
+  {
+   "bbox_2d": [
+    48,
+    441,
+    222,
+    486
+   ],
+   "text": "Condenser"
+  },
+  {
+   "bbox_2d": [
+    482,
+    206,
+    582,
+    241
+   ],
+   "text": "CCHX"
+  },
+  {
+   "bbox_2d": [
+    482,
+    241,
+    582,
+    691
+   ],
+   "text": "Brominator"
+  }
+ ]
+}

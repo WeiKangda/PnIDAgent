@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [280, 200, 320, 240], \"label\": \"Valve\"},\n  {\"bbox\": [400, 200, 440, 240], \"label\": \"Check Valve\"},\n  {\"bbox\": [600, 200, 640, 240], \"label\": \"Valve\"},\n  {\"bbox\": [20, 300, 120, 380], \"label\": \"Tank\"},\n  {\"bbox\": [20, 450, 120, 530], \"label\": \"Tank\"},\n  {\"bbox\": [20, 600, 120, 680], \"label\": \"Tank\"},\n  {\"bbox\": [20, 750, 120, 830], \"label\": \"Tank\"},\n  {\"bbox\": [20, 900, 120, 980], \"label\": \"Tank\"},\n  {\"bbox\": [400, 300, 440, 380], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [400, 450, 440, 530], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [400, 600, 440, 680], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [400, 750, 440, 830], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [400, 900, 440, 980], \"label\": \"Heat Exchanger\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 418,
+   "seconds": 36.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    280,
+    200,
+    320,
+    240
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    400,
+    200,
+    440,
+    240
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    600,
+    200,
+    640,
+    240
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    20,
+    300,
+    120,
+    380
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    20,
+    450,
+    120,
+    530
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    20,
+    600,
+    120,
+    680
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    20,
+    750,
+    120,
+    830
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    20,
+    900,
+    120,
+    980
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    400,
+    300,
+    440,
+    380
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    400,
+    450,
+    440,
+    530
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    400,
+    600,
+    440,
+    680
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    400,
+    750,
+    440,
+    830
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    400,
+    900,
+    440,
+    980
+   ],
+   "label": "Heat Exchanger"
+  }
+ ]
+}

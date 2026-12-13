@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [588, 770, 827, 800], \"text\": \"NON-CLASS 1E\"},\n\t{\"bbox_2d\": [588, 800, 827, 827], \"text\": \"13.8KV SWGR\"},\n\t{\"bbox_2d\": [872, 707, 932, 734], \"text\": \"NO\"},\n\t{\"bbox_2d\": [932, 67, 1000, 150], \"text\": \"TO\"},\n\t{\"bbox_2d\": [932, 90, 1000, 117], \"text\": \"GE\"},\n\t{\"bbox_2d\": [932, 117, 1000, 144], \"text\": \"(DIV\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 217,
+   "seconds": 8.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    588,
+    770,
+    827,
+    800
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    588,
+    800,
+    827,
+    827
+   ],
+   "text": "13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    872,
+    707,
+    932,
+    734
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    932,
+    67,
+    1000,
+    150
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    932,
+    90,
+    1000,
+    117
+   ],
+   "text": "GE"
+  },
+  {
+   "bbox_2d": [
+    932,
+    117,
+    1000,
+    144
+   ],
+   "text": "(DIV"
+  }
+ ]
+}

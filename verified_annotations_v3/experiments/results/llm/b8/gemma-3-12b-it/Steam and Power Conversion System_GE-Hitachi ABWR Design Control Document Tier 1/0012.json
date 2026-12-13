@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [170, 100, 260, 180], \"text\": \"TO\\nREACTOR\"},\n  {\"bbox_2d\": [350, 100, 440, 180], \"text\": \"HEATER DR\\nTANK\"},\n  {\"bbox_2d\": [170, 280, 260, 360], \"text\": \"RECIRC & CLEANUP\\nTO HOTWELL\"},\n  {\"bbox_2d\": [350, 280, 440, 360], \"text\": \"6E\"},\n  {\"bbox_2d\": [600, 280, 690, 360], \"text\": \"SIAF\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 199,
+   "seconds": 18.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    100,
+    260,
+    180
+   ],
+   "text": "TO\nREACTOR"
+  },
+  {
+   "bbox_2d": [
+    350,
+    100,
+    440,
+    180
+   ],
+   "text": "HEATER DR\nTANK"
+  },
+  {
+   "bbox_2d": [
+    170,
+    280,
+    260,
+    360
+   ],
+   "text": "RECIRC & CLEANUP\nTO HOTWELL"
+  },
+  {
+   "bbox_2d": [
+    350,
+    280,
+    440,
+    360
+   ],
+   "text": "6E"
+  },
+  {
+   "bbox_2d": [
+    600,
+    280,
+    690,
+    360
+   ],
+   "text": "SIAF"
+  }
+ ]
+}

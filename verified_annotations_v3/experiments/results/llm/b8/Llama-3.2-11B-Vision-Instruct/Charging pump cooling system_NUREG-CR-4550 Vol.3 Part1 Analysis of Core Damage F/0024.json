@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various labels, tags, and notes. The diagram is divided into sections, each with its own set of labels and tags. The labels are located at the top and bottom of the diagram, while the tags are scattered throughout the sections.\n\nHere is the list of text in the image, along with their corresponding bounding box coordinates:\n\n*   **SEAL COOLING**: (0, 0, 1000, 100)\n*   **PUMP**: (0, 100, 1000, 200)\n*   **VALVE**: (0, 200, 1000, 300)\n*   **HEAT EXCHANGER**: (0, 300, 1000, 400)\n*   **SEAL COOLING**: (0, 400, 1000, 500)\n*   **PUMP**: (0, 500, 1000, 600)\n*   **VALVE**: (0, 600, 1000, 700)\n*   **HEAT EXCHANGER**: (0, 700, 1000, 800)\n*   **SEAL COOLING**: (0, 800, 1000, 900)\n*   **PUMP**: (0, 900, 1000, 1000)\n*   **VALVE**: (0, 1000, 1000, 1100)\n*   **HEAT EXCHANGER**: (0, 1100, 1000, 1200)\n\nThe bounding box coordinates are based on the 0-1000 scale of the image, where (0, 0) is the top-left corner and (1000, 1000) is the bottom-right corner.\n\nHere is the JSON output:\n\n```json\n[\n    {\n        \"bbox_2d\": [0, 0, 1000, 100],\n        \"text\": \"SEAL COOLING\"\n    },\n    {\n        \"bbox_2d\": [0, 100, 1000, 200],\n        \"text\": \"PUMP\"\n    },\n    {\n        \"bbox_2d\": [0, 200, 1000, 300],\n        \"text\": \"VALVE\"\n    },\n    {\n        \"bbox_2d\": [0, 300, 1000, 400],\n        \"text\": \"HEAT EXCHANGER\"\n    },\n    {\n        \"bbox_2d\": [0, 400, 1000, 500],\n        \"text\": \"SEAL COOLING\"\n    },\n    {\n        \"bbox_2d\": [0, 500, 1000, 600],\n        \"text\": \"PUMP\"\n    },\n    {\n        \"bbox_2d\": [0, 600, 1000, 700],\n        \"text\": \"VALVE\"\n    },\n    {\n        \"bbox_2d\": [0, 700, 1000, 800],\n        \"text\": \"HEAT EXCHANGER\"\n    },\n    {\n        \"bbox_2d\": [0, 800, 1000, 900],\n        \"text\": \"SEAL COOLING\"\n    },\n    {\n        \"bbox_2d\": [0, 900, 1000, 1000],\n        \"text\": \"PUMP\"\n    },\n    {\n        \"bbox_2d\": [0, 1000, 1000, 1100],\n        \"text\": \"VALVE\"\n    },\n    {\n        \"bbox_2d\": [0, 1100, 1000, 1200],\n        \"text\": \"HEAT EXCHANGER\"\n    }\n]\n```",
+   "tokens_in": 108,
+   "tokens_out": 790,
+   "seconds": 43.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    100
+   ],
+   "text": "SEAL COOLING"
+  },
+  {
+   "bbox_2d": [
+    0,
+    100,
+    1000,
+    200
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    0,
+    200,
+    1000,
+    300
+   ],
+   "text": "VALVE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    300,
+    1000,
+    400
+   ],
+   "text": "HEAT EXCHANGER"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    1000,
+    500
+   ],
+   "text": "SEAL COOLING"
+  },
+  {
+   "bbox_2d": [
+    0,
+    500,
+    1000,
+    600
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    0,
+    600,
+    1000,
+    700
+   ],
+   "text": "VALVE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    700,
+    1000,
+    800
+   ],
+   "text": "HEAT EXCHANGER"
+  },
+  {
+   "bbox_2d": [
+    0,
+    800,
+    1000,
+    900
+   ],
+   "text": "SEAL COOLING"
+  },
+  {
+   "bbox_2d": [
+    0,
+    900,
+    1000,
+    1000
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    0,
+    1000,
+    1000,
+    1100
+   ],
+   "text": "VALVE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    1100,
+    1000,
+    1200
+   ],
+   "text": "HEAT EXCHANGER"
+  }
+ ]
+}

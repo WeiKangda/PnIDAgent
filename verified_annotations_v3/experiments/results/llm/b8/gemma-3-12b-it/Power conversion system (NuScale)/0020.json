@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [150, 150, 200, 180], \"text\": \"CNTS\"},\n  {\"bbox_2d\": [250, 150, 300, 180], \"text\": \"SG\"},\n  {\"bbox_2d\": [400, 150, 450, 180], \"text\": \"CNTS\"},\n  {\"bbox_2d\": [500, 150, 550, 180], \"text\": \"MSS\"},\n  {\"bbox_2d\": [650, 150, 700, 180], \"text\": \"Secondary Main Steam Isolation Valves\"},\n  {\"bbox_2d\": [650, 250, 700, 280], \"text\": \"Aux Steam\"},\n  {\"bbox_2d\": [650, 350, 700, 380], \"text\": \"Seismic\"},\n  {\"bbox_2d\": [650, 450, 700, 480], \"text\": \"Low\"},\n  {\"bbox_2d\": [650, 550, 700, 580], \"text\": \"En\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 323,
+   "seconds": 30.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    150,
+    200,
+    180
+   ],
+   "text": "CNTS"
+  },
+  {
+   "bbox_2d": [
+    250,
+    150,
+    300,
+    180
+   ],
+   "text": "SG"
+  },
+  {
+   "bbox_2d": [
+    400,
+    150,
+    450,
+    180
+   ],
+   "text": "CNTS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    150,
+    550,
+    180
+   ],
+   "text": "MSS"
+  },
+  {
+   "bbox_2d": [
+    650,
+    150,
+    700,
+    180
+   ],
+   "text": "Secondary Main Steam Isolation Valves"
+  },
+  {
+   "bbox_2d": [
+    650,
+    250,
+    700,
+    280
+   ],
+   "text": "Aux Steam"
+  },
+  {
+   "bbox_2d": [
+    650,
+    350,
+    700,
+    380
+   ],
+   "text": "Seismic"
+  },
+  {
+   "bbox_2d": [
+    650,
+    450,
+    700,
+    480
+   ],
+   "text": "Low"
+  },
+  {
+   "bbox_2d": [
+    650,
+    550,
+    700,
+    580
+   ],
+   "text": "En"
+  }
+ ]
+}

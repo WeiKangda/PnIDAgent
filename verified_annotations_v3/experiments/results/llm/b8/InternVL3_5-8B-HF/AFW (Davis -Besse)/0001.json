@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"bbox_2d\": [150, 700, 250, 750],\n        \"text\": \"STEAM GENERATOR 1-1\"\n    },\n    {\n        \"bbox_2d\": [300, 700, 400, 750],\n        \"text\": \"1-1\"\n    },\n    {\n        \"bbox_2d\": [450, 700, 550, 750],\n        \"text\": \"DI-1-STM-SUP\"\n    }\n]\n```",
+   "tokens_in": 370,
+   "tokens_out": 136,
+   "seconds": 5.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    700,
+    250,
+    750
+   ],
+   "text": "STEAM GENERATOR 1-1"
+  },
+  {
+   "bbox_2d": [
+    300,
+    700,
+    400,
+    750
+   ],
+   "text": "1-1"
+  },
+  {
+   "bbox_2d": [
+    450,
+    700,
+    550,
+    750
+   ],
+   "text": "DI-1-STM-SUP"
+  }
+ ]
+}

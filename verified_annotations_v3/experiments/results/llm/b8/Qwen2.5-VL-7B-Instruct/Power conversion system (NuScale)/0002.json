@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [198, 430, 395, 467], \"text\": \"Removable\"},\n\t{\"bbox_2d\": [198, 467, 395, 504], \"text\": \"Spool Pieces\"},\n\t{\"bbox_2d\": [108, 554, 165, 590], \"text\": \"Safety\"},\n\t{\"bbox_2d\": [498, 554, 555, 590], \"text\": \"Safety\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 142,
+   "seconds": 4.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    198,
+    430,
+    395,
+    467
+   ],
+   "text": "Removable"
+  },
+  {
+   "bbox_2d": [
+    198,
+    467,
+    395,
+    504
+   ],
+   "text": "Spool Pieces"
+  },
+  {
+   "bbox_2d": [
+    108,
+    554,
+    165,
+    590
+   ],
+   "text": "Safety"
+  },
+  {
+   "bbox_2d": [
+    498,
+    554,
+    555,
+    590
+   ],
+   "text": "Safety"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text for each label in the provided piping and instrumentation diagram:\n\n```json\n[\n  {\"bbox_2d\": [170, 100, 220, 130], \"text\": \"TD1/SG1\"},\n  {\"bbox_2d\": [380, 100, 430, 130], \"text\": \"TD1/SG2\"},\n  {\"bbox_2d\": [10, 200, 50, 230], \"text\": \"TD1\"},\n  {\"bbox_2d\": [200, 600, 250, 630], \"text\": \"TD1\"},\n  {\"bbox_2d\": [100, 700, 150, 730], \"text\": \"TD1\"}\n]\n```\n\n**Explanation of the JSON format:**\n\n*   `bbox_2d`: This is a list containing four numbers `[x1, y1, x2, y2]`.\n    *   `x1`: The x-coordinate of the top-left corner of the bounding box.\n    *   `y1`: The y-coordinate of the top-left corner of the bounding box.\n    *   `x2`: The x-coordinate of the bottom-right corner of the bounding box.\n    *   `y2`: The y-coordinate of the bottom-right corner of the bounding box.\n*   `text`: This is a string containing the text found within the bounding box.\n\n**Important Notes:**\n\n*   The coordinates are based on the provided image and are scaled from 0 to 1000.\n*   The accuracy of the bounding box coordinates and text recognition depends on the quality of the image.\n*   I've done my best to identify all the text elements in the image.",
+   "tokens_in": 371,
+   "tokens_out": 433,
+   "seconds": 39.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

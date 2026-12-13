@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [180, 234, 265, 279], \"text\": \"Denotes segment\"},\n\t{\"bbox_2d\": [180, 279, 265, 323], \"text\": \"boundary\"},\n\t{\"bbox_2d\": [355, 1, 414, 308], \"text\": \"Figure D-3.\"},\n\t{\"bbox_2d\": [0, 430, 128, 458], \"text\": \"-5500,\"},\n\t{\"bbox_2d\": [130, 430, 208, 458], \"text\": \"Vol. 1\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 180,
+   "seconds": 5.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    180,
+    234,
+    265,
+    279
+   ],
+   "text": "Denotes segment"
+  },
+  {
+   "bbox_2d": [
+    180,
+    279,
+    265,
+    323
+   ],
+   "text": "boundary"
+  },
+  {
+   "bbox_2d": [
+    355,
+    1,
+    414,
+    308
+   ],
+   "text": "Figure D-3."
+  },
+  {
+   "bbox_2d": [
+    0,
+    430,
+    128,
+    458
+   ],
+   "text": "-5500,"
+  },
+  {
+   "bbox_2d": [
+    130,
+    430,
+    208,
+    458
+   ],
+   "text": "Vol. 1"
+  }
+ ]
+}

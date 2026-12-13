@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 304, 156, 337], \"text\": \"(ABANDONED)\"},\n\t{\"bbox_2d\": [0, 337, 156, 368], \"text\": \"IN PLACE)\"},\n\t{\"bbox_2d\": [0, 449, 100, 485], \"text\": \"TB SW\"},\n\t{\"bbox_2d\": [450, 4, 516, 106], \"text\": \"9/30/21\"},\n\t{\"bbox_2d\": [450, 436, 516, 500], \"text\": \"SPS U\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 177,
+   "seconds": 5.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    304,
+    156,
+    337
+   ],
+   "text": "(ABANDONED)"
+  },
+  {
+   "bbox_2d": [
+    0,
+    337,
+    156,
+    368
+   ],
+   "text": "IN PLACE)"
+  },
+  {
+   "bbox_2d": [
+    0,
+    449,
+    100,
+    485
+   ],
+   "text": "TB SW"
+  },
+  {
+   "bbox_2d": [
+    450,
+    4,
+    516,
+    106
+   ],
+   "text": "9/30/21"
+  },
+  {
+   "bbox_2d": [
+    450,
+    436,
+    516,
+    500
+   ],
+   "text": "SPS U"
+  }
+ ]
+}

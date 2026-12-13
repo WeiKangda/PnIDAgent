@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"SWGR\", \"bbox\": [100, 100, 180, 150]},\n  {\"symbol\": \"M\", \"bbox\": [250, 250, 320, 320]},\n  {\"symbol\": \"TR\", \"bbox\": [350, 350, 450, 450]},\n  {\"symbol\": \"LC\", \"bbox\": [500, 350, 580, 450]},\n  {\"symbol\": \"MCC\", \"bbox\": [650, 350, 730, 450]},\n  {\"symbol\": \"H\", \"bbox\": [750, 350, 820, 450]},\n  {\"symbol\": \"TR\", \"bbox\": [850, 100, 950, 150]},\n  {\"symbol\": \"NO\", \"bbox\": [850, 300, 950, 350]},\n  {\"symbol\": \"CONNECTION BOX\", \"bbox\": [850, 400, 950, 500]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 290,
+   "seconds": 28.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "SWGR",
+   "bbox": [
+    100,
+    100,
+    180,
+    150
+   ]
+  },
+  {
+   "symbol": "M",
+   "bbox": [
+    250,
+    250,
+    320,
+    320
+   ]
+  },
+  {
+   "symbol": "TR",
+   "bbox": [
+    350,
+    350,
+    450,
+    450
+   ]
+  },
+  {
+   "symbol": "LC",
+   "bbox": [
+    500,
+    350,
+    580,
+    450
+   ]
+  },
+  {
+   "symbol": "MCC",
+   "bbox": [
+    650,
+    350,
+    730,
+    450
+   ]
+  },
+  {
+   "symbol": "H",
+   "bbox": [
+    750,
+    350,
+    820,
+    450
+   ]
+  },
+  {
+   "symbol": "TR",
+   "bbox": [
+    850,
+    100,
+    950,
+    150
+   ]
+  },
+  {
+   "symbol": "NO",
+   "bbox": [
+    850,
+    300,
+    950,
+    350
+   ]
+  },
+  {
+   "symbol": "CONNECTION BOX",
+   "bbox": [
+    850,
+    400,
+    950,
+    500
+   ]
+  }
+ ]
+}

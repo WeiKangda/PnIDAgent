@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [680, 12, 902, 32], \"text\": \"OUTSIDE\"},\n\t{\"bbox_2d\": [680, 38, 952, 60], \"text\": \"CONTAINMENT\"},\n\t{\"bbox_2d\": [0, 352, 830, 417], \"text\": \"Auxiliary Feedwater System\"},\n\t{\"bbox_2d\": [0, 630, 152, 695], \"text\": \"2.7-54\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 143,
+   "seconds": 5.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    680,
+    12,
+    902,
+    32
+   ],
+   "text": "OUTSIDE"
+  },
+  {
+   "bbox_2d": [
+    680,
+    38,
+    952,
+    60
+   ],
+   "text": "CONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    0,
+    352,
+    830,
+    417
+   ],
+   "text": "Auxiliary Feedwater System"
+  },
+  {
+   "bbox_2d": [
+    0,
+    630,
+    152,
+    695
+   ],
+   "text": "2.7-54"
+  }
+ ]
+}

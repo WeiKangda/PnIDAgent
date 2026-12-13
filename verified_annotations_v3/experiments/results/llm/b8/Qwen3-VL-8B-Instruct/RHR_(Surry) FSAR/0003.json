@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 488, 200, 550], \"text\": \"e 9.3-1\"},\n\t{\"bbox_2d\": [0, 562, 680, 624], \"text\": \"REMOVAL SYSTEM\"},\n\t{\"bbox_2d\": [648, 772, 789, 834], \"text\": \"RHR\"},\n\t{\"bbox_2d\": [615, 834, 820, 906], \"text\": \"Pumps\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 146,
+   "seconds": 5.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    488,
+    200,
+    550
+   ],
+   "text": "e 9.3-1"
+  },
+  {
+   "bbox_2d": [
+    0,
+    562,
+    680,
+    624
+   ],
+   "text": "REMOVAL SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    648,
+    772,
+    789,
+    834
+   ],
+   "text": "RHR"
+  },
+  {
+   "bbox_2d": [
+    615,
+    834,
+    820,
+    906
+   ],
+   "text": "Pumps"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [166, 166, 216, 216], \"label\": \"pump\"},\n  {\"bbox\": [336, 166, 386, 216], \"label\": \"tank\"},\n  {\"bbox\": [166, 336, 216, 386], \"label\": \"tank\"},\n  {\"bbox\": [336, 336, 386, 386], \"label\": \"tank\"},\n  {\"bbox\": [166, 506, 216, 556], \"label\": \"tank\"},\n  {\"bbox\": [336, 506, 386, 556], \"label\": \"tank\"},\n  {\"bbox\": [166, 676, 216, 726], \"label\": \"tank\"},\n  {\"bbox\": [336, 676, 386, 726], \"label\": \"tank\"},\n  {\"bbox\": [166, 846, 216, 896], \"label\": \"tank\"},\n  {\"bbox\": [336, 846, 386, 896], \"label\": \"tank\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 319,
+   "seconds": 31.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    166,
+    166,
+    216,
+    216
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox": [
+    336,
+    166,
+    386,
+    216
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    166,
+    336,
+    216,
+    386
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    336,
+    336,
+    386,
+    386
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    166,
+    506,
+    216,
+    556
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    336,
+    506,
+    386,
+    556
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    166,
+    676,
+    216,
+    726
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    336,
+    676,
+    386,
+    726
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    166,
+    846,
+    216,
+    896
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    336,
+    846,
+    386,
+    896
+   ],
+   "label": "tank"
+  }
+ ]
+}

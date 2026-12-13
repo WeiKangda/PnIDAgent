@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [134, 170, 256, 248], \"text\": \"SG-1C\"},\n\t{\"bbox_2d\": [429, 170, 551, 248], \"text\": \"SG-1A\"},\n\t{\"bbox_2d\": [0, 384, 134, 420], \"text\": \"-5500,\"},\n\t{\"bbox_2d\": [137, 384, 200, 420], \"text\": \"Vol.\"},\n\t{\"bbox_2d\": [203, 384, 230, 420], \"text\": \"1\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 180,
+   "seconds": 6.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    134,
+    170,
+    256,
+    248
+   ],
+   "text": "SG-1C"
+  },
+  {
+   "bbox_2d": [
+    429,
+    170,
+    551,
+    248
+   ],
+   "text": "SG-1A"
+  },
+  {
+   "bbox_2d": [
+    0,
+    384,
+    134,
+    420
+   ],
+   "text": "-5500,"
+  },
+  {
+   "bbox_2d": [
+    137,
+    384,
+    200,
+    420
+   ],
+   "text": "Vol."
+  },
+  {
+   "bbox_2d": [
+    203,
+    384,
+    230,
+    420
+   ],
+   "text": "1"
+  }
+ ]
+}

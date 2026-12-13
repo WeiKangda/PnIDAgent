@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [281, 723, 336, 818], \"label\": \"Pump\"},\n  {\"bbox\": [533, 723, 588, 818], \"label\": \"Pump\"},\n  {\"bbox\": [281, 613, 336, 688], \"label\": \"Tank\"},\n  {\"bbox\": [533, 613, 588, 688], \"label\": \"Tank\"},\n  {\"bbox\": [281, 503, 336, 578], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [533, 503, 588, 578], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [281, 393, 336, 468], \"label\": \"Tank\"},\n  {\"bbox\": [533, 393, 588, 468], \"label\": \"Tank\"},\n  {\"bbox\": [281, 283, 336, 358], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [533, 283, 588, 358], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [281, 173, 336, 248], \"label\": \"Tank\"},\n  {\"bbox\": [533, 173, 588, 248], \"label\": \"Tank\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 389,
+   "seconds": 33.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    281,
+    723,
+    336,
+    818
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    533,
+    723,
+    588,
+    818
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    281,
+    613,
+    336,
+    688
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    533,
+    613,
+    588,
+    688
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    281,
+    503,
+    336,
+    578
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    533,
+    503,
+    588,
+    578
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    281,
+    393,
+    336,
+    468
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    533,
+    393,
+    588,
+    468
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    281,
+    283,
+    336,
+    358
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    533,
+    283,
+    588,
+    358
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    281,
+    173,
+    336,
+    248
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    533,
+    173,
+    588,
+    248
+   ],
+   "label": "Tank"
+  }
+ ]
+}

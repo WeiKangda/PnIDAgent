@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [100, 100, 180, 250]},\n  {\"symbol\": \"pump\", \"bbox\": [100, 350, 180, 500]},\n  {\"symbol\": \"check valve\", \"bbox\": [180, 100, 220, 150]},\n  {\"symbol\": \"check valve\", \"bbox\": [180, 350, 220, 400]},\n  {\"symbol\": \"gate valve\", \"bbox\": [220, 100, 280, 150]},\n  {\"symbol\": \"gate valve\", \"bbox\": [220, 350, 280, 400]},\n  {\"symbol\": \"check valve\", \"bbox\": [280, 100, 320, 150]},\n  {\"symbol\": \"check valve\", \"bbox\": [280, 350, 320, 400]},\n  {\"symbol\": \"gate valve\", \"bbox\": [320, 100, 380, 150]},\n  {\"symbol\": \"gate valve\", \"bbox\": [320, 350, 380, 400]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 327,
+   "seconds": 31.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    100,
+    100,
+    180,
+    250
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    100,
+    350,
+    180,
+    500
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    180,
+    100,
+    220,
+    150
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    180,
+    350,
+    220,
+    400
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    220,
+    100,
+    280,
+    150
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    220,
+    350,
+    280,
+    400
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    280,
+    100,
+    320,
+    150
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    280,
+    350,
+    320,
+    400
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    320,
+    100,
+    380,
+    150
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    320,
+    350,
+    380,
+    400
+   ]
+  }
+ ]
+}

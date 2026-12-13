@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [422, 0, 750, 48], \"text\": \"RECTIFIER\"},\n\t{\"bbox_2d\": [422, 48, 750, 102], \"text\": \"ASSEMBLY\"},\n\t{\"bbox_2d\": [512, 717, 806, 775], \"text\": \"INVERTER\"},\n\t{\"bbox_2d\": [550, 775, 750, 827], \"text\": \"UPS B1\"},\n\t{\"bbox_2d\": [288, 758, 362, 800], \"text\": \"INV\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 175,
+   "seconds": 7.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    422,
+    0,
+    750,
+    48
+   ],
+   "text": "RECTIFIER"
+  },
+  {
+   "bbox_2d": [
+    422,
+    48,
+    750,
+    102
+   ],
+   "text": "ASSEMBLY"
+  },
+  {
+   "bbox_2d": [
+    512,
+    717,
+    806,
+    775
+   ],
+   "text": "INVERTER"
+  },
+  {
+   "bbox_2d": [
+    550,
+    775,
+    750,
+    827
+   ],
+   "text": "UPS B1"
+  },
+  {
+   "bbox_2d": [
+    288,
+    758,
+    362,
+    800
+   ],
+   "text": "INV"
+  }
+ ]
+}

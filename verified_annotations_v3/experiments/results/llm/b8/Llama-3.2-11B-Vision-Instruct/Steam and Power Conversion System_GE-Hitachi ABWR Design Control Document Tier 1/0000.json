@@ -1,0 +1,33 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with a label and a tag. The label is located at the top of the diagram and reads \"MAIN STEAM FROM REACTOR\". The tag is located at the bottom of the diagram and reads \"Summary Description\".\n\nTo find the bounding box coordinates for each piece of text, we need to identify the x and y coordinates of the top-left and bottom-right corners of each text element. \n\nThe label \"MAIN STEAM FROM REACTOR\" is located at (200, 200) and has a width of 400 and a height of 50. The tag \"Summary Description\" is located at (800, 900) and has a width of 200 and a height of 50.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [200, 200, 600, 250], \"text\": \"MAIN STEAM FROM REACTOR\"}, {\"bbox_2d\": [800, 900, 1000, 950], \"text\": \"Summary Description\"}]",
+   "tokens_in": 108,
+   "tokens_out": 215,
+   "seconds": 11.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    200,
+    200,
+    600,
+    250
+   ],
+   "text": "MAIN STEAM FROM REACTOR"
+  },
+  {
+   "bbox_2d": [
+    800,
+    900,
+    1000,
+    950
+   ],
+   "text": "Summary Description"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [180, 100, 320, 200], \"text\": \"Primary Main Isolation Valves\"},\n  {\"bbox_2d\": [400, 100, 500, 200], \"text\": \"Steam Header\"},\n  {\"bbox_2d\": [600, 100, 750, 200], \"text\": \"From Other Units\"},\n  {\"bbox_2d\": [100, 400, 250, 500], \"text\": \"Seismic Anchor Located at Entrance to RXB\"},\n  {\"bbox_2d\": [100, 20, 150, 100], \"text\": \"ABS\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 192,
+   "seconds": 18.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    180,
+    100,
+    320,
+    200
+   ],
+   "text": "Primary Main Isolation Valves"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    200
+   ],
+   "text": "Steam Header"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    750,
+    200
+   ],
+   "text": "From Other Units"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    250,
+    500
+   ],
+   "text": "Seismic Anchor Located at Entrance to RXB"
+  },
+  {
+   "bbox_2d": [
+    100,
+    20,
+    150,
+    100
+   ],
+   "text": "ABS"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [130, 750, 210, 850]},\n  {\"symbol\": \"tank\", \"bbox\": [300, 600, 450, 800]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [500, 400, 700, 600]},\n  {\"symbol\": \"tank\", \"bbox\": [750, 300, 900, 500]},\n  {\"symbol\": \"valve\", \"bbox\": [100, 500, 130, 550]},\n  {\"symbol\": \"valve\", \"bbox\": [200, 800, 230, 850]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 550, 580, 600]},\n  {\"symbol\": \"valve\", \"bbox\": [800, 450, 830, 500]},\n  {\"symbol\": \"check valve\", \"bbox\": [100, 200, 130, 250]},\n  {\"symbol\": \"check valve\", \"bbox\": [750, 200, 780, 250]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 322,
+   "seconds": 27.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    130,
+    750,
+    210,
+    850
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    300,
+    600,
+    450,
+    800
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    500,
+    400,
+    700,
+    600
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    750,
+    300,
+    900,
+    500
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    100,
+    500,
+    130,
+    550
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    200,
+    800,
+    230,
+    850
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    550,
+    580,
+    600
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    800,
+    450,
+    830,
+    500
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    100,
+    200,
+    130,
+    250
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    750,
+    200,
+    780,
+    250
+   ]
+  }
+ ]
+}

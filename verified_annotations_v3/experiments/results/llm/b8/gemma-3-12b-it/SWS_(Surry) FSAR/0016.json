@@ -1,0 +1,159 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each label, tag, note, and vertical text in the provided piping and instrumentation diagram:\n\n```json\n[\n  {\"bbox_2d\": [230, 750, 280, 780], \"text\": \"Unit 2\"},\n  {\"bbox_2d\": [530, 750, 590, 780], \"text\": \"Condenser\"},\n  {\"bbox_2d\": [880, 750, 930, 780], \"text\": \"TB SW\"},\n  {\"bbox_2d\": [850, 700, 900, 720], \"text\": \"(ABANDO\"},\n  {\"bbox_2d\": [850, 720, 900, 740], \"text\": \"IN PLACE\"},\n  {\"bbox_2d\": [10, 10, 100, 30], \"text\": \"Vertical Text\"},\n  {\"bbox_2d\": [10, 100, 100, 120], \"text\": \"Vertical Text\"},\n  {\"bbox_2d\": [10, 190, 100, 210], \"text\": \"Vertical Text\"},\n  {\"bbox_2d\": [10, 270, 100, 290], \"text\": \"Vertical Text\"},\n  {\"bbox_2d\": [10, 350, 100, 370], \"text\": \"Vertical Text\"},\n  {\"bbox_2d\": [10, 430, 100, 450], \"text\": \"Vertical Text\"},\n  {\"bbox_2d\": [10, 510, 100, 530], \"text\": \"Vertical Text\"},\n  {\"bbox_2d\": [10, 590, 100, 610], \"text\": \"Vertical Text\"},\n  {\"bbox_2d\": [10, 670, 100, 690], \"text\": \"Vertical Text\"},\n  {\"bbox_2d\": [10, 750, 100, 770], \"text\": \"Vertical Text\"},\n  {\"bbox_2d\": [10, 830, 100, 850], \"text\": \"Vertical Text\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate and based on the provided image.\n*   \"Vertical Text\" is a placeholder for the vertical labels that are not legible in the image.  If you can provide a clearer image, I can attempt to read those labels.",
+   "tokens_in": 371,
+   "tokens_out": 647,
+   "seconds": 59.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    750,
+    280,
+    780
+   ],
+   "text": "Unit 2"
+  },
+  {
+   "bbox_2d": [
+    530,
+    750,
+    590,
+    780
+   ],
+   "text": "Condenser"
+  },
+  {
+   "bbox_2d": [
+    880,
+    750,
+    930,
+    780
+   ],
+   "text": "TB SW"
+  },
+  {
+   "bbox_2d": [
+    850,
+    700,
+    900,
+    720
+   ],
+   "text": "(ABANDO"
+  },
+  {
+   "bbox_2d": [
+    850,
+    720,
+    900,
+    740
+   ],
+   "text": "IN PLACE"
+  },
+  {
+   "bbox_2d": [
+    10,
+    10,
+    100,
+    30
+   ],
+   "text": "Vertical Text"
+  },
+  {
+   "bbox_2d": [
+    10,
+    100,
+    100,
+    120
+   ],
+   "text": "Vertical Text"
+  },
+  {
+   "bbox_2d": [
+    10,
+    190,
+    100,
+    210
+   ],
+   "text": "Vertical Text"
+  },
+  {
+   "bbox_2d": [
+    10,
+    270,
+    100,
+    290
+   ],
+   "text": "Vertical Text"
+  },
+  {
+   "bbox_2d": [
+    10,
+    350,
+    100,
+    370
+   ],
+   "text": "Vertical Text"
+  },
+  {
+   "bbox_2d": [
+    10,
+    430,
+    100,
+    450
+   ],
+   "text": "Vertical Text"
+  },
+  {
+   "bbox_2d": [
+    10,
+    510,
+    100,
+    530
+   ],
+   "text": "Vertical Text"
+  },
+  {
+   "bbox_2d": [
+    10,
+    590,
+    100,
+    610
+   ],
+   "text": "Vertical Text"
+  },
+  {
+   "bbox_2d": [
+    10,
+    670,
+    100,
+    690
+   ],
+   "text": "Vertical Text"
+  },
+  {
+   "bbox_2d": [
+    10,
+    750,
+    100,
+    770
+   ],
+   "text": "Vertical Text"
+  },
+  {
+   "bbox_2d": [
+    10,
+    830,
+    100,
+    850
+   ],
+   "text": "Vertical Text"
+  }
+ ]
+}

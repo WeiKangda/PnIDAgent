@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"INSIDE\\nCONTAINMENT\"},\n  {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"INSIDE\\nCONTAINMENT\"},\n  {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"SIDE\\nCONTAINMENT\"},\n  {\"bbox_2d\": [700, 200, 800, 250], \"text\": \"SIDE\\nCONTAINMENT\"},\n  {\"bbox_2d\": [400, 400, 450, 500], \"text\": \"1\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 197,
+   "seconds": 17.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "INSIDE\nCONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "INSIDE\nCONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "SIDE\nCONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    700,
+    200,
+    800,
+    250
+   ],
+   "text": "SIDE\nCONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    450,
+    500
+   ],
+   "text": "1"
+  }
+ ]
+}

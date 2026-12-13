@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each line of text found in the provided piping and instrumentation diagram:\n\n```json\n[\n  {\"bbox_2d\": [10, 10, 120, 120], \"text\": \"R\"},\n  {\"bbox_2d\": [200, 10, 350, 120], \"text\": \"PS42\"},\n  {\"bbox_2d\": [220, 150, 350, 250], \"text\": \"NO/FAI\\n1885C\"},\n  {\"bbox_2d\": [220, 270, 350, 370], \"text\": \"NO/FAI\\n1885B\"},\n  {\"bbox_2d\": [220, 400, 350, 500], \"text\": \"NO/FAI\\n1885D\"},\n  {\"bbox_2d\": [220, 520, 350, 620], \"text\": \"NO/FAI\\n1885A\"},\n  {\"bbox_2d\": [400, 10, 550, 120], \"text\": \"POWER\\nREMOVED\"},\n  {\"bbox_2d\": [400, 150, 550, 250], \"text\": \"6\\\"-SI-50\"},\n  {\"bbox_2d\": [400, 270, 550, 370], \"text\": \"NC/FAI\"},\n  {\"bbox_2d\": [400, 400, 550, 500], \"text\": \"6\\\"-SI-4\"},\n  {\"bbox_2d\": [400, 520, 550, 620], \"text\": \"1890B\"},\n  {\"bbox_2d\": [400, 650, 550, 750], \"text\": \"CV228\"},\n  {\"bbox_2d\": [10, 700, 120, 800], \"text\": \"POWER\\nREMOVED\"},\n  {\"bbox_2d\": [10, 830, 120, 930], \"text\": \"1864B\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate and based on the provided image.\n*   The bounding boxes are drawn around the entire text, including any newline characters (`\\n`).\n*   The scale is 0-1000 as requested.",
+   "tokens_in": 371,
+   "tokens_out": 634,
+   "seconds": 58.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    120,
+    120
+   ],
+   "text": "R"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    350,
+    120
+   ],
+   "text": "PS42"
+  },
+  {
+   "bbox_2d": [
+    220,
+    150,
+    350,
+    250
+   ],
+   "text": "NO/FAI\n1885C"
+  },
+  {
+   "bbox_2d": [
+    220,
+    270,
+    350,
+    370
+   ],
+   "text": "NO/FAI\n1885B"
+  },
+  {
+   "bbox_2d": [
+    220,
+    400,
+    350,
+    500
+   ],
+   "text": "NO/FAI\n1885D"
+  },
+  {
+   "bbox_2d": [
+    220,
+    520,
+    350,
+    620
+   ],
+   "text": "NO/FAI\n1885A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    10,
+    550,
+    120
+   ],
+   "text": "POWER\nREMOVED"
+  },
+  {
+   "bbox_2d": [
+    400,
+    150,
+    550,
+    250
+   ],
+   "text": "6\"-SI-50"
+  },
+  {
+   "bbox_2d": [
+    400,
+    270,
+    550,
+    370
+   ],
+   "text": "NC/FAI"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    550,
+    500
+   ],
+   "text": "6\"-SI-4"
+  },
+  {
+   "bbox_2d": [
+    400,
+    520,
+    550,
+    620
+   ],
+   "text": "1890B"
+  },
+  {
+   "bbox_2d": [
+    400,
+    650,
+    550,
+    750
+   ],
+   "text": "CV228"
+  },
+  {
+   "bbox_2d": [
+    10,
+    700,
+    120,
+    800
+   ],
+   "text": "POWER\nREMOVED"
+  },
+  {
+   "bbox_2d": [
+    10,
+    830,
+    120,
+    930
+   ],
+   "text": "1864B"
+  }
+ ]
+}

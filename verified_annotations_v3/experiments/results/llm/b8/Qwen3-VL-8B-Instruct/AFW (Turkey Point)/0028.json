@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [102, 372, 172, 777], \"text\": \"SG4A\"},\n\t{\"bbox_2d\": [572, 372, 642, 777], \"text\": \"SG4B\"},\n\t{\"bbox_2d\": [322, 0, 402, 137], \"text\": \"TD-52\"},\n\t{\"bbox_2d\": [782, 0, 862, 137], \"text\": \"TD-53\"},\n\t{\"bbox_2d\": [592, 712, 902, 800], \"text\": \"NUREG/CR\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 181,
+   "seconds": 7.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    102,
+    372,
+    172,
+    777
+   ],
+   "text": "SG4A"
+  },
+  {
+   "bbox_2d": [
+    572,
+    372,
+    642,
+    777
+   ],
+   "text": "SG4B"
+  },
+  {
+   "bbox_2d": [
+    322,
+    0,
+    402,
+    137
+   ],
+   "text": "TD-52"
+  },
+  {
+   "bbox_2d": [
+    782,
+    0,
+    862,
+    137
+   ],
+   "text": "TD-53"
+  },
+  {
+   "bbox_2d": [
+    592,
+    712,
+    902,
+    800
+   ],
+   "text": "NUREG/CR"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines, symbols, and text. The diagram is drawn in black on a white background.\n\nHere are the coordinates and text of each line of text in the image:\n\n*   **TD12**: The text \"TD12\" is located at the center of the image, near the middle of the diagram. The coordinates are (500, 500, 550, 550).\n*   **X**: The symbol \"X\" is located at the top-left corner of the image, near the top of the diagram. The coordinates are (100, 100, 150, 150).\n*   **TD12**: The text \"TD12\" is located at the center of the image, near the middle of the diagram. The coordinates are (500, 500, 550, 550).\n\nThe image shows a piping and instrumentation diagram with various lines, symbols, and text. The diagram is drawn in black on a white background. The text \"TD12\" is located at the center of the image, near the middle of the diagram. The symbol \"X\" is located at the top-left corner of the image, near the top of the diagram. The text \"TD12\" is located at the center of the image, near the middle of the diagram.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [100, 100, 150, 150], \"text\": \"X\"}, {\"bbox_2d\": [500, 500, 550, 550], \"text\": \"TD12\"}, {\"bbox_2d\": [500, 500, 550, 550], \"text\": \"TD12\"}]",
+   "tokens_in": 108,
+   "tokens_out": 350,
+   "seconds": 20.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    150,
+    150
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    550,
+    550
+   ],
+   "text": "TD12"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    550,
+    550
+   ],
+   "text": "TD12"
+  }
+ ]
+}

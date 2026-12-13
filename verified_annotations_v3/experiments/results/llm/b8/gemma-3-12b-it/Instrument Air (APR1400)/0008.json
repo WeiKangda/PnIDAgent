@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [130, 100, 220, 150], \"text\": \"CLOSED LOOP SURGE TANK TK03\"},\n  {\"bbox_2d\": [250, 100, 280, 130], \"text\": \"PUMP\"},\n  {\"bbox_2d\": [300, 100, 330, 130], \"text\": \"V2216\"},\n  {\"bbox_2d\": [300, 200, 330, 230], \"text\": \"ST03\"},\n  {\"bbox_2d\": [300, 300, 330, 330], \"text\": \"V4001\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 198,
+   "seconds": 18.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    130,
+    100,
+    220,
+    150
+   ],
+   "text": "CLOSED LOOP SURGE TANK TK03"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    280,
+    130
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    330,
+    130
+   ],
+   "text": "V2216"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    330,
+    230
+   ],
+   "text": "ST03"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    330,
+    330
+   ],
+   "text": "V4001"
+  }
+ ]
+}

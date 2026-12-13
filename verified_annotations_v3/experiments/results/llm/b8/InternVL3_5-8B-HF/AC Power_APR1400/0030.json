@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"UNIT AUX. XFMR 1N\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"13.8kV\"},\n    {\"bbox_2d\": [250, 200, 300, 250], \"text\": \"4160V\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"EMERGENCY\"},\n    {\"bbox_2d\": [100, 400, 200, 450], \"text\": \"SAFETY\"},\n    {\"bbox_2d\": [100, 500, 200, 550], \"text\": \"6kV SWGR 1N\"},\n    {\"bbox_2d\": [350, 500, 450, 550], \"text\": \"NO\"},\n    {\"bbox_2d\": [500, 500, 550, 550], \"text\": \"TO AAC SWGR\"},\n    {\"bbox_2d\": [650, 500, 750, 550], \"text\": \"1N\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 397,
+   "seconds": 15.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "UNIT AUX. XFMR 1N"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "13.8kV"
+  },
+  {
+   "bbox_2d": [
+    250,
+    200,
+    300,
+    250
+   ],
+   "text": "4160V"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "EMERGENCY"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    450
+   ],
+   "text": "SAFETY"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    200,
+    550
+   ],
+   "text": "6kV SWGR 1N"
+  },
+  {
+   "bbox_2d": [
+    350,
+    500,
+    450,
+    550
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    550,
+    550
+   ],
+   "text": "TO AAC SWGR"
+  },
+  {
+   "bbox_2d": [
+    650,
+    500,
+    750,
+    550
+   ],
+   "text": "1N"
+  }
+ ]
+}

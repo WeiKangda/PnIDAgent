@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"bbox_2d\": [100, 100, 300, 150],\n        \"text\": \"MOTOR DRIVEN\"\n    },\n    {\n        \"bbox_2d\": [350, 100, 500, 150],\n        \"text\": \"AF PUMP\"\n    },\n    {\n        \"bbox_2d\": [550, 100, 650, 150],\n        \"text\": \"PP02B\"\n    },\n    {\n        \"bbox_2d\": [100, 200, 200, 250],\n        \"text\": \"V1012B\"\n    },\n    {\n        \"bbox_2d\": [100, 300, 300, 350],\n        \"text\": \"FROM CST\"\n    },\n    {\n        \"bbox_2d\": [100, 400, 400, 450],\n        \"text\": \"Figure 2.7.1.5-1\"\n    },\n    {\n        \"bbox_2d\": [450, 400, 700, 450],\n        \"text\": \"Auxiliary\"\n    },\n    {\n        \"bbox_2d\": [400, 500, 600, 550],\n        \"text\": \"2.7-54\"\n    }\n]\n```",
+   "tokens_in": 370,
+   "tokens_out": 341,
+   "seconds": 17.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    300,
+    150
+   ],
+   "text": "MOTOR DRIVEN"
+  },
+  {
+   "bbox_2d": [
+    350,
+    100,
+    500,
+    150
+   ],
+   "text": "AF PUMP"
+  },
+  {
+   "bbox_2d": [
+    550,
+    100,
+    650,
+    150
+   ],
+   "text": "PP02B"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "V1012B"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    300,
+    350
+   ],
+   "text": "FROM CST"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    400,
+    450
+   ],
+   "text": "Figure 2.7.1.5-1"
+  },
+  {
+   "bbox_2d": [
+    450,
+    400,
+    700,
+    450
+   ],
+   "text": "Auxiliary"
+  },
+  {
+   "bbox_2d": [
+    400,
+    500,
+    600,
+    550
+   ],
+   "text": "2.7-54"
+  }
+ ]
+}

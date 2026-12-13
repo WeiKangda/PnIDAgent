@@ -1,0 +1,330 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 116, 186, 146], \"text\": \"ESW PUMP 1A\"},\n  {\"bbox_2d\": [116, 162, 186, 192], \"text\": \"AF PUMP A\"},\n  {\"bbox_2d\": [116, 198, 211, 228], \"text\": \"CCW PUMP 1A\"},\n  {\"bbox_2d\": [116, 228, 256, 248], \"text\": \"CHARGING PUMP 1\"},\n  {\"bbox_2d\": [116, 248, 186, 278], \"text\": \"COOLING TOWER\"},\n  {\"bbox_2d\": [116, 278, 186, 308], \"text\": \"FAN 1A\"},\n  {\"bbox_2d\": [116, 334, 186, 364], \"text\": \"4160-480V\"},\n  {\"bbox_2d\": [116, 364, 176, 394], \"text\": \"TR\"},\n  {\"bbox_2d\": [116, 394, 186, 424], \"text\": \"480V\"},\n  {\"bbox_2d\": [116, 424, 166, 454], \"text\": \"LC 1A\"},\n  {\"bbox_2d\": [116, 454, 186, 484], \"text\": \"480V\"},\n  {\"bbox_2d\": [116, 484, 166, 514], \"text\": \"LC 2\"},\n  {\"bbox_2d\": [116, 540, 186, 570], \"text\": \"MCC\"},\n  {\"bbox_2d\": [116, 570, 166, 590], \"text\": \"1A, 2A\"},\n  {\"bbox_2d\": [116, 590, 186, 610], \"text\": \"3A, 4A\"},\n  {\"bbox_2d\": [116, 610, 186, 640], \"text\": \"5A\"},\n  {\"bbox_2d\": [116, 666, 186, 696], \"text\": \"TO 480V LC\"},\n  {\"bbox_2d\": [116, 696, 186, 726], \"text\": \"(DIV.II)\"},\n  {\"bbox_2d\": [116, 752, 186, 782], \"text\": \"NO\"},\n  {\"bbox_2d\": [116, 808, 186, 838], \"text\": \"PRESS HTRS\"},\n  {\"bbox_2d\": [116, 838, 186, 868], \"text\": \"BACK-UP\"},\n  {\"bbox_2d\": [116, 868, 186, 898], \"text\": \"GROUP B-1\"},\n  {\"bbox_2d\": [116, 924, 186, 954], \"text\": \"NON-CLASS 1E\"},\n  {\"bbox_2d\": [116, 954, 186, 984], \"text\": \"CLASS 1E\"},\n  {\"bbox_2d\": [116, 1000, 186, 1030], \"text\": \"TO SWITCHY\"},\n  {\"bbox_2d\": [116, 1030, 186, 1060], \"text\": \"H\"},\n  {\"bbox_2d\": [616, 116, 686, 146], \"text\": \"4160-480V\"},\n  {\"bbox_2d\": [616, 146, 606, 176], \"text\": \"TR\"},\n  {\"bbox_2d\": [616, 176, 686, 206], \"text\": \"480V\"},\n  {\"bbox_2d\": [616, 206, 606, 236], \"text\": \"LC 1A\"},\n  {\"bbox_2d\": [616, 236, 686, 266], \"text\": \"NON-CLASS 1E\"},\n  {\"bbox_2d\": [616, 266, 686, 296], \"text\": \"CLASS 1E\"},\n  {\"bbox_2d\": [116, 30, 186, 60], \"text\": \"M\"},\n  {\"bbox_2d\": [30, 30, 1000, 980], \"text\": \"CONNECTION BOX FOR\"},\n  {\"bbox_2d\": [30, 60, 1000, 90], \"text\": \"480V MOBILE GTG\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 1310,
+   "seconds": 127.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    186,
+    146
+   ],
+   "text": "ESW PUMP 1A"
+  },
+  {
+   "bbox_2d": [
+    116,
+    162,
+    186,
+    192
+   ],
+   "text": "AF PUMP A"
+  },
+  {
+   "bbox_2d": [
+    116,
+    198,
+    211,
+    228
+   ],
+   "text": "CCW PUMP 1A"
+  },
+  {
+   "bbox_2d": [
+    116,
+    228,
+    256,
+    248
+   ],
+   "text": "CHARGING PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    116,
+    248,
+    186,
+    278
+   ],
+   "text": "COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    116,
+    278,
+    186,
+    308
+   ],
+   "text": "FAN 1A"
+  },
+  {
+   "bbox_2d": [
+    116,
+    334,
+    186,
+    364
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    116,
+    364,
+    176,
+    394
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    116,
+    394,
+    186,
+    424
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    116,
+    424,
+    166,
+    454
+   ],
+   "text": "LC 1A"
+  },
+  {
+   "bbox_2d": [
+    116,
+    454,
+    186,
+    484
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    116,
+    484,
+    166,
+    514
+   ],
+   "text": "LC 2"
+  },
+  {
+   "bbox_2d": [
+    116,
+    540,
+    186,
+    570
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    116,
+    570,
+    166,
+    590
+   ],
+   "text": "1A, 2A"
+  },
+  {
+   "bbox_2d": [
+    116,
+    590,
+    186,
+    610
+   ],
+   "text": "3A, 4A"
+  },
+  {
+   "bbox_2d": [
+    116,
+    610,
+    186,
+    640
+   ],
+   "text": "5A"
+  },
+  {
+   "bbox_2d": [
+    116,
+    666,
+    186,
+    696
+   ],
+   "text": "TO 480V LC"
+  },
+  {
+   "bbox_2d": [
+    116,
+    696,
+    186,
+    726
+   ],
+   "text": "(DIV.II)"
+  },
+  {
+   "bbox_2d": [
+    116,
+    752,
+    186,
+    782
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    116,
+    808,
+    186,
+    838
+   ],
+   "text": "PRESS HTRS"
+  },
+  {
+   "bbox_2d": [
+    116,
+    838,
+    186,
+    868
+   ],
+   "text": "BACK-UP"
+  },
+  {
+   "bbox_2d": [
+    116,
+    868,
+    186,
+    898
+   ],
+   "text": "GROUP B-1"
+  },
+  {
+   "bbox_2d": [
+    116,
+    924,
+    186,
+    954
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    116,
+    954,
+    186,
+    984
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    116,
+    1000,
+    186,
+    1030
+   ],
+   "text": "TO SWITCHY"
+  },
+  {
+   "bbox_2d": [
+    116,
+    1030,
+    186,
+    1060
+   ],
+   "text": "H"
+  },
+  {
+   "bbox_2d": [
+    616,
+    116,
+    686,
+    146
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    616,
+    146,
+    606,
+    176
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    616,
+    176,
+    686,
+    206
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    616,
+    206,
+    606,
+    236
+   ],
+   "text": "LC 1A"
+  },
+  {
+   "bbox_2d": [
+    616,
+    236,
+    686,
+    266
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    616,
+    266,
+    686,
+    296
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    116,
+    30,
+    186,
+    60
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    30,
+    30,
+    1000,
+    980
+   ],
+   "text": "CONNECTION BOX FOR"
+  },
+  {
+   "bbox_2d": [
+    30,
+    60,
+    1000,
+    90
+   ],
+   "text": "480V MOBILE GTG"
+  }
+ ]
+}

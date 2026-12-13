@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 517, 148, 550], \"text\": \"ESSENTIAL\"},\n\t{\"bbox_2d\": [0, 550, 148, 583], \"text\": \"CHILLER\"},\n\t{\"bbox_2d\": [0, 657, 148, 690], \"text\": \"ESSENTIAL\"},\n\t{\"bbox_2d\": [0, 690, 148, 723], \"text\": \"CHILLER\"},\n\t{\"bbox_2d\": [200, 657, 280, 690], \"text\": \"H01A\"},\n\t{\"bbox_2d\": [200, 690, 280, 723], \"text\": \"CH01B)\"},\n\t{\"bbox_2d\": [280, 517, 400, 550], \"text\": \"V1020A\"},\n\t{\"bbox_2d\": [280, 550, 400, 583], \"text\": \"V1020B)\"},\n\t{\"bbox_2d\": [280, 657, 400, 690], \"text\": \"V1024A\"},\n\t{\"bbox_2d\": [280, 690, 400, 723], \"text\": \"V1024B)\"},\n\t{\"bbox_2d\": [0, 0, 1000, 1000], \"text\": \"1. ECWS CONSISTS OF TWO MECHANICAL DIVISIONS. ONLY ONE OF TWO DIVISIONS IS SHOWN.\"},\n\t{\"bbox_2d\": [0, 100, 1000, 150], \"text\": \"2. THE PARENTHESES INDICATE THE OTHER\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 461,
+   "seconds": 18.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    517,
+    148,
+    550
+   ],
+   "text": "ESSENTIAL"
+  },
+  {
+   "bbox_2d": [
+    0,
+    550,
+    148,
+    583
+   ],
+   "text": "CHILLER"
+  },
+  {
+   "bbox_2d": [
+    0,
+    657,
+    148,
+    690
+   ],
+   "text": "ESSENTIAL"
+  },
+  {
+   "bbox_2d": [
+    0,
+    690,
+    148,
+    723
+   ],
+   "text": "CHILLER"
+  },
+  {
+   "bbox_2d": [
+    200,
+    657,
+    280,
+    690
+   ],
+   "text": "H01A"
+  },
+  {
+   "bbox_2d": [
+    200,
+    690,
+    280,
+    723
+   ],
+   "text": "CH01B)"
+  },
+  {
+   "bbox_2d": [
+    280,
+    517,
+    400,
+    550
+   ],
+   "text": "V1020A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    550,
+    400,
+    583
+   ],
+   "text": "V1020B)"
+  },
+  {
+   "bbox_2d": [
+    280,
+    657,
+    400,
+    690
+   ],
+   "text": "V1024A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    690,
+    400,
+    723
+   ],
+   "text": "V1024B)"
+  },
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    1000
+   ],
+   "text": "1. ECWS CONSISTS OF TWO MECHANICAL DIVISIONS. ONLY ONE OF TWO DIVISIONS IS SHOWN."
+  },
+  {
+   "bbox_2d": [
+    0,
+    100,
+    1000,
+    150
+   ],
+   "text": "2. THE PARENTHESES INDICATE THE OTHER"
+  }
+ ]
+}

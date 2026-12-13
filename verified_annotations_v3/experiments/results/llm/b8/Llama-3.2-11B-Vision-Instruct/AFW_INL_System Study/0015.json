@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image is a table with text, and the text is not a piping and instrumentation diagram. The text is in the following format:\n\n*   Table 9. Listing of\n*   Class\n*   Plant\n*   Class 2\n*   Arkan\n*   Class 2\n*   Braid\n*   Class 2\n*   Braid\n*   Class 2\n*   Byron\n*   Class 2\n*   Byron\n\nThe bounding box coordinates for each line of text are as follows:\n\n*   Table 9. Listing of: [0, 0, 1000, 100]\n*   Class: [0, 100, 1000, 200]\n*   Plant: [0, 200, 1000, 300]\n*   Class 2: [0, 300, 1000, 400]\n*   Arkan: [0, 400, 1000, 500]\n*   Class 2: [0, 500, 1000, 600]\n*   Braid: [0, 600, 1000, 700]\n*   Class 2: [0, 700, 1000, 800]\n*   Braid: [0, 800, 1000, 900]\n*   Class 2: [0, 900, 1000, 1000]\n*   Byron: [0, 1000, 1000, 1100]\n*   Class 2: [0, 1100, 1000, 1200]\n*   Byron: [0, 1200, 1000, 1300]\n\nThe JSON output is as follows:\n\n[{\"bbox_2d\": [0, 0, 1000, 100], \"text\": \"Table 9. Listing of\"}, {\"bbox_2d\": [0, 100, 1000, 200], \"text\": \"Class\"}, {\"bbox_2d\": [0, 200, 1000, 300], \"text\": \"Plant\"}, {\"bbox_2d\": [0, 300, 1000, 400], \"text\": \"Class 2\"}, {\"bbox_2d\": [0, 400, 1000, 500], \"text\": \"Arkan\"}, {\"bbox_2d\": [0, 500, 1000, 600], \"text\": \"Class 2\"}, {\"bbox_2d\": [0, 600, 1000, 700], \"text\": \"Braid\"}, {\"bbox_2d\": [0, 700, 1000, 800], \"text\": \"Class 2\"}, {\"bbox_2d\": [0, 800, 1000, 900], \"text\": \"Braid\"}, {\"bbox_2d\": [0, 900, 1000, 1000], \"text\": \"Class 2\"}, {\"bbox_2d\": [0, 1000, 1000, 1100], \"text\": \"Byron\"}, {\"bbox_2d\": [0, 1100, 1000, 1200], \"text\": \"Class 2\"}, {\"bbox_2d\": [0, 1200, 1000, 1300], \"text\": \"Byron\"}]",
+   "tokens_in": 108,
+   "tokens_out": 718,
+   "seconds": 37.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

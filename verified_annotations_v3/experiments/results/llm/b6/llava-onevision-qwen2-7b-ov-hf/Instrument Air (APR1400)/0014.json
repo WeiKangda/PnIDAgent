@@ -1,0 +1,57 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"valve\",\n        \"x\": 183,\n        \"y\": 183,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"pump\",\n        \"x\": 363,\n        \"y\": 363,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"heat_exchanger\",\n        \"x\": 543,\n        \"y\": 543,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"instrument\",\n        \"x\": 723,\n        \"y\": 723,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"reducer\",\n        \"x\": 903,\n        \"y\": 903,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"flange\",\n        \"x\": 1083,\n        \"y\": 1083,\n        \"width\": 100,\n        \"height\": 100\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 297,
+   "seconds": 9.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "valve",
+   "x": 183,
+   "y": 183,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "pump",
+   "x": 363,
+   "y": 363,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "heat_exchanger",
+   "x": 543,
+   "y": 543,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "instrument",
+   "x": 723,
+   "y": 723,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "reducer",
+   "x": 903,
+   "y": 903,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "flange",
+   "x": 1083,
+   "y": 1083,
+   "width": 100,
+   "height": 100
+  }
+ ]
+}

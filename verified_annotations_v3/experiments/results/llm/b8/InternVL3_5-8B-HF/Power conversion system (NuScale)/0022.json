@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"Other its\"},\n    {\"bbox_2d\": [300, 200, 400, 250], \"text\": \"Gland Steam Exhauster\"},\n    {\"bbox_2d\": [500, 300, 600, 350], \"text\": \"To Atm\"},\n    {\"bbox_2d\": [700, 400, 800, 450], \"text\": \"RT\"},\n    {\"bbox_2d\": [900, 500, 1000, 550], \"text\": \"TGS\"},\n    {\"bbox_2d\": [900, 600, 1000, 650], \"text\": \"MSS\"},\n    {\"bbox_2d\": [100, 700, 200, 750], \"text\": \"\"}\n]\n```\n\nNote: The coordinates are approximations based on visual inspection. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 300,
+   "seconds": 11.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "Other its"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    400,
+    250
+   ],
+   "text": "Gland Steam Exhauster"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    350
+   ],
+   "text": "To Atm"
+  },
+  {
+   "bbox_2d": [
+    700,
+    400,
+    800,
+    450
+   ],
+   "text": "RT"
+  },
+  {
+   "bbox_2d": [
+    900,
+    500,
+    1000,
+    550
+   ],
+   "text": "TGS"
+  },
+  {
+   "bbox_2d": [
+    900,
+    600,
+    1000,
+    650
+   ],
+   "text": "MSS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    200,
+    750
+   ],
+   "text": ""
+  }
+ ]
+}

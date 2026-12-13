@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"valve\", \"bbox\": [170, 200, 220, 250]},\n  {\"symbol\": \"check valve\", \"bbox\": [250, 200, 280, 230]},\n  {\"symbol\": \"tank\", \"bbox\": [100, 300, 250, 450]},\n  {\"symbol\": \"pump\", \"bbox\": [170, 450, 220, 550]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [100, 550, 250, 700]},\n  {\"symbol\": \"valve\", \"bbox\": [500, 200, 550, 250]},\n  {\"symbol\": \"check valve\", \"bbox\": [550, 200, 580, 230]},\n  {\"symbol\": \"OR gate\", \"bbox\": [550, 250, 620, 300]},\n  {\"symbol\": \"check valve\", \"bbox\": [550, 300, 580, 330]},\n  {\"symbol\": \"reducer\", \"bbox\": [100, 750, 150, 850]},\n  {\"symbol\": \"flange\", \"bbox\": [250, 750, 280, 800]},\n  {\"symbol\": \"flange\", \"bbox\": [500, 750, 530, 800]},\n  {\"symbol\": \"flange\", \"bbox\": [550, 750, 580, 800]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 420,
+   "seconds": 38.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    200,
+    220,
+    250
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    250,
+    200,
+    280,
+    230
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    100,
+    300,
+    250,
+    450
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    170,
+    450,
+    220,
+    550
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    100,
+    550,
+    250,
+    700
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    500,
+    200,
+    550,
+    250
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    550,
+    200,
+    580,
+    230
+   ]
+  },
+  {
+   "symbol": "OR gate",
+   "bbox": [
+    550,
+    250,
+    620,
+    300
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    550,
+    300,
+    580,
+    330
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    100,
+    750,
+    150,
+    850
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    250,
+    750,
+    280,
+    800
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    500,
+    750,
+    530,
+    800
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    550,
+    750,
+    580,
+    800
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image is a black and white diagram of a piping and instrumentation system. The diagram is composed of various lines, symbols, and text. The text is located throughout the diagram, including labels, tags, and notes. The text is written in a standard font and is easily readable.\n\nTo find the coordinates of each piece of text, we need to use a computer vision technique such as Optical Character Recognition (OCR) or a similar method. This will allow us to identify the location of each piece of text within the image.\n\nOnce we have identified the location of each piece of text, we can use a computer vision technique such as object detection or image segmentation to determine the bounding box coordinates of each piece of text. The bounding box coordinates will provide us with the x and y coordinates of the top-left and bottom-right corners of each piece of text.\n\nHere is the JSON output of the text and its bounding box coordinates:\n\n[{\"bbox_2d\": [100, 200, 300, 400], \"text\": \"RSS C\"}, {\"bbox_2d\": [400, 500, 600, 700], \"text\": \"RSS B\"}, {\"bbox_2d\": [700, 800, 900, 1000], \"text\": \"STUB\"}, {\"bbox_2d\": [900, 1000, 1100, 1200], \"text\": \"DG 1\"}, {\"bbox_2d\": [1100, 1200, 1300, 1400], \"text\": \"1C\"}, {\"bbox_2d\": [1300, 1400, 1400, 1500], \"text\": \"1B\"}, {\"bbox_2d\": [1400, 1500, 1500, 1600], \"text\": \"V BUSES\"}, {\"bbox_2d\": [1500, 1600, 1600, 1700], \"text\": \"1H\"}]\n\nNote that the coordinates are on a 0-1000 scale, where 0,0 is the top-left corner of the image and 1000,1000 is the bottom-right corner.",
+   "tokens_in": 108,
+   "tokens_out": 449,
+   "seconds": 25.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    200,
+    300,
+    400
+   ],
+   "text": "RSS C"
+  },
+  {
+   "bbox_2d": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "text": "RSS B"
+  },
+  {
+   "bbox_2d": [
+    700,
+    800,
+    900,
+    1000
+   ],
+   "text": "STUB"
+  },
+  {
+   "bbox_2d": [
+    900,
+    1000,
+    1100,
+    1200
+   ],
+   "text": "DG 1"
+  },
+  {
+   "bbox_2d": [
+    1100,
+    1200,
+    1300,
+    1400
+   ],
+   "text": "1C"
+  },
+  {
+   "bbox_2d": [
+    1300,
+    1400,
+    1400,
+    1500
+   ],
+   "text": "1B"
+  },
+  {
+   "bbox_2d": [
+    1400,
+    1500,
+    1500,
+    1600
+   ],
+   "text": "V BUSES"
+  },
+  {
+   "bbox_2d": [
+    1500,
+    1600,
+    1600,
+    1700
+   ],
+   "text": "1H"
+  }
+ ]
+}

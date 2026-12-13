@@ -1,0 +1,28 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [530, 74, 608, 92], \"text\": \"ESSENTIAL\"},\n\t{\"bbox_2d\": [530, 92, 608, 110], \"text\": \"CHILLER\"},\n\t{\"bbox_2d\": [530, 144, 580, 157], \"text\": \"CH02A\"},\n\t{\"bbox_2d\": [530, 157, 580, 170], \"text\": \"(CH02B)\"},\n\t{\"bbox_2d\": [10, 110, 100, 127], \"text\": \"V1014A\"},\n\t{\"bbox_2d\": [10, 127, 100, 142], \"text\": \"(V1014B)\"},\n\t{\"bbox_2d\": [10, 170, 100, 186], \"text\": \"V1023A\"},\n\t{\"bbox_2d\": [10, 186, 100, 201], \"text\": \"(V1023B)\"},\n\t{\"bbox_2d\": [10, 228, 100, 244], \"text\": \"V102\"},\n\t{\"bbox_2d\": [10, 244, 100, 260], \"text\": \"(V10)\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 363,
+   "seconds": 12.1,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [467, 73, 579, 98], \"text\": \"ESSENTIAL\"},\n\t{\"bbox_2d\": [467, 98, 579, 120], \"text\": \"CHILLER\"},\n\t{\"bbox_2d\": [467, 145, 524, 158], \"text\": \"CH02A\"},\n\t{\"bbox_2d\": [467, 158, 524, 170], \"text\": \"(CH02B)\"},\n\t{\"bbox_2d\": [12, 119, 116, 135], \"text\": \"V1014A\"},\n\t{\"bbox_2d\": [12, 135, 116, 150], \"text\": \"(V1014B)\"},\n\t{\"bbox_2d\": [12, 170, 116, 186], \"text\": \"V1023A\"},\n\t{\"bbox_2d\": [12, 186, 116, 201], \"text\": \"(V1023B)\"},\n\t{\"bbox_2d\": [25, 235, 32, 240], \"text\": \"(\"},\n\t{\"bbox_2d\": [34, 235, 41, 240], \"text\": \")\"},\n\t{\"bbox_2d\": [43, 235, 50, 240], \"text\": \"(\"},\n\t{\"bbox_2d\": [52, 235, 59, 240], \"text\": \")\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 414,
+   "seconds": 15.0,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [530, 74, 609, 100], \"text\": \"ESSENTIAL\"},\n\t{\"bbox_2d\": [528, 106, 609, 132], \"text\": \"CHILLER\"},\n\t{\"bbox_2d\": [528, 147, 578, 160], \"text\": \"CH02A\"},\n\t{\"bbox_2d\": [528, 163, 578, 176], \"text\": \"(CH02B)\"},\n\t{\"bbox_2d\": [12, 113, 67, 131], \"text\": \"V1014A\"},\n\t{\"bbox_2d\": [12, 135, 67, 151], \"text\": \"(V1014B)\"},\n\t{\"bbox_2d\": [119, 113, 174, 131], \"text\": \"V1023A\"},\n\t{\"bbox_2d\": [119, 135, 174, 151], \"text\": \"(V1023B)\"},\n\t{\"bbox_2d\": [119, 16, 174, 33], \"text\": \"V102\"},\n\t{\"bbox_2d\": [119, 35, 174, 51], \"text\": \"(V10\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 363,
+   "seconds": 11.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

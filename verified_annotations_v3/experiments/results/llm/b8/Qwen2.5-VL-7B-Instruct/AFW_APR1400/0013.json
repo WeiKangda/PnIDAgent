@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [354, 486, 409, 507], \"text\": \"FROM DWST\"},\n\t{\"bbox_2d\": [354, 507, 409, 528], \"text\": \"V1600\"},\n\t{\"bbox_2d\": [19, 32, 40, 50], \"text\": \"N\"},\n\t{\"bbox_2d\": [51, 32, 65, 50], \"text\": \"3\"},\n\t{\"bbox_2d\": [252, 28, 300, 44], \"text\": \"TK01A\"},\n\t{\"bbox_2d\": [472, 306, 530, 322], \"text\": \"FROM RWT\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 206,
+   "seconds": 6.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    354,
+    486,
+    409,
+    507
+   ],
+   "text": "FROM DWST"
+  },
+  {
+   "bbox_2d": [
+    354,
+    507,
+    409,
+    528
+   ],
+   "text": "V1600"
+  },
+  {
+   "bbox_2d": [
+    19,
+    32,
+    40,
+    50
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    51,
+    32,
+    65,
+    50
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    252,
+    28,
+    300,
+    44
+   ],
+   "text": "TK01A"
+  },
+  {
+   "bbox_2d": [
+    472,
+    306,
+    530,
+    322
+   ],
+   "text": "FROM RWT"
+  }
+ ]
+}

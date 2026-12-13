@@ -1,0 +1,190 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\"x\": 100, \"y\": 100, \"width\": 200, \"height\": 200, \"type\": \"valve\"},\n    {\"x\": 300, \"y\": 100, \"width\": 200, \"height\": 200, \"type\": \"valve\"},\n    {\"x\": 500, \"y\": 100, \"width\": 200, \"height\": 200, \"type\": \"valve\"},\n    {\"x\": 700, \"y\": 100, \"width\": 200, \"height\": 200, \"type\": \"valve\"},\n    {\"x\": 900, \"y\": 100, \"width\": 200, \"height\": 200, \"type\": \"valve\"},\n    {\"x\": 100, \"y\": 300, \"width\": 200, \"height\": 200, \"type\": \"check_valve\"},\n    {\"x\": 300, \"y\": 300, \"width\": 200, \"height\": 200, \"type\": \"check_valve\"},\n    {\"x\": 500, \"y\": 300, \"width\": 200, \"height\": 200, \"type\": \"check_valve\"},\n    {\"x\": 700, \"y\": 300, \"width\": 200, \"height\": 200, \"type\": \"check_valve\"},\n    {\"x\": 900, \"y\": 300, \"width\": 200, \"height\": 200, \"type\": \"check_valve\"},\n    {\"x\": 100, \"y\": 500, \"width\": 200, \"height\": 200, \"type\": \"pump\"},\n    {\"x\": 300, \"y\": 500, \"width\": 200, \"height\": 200, \"type\": \"pump\"},\n    {\"x\": 500, \"y\": 500, \"width\": 200, \"height\": 200, \"type\": \"pump\"},\n    {\"x\": 700, \"y\": 500, \"width\": 200, \"height\": 200, \"type\": \"pump\"},\n    {\"x\": 900, \"y\": 500, \"width\": 200, \"height\": 200, \"type\": \"pump\"},\n    {\"x\": 100, \"y\": 700, \"width\": 200, \"height\": 200, \"type\": \"tank\"},\n    {\"x\": 300, \"y\": 700, \"width\": 200, \"height\": 200, \"type\": \"tank\"},\n    {\"x\": 500, \"y\": 700, \"width\": 200, \"height\": 200, \"type\": \"tank\"},\n    {\"x\": 700, \"y\": 700, \"width\": 200, \"height\": 200, \"type\": \"tank\"},\n    {\"x\": 900, \"y\": 700, \"width\": 200, \"height\": 200, \"type\": \"tank\"},\n    {\"x\": 100, \"y\": 900, \"width\": 200, \"height\": 200, \"type\": \"heat_exchanger\"},\n    {\"x\": 300, \"y\": 900, \"width\": 200, \"height\": 200, \"type\": \"heat_exchanger\"},\n    {\"x\": 500, \"y\": 900, \"width\": 200, \"height\": 200, \"type\": \"heat_exchanger\"},\n    {\"x\": 700, \"y\": 900, \"width\": 200, \"height\": 200, \"type\": \"heat_exchanger\"},\n    {\"x\": 900, \"y\": 900, \"width\": 200, \"height\": 200, \"type\": \"heat_exchanger\"}\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 1012,
+   "seconds": 33.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "x": 100,
+   "y": 100,
+   "width": 200,
+   "height": 200,
+   "type": "valve"
+  },
+  {
+   "x": 300,
+   "y": 100,
+   "width": 200,
+   "height": 200,
+   "type": "valve"
+  },
+  {
+   "x": 500,
+   "y": 100,
+   "width": 200,
+   "height": 200,
+   "type": "valve"
+  },
+  {
+   "x": 700,
+   "y": 100,
+   "width": 200,
+   "height": 200,
+   "type": "valve"
+  },
+  {
+   "x": 900,
+   "y": 100,
+   "width": 200,
+   "height": 200,
+   "type": "valve"
+  },
+  {
+   "x": 100,
+   "y": 300,
+   "width": 200,
+   "height": 200,
+   "type": "check_valve"
+  },
+  {
+   "x": 300,
+   "y": 300,
+   "width": 200,
+   "height": 200,
+   "type": "check_valve"
+  },
+  {
+   "x": 500,
+   "y": 300,
+   "width": 200,
+   "height": 200,
+   "type": "check_valve"
+  },
+  {
+   "x": 700,
+   "y": 300,
+   "width": 200,
+   "height": 200,
+   "type": "check_valve"
+  },
+  {
+   "x": 900,
+   "y": 300,
+   "width": 200,
+   "height": 200,
+   "type": "check_valve"
+  },
+  {
+   "x": 100,
+   "y": 500,
+   "width": 200,
+   "height": 200,
+   "type": "pump"
+  },
+  {
+   "x": 300,
+   "y": 500,
+   "width": 200,
+   "height": 200,
+   "type": "pump"
+  },
+  {
+   "x": 500,
+   "y": 500,
+   "width": 200,
+   "height": 200,
+   "type": "pump"
+  },
+  {
+   "x": 700,
+   "y": 500,
+   "width": 200,
+   "height": 200,
+   "type": "pump"
+  },
+  {
+   "x": 900,
+   "y": 500,
+   "width": 200,
+   "height": 200,
+   "type": "pump"
+  },
+  {
+   "x": 100,
+   "y": 700,
+   "width": 200,
+   "height": 200,
+   "type": "tank"
+  },
+  {
+   "x": 300,
+   "y": 700,
+   "width": 200,
+   "height": 200,
+   "type": "tank"
+  },
+  {
+   "x": 500,
+   "y": 700,
+   "width": 200,
+   "height": 200,
+   "type": "tank"
+  },
+  {
+   "x": 700,
+   "y": 700,
+   "width": 200,
+   "height": 200,
+   "type": "tank"
+  },
+  {
+   "x": 900,
+   "y": 700,
+   "width": 200,
+   "height": 200,
+   "type": "tank"
+  },
+  {
+   "x": 100,
+   "y": 900,
+   "width": 200,
+   "height": 200,
+   "type": "heat_exchanger"
+  },
+  {
+   "x": 300,
+   "y": 900,
+   "width": 200,
+   "height": 200,
+   "type": "heat_exchanger"
+  },
+  {
+   "x": 500,
+   "y": 900,
+   "width": 200,
+   "height": 200,
+   "type": "heat_exchanger"
+  },
+  {
+   "x": 700,
+   "y": 900,
+   "width": 200,
+   "height": 200,
+   "type": "heat_exchanger"
+  },
+  {
+   "x": 900,
+   "y": 900,
+   "width": 200,
+   "height": 200,
+   "type": "heat_exchanger"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following locations:\n\n*   \"RG SYSTEM\" is located at the bottom left corner of the image, with a bounding box of [0, 0, 100, 100].\n*   \"PRIMARY SAMPLING SYSTEM\" is located below \"RG SYSTEM\", with a bounding box of [0, 100, 100, 200].\n*   \"V238\" is located in the center of the image, with a bounding box of [400, 300, 500, 400].\n*   \"PT 101C\" is located on the right side of the image, with a bounding box of [900, 200, 1000, 300].\n*   \"PT 102C\" is located below \"PT 101C\", with a bounding box of [900, 300, 1000, 400].\n*   \"PT 105C\" is located below \"PT 102C\", with a bounding box of [900, 400, 1000, 500].\n*   \"PT 106C\" is located below \"PT 105C\", with a bounding box of [900, 500, 1000, 600].\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"RG SYSTEM\"}, {\"bbox_2d\": [0, 100, 100, 200], \"text\": \"PRIMARY SAMPLING SYSTEM\"}, {\"bbox_2d\": [400, 300, 500, 400], \"text\": \"V238\"}, {\"bbox_2d\": [900, 200, 1000, 300], \"text\": \"PT 101C\"}, {\"bbox_2d\": [900, 300, 1000, 400], \"text\": \"PT 102C\"}, {\"bbox_2d\": [900, 400, 1000, 500], \"text\": \"PT 105C\"}, {\"bbox_2d\": [900, 500, 1000, 600], \"text\": \"PT 106C\"}]",
+   "tokens_in": 108,
+   "tokens_out": 462,
+   "seconds": 25.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [380, 30, 420, 50], \"text\": \"Legend\"},\n    {\"bbox_2d\": [430, 30, 500, 50], \"text\": \"CVCS\"},\n    {\"bbox_2d\": [510, 30, 630, 50], \"text\": \"CHEMICAL AND VOLUME\"},\n    {\"bbox_2d\": [430, 50, 510, 70], \"text\": \"FCV\"},\n    {\"bbox_2d\": [520, 50, 610, 70], \"text\": \"FLOW CONTROL VALVE\"},\n    {\"bbox_2d\": [430, 70, 500, 90], \"text\": \"HCV\"},\n    {\"bbox_2d\": [520, 70, 600, 90], \"text\": \"HAND CONTROL VALVE\"},\n    {\"bbox_2d\": [430, 90, 500, 110], \"text\": \"RHR\"},\n    {\"bbox_2d\": [520, 90, 620, 110], \"text\": \"RESIDUAL HEAT REMOVAL\"},\n    {\"bbox_2d\": [430, 110, 500, 130], \"text\": \"RWST\"},\n    {\"bbox_2d\": [520, 110, 610, 130], \"text\": \"REFUELING WATER STORAGE\"},\n    {\"bbox_2d\": [430, 130, 540, 150], \"text\": \"MOTOR OPERATED VALVE\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 464,
+   "seconds": 18.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    380,
+    30,
+    420,
+    50
+   ],
+   "text": "Legend"
+  },
+  {
+   "bbox_2d": [
+    430,
+    30,
+    500,
+    50
+   ],
+   "text": "CVCS"
+  },
+  {
+   "bbox_2d": [
+    510,
+    30,
+    630,
+    50
+   ],
+   "text": "CHEMICAL AND VOLUME"
+  },
+  {
+   "bbox_2d": [
+    430,
+    50,
+    510,
+    70
+   ],
+   "text": "FCV"
+  },
+  {
+   "bbox_2d": [
+    520,
+    50,
+    610,
+    70
+   ],
+   "text": "FLOW CONTROL VALVE"
+  },
+  {
+   "bbox_2d": [
+    430,
+    70,
+    500,
+    90
+   ],
+   "text": "HCV"
+  },
+  {
+   "bbox_2d": [
+    520,
+    70,
+    600,
+    90
+   ],
+   "text": "HAND CONTROL VALVE"
+  },
+  {
+   "bbox_2d": [
+    430,
+    90,
+    500,
+    110
+   ],
+   "text": "RHR"
+  },
+  {
+   "bbox_2d": [
+    520,
+    90,
+    620,
+    110
+   ],
+   "text": "RESIDUAL HEAT REMOVAL"
+  },
+  {
+   "bbox_2d": [
+    430,
+    110,
+    500,
+    130
+   ],
+   "text": "RWST"
+  },
+  {
+   "bbox_2d": [
+    520,
+    110,
+    610,
+    130
+   ],
+   "text": "REFUELING WATER STORAGE"
+  },
+  {
+   "bbox_2d": [
+    430,
+    130,
+    540,
+    150
+   ],
+   "text": "MOTOR OPERATED VALVE"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines, symbols, and text. The diagram is divided into sections, each representing a different part of the system. The lines and symbols are used to represent the flow of fluids, the location of valves and other components, and the connections between them.\n\nHere are the details of the diagram:\n\n*   **Section 1:**\n    *   The first section shows a large tank with a valve and a pipe connected to it. The tank is labeled \"TANK 1\" and the valve is labeled \"V1\".\n    *   There is also a small symbol that looks like a triangle with an arrow pointing upwards, which may indicate a pump or a motor.\n*   **Section 2:**\n    *   The second section shows a series of pipes and valves connected to a smaller tank. The tank is labeled \"TANK 2\" and the valves are labeled \"V2\" and \"V3\".\n    *   There is also a symbol that looks like a circle with a line through it, which may indicate a valve or a flow control device.\n*   **Section 3:**\n    *   The third section shows a large pipe with a valve and a connection to a smaller pipe. The valve is labeled \"V4\" and the smaller pipe is labeled \"PIPE 1\".\n    *   There is also a symbol that looks like a square with a line through it, which may indicate a valve or a flow control device.\n*   **Section 4:**\n    *   The fourth section shows a series of pipes and valves connected to a large tank. The tank is labeled \"TANK 3\" and the valves are labeled \"V5\" and \"V6\".\n    *   There is also a symbol that looks like a triangle with an arrow pointing downwards, which may indicate a pump or a motor.\n\nOverall, the diagram appears to be a detailed representation of a complex piping and instrumentation system, with various components and connections that are labeled and annotated. The use of symbols and labels allows the viewer to understand the function and purpose of each component, and how they interact with each other.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"TANK 1\"}, {\"bbox_2d\": [200, 200, 400, 400], \"text\": \"V1\"}, {\"bbox_2d\": [500, 500, 600, 600], \"text\": \"TANK 2\"}, {\"bbox_2d\": [700, 700, 800, 800], \"text\": \"V2\"}, {\"bbox_2d\": [900, 900, 1000, 1000], \"text\": \"V3\"}, {\"bbox_2d\": [0, 500, 100, 600], \"text\": \"V4\"}, {\"bbox_2d\": [200, 700, 400, 800], \"text\": \"PIPE 1\"}, {\"bbox_2d\": [500, 900, 600, 1000], \"text\": \"TANK 3\"}, {\"bbox_2d\": [700, 100, 800, 200], \"text\": \"V5\"}, {\"bbox_2d\": [900, 400, 1000, 500], \"text\": \"V6\"}]",
+   "tokens_in": 108,
+   "tokens_out": 708,
+   "seconds": 38.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "text": "TANK 1"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    400,
+    400
+   ],
+   "text": "V1"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    600
+   ],
+   "text": "TANK 2"
+  },
+  {
+   "bbox_2d": [
+    700,
+    700,
+    800,
+    800
+   ],
+   "text": "V2"
+  },
+  {
+   "bbox_2d": [
+    900,
+    900,
+    1000,
+    1000
+   ],
+   "text": "V3"
+  },
+  {
+   "bbox_2d": [
+    0,
+    500,
+    100,
+    600
+   ],
+   "text": "V4"
+  },
+  {
+   "bbox_2d": [
+    200,
+    700,
+    400,
+    800
+   ],
+   "text": "PIPE 1"
+  },
+  {
+   "bbox_2d": [
+    500,
+    900,
+    600,
+    1000
+   ],
+   "text": "TANK 3"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    200
+   ],
+   "text": "V5"
+  },
+  {
+   "bbox_2d": [
+    900,
+    400,
+    1000,
+    500
+   ],
+   "text": "V6"
+  }
+ ]
+}

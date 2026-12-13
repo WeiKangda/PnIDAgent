@@ -1,0 +1,67 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [304, 56, 367, 158], \"label\": \"valve\"},\n\t{\"bbox_2d\": [439, 268, 500, 314], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 238, 500, 282], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 198, 500, 242], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 158, 500, 202], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 118, 500, 162], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 78, 500, 122], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 38, 500, 82], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 38, 500, 82], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 38, 500, 82], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 38, 500, 82], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 38, 500, 82], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 38, 500, 82], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 38, 500, 82], \"label\": \"valve\"},\n\t{\"bbox_2d\": [450, 38, 500, 82], \"label\": \"valve\"},\n",
+   "tokens_in": 556,
+   "tokens_out": 496,
+   "seconds": 18.4,
+   "stopped_loop": true
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [314, 57, 369, 158], \"label\": \"valve\"},\n\t{\"bbox_2d\": [404, 257, 473, 328], \"label\": \"valve\"},\n\t{\"bbox_2d\": [448, 269, 509, 340], \"label\": \"valve\"},\n\t{\"bbox_2d\": [394, 398, 546, 571], \"label\": \"pump\"},\n\t{\"bbox_2d\": [464, 318, 597, 430], \"label\": \"tank\"}\n]\n```",
+   "tokens_in": 556,
+   "tokens_out": 175,
+   "seconds": 6.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    314,
+    57,
+    369,
+    158
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox_2d": [
+    404,
+    257,
+    473,
+    328
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox_2d": [
+    448,
+    269,
+    509,
+    340
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox_2d": [
+    394,
+    398,
+    546,
+    571
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox_2d": [
+    464,
+    318,
+    597,
+    430
+   ],
+   "label": "tank"
+  }
+ ]
+}

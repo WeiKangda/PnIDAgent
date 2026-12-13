@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [278, 87, 392, 123], \"text\": \"V0918A\"},\n\t{\"bbox_2d\": [278, 123, 402, 153], \"text\": \"(V0918B)\"},\n\t{\"bbox_2d\": [412, 262, 852, 292], \"text\": \"EDG RM NORMAL\"},\n\t{\"bbox_2d\": [412, 292, 852, 322], \"text\": \"SUPPLY AIR HANDLING UNIT\"},\n\t{\"bbox_2d\": [902, 362, 1000, 432], \"text\": \"Fig\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 190,
+   "seconds": 7.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    278,
+    87,
+    392,
+    123
+   ],
+   "text": "V0918A"
+  },
+  {
+   "bbox_2d": [
+    278,
+    123,
+    402,
+    153
+   ],
+   "text": "(V0918B)"
+  },
+  {
+   "bbox_2d": [
+    412,
+    262,
+    852,
+    292
+   ],
+   "text": "EDG RM NORMAL"
+  },
+  {
+   "bbox_2d": [
+    412,
+    292,
+    852,
+    322
+   ],
+   "text": "SUPPLY AIR HANDLING UNIT"
+  },
+  {
+   "bbox_2d": [
+    902,
+    362,
+    1000,
+    432
+   ],
+   "text": "Fig"
+  }
+ ]
+}

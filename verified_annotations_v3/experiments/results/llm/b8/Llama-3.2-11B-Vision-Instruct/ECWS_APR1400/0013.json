@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components and labels. The diagram is divided into two sections, with the top section showing a feedwater storage tank, an ECW make-up pump, and an ECW air separator. The bottom section appears to be a continuation of the top section, but it is cut off and only partially visible.\n\nHere are the coordinates and text for each label in the diagram:\n\n*   **V1011A (V1011B) (V1022B)**: This label is located at the top right corner of the diagram, near the ECW air separator. The coordinates are approximately (900, 200) to (1000, 300).\n*   **ECW AIR SEPARATOR TK02A (TK02B)**: This label is located below the V1011A label, near the ECW air separator. The coordinates are approximately (800, 300) to (900, 400).\n*   **ECW MAKE UP PUMP PP03A (PP03B)**: This label is located below the ECW air separator, near the center of the diagram. The coordinates are approximately (600, 400) to (700, 500).\n*   **ECW MAKE UP PUMP PP03A (PP03B)**: This label is located below the ECW make-up pump, near the center of the diagram. The coordinates are approximately (500, 500) to (600, 600).\n*   **ECW MAKE UP PUMP PP03A (PP03B)**: This label is located below the ECW make-up pump, near the center of the diagram. The coordinates are approximately (400, 600) to (500, 700).\n*   **ECW MAKE UP PUMP PP03A (PP03B)**: This label is located below the ECW make-up pump, near the center of the diagram. The coordinates are approximately (300, 700) to (400, 800).\n*   **ECW MAKE UP PUMP PP03A (PP03B)**: This label is located below the ECW make-up pump, near the center of the diagram. The coordinates are approximately (200, 800) to (300, 900).\n*   **ECW MAKE UP PUMP PP03A (PP03B)**: This label is located below the ECW make-up pump, near the center of the diagram. The coordinates are approximately (100, 900) to (200, 1000).\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [900, 200, 1000, 300], \"text\": \"V1011A (V1011B) (V1022B)\"},\n{\"bbox_2d\": [800, 300, 900, 400], \"text\": \"ECW AIR SEPARATOR TK02A (TK02B)\"},\n{\"bbox_2d\": [600, 400, 700, 500], \"text\": \"ECW MAKE UP PUMP PP03A (PP03B)\"},\n{\"bbox_2d\": [500, 500, 600, 600], \"text\": \"ECW MAKE UP PUMP PP03A (PP03B)\"},\n{\"bbox_2d\": [400, 600, 500, 700], \"text\": \"ECW MAKE UP PUMP PP03A (PP03B)\"},\n{\"bbox_2d\": [300, 700, 400, 800], \"text\": \"ECW MAKE UP PUMP PP03A (PP03B)\"},\n{\"bbox_2d\": [200, 800, 300, 900], \"text\": \"ECW MAKE UP PUMP PP03A (PP03B)\"},\n{\"bbox_2d\": [100, 900, 200, 1000], \"text\": \"ECW MAKE UP PUMP PP03A (PP03B)\"}]",
+   "tokens_in": 108,
+   "tokens_out": 819,
+   "seconds": 44.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    900,
+    200,
+    1000,
+    300
+   ],
+   "text": "V1011A (V1011B) (V1022B)"
+  },
+  {
+   "bbox_2d": [
+    800,
+    300,
+    900,
+    400
+   ],
+   "text": "ECW AIR SEPARATOR TK02A (TK02B)"
+  },
+  {
+   "bbox_2d": [
+    600,
+    400,
+    700,
+    500
+   ],
+   "text": "ECW MAKE UP PUMP PP03A (PP03B)"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    600
+   ],
+   "text": "ECW MAKE UP PUMP PP03A (PP03B)"
+  },
+  {
+   "bbox_2d": [
+    400,
+    600,
+    500,
+    700
+   ],
+   "text": "ECW MAKE UP PUMP PP03A (PP03B)"
+  },
+  {
+   "bbox_2d": [
+    300,
+    700,
+    400,
+    800
+   ],
+   "text": "ECW MAKE UP PUMP PP03A (PP03B)"
+  },
+  {
+   "bbox_2d": [
+    200,
+    800,
+    300,
+    900
+   ],
+   "text": "ECW MAKE UP PUMP PP03A (PP03B)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    900,
+    200,
+    1000
+   ],
+   "text": "ECW MAKE UP PUMP PP03A (PP03B)"
+  }
+ ]
+}

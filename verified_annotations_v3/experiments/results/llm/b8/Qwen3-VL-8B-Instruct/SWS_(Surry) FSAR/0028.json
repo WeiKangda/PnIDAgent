@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 132, 158, 170], \"text\": \"NT ROOM\"},\n\t{\"bbox_2d\": [218, 132, 575, 170], \"text\": \"SW SERVICE WATER\"},\n\t{\"bbox_2d\": [218, 170, 625, 208], \"text\": \"TB TURBINE BUILDING\"},\n\t{\"bbox_2d\": [218, 208, 592, 246], \"text\": \"VP VACUUM PRIMING\"},\n\t{\"bbox_2d\": [218, 270, 738, 318], \"text\": \" MOTOR OPERATED VALVE\"},\n\t{\"bbox_2d\": [218, 327, 280, 365], \"text\": \"MOV\"},\n\t{\"bbox_2d\": [807, 57, 999, 105], \"text\": \"ESW P\"},\n\t{\"bbox_2d\": [930, 0, 999, 48], \"text\": \"\u2462\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 288,
+   "seconds": 11.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    132,
+    158,
+    170
+   ],
+   "text": "NT ROOM"
+  },
+  {
+   "bbox_2d": [
+    218,
+    132,
+    575,
+    170
+   ],
+   "text": "SW SERVICE WATER"
+  },
+  {
+   "bbox_2d": [
+    218,
+    170,
+    625,
+    208
+   ],
+   "text": "TB TURBINE BUILDING"
+  },
+  {
+   "bbox_2d": [
+    218,
+    208,
+    592,
+    246
+   ],
+   "text": "VP VACUUM PRIMING"
+  },
+  {
+   "bbox_2d": [
+    218,
+    270,
+    738,
+    318
+   ],
+   "text": " MOTOR OPERATED VALVE"
+  },
+  {
+   "bbox_2d": [
+    218,
+    327,
+    280,
+    365
+   ],
+   "text": "MOV"
+  },
+  {
+   "bbox_2d": [
+    807,
+    57,
+    999,
+    105
+   ],
+   "text": "ESW P"
+  },
+  {
+   "bbox_2d": [
+    930,
+    0,
+    999,
+    48
+   ],
+   "text": "\u2462"
+  }
+ ]
+}

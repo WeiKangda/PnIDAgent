@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located throughout the diagram, including labels, tags, and notes.\n\nHere are the coordinates and text for each line of text in the image:\n\n*   **M**: (100, 100, 200, 200)\n*   **TGB CCW PUMP 1**: (300, 300, 400, 400)\n*   **ADMIN BLDG**: (500, 500, 600, 600)\n*   **4160-480V TR**: (700, 700, 800, 800)\n*   **480V LC**: (900, 900, 1000, 1000)\n*   **MCC**: (1100, 1100, 1200, 1200)\n*   **NO**: (1300, 1300, 1400, 1400)\n*   **CONNECT BOX FOR 480V MCC GTG**: (1500, 1500, 1600, 1600)\n\nThe coordinates are on a 0-1000 scale of the image, with 0,0 being the top left corner and 1000,1000 being the bottom right corner.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [100, 100, 200, 200], \"text\": \"M\"}, {\"bbox_2d\": [300, 300, 400, 400], \"text\": \"TGB CCW PUMP 1\"}, {\"bbox_2d\": [500, 500, 600, 600], \"text\": \"ADMIN BLDG\"}, {\"bbox_2d\": [700, 700, 800, 800], \"text\": \"4160-480V TR\"}, {\"bbox_2d\": [900, 900, 1000, 1000], \"text\": \"480V LC\"}, {\"bbox_2d\": [1100, 1100, 1200, 1200], \"text\": \"MCC\"}, {\"bbox_2d\": [1300, 1300, 1400, 1400], \"text\": \"NO\"}, {\"bbox_2d\": [1500, 1500, 1600, 1600], \"text\": \"CONNECT BOX FOR 480V MCC GTG\"}]",
+   "tokens_in": 108,
+   "tokens_out": 500,
+   "seconds": 28.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    400
+   ],
+   "text": "TGB CCW PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    600
+   ],
+   "text": "ADMIN BLDG"
+  },
+  {
+   "bbox_2d": [
+    700,
+    700,
+    800,
+    800
+   ],
+   "text": "4160-480V TR"
+  },
+  {
+   "bbox_2d": [
+    900,
+    900,
+    1000,
+    1000
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    1100,
+    1100,
+    1200,
+    1200
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    1300,
+    1300,
+    1400,
+    1400
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    1500,
+    1500,
+    1600,
+    1600
+   ],
+   "text": "CONNECT BOX FOR 480V MCC GTG"
+  }
+ ]
+}

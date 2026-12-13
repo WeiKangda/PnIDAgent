@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [168, 50, 234, 79], \"text\": \"CIV\"},\n\t{\"bbox_2d\": [558, 46, 580, 70], \"text\": \"C\"},\n\t{\"bbox_2d\": [106, 368, 130, 390], \"text\": \"3L\"},\n\t{\"bbox_2d\": [250, 368, 274, 390], \"text\": \"2L\"},\n\t{\"bbox_2d\": [396, 368, 419, 390], \"text\": \"3l\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 172,
+   "seconds": 5.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    168,
+    50,
+    234,
+    79
+   ],
+   "text": "CIV"
+  },
+  {
+   "bbox_2d": [
+    558,
+    46,
+    580,
+    70
+   ],
+   "text": "C"
+  },
+  {
+   "bbox_2d": [
+    106,
+    368,
+    130,
+    390
+   ],
+   "text": "3L"
+  },
+  {
+   "bbox_2d": [
+    250,
+    368,
+    274,
+    390
+   ],
+   "text": "2L"
+  },
+  {
+   "bbox_2d": [
+    396,
+    368,
+    419,
+    390
+   ],
+   "text": "3l"
+  }
+ ]
+}

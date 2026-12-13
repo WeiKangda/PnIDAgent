@@ -1,0 +1,28 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [158, 64, 207, 83], \"text\": \"V1003A\"},\n\t{\"bbox_2d\": [290, 100, 320, 118], \"text\": \"FO\"},\n\t{\"bbox_2d\": [320, 100, 350, 118], \"text\": \"V035\"},\n\t{\"bbox_2d\": [360, 138, 440, 156], \"text\": \"OUTSIDE\"},\n\t{\"bbox_2d\": [360, 156, 440, 174], \"text\": \"CONTAINMENT\"},\n\t{\"bbox_2d\": [290, 270, 320, 288], \"text\": \"3\"},\n\t{\"bbox_2d\": [320, 270, 330, 288], \"text\": \"N\"},\n\t{\"bbox_2d\": [290, 344, 320, 362], \"text\": \"V1022B\"},\n\t{\"bbox_2d\": [290, 406, 320, 424], \"text\": \"V1020B\"},\n\t{\"bbox_2d\": [360, 344, 440, 362], \"text\": \"FROM AUX.\"},\n\t{\"bbox_2d\": [360, 362, 440, 380], \"text\": \"STEAM\"},\n\t{\"bbox_2d\": [360, 406, 400, 424], \"text\": \"FO\"},\n\t{\"bbox_2d\": [158, 520, 207, 538], \"text\": \"AT-V008\"},\n\t{\"bbox_2d\": [290, 520, 320, 538], \"text\": \"3\"},\n\t{\"bbox_2d\": [320, 520, 330, 538], \"text\": \"N\"},\n\t{\"bbox_2d\": [360, 520, 440, 538], \"text\": \"TO CONDENSER\"},\n\t{\"bbox_2d\": [360, 562, 400, 580], \"text\": \"DC\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 597,
+   "seconds": 16.9,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [296, 38, 307, 45], \"text\": \"S\"},\n\t{\"bbox_2d\": [296, 45, 307, 52], \"text\": \"FO\"},\n\t{\"bbox_2d\": [296, 52, 307, 59], \"text\": \"V035\"},\n\t{\"bbox_2d\": [133, 91, 174, 102], \"text\": \"V1003A\"},\n\t{\"bbox_2d\": [296, 266, 307, 273], \"text\": \"N\"},\n\t{\"bbox_2d\": [296, 273, 307, 280], \"text\": \"3\"},\n\t{\"bbox_2d\": [133, 341, 174, 351], \"text\": \"V1022B\"},\n\t{\"bbox_2d\": [296, 341, 307, 348], \"text\": \"3\"},\n\t{\"bbox_2d\": [296, 348, 307, 355], \"text\": \"N\"},\n\t{\"bbox_2d\": [296, 355, 307, 362], \"text\": \"2\"},\n\t{\"bbox_2d\": [296, 362, 307, 369], \"text\": \"M\"},\n\t{\"bbox_2d\": [296, 369, 307, 376], \"text\": \"DC\"},\n\t{\"bbox_2d\": [296, 376, 307, 383], \"text\": \"V043\"},\n\t{\"bbox_2d\": [296, 383, 307, 390], \"text\": \"OUTSIDE\"},\n\t{\"bbox_2d\": [296, 390, 307, 397], \"text\": \"CONTAINMENT\"},\n\t{\"bbox_2d\": [296, 448, 307, 455], \"text\": \"N\"},\n\t{\"bbox_2d\": [296, 455, 307, 462], \"text\": \"3\"},\n\t{\"bbox_2d\": [133, 507, 174, 518], \"text\": \"V1020B\"},\n\t{\"bbox_2d\": [296, 400, 307, 407], \"text\": \"3\"},\n\t{\"bbox_2d\": [296, 407, 307, 414], \"text\": \"2\"},\n\t{\"bbox_2d\": [296, 414, 307, 421], \"text\": \"M\"},\n\t{\"bbox_2d\": [296, 421, 307, 428], \"text\": \"DC\"},\n\t{\"bbox_2d\": [296, 428, 307, 435], \"text\": \"FO\"},\n\t{\"bbox_2d\": [133, 526, 174, 537], \"text\": \"AT-V008\"},\n\t{\"bbox_2d\": [296, 467, 307, 474], \"text\": \"3\"},\n\t{\"bbox_2d\": [296, 474, 307, 481], \"text\": \"N\"},\n\t{\"bbox_2d\": [296, 481, 307, 488], \"text\": \"2\"},\n\t{\"bbox_2d\": [296, 488, 307, 495], \"text\": \"M\"},\n\t{\"bbox_2d\": [296, 495, 307, 502], \"text\": \"DC\"},\n\t{\"bbox_2d\": [296, 502, 307, 509], \"text\": \"V043\"},\n\t{\"bbox_2d\": [296, 509, 307, 516], \"text\": \"OUTSIDE\"},\n\t{\"bbox_2d\": [296, 516, 307, 523], \"text\": \"CONTAINMENT\"},\n\t{\"bbox_2d\": [296, 543, 307, 550], \"text\": \"3\"},\n\t{\"bbox_2d\": [296, 550, 307, 557], \"text\": \"2\"},\n\t{\"bbox_2d\": [296, 557, 307, 564], \"text\": \"M\"},\n\t{\"bbox_2d\": [296, 564, 307, 571], \"text\": \"DC\"},\n\t{\"bbox_2d\": [296, 571, 307, 578], \"text\": \"V043\"},\n\t{\"bbox_2d\": [296, 578, 307, 585], \"text\": \"OUTSIDE\"},\n\t{\"bbox_2d\": [296, 585, 307, 592], \"text\": \"CONTAINMENT\"},\n\t{\"bbox_2d\": [296, 600, 307, 607], \"text\": \"3\"},\n\t{\"bbox_2d\": [296, 607, 307, 614], \"text\": \"2\"},\n\t{\"bbox_2d\": [296, 614, 307, 621], \"text\": \"M\"},\n\t{\"bbox_2d\": [296, 621, 307, 628], \"text\": \"DC\"},\n\t{\"bbox_2d\": [296, 628, 307, 635], \"text\": \"V043\"},\n\t{\"bbox_2d\": [296, 635, 307, 642], \"text\": \"OUTSIDE\"},\n\t{\"bbox_2d\": [296, 642, 307, 649], \"text\": \"CONTAINMENT\"},\n\t{\"bbox_2d\": [296, 672, 307, 679], \"text\": \"3\"},\n\t{\"bbox_2d\": [296, 679, 307, 686], \"text\": \"2\"},\n\t{\"bbox_2d\": [296, 686, 307, 693], \"text\": \"M\"},\n\t{\"bbox_2d\": [296, 693, 307, 700], \"text\": \"DC\"},\n\t{\"bbox_2d\": [296, 700, 307, 707], \"text\": \"V043\"},\n\t{\"bbox_2d\": [296, 707, 307, 714], \"text\": \"OUTSIDE\"},\n\t{\"bbox_2d\": [296, 714, 307, 721], \"text\": \"CONTAINMENT\"},\n\t{\"bbox_2d\": [296, 731, 307, 738], \"text\": \"3\"},\n\t{\"bbox_2d\": [296, 738, 307, 745], \"text\": \"2\"},\n\t{\"bbox_2d\": [296, 745, 307, 752], \"text\": \"M\"},\n\t{\"bbox_2d\": [296, 752, 307, 759], \"text\": \"DC\"},\n\t{\"bbox_2d\": [296, 759, 307, 766], \"text\": \"V043\"},\n\t{\"bbox_2d\": [296, 766, 307, 773], \"text\": \"OUTSIDE\"},\n\t{\"bbox_2d\": [296, 773, 307, 780], \"text\": \"CONTAINMENT\"},\n\t{\"bbox_2d\": [296, ",
+   "tokens_in": 568,
+   "tokens_out": 2048,
+   "seconds": 58.3,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [307, 159, 468, 181], \"text\": \"OUTSIDE\"},\n\t{\"bbox_2d\": [307, 181, 468, 202], \"text\": \"CONTAINMENT\"},\n\t{\"bbox_2d\": [307, 300, 481, 320], \"text\": \"FROM AUX. STEAM\"},\n\t{\"bbox_2d\": [307, 408, 481, 429], \"text\": \"TO CONDENSER\"},\n\t{\"bbox_2d\": [307, 505, 468, 526], \"text\": \"AT-V008\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 187,
+   "seconds": 5.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

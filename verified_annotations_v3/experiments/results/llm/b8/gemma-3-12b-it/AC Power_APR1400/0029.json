@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 110, 263, 146], \"text\": \"TO MAIN GENERATOR (DIV.I)\"},\n  {\"bbox_2d\": [333, 110, 362, 136], \"text\": \"A\"},\n  {\"bbox_2d\": [653, 110, 713, 136], \"text\": \"13.8KV\"},\n  {\"bbox_2d\": [116, 316, 263, 342], \"text\": \"NON-CLASS 1E\\n13.8KV SWGR\"},\n  {\"bbox_2d\": [116, 516, 263, 542], \"text\": \"NON-SAFETY\\n4.16KV SWGR\"},\n  {\"bbox_2d\": [116, 666, 143, 692], \"text\": \"NO\"},\n  {\"bbox_2d\": [333, 666, 362, 692], \"text\": \"NO\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 284,
+   "seconds": 25.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    110,
+    263,
+    146
+   ],
+   "text": "TO MAIN GENERATOR (DIV.I)"
+  },
+  {
+   "bbox_2d": [
+    333,
+    110,
+    362,
+    136
+   ],
+   "text": "A"
+  },
+  {
+   "bbox_2d": [
+    653,
+    110,
+    713,
+    136
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    116,
+    316,
+    263,
+    342
+   ],
+   "text": "NON-CLASS 1E\n13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    116,
+    516,
+    263,
+    542
+   ],
+   "text": "NON-SAFETY\n4.16KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    116,
+    666,
+    143,
+    692
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    333,
+    666,
+    362,
+    692
+   ],
+   "text": "NO"
+  }
+ ]
+}

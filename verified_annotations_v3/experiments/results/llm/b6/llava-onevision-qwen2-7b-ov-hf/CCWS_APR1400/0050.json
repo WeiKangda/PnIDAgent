@@ -1,0 +1,420 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [100, 100, 200, 200]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [300, 100, 400, 200]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [500, 100, 600, 200]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [700, 100, 800, 200]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [900, 100, 1000, 200]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [100, 200, 200, 300]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [300, 200, 400, 300]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [500, 200, 600, 300]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [700, 200, 800, 300]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [900, 200, 1000, 300]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [100, 300, 200, 400]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [300, 300, 400, 400]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [500, 300, 600, 400]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [700, 300, 800, 400]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [900, 300, 1000, 400]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [100, 400, 200, 500]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [300, 400, 400, 500]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [500, 400, 600, 500]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [700, 400, 800, 500]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [900, 400, 1000, 500]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [100, 500, 200, 600]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [300, 500, 400, 600]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [500, 500, 600, 600]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [700, 500, 800, 600]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [900, 500, 1000, 600]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [100, 600, 200, 700]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [300, 600, 400, 700]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [500, 600, 600, 700]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [700, 600, 800, 700]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [900, 600, 1000, 700]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [100, 700, 200, 800]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [300, 700, 400, 800]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [500, 700, 600, 800]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [700, 700, 800, 800]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [900, 700, 1000, 800]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [100, 800, 200, 900]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [300, 800, 400, 900]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [500, 800, 600, 900]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [700, 800, 800, 900]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [900, 800, 1000, 900]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [100, 900, 200, 1000]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [300, 900, 400, 1000]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [500, 900, 600, 1000]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [700, 900, 800, 1000]\n    },\n    {\n        \"symbol\": \"V\",\n        \"coordinates\": [900, 900, 1000, 1000]\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 1596,
+   "seconds": 47.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "V",
+   "coordinates": [
+    100,
+    100,
+    200,
+    200
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    300,
+    100,
+    400,
+    200
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    500,
+    100,
+    600,
+    200
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    700,
+    100,
+    800,
+    200
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    900,
+    100,
+    1000,
+    200
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    100,
+    200,
+    200,
+    300
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    300,
+    200,
+    400,
+    300
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    500,
+    200,
+    600,
+    300
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    700,
+    200,
+    800,
+    300
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    900,
+    200,
+    1000,
+    300
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    100,
+    300,
+    200,
+    400
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    300,
+    300,
+    400,
+    400
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    500,
+    300,
+    600,
+    400
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    700,
+    300,
+    800,
+    400
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    900,
+    300,
+    1000,
+    400
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    100,
+    400,
+    200,
+    500
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    300,
+    400,
+    400,
+    500
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    500,
+    400,
+    600,
+    500
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    700,
+    400,
+    800,
+    500
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    900,
+    400,
+    1000,
+    500
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    100,
+    500,
+    200,
+    600
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    300,
+    500,
+    400,
+    600
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    500,
+    500,
+    600,
+    600
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    700,
+    500,
+    800,
+    600
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    900,
+    500,
+    1000,
+    600
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    100,
+    600,
+    200,
+    700
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    300,
+    600,
+    400,
+    700
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    500,
+    600,
+    600,
+    700
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    700,
+    600,
+    800,
+    700
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    900,
+    600,
+    1000,
+    700
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    100,
+    700,
+    200,
+    800
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    300,
+    700,
+    400,
+    800
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    500,
+    700,
+    600,
+    800
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    700,
+    700,
+    800,
+    800
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    900,
+    700,
+    1000,
+    800
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    100,
+    800,
+    200,
+    900
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    300,
+    800,
+    400,
+    900
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    500,
+    800,
+    600,
+    900
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    700,
+    800,
+    800,
+    900
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    900,
+    800,
+    1000,
+    900
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    100,
+    900,
+    200,
+    1000
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    300,
+    900,
+    400,
+    1000
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    500,
+    900,
+    600,
+    1000
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    700,
+    900,
+    800,
+    1000
+   ]
+  },
+  {
+   "symbol": "V",
+   "coordinates": [
+    900,
+    900,
+    1000,
+    1000
+   ]
+  }
+ ]
+}

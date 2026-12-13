@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [308, 214, 456, 237], \"text\": \"Condensate\"},\n\t{\"bbox_2d\": [309, 240, 456, 262], \"text\": \"Polisher\"},\n\t{\"bbox_2d\": [309, 265, 456, 287], \"text\": \"Skids\"},\n\t{\"bbox_2d\": [0, 458, 587, 543], \"text\": \"Single Power Cycle Block Flow\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 145,
+   "seconds": 5.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    308,
+    214,
+    456,
+    237
+   ],
+   "text": "Condensate"
+  },
+  {
+   "bbox_2d": [
+    309,
+    240,
+    456,
+    262
+   ],
+   "text": "Polisher"
+  },
+  {
+   "bbox_2d": [
+    309,
+    265,
+    456,
+    287
+   ],
+   "text": "Skids"
+  },
+  {
+   "bbox_2d": [
+    0,
+    458,
+    587,
+    543
+   ],
+   "text": "Single Power Cycle Block Flow"
+  }
+ ]
+}

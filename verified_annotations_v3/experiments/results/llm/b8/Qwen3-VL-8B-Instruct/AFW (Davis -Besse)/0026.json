@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [17, 0, 67, 252], \"text\": \"FROM FIL\"},\n\t{\"bbox_2d\": [17, 252, 67, 400], \"text\": \"PROTECTCT\"},\n\t{\"bbox_2d\": [217, 0, 267, 252], \"text\": \"FROM\"},\n\t{\"bbox_2d\": [217, 252, 267, 400], \"text\": \"SERVICE\"},\n\t{\"bbox_2d\": [217, 400, 267, 548], \"text\": \"WATER\"},\n\t{\"bbox_2d\": [537, 100, 617, 380], \"text\": \"Condensate\"},\n\t{\"bbox_2d\": [597, 100, 677, 380], \"text\": \"Storage\"},\n\t{\"bbox_2d\": [657, 100, 737, 380], \"text\": \"Tank\"},\n\t{\"bbox_2d\": [0, 480, 357, 548], \"text\": \"CR-5500, Vol. 1\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 310,
+   "seconds": 12.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    17,
+    0,
+    67,
+    252
+   ],
+   "text": "FROM FIL"
+  },
+  {
+   "bbox_2d": [
+    17,
+    252,
+    67,
+    400
+   ],
+   "text": "PROTECTCT"
+  },
+  {
+   "bbox_2d": [
+    217,
+    0,
+    267,
+    252
+   ],
+   "text": "FROM"
+  },
+  {
+   "bbox_2d": [
+    217,
+    252,
+    267,
+    400
+   ],
+   "text": "SERVICE"
+  },
+  {
+   "bbox_2d": [
+    217,
+    400,
+    267,
+    548
+   ],
+   "text": "WATER"
+  },
+  {
+   "bbox_2d": [
+    537,
+    100,
+    617,
+    380
+   ],
+   "text": "Condensate"
+  },
+  {
+   "bbox_2d": [
+    597,
+    100,
+    677,
+    380
+   ],
+   "text": "Storage"
+  },
+  {
+   "bbox_2d": [
+    657,
+    100,
+    737,
+    380
+   ],
+   "text": "Tank"
+  },
+  {
+   "bbox_2d": [
+    0,
+    480,
+    357,
+    548
+   ],
+   "text": "CR-5500, Vol. 1"
+  }
+ ]
+}

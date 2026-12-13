@@ -1,0 +1,411 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each label in the provided P&ID image:\n\n```json\n[\n  {\"bbox_2d\": [170, 100, 267, 127], \"text\": \"PT 102D\"},\n  {\"bbox_2d\": [170, 150, 267, 177], \"text\": \"PT 101B\"},\n  {\"bbox_2d\": [170, 198, 267, 225], \"text\": \"PT 100B\"},\n  {\"bbox_2d\": [170, 240, 267, 267], \"text\": \"PT 99B\"},\n  {\"bbox_2d\": [170, 290, 267, 317], \"text\": \"PT 98B\"},\n  {\"bbox_2d\": [170, 330, 267, 357], \"text\": \"PT 97B\"},\n  {\"bbox_2d\": [170, 370, 267, 397], \"text\": \"PT 96B\"},\n  {\"bbox_2d\": [170, 410, 267, 437], \"text\": \"PT 95B\"},\n  {\"bbox_2d\": [170, 450, 267, 477], \"text\": \"PT 94B\"},\n  {\"bbox_2d\": [170, 490, 267, 517], \"text\": \"PT 93B\"},\n  {\"bbox_2d\": [170, 530, 267, 557], \"text\": \"PT 92B\"},\n  {\"bbox_2d\": [170, 570, 267, 597], \"text\": \"PT 91B\"},\n  {\"bbox_2d\": [170, 610, 267, 637], \"text\": \"PT 90B\"},\n  {\"bbox_2d\": [170, 650, 267, 677], \"text\": \"PT 89B\"},\n  {\"bbox_2d\": [170, 690, 267, 717], \"text\": \"PT 88B\"},\n  {\"bbox_2d\": [170, 730, 267, 757], \"text\": \"PT 87B\"},\n  {\"bbox_2d\": [170, 770, 267, 797], \"text\": \"PT 86B\"},\n  {\"bbox_2d\": [170, 810, 267, 837], \"text\": \"PT 85B\"},\n  {\"bbox_2d\": [170, 850, 267, 877], \"text\": \"PT 84B\"},\n  {\"bbox_2d\": [170, 890, 267, 917], \"text\": \"PT 83B\"},\n  {\"bbox_2d\": [170, 930, 267, 957], \"text\": \"PT 82B\"},\n  {\"bbox_2d\": [170, 970, 267, 997], \"text\": \"PT 81B\"},\n  {\"bbox_2d\": [300, 100, 397, 127], \"text\": \"LT 391A\"},\n  {\"bbox_2d\": [300, 150, 397, 177], \"text\": \"LT 390B\"},\n  {\"bbox_2d\": [300, 198, 397, 225], \"text\": \"PT 391A\"},\n  {\"bbox_2d\": [300, 240, 397, 267], \"text\": \"PT 390B\"},\n  {\"bbox_2d\": [450, 100, 547, 127], \"text\": \"SZ08\"},\n  {\"bbox_2d\": [450, 150, 547, 177], \"text\": \"SZ07\"},\n  {\"bbox_2d\": [10, 10, 197, 137], \"text\": \"CONTROLLED\\nLOOP2B\"},\n  {\"bbox_2d\": [10, 180, 197, 217], \"text\": \"UNCONTROLLED\"},\n  {\"bbox_2d\": [10, 250, 197, 287], \"text\": \"LOOP1A\"},\n  {\"bbox_2d\": [10, 310, 197, 347], \"text\": \"LOOP1B\"},\n  {\"bbox_2d\": [10, 360, 197, 397], \"text\": \"LOOP1C\"},\n  {\"bbox_2d\": [10, 410, 197, 447], \"text\": \"LOOP1D\"},\n  {\"bbox_2d\": [10, 460, 197, 497], \"text\": \"LOOP1E\"},\n  {\"bbox_2d\": [10, 510, 197, 547], \"text\": \"LOOP1F\"},\n  {\"bbox_2d\": [10, 560, 197, 597], \"text\": \"LOOP1G\"},\n  {\"bbox_2d\": [10, 610, 197, 647], \"text\": \"LOOP1H\"},\n  {\"bbox_2d\": [10, 660, 197, 697], \"text\": \"LOOP1I\"},\n  {\"bbox_2d\": [10, 710, 197, 747], \"text\": \"LOOP1J\"},\n  {\"bbox_2d\": [10, 760, 197, 797], \"text\": \"LOOP1K\"},\n  {\"bbox_2d\": [10, 810, 197, 847], \"text\": \"LOOP1L\"},\n  {\"bbox_2d\": [10, 860, 197, 897], \"text\": \"LOOP1M\"},\n  {\"bbox_2d\": [10, 910, 197, 947], \"text\": \"LOOP1N\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate and based on the provided image.\n*   The text extraction is based on the visual appearance of the labels.",
+   "tokens_in": 371,
+   "tokens_out": 1698,
+   "seconds": 164.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    100,
+    267,
+    127
+   ],
+   "text": "PT 102D"
+  },
+  {
+   "bbox_2d": [
+    170,
+    150,
+    267,
+    177
+   ],
+   "text": "PT 101B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    198,
+    267,
+    225
+   ],
+   "text": "PT 100B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    240,
+    267,
+    267
+   ],
+   "text": "PT 99B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    290,
+    267,
+    317
+   ],
+   "text": "PT 98B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    330,
+    267,
+    357
+   ],
+   "text": "PT 97B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    370,
+    267,
+    397
+   ],
+   "text": "PT 96B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    410,
+    267,
+    437
+   ],
+   "text": "PT 95B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    450,
+    267,
+    477
+   ],
+   "text": "PT 94B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    490,
+    267,
+    517
+   ],
+   "text": "PT 93B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    530,
+    267,
+    557
+   ],
+   "text": "PT 92B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    570,
+    267,
+    597
+   ],
+   "text": "PT 91B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    610,
+    267,
+    637
+   ],
+   "text": "PT 90B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    650,
+    267,
+    677
+   ],
+   "text": "PT 89B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    690,
+    267,
+    717
+   ],
+   "text": "PT 88B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    730,
+    267,
+    757
+   ],
+   "text": "PT 87B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    770,
+    267,
+    797
+   ],
+   "text": "PT 86B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    810,
+    267,
+    837
+   ],
+   "text": "PT 85B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    850,
+    267,
+    877
+   ],
+   "text": "PT 84B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    890,
+    267,
+    917
+   ],
+   "text": "PT 83B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    930,
+    267,
+    957
+   ],
+   "text": "PT 82B"
+  },
+  {
+   "bbox_2d": [
+    170,
+    970,
+    267,
+    997
+   ],
+   "text": "PT 81B"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    397,
+    127
+   ],
+   "text": "LT 391A"
+  },
+  {
+   "bbox_2d": [
+    300,
+    150,
+    397,
+    177
+   ],
+   "text": "LT 390B"
+  },
+  {
+   "bbox_2d": [
+    300,
+    198,
+    397,
+    225
+   ],
+   "text": "PT 391A"
+  },
+  {
+   "bbox_2d": [
+    300,
+    240,
+    397,
+    267
+   ],
+   "text": "PT 390B"
+  },
+  {
+   "bbox_2d": [
+    450,
+    100,
+    547,
+    127
+   ],
+   "text": "SZ08"
+  },
+  {
+   "bbox_2d": [
+    450,
+    150,
+    547,
+    177
+   ],
+   "text": "SZ07"
+  },
+  {
+   "bbox_2d": [
+    10,
+    10,
+    197,
+    137
+   ],
+   "text": "CONTROLLED\nLOOP2B"
+  },
+  {
+   "bbox_2d": [
+    10,
+    180,
+    197,
+    217
+   ],
+   "text": "UNCONTROLLED"
+  },
+  {
+   "bbox_2d": [
+    10,
+    250,
+    197,
+    287
+   ],
+   "text": "LOOP1A"
+  },
+  {
+   "bbox_2d": [
+    10,
+    310,
+    197,
+    347
+   ],
+   "text": "LOOP1B"
+  },
+  {
+   "bbox_2d": [
+    10,
+    360,
+    197,
+    397
+   ],
+   "text": "LOOP1C"
+  },
+  {
+   "bbox_2d": [
+    10,
+    410,
+    197,
+    447
+   ],
+   "text": "LOOP1D"
+  },
+  {
+   "bbox_2d": [
+    10,
+    460,
+    197,
+    497
+   ],
+   "text": "LOOP1E"
+  },
+  {
+   "bbox_2d": [
+    10,
+    510,
+    197,
+    547
+   ],
+   "text": "LOOP1F"
+  },
+  {
+   "bbox_2d": [
+    10,
+    560,
+    197,
+    597
+   ],
+   "text": "LOOP1G"
+  },
+  {
+   "bbox_2d": [
+    10,
+    610,
+    197,
+    647
+   ],
+   "text": "LOOP1H"
+  },
+  {
+   "bbox_2d": [
+    10,
+    660,
+    197,
+    697
+   ],
+   "text": "LOOP1I"
+  },
+  {
+   "bbox_2d": [
+    10,
+    710,
+    197,
+    747
+   ],
+   "text": "LOOP1J"
+  },
+  {
+   "bbox_2d": [
+    10,
+    760,
+    197,
+    797
+   ],
+   "text": "LOOP1K"
+  },
+  {
+   "bbox_2d": [
+    10,
+    810,
+    197,
+    847
+   ],
+   "text": "LOOP1L"
+  },
+  {
+   "bbox_2d": [
+    10,
+    860,
+    197,
+    897
+   ],
+   "text": "LOOP1M"
+  },
+  {
+   "bbox_2d": [
+    10,
+    910,
+    197,
+    947
+   ],
+   "text": "LOOP1N"
+  }
+ ]
+}

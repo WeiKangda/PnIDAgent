@@ -1,0 +1,339 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [230, 200, 280, 250], \"label\": \"Pump\"},\n  {\"bbox\": [350, 200, 400, 250], \"label\": \"Valve\"},\n  {\"bbox\": [450, 200, 500, 250], \"label\": \"Valve\"},\n  {\"bbox\": [550, 200, 600, 250], \"label\": \"Valve\"},\n  {\"bbox\": [650, 200, 700, 250], \"label\": \"Valve\"},\n  {\"bbox\": [750, 200, 800, 250], \"label\": \"Valve\"},\n  {\"bbox\": [200, 300, 250, 350], \"label\": \"Tank\"},\n  {\"bbox\": [200, 400, 250, 450], \"label\": \"Tank\"},\n  {\"bbox\": [200, 500, 250, 550], \"label\": \"Tank\"},\n  {\"bbox\": [200, 600, 250, 650], \"label\": \"Tank\"},\n  {\"bbox\": [200, 700, 250, 750], \"label\": \"Tank\"},\n  {\"bbox\": [200, 800, 250, 850], \"label\": \"Tank\"},\n  {\"bbox\": [350, 300, 400, 350], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [350, 400, 400, 450], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [350, 500, 400, 550], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [350, 600, 400, 650], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [350, 700, 400, 750], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [350, 800, 400, 850], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [450, 300, 500, 350], \"label\": \"Instrument\"},\n  {\"bbox\": [450, 400, 500, 450], \"label\": \"Instrument\"},\n  {\"bbox\": [450, 500, 500, 550], \"label\": \"Instrument\"},\n  {\"bbox\": [450, 600, 500, 650], \"label\": \"Instrument\"},\n  {\"bbox\": [450, 700, 500, 750], \"label\": \"Instrument\"},\n  {\"bbox\": [450, 800, 500, 850], \"label\": \"Instrument\"},\n  {\"bbox\": [550, 300, 600, 350], \"label\": \"Reducer\"},\n  {\"bbox\": [550, 400, 600, 450], \"label\": \"Reducer\"},\n  {\"bbox\": [550, 500, 600, 550], \"label\": \"Reducer\"},\n  {\"bbox\": [550, 600, 600, 650], \"label\": \"Reducer\"},\n  {\"bbox\": [550, 700, 600, 750], \"label\": \"Reducer\"},\n  {\"bbox\": [550, 800, 600, 850], \"label\": \"Reducer\"},\n  {\"bbox\": [650, 300, 700, 350], \"label\": \"Flange\"},\n  {\"bbox\": [650, 400, 700, 450], \"label\": \"Flange\"},\n  {\"bbox\": [650, 500, 700, 550], \"label\": \"Flange\"},\n  {\"bbox\": [650, 600, 700, 650], \"label\": \"Flange\"},\n  {\"bbox\": [650, 700, 700, 750], \"label\": \"Flange\"},\n  {\"bbox\": [650, 800, 700, 850], \"label\": \"Flange\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1143,
+   "seconds": 109.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    230,
+    200,
+    280,
+    250
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    350,
+    200,
+    400,
+    250
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    450,
+    200,
+    500,
+    250
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    550,
+    200,
+    600,
+    250
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    650,
+    200,
+    700,
+    250
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    750,
+    200,
+    800,
+    250
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    200,
+    300,
+    250,
+    350
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    200,
+    400,
+    250,
+    450
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    200,
+    500,
+    250,
+    550
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    200,
+    600,
+    250,
+    650
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    200,
+    700,
+    250,
+    750
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    200,
+    800,
+    250,
+    850
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    350,
+    300,
+    400,
+    350
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    350,
+    400,
+    400,
+    450
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    350,
+    500,
+    400,
+    550
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    350,
+    600,
+    400,
+    650
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    350,
+    700,
+    400,
+    750
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    350,
+    800,
+    400,
+    850
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    450,
+    300,
+    500,
+    350
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    450,
+    400,
+    500,
+    450
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    450,
+    500,
+    500,
+    550
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    450,
+    600,
+    500,
+    650
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    450,
+    700,
+    500,
+    750
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    450,
+    800,
+    500,
+    850
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    550,
+    300,
+    600,
+    350
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    550,
+    400,
+    600,
+    450
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    550,
+    500,
+    600,
+    550
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    550,
+    600,
+    600,
+    650
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    550,
+    700,
+    600,
+    750
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    550,
+    800,
+    600,
+    850
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    650,
+    300,
+    700,
+    350
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    650,
+    400,
+    700,
+    450
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    650,
+    500,
+    700,
+    550
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    650,
+    600,
+    700,
+    650
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    650,
+    700,
+    700,
+    750
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    650,
+    800,
+    700,
+    850
+   ],
+   "label": "Flange"
+  }
+ ]
+}

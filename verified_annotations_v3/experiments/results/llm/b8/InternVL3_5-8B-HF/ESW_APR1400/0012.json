@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [350, 10, 450, 30], \"text\": \"FILTER\"},\n    {\"bbox_2d\": [350, 40, 450, 60], \"text\": \"FT02A\"},\n    {\"bbox_2d\": [450, 270, 550, 290], \"text\": \"PDIT\"},\n    {\"bbox_2d\": [450, 300, 550, 320], \"text\": \"F\"},\n    {\"bbox_2d\": [350, 430, 450, 450], \"text\": \"ESW\"},\n    {\"bbox_2d\": [350, 460, 450, 480], \"text\": \"DEBRIS\"},\n    {\"bbox_2d\": [350, 490, 450, 510], \"text\": \"FILTER\"},\n    {\"bbox_2d\": [350, 520, 450, 540], \"text\": \"FT03A\"},\n    {\"bbox_2d\": [550, 340, 650, 360], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [150, 710, 250, 730], \"text\": \"DIVISION I\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 401,
+   "seconds": 15.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    350,
+    10,
+    450,
+    30
+   ],
+   "text": "FILTER"
+  },
+  {
+   "bbox_2d": [
+    350,
+    40,
+    450,
+    60
+   ],
+   "text": "FT02A"
+  },
+  {
+   "bbox_2d": [
+    450,
+    270,
+    550,
+    290
+   ],
+   "text": "PDIT"
+  },
+  {
+   "bbox_2d": [
+    450,
+    300,
+    550,
+    320
+   ],
+   "text": "F"
+  },
+  {
+   "bbox_2d": [
+    350,
+    430,
+    450,
+    450
+   ],
+   "text": "ESW"
+  },
+  {
+   "bbox_2d": [
+    350,
+    460,
+    450,
+    480
+   ],
+   "text": "DEBRIS"
+  },
+  {
+   "bbox_2d": [
+    350,
+    490,
+    450,
+    510
+   ],
+   "text": "FILTER"
+  },
+  {
+   "bbox_2d": [
+    350,
+    520,
+    450,
+    540
+   ],
+   "text": "FT03A"
+  },
+  {
+   "bbox_2d": [
+    550,
+    340,
+    650,
+    360
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    150,
+    710,
+    250,
+    730
+   ],
+   "text": "DIVISION I"
+  }
+ ]
+}

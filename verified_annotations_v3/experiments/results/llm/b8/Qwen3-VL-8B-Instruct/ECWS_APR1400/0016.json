@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 103, 127, 135], \"text\": \"SENTIAL\"},\n\t{\"bbox_2d\": [0, 135, 127, 167], \"text\": \"CHILLER\"},\n\t{\"bbox_2d\": [227, 170, 377, 192], \"text\": \"V1024A\"},\n\t{\"bbox_2d\": [227, 192, 377, 214], \"text\": \"(V1024B)\"},\n\t{\"bbox_2d\": [0, 235, 100, 257], \"text\": \"H02A\"},\n\t{\"bbox_2d\": [0, 257, 100, 279], \"text\": \"CH02B)\"},\n\t{\"bbox_2d\": [477, 885, 627, 907], \"text\": \"V0917A\"},\n\t{\"bbox_2d\": [477, 907, 627, 929], \"text\": \"(V0917B)\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 293,
+   "seconds": 11.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    103,
+    127,
+    135
+   ],
+   "text": "SENTIAL"
+  },
+  {
+   "bbox_2d": [
+    0,
+    135,
+    127,
+    167
+   ],
+   "text": "CHILLER"
+  },
+  {
+   "bbox_2d": [
+    227,
+    170,
+    377,
+    192
+   ],
+   "text": "V1024A"
+  },
+  {
+   "bbox_2d": [
+    227,
+    192,
+    377,
+    214
+   ],
+   "text": "(V1024B)"
+  },
+  {
+   "bbox_2d": [
+    0,
+    235,
+    100,
+    257
+   ],
+   "text": "H02A"
+  },
+  {
+   "bbox_2d": [
+    0,
+    257,
+    100,
+    279
+   ],
+   "text": "CH02B)"
+  },
+  {
+   "bbox_2d": [
+    477,
+    885,
+    627,
+    907
+   ],
+   "text": "V0917A"
+  },
+  {
+   "bbox_2d": [
+    477,
+    907,
+    627,
+    929
+   ],
+   "text": "(V0917B)"
+  }
+ ]
+}

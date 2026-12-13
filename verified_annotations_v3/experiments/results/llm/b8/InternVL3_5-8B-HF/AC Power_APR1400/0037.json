@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"13.8kV SWGR\"},\n    {\"bbox_2d\": [300, 200, 400, 250], \"text\": \"13800-480V TR\"},\n    {\"bbox_2d\": [300, 300, 400, 350], \"text\": \"480V LC\"},\n    {\"bbox_2d\": [300, 400, 400, 450], \"text\": \"MCC\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"13.8kV SWGR\"},\n    {\"bbox_2d\": [500, 200, 600, 250], \"text\": \"RC PUMP 1B, 2B\"},\n    {\"bbox_2d\": [500, 300, 600, 350], \"text\": \"1380V TR\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"M\"},\n    {\"bbox_2d\": [300, 500, 400, 550], \"text\": \"TR\"},\n    {\"bbox_2d\": [500, 500, 600, 550], \"text\": \"TR\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise measurement tools. The coordinates are given on a 0-1000 scale where (0,0) is the top-left corner and (1000,1000) is the bottom-right corner of the image.",
+   "tokens_in": 370,
+   "tokens_out": 477,
+   "seconds": 18.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "13.8kV SWGR"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    400,
+    250
+   ],
+   "text": "13800-480V TR"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    350
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    400,
+    450
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "13.8kV SWGR"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    600,
+    250
+   ],
+   "text": "RC PUMP 1B, 2B"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    350
+   ],
+   "text": "1380V TR"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    300,
+    500,
+    400,
+    550
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    550
+   ],
+   "text": "TR"
+  }
+ ]
+}

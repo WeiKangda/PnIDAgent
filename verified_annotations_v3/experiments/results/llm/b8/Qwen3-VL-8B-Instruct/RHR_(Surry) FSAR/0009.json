@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [647, 31, 847, 113], \"text\": \"RHR\"},\n\t{\"bbox_2d\": [647, 113, 847, 195], \"text\": \"Pumps\"},\n\t{\"bbox_2d\": [670, 377, 807, 441], \"text\": \"Seal\"},\n\t{\"bbox_2d\": [670, 441, 807, 505], \"text\": \"Cooler\"},\n\t{\"bbox_2d\": [670, 677, 807, 741], \"text\": \"Seal\"},\n\t{\"bbox_2d\": [670, 741, 807, 805], \"text\": \"Cooler\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 210,
+   "seconds": 8.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    647,
+    31,
+    847,
+    113
+   ],
+   "text": "RHR"
+  },
+  {
+   "bbox_2d": [
+    647,
+    113,
+    847,
+    195
+   ],
+   "text": "Pumps"
+  },
+  {
+   "bbox_2d": [
+    670,
+    377,
+    807,
+    441
+   ],
+   "text": "Seal"
+  },
+  {
+   "bbox_2d": [
+    670,
+    441,
+    807,
+    505
+   ],
+   "text": "Cooler"
+  },
+  {
+   "bbox_2d": [
+    670,
+    677,
+    807,
+    741
+   ],
+   "text": "Seal"
+  },
+  {
+   "bbox_2d": [
+    670,
+    741,
+    807,
+    805
+   ],
+   "text": "Cooler"
+  }
+ ]
+}

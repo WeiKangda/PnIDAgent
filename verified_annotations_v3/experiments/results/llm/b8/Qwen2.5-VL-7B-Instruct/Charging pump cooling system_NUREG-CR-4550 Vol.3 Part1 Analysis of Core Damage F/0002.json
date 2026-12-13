@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [15, 543, 108, 567], \"text\": \"TO UNIT 2\"},\n\t{\"bbox_2d\": [15, 569, 108, 592], \"text\": \"CH. PMP\"},\n\t{\"bbox_2d\": [15, 594, 108, 617], \"text\": \"COOLING\"},\n\t{\"bbox_2d\": [358, 524, 598, 546], \"text\": \"CROSS CONNECT\"},\n\t{\"bbox_2d\": [358, 548, 428, 569], \"text\": \"W/UNIT 2\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 183,
+   "seconds": 5.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    15,
+    543,
+    108,
+    567
+   ],
+   "text": "TO UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    15,
+    569,
+    108,
+    592
+   ],
+   "text": "CH. PMP"
+  },
+  {
+   "bbox_2d": [
+    15,
+    594,
+    108,
+    617
+   ],
+   "text": "COOLING"
+  },
+  {
+   "bbox_2d": [
+    358,
+    524,
+    598,
+    546
+   ],
+   "text": "CROSS CONNECT"
+  },
+  {
+   "bbox_2d": [
+    358,
+    548,
+    428,
+    569
+   ],
+   "text": "W/UNIT 2"
+  }
+ ]
+}

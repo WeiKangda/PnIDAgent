@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [412, 0, 630, 100], \"text\": \"Service Air\"},\n\t{\"bbox_2d\": [412, 50, 570, 110], \"text\": \"Receiver\"},\n\t{\"bbox_2d\": [230, 330, 400, 400], \"text\": \"Shared\"},\n\t{\"bbox_2d\": [70, 380, 350, 460], \"text\": \"Service Air Receiver\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 138,
+   "seconds": 5.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    412,
+    0,
+    630,
+    100
+   ],
+   "text": "Service Air"
+  },
+  {
+   "bbox_2d": [
+    412,
+    50,
+    570,
+    110
+   ],
+   "text": "Receiver"
+  },
+  {
+   "bbox_2d": [
+    230,
+    330,
+    400,
+    400
+   ],
+   "text": "Shared"
+  },
+  {
+   "bbox_2d": [
+    70,
+    380,
+    350,
+    460
+   ],
+   "text": "Service Air Receiver"
+  }
+ ]
+}

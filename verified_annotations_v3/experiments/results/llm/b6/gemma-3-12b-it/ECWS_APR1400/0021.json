@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"check valve\", \"bbox\": [172, 150, 192, 170]},\n  {\"symbol\": \"check valve\", \"bbox\": [334, 150, 354, 170]},\n  {\"symbol\": \"check valve\", \"bbox\": [582, 150, 602, 170]},\n  {\"symbol\": \"check valve\", \"bbox\": [172, 334, 192, 354]},\n  {\"symbol\": \"check valve\", \"bbox\": [334, 334, 354, 354]},\n  {\"symbol\": \"check valve\", \"bbox\": [582, 334, 602, 354]},\n  {\"symbol\": \"check valve\", \"bbox\": [172, 518, 192, 538]},\n  {\"symbol\": \"check valve\", \"bbox\": [334, 518, 354, 538]},\n  {\"symbol\": \"valve\", \"bbox\": [682, 518, 712, 538]},\n  {\"symbol\": \"valve\", \"bbox\": [732, 518, 762, 538]},\n  {\"symbol\": \"valve\", \"bbox\": [682, 702, 712, 722]},\n  {\"symbol\": \"valve\", \"bbox\": [732, 702, 762, 722]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 389,
+   "seconds": 37.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "check valve",
+   "bbox": [
+    172,
+    150,
+    192,
+    170
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    334,
+    150,
+    354,
+    170
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    582,
+    150,
+    602,
+    170
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    172,
+    334,
+    192,
+    354
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    334,
+    334,
+    354,
+    354
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    582,
+    334,
+    602,
+    354
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    172,
+    518,
+    192,
+    538
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    334,
+    518,
+    354,
+    538
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    682,
+    518,
+    712,
+    538
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    732,
+    518,
+    762,
+    538
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    682,
+    702,
+    712,
+    722
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    732,
+    702,
+    762,
+    722
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [203, 456, 278, 490], \"text\": \"INSTRUMENT\"},\n\t{\"bbox_2d\": [203, 488, 278, 520], \"text\": \"AIR\"},\n\t{\"bbox_2d\": [203, 518, 278, 550], \"text\": \"SUPPLY\"},\n\t{\"bbox_2d\": [203, 548, 278, 580], \"text\": \"V1034\"},\n\t{\"bbox_2d\": [203, 578, 221, 600], \"text\": \"2\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 179,
+   "seconds": 6.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    203,
+    456,
+    278,
+    490
+   ],
+   "text": "INSTRUMENT"
+  },
+  {
+   "bbox_2d": [
+    203,
+    488,
+    278,
+    520
+   ],
+   "text": "AIR"
+  },
+  {
+   "bbox_2d": [
+    203,
+    518,
+    278,
+    550
+   ],
+   "text": "SUPPLY"
+  },
+  {
+   "bbox_2d": [
+    203,
+    548,
+    278,
+    580
+   ],
+   "text": "V1034"
+  },
+  {
+   "bbox_2d": [
+    203,
+    578,
+    221,
+    600
+   ],
+   "text": "2"
+  }
+ ]
+}

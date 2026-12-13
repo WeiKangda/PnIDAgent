@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 200, 30], \"text\": \"SKV SWGR 1N\"},\n    {\"bbox_2d\": [250, 10, 350, 30], \"text\": \"CENTRAL CHILLER 03, 04\"},\n    {\"bbox_2d\": [400, 10, 500, 30], \"text\": \"CENTRAL CHILLER WATER\"},\n    {\"bbox_2d\": [550, 10, 650, 30], \"text\": \"PUMP 2\"},\n    {\"bbox_2d\": [100, 40, 150, 60], \"text\": \"M\"},\n    {\"bbox_2d\": [100, 70, 150, 90], \"text\": \"MP\"},\n    {\"bbox_2d\": [100, 100, 150, 120], \"text\": \"TR\"},\n    {\"bbox_2d\": [100, 130, 150, 150], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [100, 160, 150, 180], \"text\": \"480V LC\"},\n    {\"bbox_2d\": [100, 190, 150, 210], \"text\": \"MCC\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 418,
+   "seconds": 16.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    200,
+    30
+   ],
+   "text": "SKV SWGR 1N"
+  },
+  {
+   "bbox_2d": [
+    250,
+    10,
+    350,
+    30
+   ],
+   "text": "CENTRAL CHILLER 03, 04"
+  },
+  {
+   "bbox_2d": [
+    400,
+    10,
+    500,
+    30
+   ],
+   "text": "CENTRAL CHILLER WATER"
+  },
+  {
+   "bbox_2d": [
+    550,
+    10,
+    650,
+    30
+   ],
+   "text": "PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    100,
+    40,
+    150,
+    60
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    100,
+    70,
+    150,
+    90
+   ],
+   "text": "MP"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    150,
+    120
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    100,
+    130,
+    150,
+    150
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    100,
+    160,
+    150,
+    180
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    190,
+    150,
+    210
+   ],
+   "text": "MCC"
+  }
+ ]
+}

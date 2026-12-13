@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 0, 32, 10], \"text\": \"121\"},\n\t{\"bbox_2d\": [0, 10, 32, 20], \"text\": \"120\"},\n\t{\"bbox_2d\": [116, 0, 136, 100], \"text\": \"RG SYSTEM\"},\n\t{\"bbox_2d\": [232, 0, 252, 100], \"text\": \"PRIMARY\"},\n\t{\"bbox_2d\": [252, 0, 272, 100], \"text\": \"SAMPLING SYSTEM\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 163,
+   "seconds": 6.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    32,
+    10
+   ],
+   "text": "121"
+  },
+  {
+   "bbox_2d": [
+    0,
+    10,
+    32,
+    20
+   ],
+   "text": "120"
+  },
+  {
+   "bbox_2d": [
+    116,
+    0,
+    136,
+    100
+   ],
+   "text": "RG SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    232,
+    0,
+    252,
+    100
+   ],
+   "text": "PRIMARY"
+  },
+  {
+   "bbox_2d": [
+    252,
+    0,
+    272,
+    100
+   ],
+   "text": "SAMPLING SYSTEM"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [216, 130, 286, 166], \"text\": \"DIV.II\"},\n  {\"bbox_2d\": [216, 176, 766, 326], \"text\": \"AC Electrical Power Distri\"},\n  {\"bbox_2d\": [386, 386, 486, 426], \"text\": \"2.6-16\"},\n  {\"bbox_2d\": [76, 666, 186, 716], \"text\": \"CONNECTION BOX FOR 480V MOBILE GTG\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 165,
+   "seconds": 15.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    216,
+    130,
+    286,
+    166
+   ],
+   "text": "DIV.II"
+  },
+  {
+   "bbox_2d": [
+    216,
+    176,
+    766,
+    326
+   ],
+   "text": "AC Electrical Power Distri"
+  },
+  {
+   "bbox_2d": [
+    386,
+    386,
+    486,
+    426
+   ],
+   "text": "2.6-16"
+  },
+  {
+   "bbox_2d": [
+    76,
+    666,
+    186,
+    716
+   ],
+   "text": "CONNECTION BOX FOR 480V MOBILE GTG"
+  }
+ ]
+}

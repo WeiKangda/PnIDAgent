@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 100, 280, 130], \"text\": \"CCWSTLLAS\"},\n  {\"bbox_2d\": [230, 130, 280, 160], \"text\": \"SIAS\"},\n  {\"bbox_2d\": [200, 170, 260, 200], \"text\": \"V940\"},\n  {\"bbox_2d\": [200, 160, 260, 190], \"text\": \"(M)\"},\n  {\"bbox_2d\": [450, 350, 510, 380], \"text\": \"V1004\"},\n  {\"bbox_2d\": [350, 400, 510, 450], \"text\": \"CCW PUMP\"},\n  {\"bbox_2d\": [350, 450, 510, 480], \"text\": \"PP02B\"},\n  {\"bbox_2d\": [10, 600, 100, 630], \"text\": \"3\"},\n  {\"bbox_2d\": [10, 630, 100, 660], \"text\": \"N\"},\n  {\"bbox_2d\": [10, 660, 100, 690], \"text\": \"3\"},\n  {\"bbox_2d\": [10, 690, 100, 720], \"text\": \"N\"},\n  {\"bbox_2d\": [10, 720, 100, 750], \"text\": \"3\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 431,
+   "seconds": 39.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    280,
+    130
+   ],
+   "text": "CCWSTLLAS"
+  },
+  {
+   "bbox_2d": [
+    230,
+    130,
+    280,
+    160
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    200,
+    170,
+    260,
+    200
+   ],
+   "text": "V940"
+  },
+  {
+   "bbox_2d": [
+    200,
+    160,
+    260,
+    190
+   ],
+   "text": "(M)"
+  },
+  {
+   "bbox_2d": [
+    450,
+    350,
+    510,
+    380
+   ],
+   "text": "V1004"
+  },
+  {
+   "bbox_2d": [
+    350,
+    400,
+    510,
+    450
+   ],
+   "text": "CCW PUMP"
+  },
+  {
+   "bbox_2d": [
+    350,
+    450,
+    510,
+    480
+   ],
+   "text": "PP02B"
+  },
+  {
+   "bbox_2d": [
+    10,
+    600,
+    100,
+    630
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    10,
+    630,
+    100,
+    660
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    10,
+    660,
+    100,
+    690
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    10,
+    690,
+    100,
+    720
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    10,
+    720,
+    100,
+    750
+   ],
+   "text": "3"
+  }
+ ]
+}

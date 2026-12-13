@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [236, 116, 271, 141], \"text\": \"PS52\"},\n  {\"bbox_2d\": [236, 226, 271, 251], \"text\": \"PS53\"},\n  {\"bbox_2d\": [236, 356, 271, 381], \"text\": \"PS56\"},\n  {\"bbox_2d\": [236, 476, 271, 501], \"text\": \"PS55\"},\n  {\"bbox_2d\": [316, 156, 341, 181], \"text\": \"MOVCS101A\"},\n  {\"bbox_2d\": [316, 416, 341, 441], \"text\": \"MOVCS101D\"},\n  {\"bbox_2d\": [386, 186, 399, 211], \"text\": \"CV13\"},\n  {\"bbox_2d\": [386, 436, 399, 461], \"text\": \"CV105\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 304,
+   "seconds": 27.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    236,
+    116,
+    271,
+    141
+   ],
+   "text": "PS52"
+  },
+  {
+   "bbox_2d": [
+    236,
+    226,
+    271,
+    251
+   ],
+   "text": "PS53"
+  },
+  {
+   "bbox_2d": [
+    236,
+    356,
+    271,
+    381
+   ],
+   "text": "PS56"
+  },
+  {
+   "bbox_2d": [
+    236,
+    476,
+    271,
+    501
+   ],
+   "text": "PS55"
+  },
+  {
+   "bbox_2d": [
+    316,
+    156,
+    341,
+    181
+   ],
+   "text": "MOVCS101A"
+  },
+  {
+   "bbox_2d": [
+    316,
+    416,
+    341,
+    441
+   ],
+   "text": "MOVCS101D"
+  },
+  {
+   "bbox_2d": [
+    386,
+    186,
+    399,
+    211
+   ],
+   "text": "CV13"
+  },
+  {
+   "bbox_2d": [
+    386,
+    436,
+    399,
+    461
+   ],
+   "text": "CV105"
+  }
+ ]
+}

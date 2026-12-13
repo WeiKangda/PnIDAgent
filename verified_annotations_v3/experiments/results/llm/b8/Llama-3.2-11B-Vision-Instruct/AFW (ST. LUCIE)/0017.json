@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines, symbols, and text. The diagram is drawn in black on a white background.\n\nHere are the coordinates and text of each line of text in the image:\n\n*   **M**: The letter \"M\" is located at (200, 200) and has a bounding box of (200, 200, 300, 300).\n*   **RC**: The letters \"RC\" are located at (400, 400) and have a bounding box of (400, 400, 500, 500).\n*   **ED**: The letters \"ED\" are located at (600, 600) and have a bounding box of (600, 600, 700, 700).\n\nThe text is written in a simple, sans-serif font and is centered within its respective bounding box. The diagram appears to be a technical drawing or schematic, possibly related to a mechanical or electrical system. The text may indicate the location or function of various components within the system.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [200, 200, 300, 300], \"text\": \"M\"}, {\"bbox_2d\": [400, 400, 500, 500], \"text\": \"RC\"}, {\"bbox_2d\": [600, 600, 700, 700], \"text\": \"ED\"}]",
+   "tokens_in": 108,
+   "tokens_out": 290,
+   "seconds": 15.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    200,
+    200,
+    300,
+    300
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    500,
+    500
+   ],
+   "text": "RC"
+  },
+  {
+   "bbox_2d": [
+    600,
+    600,
+    700,
+    700
+   ],
+   "text": "ED"
+  }
+ ]
+}

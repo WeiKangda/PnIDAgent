@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image:\n\n```json\n[\n  {\"bbox_2d\": [10, 10, 100, 100], \"text\": \"FCY\"},\n  {\"bbox_2d\": [10, 200, 100, 290], \"text\": \"FCY\"},\n  {\"bbox_2d\": [200, 10, 290, 100], \"text\": \"FCY\"},\n  {\"bbox_2d\": [200, 200, 290, 290], \"text\": \"FCY\"},\n  {\"bbox_2d\": [500, 600, 600, 680], \"text\": \"MOTOR\"},\n  {\"bbox_2d\": [500, 680, 600, 760], \"text\": \"PUMP\"},\n  {\"bbox_2d\": [500, 760, 600, 840], \"text\": \"A\"},\n  {\"bbox_2d\": [300, 300, 350, 350], \"text\": \"Valve\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 302,
+   "seconds": 27.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    100,
+    100
+   ],
+   "text": "FCY"
+  },
+  {
+   "bbox_2d": [
+    10,
+    200,
+    100,
+    290
+   ],
+   "text": "FCY"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    290,
+    100
+   ],
+   "text": "FCY"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    290,
+    290
+   ],
+   "text": "FCY"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    680
+   ],
+   "text": "MOTOR"
+  },
+  {
+   "bbox_2d": [
+    500,
+    680,
+    600,
+    760
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    500,
+    760,
+    600,
+    840
+   ],
+   "text": "A"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    350,
+    350
+   ],
+   "text": "Valve"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 150, 200], \"text\": \"V1014A\"},\n    {\"bbox_2d\": [160, 100, 210, 200], \"text\": \"(V1014B)\"},\n    {\"bbox_2d\": [220, 100, 270, 200], \"text\": \"V1023A\"},\n    {\"bbox_2d\": [280, 100, 330, 200], \"text\": \"(V1023B)\"},\n    {\"bbox_2d\": [340, 100, 400, 200], \"text\": \"ESSENTIAL CHILLER\"},\n    {\"bbox_2d\": [410, 100, 500, 200], \"text\": \"CH02A\"},\n    {\"bbox_2d\": [510, 100, 560, 200], \"text\": \"(CH02B)\"},\n    {\"bbox_2d\": [100, 300, 150, 400], \"text\": \"V1014A\"},\n    {\"bbox_2d\": [160, 300, 210, 400], \"text\": \"(V1014B)\"},\n    {\"bbox_2d\": [220, 300, 270, 400], \"text\": \"V1023A\"},\n    {\"bbox_2d\": [280, 300, 330, 400], \"text\": \"(V1023B)\"},\n    {\"bbox_2d\": [340, 300, 400, 400], \"text\": \"ESSENTIAL CHILLER\"},\n    {\"bbox_2d\": [410, 300, 500, 400], \"text\": \"CH02A\"},\n    {\"bbox_2d\": [510, 300, 560, 400], \"text\": \"(CH02B)\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 581,
+   "seconds": 22.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    150,
+    200
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    160,
+    100,
+    210,
+    200
+   ],
+   "text": "(V1014B)"
+  },
+  {
+   "bbox_2d": [
+    220,
+    100,
+    270,
+    200
+   ],
+   "text": "V1023A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    100,
+    330,
+    200
+   ],
+   "text": "(V1023B)"
+  },
+  {
+   "bbox_2d": [
+    340,
+    100,
+    400,
+    200
+   ],
+   "text": "ESSENTIAL CHILLER"
+  },
+  {
+   "bbox_2d": [
+    410,
+    100,
+    500,
+    200
+   ],
+   "text": "CH02A"
+  },
+  {
+   "bbox_2d": [
+    510,
+    100,
+    560,
+    200
+   ],
+   "text": "(CH02B)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    150,
+    400
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    160,
+    300,
+    210,
+    400
+   ],
+   "text": "(V1014B)"
+  },
+  {
+   "bbox_2d": [
+    220,
+    300,
+    270,
+    400
+   ],
+   "text": "V1023A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    300,
+    330,
+    400
+   ],
+   "text": "(V1023B)"
+  },
+  {
+   "bbox_2d": [
+    340,
+    300,
+    400,
+    400
+   ],
+   "text": "ESSENTIAL CHILLER"
+  },
+  {
+   "bbox_2d": [
+    410,
+    300,
+    500,
+    400
+   ],
+   "text": "CH02A"
+  },
+  {
+   "bbox_2d": [
+    510,
+    300,
+    560,
+    400
+   ],
+   "text": "(CH02B)"
+  }
+ ]
+}

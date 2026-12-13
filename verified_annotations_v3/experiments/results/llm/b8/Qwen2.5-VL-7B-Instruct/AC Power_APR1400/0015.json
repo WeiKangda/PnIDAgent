@@ -1,0 +1,373 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [168, 17, 304, 35], \"text\": \"STAND-BY AUX.\"},\n\t{\"bbox_2d\": [309, 17, 372, 35], \"text\": \"XFMR\"},\n\t{\"bbox_2d\": [376, 17, 400, 35], \"text\": \"2M\"},\n\t{\"bbox_2d\": [16, 40, 30, 56], \"text\": \"13.8\"},\n\t{\"bbox_2d\": [32, 40, 52, 56], \"text\": \"KV\"},\n\t{\"bbox_2d\": [16, 198, 100, 214], \"text\": \"CONNECTION\"},\n\t{\"bbox_2d\": [16, 214, 100, 230], \"text\": \"BOX FOR\"},\n\t{\"bbox_2d\": [16, 230, 100, 246], \"text\": \"MOBILE\"},\n\t{\"bbox_2d\": [16, 246, 100, 262], \"text\": \"GENERATOR\"},\n\t{\"bbox_2d\": [16, 340, 30, 356], \"text\": \"NO\"},\n\t{\"bbox_2d\": [16, 394, 30, 410], \"text\": \"NO\"},\n\t{\"bbox_2d\": [16, 448, 30, 464], \"text\": \"NO\"},\n\t{\"bbox_2d\": [16, 502, 30, 518], \"text\": \"NO\"},\n\t{\"bbox_2d\": [16, 556, 30, 572], \"text\": \"NO\"},\n\t{\"bbox_2d\": [16, 256, 100, 272], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [16, 272, 100, 288], \"text\": \"EMERGENCY\"},\n\t{\"bbox_2d\": [16, 288, 100, 304], \"text\": \"DIESEL GEN.\"},\n\t{\"bbox_2d\": [104, 288, 120, 304], \"text\": \"1C\"},\n\t{\"bbox_2d\": [16, 340, 100, 356], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [16, 356, 100, 372], \"text\": \"4.16KV\"},\n\t{\"bbox_2d\": [104, 356, 120, 372], \"text\": \"SWGR\"},\n\t{\"bbox_2d\": [16, 372, 100, 388], \"text\": \"1C\"},\n\t{\"bbox_2d\": [16, 472, 100, 488], \"text\": \"CS PUMP 1\"},\n\t{\"bbox_2d\": [16, 488, 100, 504], \"text\": \"SI PUMP 3\"},\n\t{\"bbox_2d\": [16, 504, 100, 520], \"text\": \"ESW PUMP 2A\"},\n\t{\"bbox_2d\": [16, 520, 100, 536], \"text\": \"CCW PUMP 2A\"},\n\t{\"bbox_2d\": [16, 536, 100, 552], \"text\": \"ESS CHILLER 02A\"},\n\t{\"bbox_2d\": [16, 552, 100, 568], \"text\": \"COOLING TOWER\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 953,
+   "seconds": 34.8,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [145, 18, 309, 37], \"text\": \"STAND-BY AUX.\"},\n\t{\"bbox_2d\": [313, 21, 360, 37], \"text\": \"XFMR\"},\n\t{\"bbox_2d\": [365, 21, 392, 37], \"text\": \"2M\"},\n\t{\"bbox_2d\": [10, 48, 52, 66], \"text\": \"13.8KV\"},\n\t{\"bbox_2d\": [10, 66, 28, 83], \"text\": \"X\"},\n\t{\"bbox_2d\": [30, 66, 41, 83], \"text\": \"Y\"},\n\t{\"bbox_2d\": [10, 229, 113, 249], \"text\": \"CONNECTION\"},\n\t{\"bbox_2d\": [10, 249, 113, 268], \"text\": \"BOX FOR\"},\n\t{\"bbox_2d\": [10, 268, 113, 286], \"text\": \"MOBILE\"},\n\t{\"bbox_2d\": [10, 286, 82, 304], \"text\": \"GENERATOR\"},\n\t{\"bbox_2d\": [10, 343, 30, 361], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 400, 30, 418], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 456, 28, 474], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 308, 28, 326], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 326, 28, 344], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 344, 28, 362], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 362, 28, 380], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 380, 28, 398], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 418, 28, 436], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 436, 28, 454], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 454, 28, 472], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 510, 28, 528], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 528, 28, 546], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 546, 28, 564], \"text\": \"NO)\"},\n\t{\"bbox_2d\": [10, 204, 113, 223], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [10, 223, 113, 242], \"text\": \"EMERGENCY\"},\n\t{\"bbox_2d\": [10, 242, 113, 260], \"text\": \"DIESEL GEN.\"},\n\t{\"bbox_2d\": [118, 242, 139, 260], \"text\": \"1C\"},\n\t{\"bbox_2d\": [10, 308, 113, 327], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [10, 327, 113, 345], \"text\": \"4.16KV\"},\n\t{\"bbox_2d\": [10, 345, 113, 364], \"text\": \"SWGR\"},\n\t{\"bbox_2d\": [118, 345, 139, 364], \"text\": \"1C\"},\n\t{\"bbox_2d\": [10, 495, 113, 514], \"text\": \"CS PUMP 1\"},\n\t{\"bbox_2d\": [10, 514, 113, 532], \"text\": \"SI PUMP 3\"},\n\t{\"bbox_2d\": [10, 532, 113, 550], \"text\": \"ESW PUMP 2A\"},\n\t{\"bbox_2d\": [10, 550, 113, 568], \"text\": \"CCW PUMP 2A\"},\n\t{\"bbox_2d\": [10, 568, 113, 587], \"text\": \"ESS CHILLER 02A\"},\n\t{\"bbox_2d\": [10, 587, 113, 605], \"text\": \"COOLING TOWER\"},\n\t{\"bbox_2d\": [10, 605, 113, 623], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 1293,
+   "seconds": 48.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    145,
+    18,
+    309,
+    37
+   ],
+   "text": "STAND-BY AUX."
+  },
+  {
+   "bbox_2d": [
+    313,
+    21,
+    360,
+    37
+   ],
+   "text": "XFMR"
+  },
+  {
+   "bbox_2d": [
+    365,
+    21,
+    392,
+    37
+   ],
+   "text": "2M"
+  },
+  {
+   "bbox_2d": [
+    10,
+    48,
+    52,
+    66
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    10,
+    66,
+    28,
+    83
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    30,
+    66,
+    41,
+    83
+   ],
+   "text": "Y"
+  },
+  {
+   "bbox_2d": [
+    10,
+    229,
+    113,
+    249
+   ],
+   "text": "CONNECTION"
+  },
+  {
+   "bbox_2d": [
+    10,
+    249,
+    113,
+    268
+   ],
+   "text": "BOX FOR"
+  },
+  {
+   "bbox_2d": [
+    10,
+    268,
+    113,
+    286
+   ],
+   "text": "MOBILE"
+  },
+  {
+   "bbox_2d": [
+    10,
+    286,
+    82,
+    304
+   ],
+   "text": "GENERATOR"
+  },
+  {
+   "bbox_2d": [
+    10,
+    343,
+    30,
+    361
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    400,
+    30,
+    418
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    456,
+    28,
+    474
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    308,
+    28,
+    326
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    326,
+    28,
+    344
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    344,
+    28,
+    362
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    362,
+    28,
+    380
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    380,
+    28,
+    398
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    418,
+    28,
+    436
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    436,
+    28,
+    454
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    454,
+    28,
+    472
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    510,
+    28,
+    528
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    528,
+    28,
+    546
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    546,
+    28,
+    564
+   ],
+   "text": "NO)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    204,
+    113,
+    223
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    10,
+    223,
+    113,
+    242
+   ],
+   "text": "EMERGENCY"
+  },
+  {
+   "bbox_2d": [
+    10,
+    242,
+    113,
+    260
+   ],
+   "text": "DIESEL GEN."
+  },
+  {
+   "bbox_2d": [
+    118,
+    242,
+    139,
+    260
+   ],
+   "text": "1C"
+  },
+  {
+   "bbox_2d": [
+    10,
+    308,
+    113,
+    327
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    10,
+    327,
+    113,
+    345
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    10,
+    345,
+    113,
+    364
+   ],
+   "text": "SWGR"
+  },
+  {
+   "bbox_2d": [
+    118,
+    345,
+    139,
+    364
+   ],
+   "text": "1C"
+  },
+  {
+   "bbox_2d": [
+    10,
+    495,
+    113,
+    514
+   ],
+   "text": "CS PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    10,
+    514,
+    113,
+    532
+   ],
+   "text": "SI PUMP 3"
+  },
+  {
+   "bbox_2d": [
+    10,
+    532,
+    113,
+    550
+   ],
+   "text": "ESW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    10,
+    550,
+    113,
+    568
+   ],
+   "text": "CCW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    10,
+    568,
+    113,
+    587
+   ],
+   "text": "ESS CHILLER 02A"
+  },
+  {
+   "bbox_2d": [
+    10,
+    587,
+    113,
+    605
+   ],
+   "text": "COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    10,
+    605,
+    113,
+    623
+   ],
+   "text": "M"
+  }
+ ]
+}

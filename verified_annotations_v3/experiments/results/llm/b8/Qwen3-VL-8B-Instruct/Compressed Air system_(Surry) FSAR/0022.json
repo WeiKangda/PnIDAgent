@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [352, 212, 552, 252], \"text\": \"To Unit 2\"},\n\t{\"bbox_2d\": [352, 262, 616, 302], \"text\": \"Service Air\"},\n\t{\"bbox_2d\": [352, 312, 520, 352], \"text\": \"Loads\"},\n\t{\"bbox_2d\": [102, 702, 770, 742], \"text\": \"To Unit 2 Instrument Air\"},\n\t{\"bbox_2d\": [188, 752, 652, 792], \"text\": \"System (Dryer Inlet)\"},\n\t{\"bbox_2d\": [820, 762, 999, 802], \"text\": \"Legen\"},\n\t{\"bbox_2d\": [820, 812, 999, 852], \"text\": \"M\"},\n\t{\"bbox_2d\": [938, 812, 999, 852], \"text\": \"M\"},\n\t{\"bbox_2d\": [102, 902, 616, 942], \"text\": \"Unit 2 Instrument Air\"},\n\t{\"bbox_2d\": [102, 952, 352, 992], \"text\": \"In\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 356,
+   "seconds": 14.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    352,
+    212,
+    552,
+    252
+   ],
+   "text": "To Unit 2"
+  },
+  {
+   "bbox_2d": [
+    352,
+    262,
+    616,
+    302
+   ],
+   "text": "Service Air"
+  },
+  {
+   "bbox_2d": [
+    352,
+    312,
+    520,
+    352
+   ],
+   "text": "Loads"
+  },
+  {
+   "bbox_2d": [
+    102,
+    702,
+    770,
+    742
+   ],
+   "text": "To Unit 2 Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    188,
+    752,
+    652,
+    792
+   ],
+   "text": "System (Dryer Inlet)"
+  },
+  {
+   "bbox_2d": [
+    820,
+    762,
+    999,
+    802
+   ],
+   "text": "Legen"
+  },
+  {
+   "bbox_2d": [
+    820,
+    812,
+    999,
+    852
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    938,
+    812,
+    999,
+    852
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    102,
+    902,
+    616,
+    942
+   ],
+   "text": "Unit 2 Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    102,
+    952,
+    352,
+    992
+   ],
+   "text": "In"
+  }
+ ]
+}

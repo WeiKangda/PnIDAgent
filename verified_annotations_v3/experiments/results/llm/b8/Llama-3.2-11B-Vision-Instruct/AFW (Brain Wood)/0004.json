@@ -1,0 +1,33 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image contains the following text:\n\n* \"Denotes segment boundary\" (in the middle of the image)\n* \"Piping and Instrumentation Diagram\" (at the bottom of the image)\n\nThe bounding box coordinates for each text are as follows:\n\n* \"Denotes segment boundary\":\n\t+ x1: 0\n\t+ y1: 0\n\t+ x2: 0\n\t+ y2: 0\n* \"Piping and Instrumentation Diagram\":\n\t+ x1: 0\n\t+ y1: 0\n\t+ x2: 0\n\t+ y2: 0\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 0, 0], \"text\": \"Denotes segment boundary\"}, {\"bbox_2d\": [0, 0, 0, 0], \"text\": \"Piping and Instrumentation Diagram\"}]",
+   "tokens_in": 108,
+   "tokens_out": 195,
+   "seconds": 11.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Denotes segment boundary"
+  },
+  {
+   "bbox_2d": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "text": "Piping and Instrumentation Diagram"
+  }
+ ]
+}

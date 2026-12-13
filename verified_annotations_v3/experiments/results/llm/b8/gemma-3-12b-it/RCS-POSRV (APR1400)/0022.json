@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [221, 680, 286, 710], \"text\": \"PT 102C\"},\n  {\"bbox_2d\": [221, 713, 286, 743], \"text\": \"PT 101C\"},\n  {\"bbox_2d\": [221, 746, 286, 776], \"text\": \"PT 105C\"},\n  {\"bbox_2d\": [350, 680, 398, 710], \"text\": \"RG SYSTEM\"},\n  {\"bbox_2d\": [350, 713, 458, 743], \"text\": \"PRIMARY\"},\n  {\"bbox_2d\": [350, 746, 489, 776], \"text\": \"SAMPLING SYSTEM\"},\n  {\"bbox_2d\": [568, 680, 602, 710], \"text\": \"V238\"},\n  {\"bbox_2d\": [121, 100, 151, 130], \"text\": \"121\"},\n  {\"bbox_2d\": [121, 133, 151, 163], \"text\": \"122\"},\n  {\"bbox_2d\": [121, 166, 151, 196], \"text\": \"123\"},\n  {\"bbox_2d\": [121, 199, 151, 229], \"text\": \"130\"},\n  {\"bbox_2d\": [121, 232, 151, 262], \"text\": \"131\"},\n  {\"bbox_2d\": [121, 265, 151, 295], \"text\": \"132\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 484,
+   "seconds": 45.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    221,
+    680,
+    286,
+    710
+   ],
+   "text": "PT 102C"
+  },
+  {
+   "bbox_2d": [
+    221,
+    713,
+    286,
+    743
+   ],
+   "text": "PT 101C"
+  },
+  {
+   "bbox_2d": [
+    221,
+    746,
+    286,
+    776
+   ],
+   "text": "PT 105C"
+  },
+  {
+   "bbox_2d": [
+    350,
+    680,
+    398,
+    710
+   ],
+   "text": "RG SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    350,
+    713,
+    458,
+    743
+   ],
+   "text": "PRIMARY"
+  },
+  {
+   "bbox_2d": [
+    350,
+    746,
+    489,
+    776
+   ],
+   "text": "SAMPLING SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    568,
+    680,
+    602,
+    710
+   ],
+   "text": "V238"
+  },
+  {
+   "bbox_2d": [
+    121,
+    100,
+    151,
+    130
+   ],
+   "text": "121"
+  },
+  {
+   "bbox_2d": [
+    121,
+    133,
+    151,
+    163
+   ],
+   "text": "122"
+  },
+  {
+   "bbox_2d": [
+    121,
+    166,
+    151,
+    196
+   ],
+   "text": "123"
+  },
+  {
+   "bbox_2d": [
+    121,
+    199,
+    151,
+    229
+   ],
+   "text": "130"
+  },
+  {
+   "bbox_2d": [
+    121,
+    232,
+    151,
+    262
+   ],
+   "text": "131"
+  },
+  {
+   "bbox_2d": [
+    121,
+    265,
+    151,
+    295
+   ],
+   "text": "132"
+  }
+ ]
+}

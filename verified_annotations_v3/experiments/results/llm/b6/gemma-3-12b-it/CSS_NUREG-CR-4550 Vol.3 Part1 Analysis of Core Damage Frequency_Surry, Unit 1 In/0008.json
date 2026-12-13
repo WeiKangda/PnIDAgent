@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"MOV\", \"bbox\": [283, 413, 333, 473]},\n  {\"symbol\": \"MOV\", \"bbox\": [283, 513, 333, 573]},\n  {\"symbol\": \"PS52\", \"bbox\": [283, 313, 333, 373]},\n  {\"symbol\": \"XV8\", \"bbox\": [123, 223, 183, 283]},\n  {\"symbol\": \"CV7\", \"bbox\": [123, 323, 183, 383]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 168,
+   "seconds": 14.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "MOV",
+   "bbox": [
+    283,
+    413,
+    333,
+    473
+   ]
+  },
+  {
+   "symbol": "MOV",
+   "bbox": [
+    283,
+    513,
+    333,
+    573
+   ]
+  },
+  {
+   "symbol": "PS52",
+   "bbox": [
+    283,
+    313,
+    333,
+    373
+   ]
+  },
+  {
+   "symbol": "XV8",
+   "bbox": [
+    123,
+    223,
+    183,
+    283
+   ]
+  },
+  {
+   "symbol": "CV7",
+   "bbox": [
+    123,
+    323,
+    183,
+    383
+   ]
+  }
+ ]
+}

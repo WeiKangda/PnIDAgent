@@ -1,0 +1,258 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [150, 200, 250, 350]},\n  {\"symbol\": \"tank\", \"bbox\": [350, 150, 550, 350]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [600, 200, 800, 350]},\n  {\"symbol\": \"valve\", \"bbox\": [100, 400, 150, 450]},\n  {\"symbol\": \"valve\", \"bbox\": [200, 400, 250, 450]},\n  {\"symbol\": \"valve\", \"bbox\": [300, 400, 350, 450]},\n  {\"symbol\": \"valve\", \"bbox\": [400, 400, 450, 450]},\n  {\"symbol\": \"valve\", \"bbox\": [500, 400, 550, 450]},\n  {\"symbol\": \"valve\", \"bbox\": [600, 400, 650, 450]},\n  {\"symbol\": \"valve\", \"bbox\": [700, 400, 750, 450]},\n  {\"symbol\": \"valve\", \"bbox\": [800, 400, 850, 450]},\n  {\"symbol\": \"check valve\", \"bbox\": [100, 500, 150, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [200, 500, 250, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [300, 500, 350, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [400, 500, 450, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [500, 500, 550, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [600, 500, 650, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [700, 500, 750, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [800, 500, 850, 550]},\n  {\"symbol\": \"instrument\", \"bbox\": [100, 600, 150, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [200, 600, 250, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [300, 600, 350, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [400, 600, 450, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [500, 600, 550, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [600, 600, 650, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [700, 600, 750, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [800, 600, 850, 650]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 855,
+   "seconds": 80.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    150,
+    200,
+    250,
+    350
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    350,
+    150,
+    550,
+    350
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    600,
+    200,
+    800,
+    350
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    100,
+    400,
+    150,
+    450
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    200,
+    400,
+    250,
+    450
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    300,
+    400,
+    350,
+    450
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    400,
+    400,
+    450,
+    450
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    500,
+    400,
+    550,
+    450
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    600,
+    400,
+    650,
+    450
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    700,
+    400,
+    750,
+    450
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    800,
+    400,
+    850,
+    450
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    100,
+    500,
+    150,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    200,
+    500,
+    250,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    300,
+    500,
+    350,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    400,
+    500,
+    450,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    500,
+    500,
+    550,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    600,
+    500,
+    650,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    700,
+    500,
+    750,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    800,
+    500,
+    850,
+    550
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    100,
+    600,
+    150,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    200,
+    600,
+    250,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    300,
+    600,
+    350,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    400,
+    600,
+    450,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    500,
+    600,
+    550,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    600,
+    600,
+    650,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    700,
+    600,
+    750,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    800,
+    600,
+    850,
+    650
+   ]
+  }
+ ]
+}

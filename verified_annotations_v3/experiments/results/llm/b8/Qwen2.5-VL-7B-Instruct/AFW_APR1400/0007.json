@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [308, 227, 345, 246], \"text\": \"3 N\"},\n\t{\"bbox_2d\": [309, 412, 445, 460], \"text\": \"AUXILIARY\"},\n\t{\"bbox_2d\": [309, 458, 445, 486], \"text\": \"FEEDWATER\"},\n\t{\"bbox_2d\": [309, 484, 445, 512], \"text\": \"STORAGE\"},\n\t{\"bbox_2d\": [309, 510, 445, 538], \"text\": \"TANK A\"},\n\t{\"bbox_2d\": [309, 536, 445, 564], \"text\": \"TK01A\"},\n\t{\"bbox_2d\": [26, 329, 42, 345], \"text\": \"N\"},\n\t{\"bbox_2d\": [50, 330, 62, 346], \"text\": \"3\"},\n\t{\"bbox_2d\": [26, 486, 42, 502], \"text\": \"N\"},\n\t{\"bbox_2d\": [50, 486, 62, 502], \"text\": \"3\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 342,
+   "seconds": 9.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    308,
+    227,
+    345,
+    246
+   ],
+   "text": "3 N"
+  },
+  {
+   "bbox_2d": [
+    309,
+    412,
+    445,
+    460
+   ],
+   "text": "AUXILIARY"
+  },
+  {
+   "bbox_2d": [
+    309,
+    458,
+    445,
+    486
+   ],
+   "text": "FEEDWATER"
+  },
+  {
+   "bbox_2d": [
+    309,
+    484,
+    445,
+    512
+   ],
+   "text": "STORAGE"
+  },
+  {
+   "bbox_2d": [
+    309,
+    510,
+    445,
+    538
+   ],
+   "text": "TANK A"
+  },
+  {
+   "bbox_2d": [
+    309,
+    536,
+    445,
+    564
+   ],
+   "text": "TK01A"
+  },
+  {
+   "bbox_2d": [
+    26,
+    329,
+    42,
+    345
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    50,
+    330,
+    62,
+    346
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    26,
+    486,
+    42,
+    502
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    50,
+    486,
+    62,
+    502
+   ],
+   "text": "3"
+  }
+ ]
+}

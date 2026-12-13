@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [200, 100, 300, 150], \"text\": \"M\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"V192\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"EDG START\"},\n    {\"bbox_2d\": [200, 150, 300, 200], \"text\": \"M\"},\n    {\"bbox_2d\": [300, 150, 400, 200], \"text\": \"V390\"},\n    {\"bbox_2d\": [400, 150, 500, 200], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [500, 150, 600, 200], \"text\": \"EDG-B\"},\n    {\"bbox_2d\": [200, 200, 300, 250], \"text\": \"M\"},\n    {\"bbox_2d\": [300, 200, 400, 250], \"text\": \"SFPC HX\"},\n    {\"bbox_2d\": [400, 200, 500, 250], \"text\": \"ESSENTIAL CHILLER\"},\n    {\"bbox_2d\": [200, 250, 300, 300], \"text\": \"SC MFHX\"},\n    {\"bbox_2d\": [300, 250, 400, 300], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [400, 250, 500, 300], \"text\": \"OCC SIAS\"},\n    {\"bbox_2d\": [500, 250, 600, 300], \"text\": \"OCC SIAS\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 580,
+   "seconds": 29.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    200,
+    100,
+    300,
+    150
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "V192"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "EDG START"
+  },
+  {
+   "bbox_2d": [
+    200,
+    150,
+    300,
+    200
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    300,
+    150,
+    400,
+    200
+   ],
+   "text": "V390"
+  },
+  {
+   "bbox_2d": [
+    400,
+    150,
+    500,
+    200
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    150,
+    600,
+    200
+   ],
+   "text": "EDG-B"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    300,
+    250
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    400,
+    250
+   ],
+   "text": "SFPC HX"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    250
+   ],
+   "text": "ESSENTIAL CHILLER"
+  },
+  {
+   "bbox_2d": [
+    200,
+    250,
+    300,
+    300
+   ],
+   "text": "SC MFHX"
+  },
+  {
+   "bbox_2d": [
+    300,
+    250,
+    400,
+    300
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    400,
+    250,
+    500,
+    300
+   ],
+   "text": "OCC SIAS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    250,
+    600,
+    300
+   ],
+   "text": "OCC SIAS"
+  }
+ ]
+}

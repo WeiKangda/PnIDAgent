@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"valve\", \"bbox\": [170, 250, 230, 320]},\n  {\"symbol\": \"valve\", \"bbox\": [250, 250, 310, 320]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 400, 230, 480]},\n  {\"symbol\": \"check valve\", \"bbox\": [250, 400, 310, 480]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 550, 230, 630]},\n  {\"symbol\": \"valve\", \"bbox\": [250, 550, 310, 630]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 700, 230, 780]},\n  {\"symbol\": \"check valve\", \"bbox\": [250, 700, 310, 780]},\n  {\"symbol\": \"gate valve\", \"bbox\": [170, 850, 230, 930]},\n  {\"symbol\": \"pump\", \"bbox\": [170, 100, 230, 200]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 324,
+   "seconds": 29.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    250,
+    230,
+    320
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    250,
+    250,
+    310,
+    320
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    400,
+    230,
+    480
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    250,
+    400,
+    310,
+    480
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    550,
+    230,
+    630
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    250,
+    550,
+    310,
+    630
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    700,
+    230,
+    780
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    250,
+    700,
+    310,
+    780
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    170,
+    850,
+    230,
+    930
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    170,
+    100,
+    230,
+    200
+   ]
+  }
+ ]
+}

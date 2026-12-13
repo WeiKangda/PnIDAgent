@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\n    \"symbol\": \"Pump\",\n    \"bbox\": [ 188, 134, 282, 262 ]\n  },\n  {\n    \"symbol\": \"Check Valve\",\n    \"bbox\": [ 288, 153, 323, 188 ]\n  },\n  {\n    \"symbol\": \"Diode\",\n    \"bbox\": [ 421, 225, 465, 271 ]\n  },\n  {\n    \"symbol\": \"Diode\",\n    \"bbox\": [ 421, 351, 465, 397 ]\n  },\n  {\n    \"symbol\": \"Diode\",\n    \"bbox\": [ 421, 478, 465, 524 ]\n  },\n  {\n    \"symbol\": \"Pump\",\n    \"bbox\": [ 631, 134, 725, 262 ]\n  },\n  {\n    \"symbol\": \"Check Valve\",\n    \"bbox\": [ 731, 153, 766, 188 ]\n  }\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 294,
+   "seconds": 26.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Pump",
+   "bbox": [
+    188,
+    134,
+    282,
+    262
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    288,
+    153,
+    323,
+    188
+   ]
+  },
+  {
+   "symbol": "Diode",
+   "bbox": [
+    421,
+    225,
+    465,
+    271
+   ]
+  },
+  {
+   "symbol": "Diode",
+   "bbox": [
+    421,
+    351,
+    465,
+    397
+   ]
+  },
+  {
+   "symbol": "Diode",
+   "bbox": [
+    421,
+    478,
+    465,
+    524
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    631,
+    134,
+    725,
+    262
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    731,
+    153,
+    766,
+    188
+   ]
+  }
+ ]
+}

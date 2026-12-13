@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [220, 800, 280, 830], \"text\": \"TO HOTWELL\"},\n  {\"bbox_2d\": [250, 650, 290, 680], \"text\": \"SJAE\"},\n  {\"bbox_2d\": [250, 530, 290, 560], \"text\": \"GSC\"},\n  {\"bbox_2d\": [250, 410, 290, 440], \"text\": \"OFF-GAS\"},\n  {\"bbox_2d\": [250, 290, 290, 320], \"text\": \"OFF-GAS\"},\n  {\"bbox_2d\": [250, 170, 290, 200], \"text\": \"SJAE\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 222,
+   "seconds": 20.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    220,
+    800,
+    280,
+    830
+   ],
+   "text": "TO HOTWELL"
+  },
+  {
+   "bbox_2d": [
+    250,
+    650,
+    290,
+    680
+   ],
+   "text": "SJAE"
+  },
+  {
+   "bbox_2d": [
+    250,
+    530,
+    290,
+    560
+   ],
+   "text": "GSC"
+  },
+  {
+   "bbox_2d": [
+    250,
+    410,
+    290,
+    440
+   ],
+   "text": "OFF-GAS"
+  },
+  {
+   "bbox_2d": [
+    250,
+    290,
+    290,
+    320
+   ],
+   "text": "OFF-GAS"
+  },
+  {
+   "bbox_2d": [
+    250,
+    170,
+    290,
+    200
+   ],
+   "text": "SJAE"
+  }
+ ]
+}

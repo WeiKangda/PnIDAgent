@@ -1,0 +1,339 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [171, 110, 233, 146], \"text\": \"4160-480V\"},\n  {\"bbox_2d\": [171, 152, 233, 188], \"text\": \"TR\"},\n  {\"bbox_2d\": [171, 204, 233, 240], \"text\": \"HTRS\"},\n  {\"bbox_2d\": [171, 246, 233, 282], \"text\": \"PUP\"},\n  {\"bbox_2d\": [171, 288, 233, 324], \"text\": \"B-1\"},\n  {\"bbox_2d\": [171, 340, 233, 376], \"text\": \"CLASS 1E\"},\n  {\"bbox_2d\": [171, 412, 233, 448], \"text\": \"S 1E\"},\n  {\"bbox_2d\": [171, 484, 233, 520], \"text\": \"SWICHYARD\"},\n  {\"bbox_2d\": [171, 556, 233, 592], \"text\": \"CS PUMP 1\"},\n  {\"bbox_2d\": [171, 598, 233, 634], \"text\": \"SI PUMP 3\"},\n  {\"bbox_2d\": [171, 640, 233, 676], \"text\": \"ESW PUMP 2A\"},\n  {\"bbox_2d\": [171, 682, 233, 718], \"text\": \"CCW PUMP 2A\"},\n  {\"bbox_2d\": [171, 724, 233, 760], \"text\": \"ESS CHILLER 02A\"},\n  {\"bbox_2d\": [171, 766, 233, 802], \"text\": \"COOLING TOWER\"},\n  {\"bbox_2d\": [171, 808, 233, 844], \"text\": \"FAN 2A\"},\n  {\"bbox_2d\": [171, 850, 233, 886], \"text\": \"480V\"},\n  {\"bbox_2d\": [171, 892, 233, 928], \"text\": \"LC 1C\"},\n  {\"bbox_2d\": [171, 944, 233, 980], \"text\": \"MCC\"},\n  {\"bbox_2d\": [171, 986, 233, 1022], \"text\": \"1C, 2C, 3C, 4C\"},\n  {\"bbox_2d\": [431, 110, 493, 146], \"text\": \"4160-480V\"},\n  {\"bbox_2d\": [431, 152, 493, 188], \"text\": \"TR\"},\n  {\"bbox_2d\": [431, 204, 493, 240], \"text\": \"480V\"},\n  {\"bbox_2d\": [431, 246, 493, 282], \"text\": \"LC 1C\"},\n  {\"bbox_2d\": [431, 340, 493, 376], \"text\": \"MCC\"},\n  {\"bbox_2d\": [431, 382, 493, 418], \"text\": \"1C, 2C, 3C, 4C\"},\n  {\"bbox_2d\": [171, 556, 233, 592], \"text\": \"CS PUMP 1\"},\n  {\"bbox_2d\": [171, 598, 233, 634], \"text\": \"SI PUMP 3\"},\n  {\"bbox_2d\": [171, 640, 233, 676], \"text\": \"ESW PUMP 2A\"},\n  {\"bbox_2d\": [171, 682, 233, 718], \"text\": \"CCW PUMP 2A\"},\n  {\"bbox_2d\": [171, 724, 233, 760], \"text\": \"ESS CHILLER 02A\"},\n  {\"bbox_2d\": [171, 766, 233, 802], \"text\": \"COOLING TOWER\"},\n  {\"bbox_2d\": [171, 808, 233, 844], \"text\": \"FAN 2A\"},\n  {\"bbox_2d\": [171, 850, 233, 886], \"text\": \"480V\"},\n  {\"bbox_2d\": [171, 892, 233, 928], \"text\": \"LC 1C\"},\n  {\"bbox_2d\": [171, 944, 233, 980], \"text\": \"MCC\"},\n  {\"bbox_2d\": [171, 986, 233, 1022], \"text\": \"1C, 2C, 3C, 4C\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 1387,
+   "seconds": 134.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    171,
+    110,
+    233,
+    146
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    171,
+    152,
+    233,
+    188
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    171,
+    204,
+    233,
+    240
+   ],
+   "text": "HTRS"
+  },
+  {
+   "bbox_2d": [
+    171,
+    246,
+    233,
+    282
+   ],
+   "text": "PUP"
+  },
+  {
+   "bbox_2d": [
+    171,
+    288,
+    233,
+    324
+   ],
+   "text": "B-1"
+  },
+  {
+   "bbox_2d": [
+    171,
+    340,
+    233,
+    376
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    171,
+    412,
+    233,
+    448
+   ],
+   "text": "S 1E"
+  },
+  {
+   "bbox_2d": [
+    171,
+    484,
+    233,
+    520
+   ],
+   "text": "SWICHYARD"
+  },
+  {
+   "bbox_2d": [
+    171,
+    556,
+    233,
+    592
+   ],
+   "text": "CS PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    171,
+    598,
+    233,
+    634
+   ],
+   "text": "SI PUMP 3"
+  },
+  {
+   "bbox_2d": [
+    171,
+    640,
+    233,
+    676
+   ],
+   "text": "ESW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    171,
+    682,
+    233,
+    718
+   ],
+   "text": "CCW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    171,
+    724,
+    233,
+    760
+   ],
+   "text": "ESS CHILLER 02A"
+  },
+  {
+   "bbox_2d": [
+    171,
+    766,
+    233,
+    802
+   ],
+   "text": "COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    171,
+    808,
+    233,
+    844
+   ],
+   "text": "FAN 2A"
+  },
+  {
+   "bbox_2d": [
+    171,
+    850,
+    233,
+    886
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    171,
+    892,
+    233,
+    928
+   ],
+   "text": "LC 1C"
+  },
+  {
+   "bbox_2d": [
+    171,
+    944,
+    233,
+    980
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    171,
+    986,
+    233,
+    1022
+   ],
+   "text": "1C, 2C, 3C, 4C"
+  },
+  {
+   "bbox_2d": [
+    431,
+    110,
+    493,
+    146
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    431,
+    152,
+    493,
+    188
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    431,
+    204,
+    493,
+    240
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    431,
+    246,
+    493,
+    282
+   ],
+   "text": "LC 1C"
+  },
+  {
+   "bbox_2d": [
+    431,
+    340,
+    493,
+    376
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    431,
+    382,
+    493,
+    418
+   ],
+   "text": "1C, 2C, 3C, 4C"
+  },
+  {
+   "bbox_2d": [
+    171,
+    556,
+    233,
+    592
+   ],
+   "text": "CS PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    171,
+    598,
+    233,
+    634
+   ],
+   "text": "SI PUMP 3"
+  },
+  {
+   "bbox_2d": [
+    171,
+    640,
+    233,
+    676
+   ],
+   "text": "ESW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    171,
+    682,
+    233,
+    718
+   ],
+   "text": "CCW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    171,
+    724,
+    233,
+    760
+   ],
+   "text": "ESS CHILLER 02A"
+  },
+  {
+   "bbox_2d": [
+    171,
+    766,
+    233,
+    802
+   ],
+   "text": "COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    171,
+    808,
+    233,
+    844
+   ],
+   "text": "FAN 2A"
+  },
+  {
+   "bbox_2d": [
+    171,
+    850,
+    233,
+    886
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    171,
+    892,
+    233,
+    928
+   ],
+   "text": "LC 1C"
+  },
+  {
+   "bbox_2d": [
+    171,
+    944,
+    233,
+    980
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    171,
+    986,
+    233,
+    1022
+   ],
+   "text": "1C, 2C, 3C, 4C"
+  }
+ ]
+}

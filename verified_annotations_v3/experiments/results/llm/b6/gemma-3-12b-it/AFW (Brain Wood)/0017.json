@@ -1,0 +1,195 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [230, 600, 320, 750]},\n  {\"symbol\": \"pump\", \"bbox\": [770, 600, 860, 750]},\n  {\"symbol\": \"tank\", \"bbox\": [100, 200, 200, 350]},\n  {\"symbol\": \"tank\", \"bbox\": [700, 200, 800, 350]},\n  {\"symbol\": \"check valve\", \"bbox\": [100, 350, 150, 450]},\n  {\"symbol\": \"check valve\", \"bbox\": [100, 450, 150, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [700, 350, 750, 450]},\n  {\"symbol\": \"check valve\", \"bbox\": [700, 450, 750, 550]},\n  {\"symbol\": \"diaphragm valve\", \"bbox\": [100, 350, 150, 450]},\n  {\"symbol\": \"diaphragm valve\", \"bbox\": [100, 450, 150, 550]},\n  {\"symbol\": \"diaphragm valve\", \"bbox\": [700, 350, 750, 450]},\n  {\"symbol\": \"diaphragm valve\", \"bbox\": [700, 450, 750, 550]},\n  {\"symbol\": \"gate valve\", \"bbox\": [100, 350, 150, 450]},\n  {\"symbol\": \"gate valve\", \"bbox\": [100, 450, 150, 550]},\n  {\"symbol\": \"gate valve\", \"bbox\": [700, 350, 750, 450]},\n  {\"symbol\": \"gate valve\", \"bbox\": [700, 450, 750, 550]},\n  {\"symbol\": \"ground\", \"bbox\": [100, 750, 150, 850]},\n  {\"symbol\": \"ground\", \"bbox\": [700, 750, 750, 850]},\n  {\"symbol\": \"instrument\", \"bbox\": [200, 100, 250, 200]},\n  {\"symbol\": \"instrument\", \"bbox\": [800, 100, 850, 200]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 649,
+   "seconds": 59.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    230,
+    600,
+    320,
+    750
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    770,
+    600,
+    860,
+    750
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    100,
+    200,
+    200,
+    350
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    700,
+    200,
+    800,
+    350
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    100,
+    350,
+    150,
+    450
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    100,
+    450,
+    150,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    700,
+    350,
+    750,
+    450
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    700,
+    450,
+    750,
+    550
+   ]
+  },
+  {
+   "symbol": "diaphragm valve",
+   "bbox": [
+    100,
+    350,
+    150,
+    450
+   ]
+  },
+  {
+   "symbol": "diaphragm valve",
+   "bbox": [
+    100,
+    450,
+    150,
+    550
+   ]
+  },
+  {
+   "symbol": "diaphragm valve",
+   "bbox": [
+    700,
+    350,
+    750,
+    450
+   ]
+  },
+  {
+   "symbol": "diaphragm valve",
+   "bbox": [
+    700,
+    450,
+    750,
+    550
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    100,
+    350,
+    150,
+    450
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    100,
+    450,
+    150,
+    550
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    700,
+    350,
+    750,
+    450
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    700,
+    450,
+    750,
+    550
+   ]
+  },
+  {
+   "symbol": "ground",
+   "bbox": [
+    100,
+    750,
+    150,
+    850
+   ]
+  },
+  {
+   "symbol": "ground",
+   "bbox": [
+    700,
+    750,
+    750,
+    850
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    200,
+    100,
+    250,
+    200
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    800,
+    100,
+    850,
+    200
+   ]
+  }
+ ]
+}

@@ -1,0 +1,519 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [211, 111, 253, 153], \"label\": \"Pump\"},\n  {\"bbox\": [323, 111, 365, 153], \"label\": \"Valve\"},\n  {\"bbox\": [423, 111, 465, 153], \"label\": \"Valve\"},\n  {\"bbox\": [523, 111, 565, 153], \"label\": \"Valve\"},\n  {\"bbox\": [623, 111, 665, 153], \"label\": \"Valve\"},\n  {\"bbox\": [723, 111, 765, 153], \"label\": \"Valve\"},\n  {\"bbox\": [823, 111, 865, 153], \"label\": \"Valve\"},\n  {\"bbox\": [211, 211, 253, 253], \"label\": \"Tank\"},\n  {\"bbox\": [323, 211, 365, 253], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [423, 211, 465, 253], \"label\": \"Tank\"},\n  {\"bbox\": [523, 211, 565, 253], \"label\": \"Tank\"},\n  {\"bbox\": [623, 211, 665, 253], \"label\": \"Tank\"},\n  {\"bbox\": [723, 211, 765, 253], \"label\": \"Tank\"},\n  {\"bbox\": [823, 211, 865, 253], \"label\": \"Tank\"},\n  {\"bbox\": [211, 311, 253, 353], \"label\": \"Valve\"},\n  {\"bbox\": [323, 311, 365, 353], \"label\": \"Valve\"},\n  {\"bbox\": [423, 311, 465, 353], \"label\": \"Valve\"},\n  {\"bbox\": [523, 311, 565, 353], \"label\": \"Valve\"},\n  {\"bbox\": [623, 311, 665, 353], \"label\": \"Valve\"},\n  {\"bbox\": [723, 311, 765, 353], \"label\": \"Valve\"},\n  {\"bbox\": [823, 311, 865, 353], \"label\": \"Valve\"},\n  {\"bbox\": [211, 411, 253, 453], \"label\": \"Valve\"},\n  {\"bbox\": [323, 411, 365, 453], \"label\": \"Valve\"},\n  {\"bbox\": [423, 411, 465, 453], \"label\": \"Valve\"},\n  {\"bbox\": [523, 411, 565, 453], \"label\": \"Valve\"},\n  {\"bbox\": [623, 411, 665, 453], \"label\": \"Valve\"},\n  {\"bbox\": [723, 411, 765, 453], \"label\": \"Valve\"},\n  {\"bbox\": [823, 411, 865, 453], \"label\": \"Valve\"},\n  {\"bbox\": [211, 511, 253, 553], \"label\": \"Valve\"},\n  {\"bbox\": [323, 511, 365, 553], \"label\": \"Valve\"},\n  {\"bbox\": [423, 511, 465, 553], \"label\": \"Valve\"},\n  {\"bbox\": [523, 511, 565, 553], \"label\": \"Valve\"},\n  {\"bbox\": [623, 511, 665, 553], \"label\": \"Valve\"},\n  {\"bbox\": [723, 511, 765, 553], \"label\": \"Valve\"},\n  {\"bbox\": [823, 511, 865, 553], \"label\": \"Valve\"},\n  {\"bbox\": [211, 611, 253, 653], \"label\": \"Valve\"},\n  {\"bbox\": [323, 611, 365, 653], \"label\": \"Valve\"},\n  {\"bbox\": [423, 611, 465, 653], \"label\": \"Valve\"},\n  {\"bbox\": [523, 611, 565, 653], \"label\": \"Valve\"},\n  {\"bbox\": [623, 611, 665, 653], \"label\": \"Valve\"},\n  {\"bbox\": [723, 611, 765, 653], \"label\": \"Valve\"},\n  {\"bbox\": [823, 611, 865, 653], \"label\": \"Valve\"},\n  {\"bbox\": [211, 711, 253, 753], \"label\": \"Valve\"},\n  {\"bbox\": [323, 711, 365, 753], \"label\": \"Valve\"},\n  {\"bbox\": [423, 711, 465, 753], \"label\": \"Valve\"},\n  {\"bbox\": [523, 711, 565, 753], \"label\": \"Valve\"},\n  {\"bbox\": [623, 711, 665, 753], \"label\": \"Valve\"},\n  {\"bbox\": [723, 711, 765, 753], \"label\": \"Valve\"},\n  {\"bbox\": [823, 711, 865, 753], \"label\": \"Valve\"},\n  {\"bbox\": [211, 811, 253, 853], \"label\": \"Valve\"},\n  {\"bbox\": [323, 811, 365, 853], \"label\": \"Valve\"},\n  {\"bbox\": [423, 811, 465, 853], \"label\": \"Valve\"},\n  {\"bbox\": [523, 811, 565, 853], \"label\": \"Valve\"},\n  {\"bbox\": [623, 811, 665, 853], \"label\": \"Valve\"},\n  {\"bbox\": [723, 811, 765, 853], \"label\": \"Valve\"},\n  {\"bbox\": [823, 811, 865, 853], \"label\": \"Valve\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1747,
+   "seconds": 168.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    211,
+    111,
+    253,
+    153
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    323,
+    111,
+    365,
+    153
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    423,
+    111,
+    465,
+    153
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    523,
+    111,
+    565,
+    153
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    623,
+    111,
+    665,
+    153
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    723,
+    111,
+    765,
+    153
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    823,
+    111,
+    865,
+    153
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    211,
+    211,
+    253,
+    253
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    323,
+    211,
+    365,
+    253
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    423,
+    211,
+    465,
+    253
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    523,
+    211,
+    565,
+    253
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    623,
+    211,
+    665,
+    253
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    723,
+    211,
+    765,
+    253
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    823,
+    211,
+    865,
+    253
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    211,
+    311,
+    253,
+    353
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    323,
+    311,
+    365,
+    353
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    423,
+    311,
+    465,
+    353
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    523,
+    311,
+    565,
+    353
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    623,
+    311,
+    665,
+    353
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    723,
+    311,
+    765,
+    353
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    823,
+    311,
+    865,
+    353
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    211,
+    411,
+    253,
+    453
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    323,
+    411,
+    365,
+    453
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    423,
+    411,
+    465,
+    453
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    523,
+    411,
+    565,
+    453
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    623,
+    411,
+    665,
+    453
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    723,
+    411,
+    765,
+    453
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    823,
+    411,
+    865,
+    453
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    211,
+    511,
+    253,
+    553
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    323,
+    511,
+    365,
+    553
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    423,
+    511,
+    465,
+    553
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    523,
+    511,
+    565,
+    553
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    623,
+    511,
+    665,
+    553
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    723,
+    511,
+    765,
+    553
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    823,
+    511,
+    865,
+    553
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    211,
+    611,
+    253,
+    653
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    323,
+    611,
+    365,
+    653
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    423,
+    611,
+    465,
+    653
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    523,
+    611,
+    565,
+    653
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    623,
+    611,
+    665,
+    653
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    723,
+    611,
+    765,
+    653
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    823,
+    611,
+    865,
+    653
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    211,
+    711,
+    253,
+    753
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    323,
+    711,
+    365,
+    753
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    423,
+    711,
+    465,
+    753
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    523,
+    711,
+    565,
+    753
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    623,
+    711,
+    665,
+    753
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    723,
+    711,
+    765,
+    753
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    823,
+    711,
+    865,
+    753
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    211,
+    811,
+    253,
+    853
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    323,
+    811,
+    365,
+    853
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    423,
+    811,
+    465,
+    853
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    523,
+    811,
+    565,
+    853
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    623,
+    811,
+    665,
+    853
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    723,
+    811,
+    765,
+    853
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    823,
+    811,
+    865,
+    853
+   ],
+   "label": "Valve"
+  }
+ ]
+}

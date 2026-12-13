@@ -1,0 +1,240 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"8\"},\n    {\"bbox_2d\": [210, 100, 310, 150], \"text\": \"TR2B\"},\n    {\"bbox_2d\": [320, 100, 420, 150], \"text\": \"MDPSW10B\"},\n    {\"bbox_2d\": [430, 100, 530, 150], \"text\": \"TO UNIT 2\"},\n    {\"bbox_2d\": [540, 100, 640, 150], \"text\": \"CH. PMP COOLING\"},\n    {\"bbox_2d\": [650, 100, 750, 150], \"text\": \"CROSSTIE\"},\n    {\"bbox_2d\": [760, 100, 860, 150], \"text\": \"W/ UNIT 2\"},\n    {\"bbox_2d\": [870, 100, 970, 150], \"text\": \"XV110\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"PS111\"},\n    {\"bbox_2d\": [210, 200, 310, 250], \"text\": \"CV752\"},\n    {\"bbox_2d\": [320, 200, 420, 250], \"text\": \"MDPC2C2B\"},\n    {\"bbox_2d\": [430, 200, 530, 250], \"text\": \"2B\"},\n    {\"bbox_2d\": [540, 200, 640, 250], \"text\": \"PS10\"},\n    {\"bbox_2d\": [650, 200, 750, 250], \"text\": \"PS10B\"},\n    {\"bbox_2d\": [760, 200, 860, 250], \"text\": \"XV781\"},\n    {\"bbox_2d\": [870, 200, 970, 250], \"text\": \"XV780\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"XV783\"},\n    {\"bbox_2d\": [210, 300, 310, 350], \"text\": \"TO SURGE TANK\"},\n    {\"bbox_2d\": [320, 300, 420, 350], \"text\": \"2A\"},\n    {\"bbox_2d\": [430, 300, 530, 350], \"text\": \"XV782\"},\n    {\"bbox_2d\": [540, 300, 640, 350], \"text\": \"XV0831\"},\n    {\"bbox_2d\": [650, 300, 750, 350], \"text\": \"XV769\"},\n    {\"bbox_2d\": [760, 300, 860, 350], \"text\": \"XV768\"},\n    {\"bbox_2d\": [100, 400, 200, 450], \"text\": \"701\"},\n    {\"bbox_2d\": [100, 500, 200, 550], \"text\": \"763\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise image analysis.",
+   "tokens_in": 370,
+   "tokens_out": 965,
+   "seconds": 37.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "8"
+  },
+  {
+   "bbox_2d": [
+    210,
+    100,
+    310,
+    150
+   ],
+   "text": "TR2B"
+  },
+  {
+   "bbox_2d": [
+    320,
+    100,
+    420,
+    150
+   ],
+   "text": "MDPSW10B"
+  },
+  {
+   "bbox_2d": [
+    430,
+    100,
+    530,
+    150
+   ],
+   "text": "TO UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    540,
+    100,
+    640,
+    150
+   ],
+   "text": "CH. PMP COOLING"
+  },
+  {
+   "bbox_2d": [
+    650,
+    100,
+    750,
+    150
+   ],
+   "text": "CROSSTIE"
+  },
+  {
+   "bbox_2d": [
+    760,
+    100,
+    860,
+    150
+   ],
+   "text": "W/ UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    870,
+    100,
+    970,
+    150
+   ],
+   "text": "XV110"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "PS111"
+  },
+  {
+   "bbox_2d": [
+    210,
+    200,
+    310,
+    250
+   ],
+   "text": "CV752"
+  },
+  {
+   "bbox_2d": [
+    320,
+    200,
+    420,
+    250
+   ],
+   "text": "MDPC2C2B"
+  },
+  {
+   "bbox_2d": [
+    430,
+    200,
+    530,
+    250
+   ],
+   "text": "2B"
+  },
+  {
+   "bbox_2d": [
+    540,
+    200,
+    640,
+    250
+   ],
+   "text": "PS10"
+  },
+  {
+   "bbox_2d": [
+    650,
+    200,
+    750,
+    250
+   ],
+   "text": "PS10B"
+  },
+  {
+   "bbox_2d": [
+    760,
+    200,
+    860,
+    250
+   ],
+   "text": "XV781"
+  },
+  {
+   "bbox_2d": [
+    870,
+    200,
+    970,
+    250
+   ],
+   "text": "XV780"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "XV783"
+  },
+  {
+   "bbox_2d": [
+    210,
+    300,
+    310,
+    350
+   ],
+   "text": "TO SURGE TANK"
+  },
+  {
+   "bbox_2d": [
+    320,
+    300,
+    420,
+    350
+   ],
+   "text": "2A"
+  },
+  {
+   "bbox_2d": [
+    430,
+    300,
+    530,
+    350
+   ],
+   "text": "XV782"
+  },
+  {
+   "bbox_2d": [
+    540,
+    300,
+    640,
+    350
+   ],
+   "text": "XV0831"
+  },
+  {
+   "bbox_2d": [
+    650,
+    300,
+    750,
+    350
+   ],
+   "text": "XV769"
+  },
+  {
+   "bbox_2d": [
+    760,
+    300,
+    860,
+    350
+   ],
+   "text": "XV768"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    450
+   ],
+   "text": "701"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    200,
+    550
+   ],
+   "text": "763"
+  }
+ ]
+}

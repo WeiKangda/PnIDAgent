@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image is a low-resolution, black-and-white diagram of a piping and instrumentation system. The diagram is oriented vertically, with the top of the image at the left side and the bottom at the right side. The diagram is divided into two sections by a vertical line, with the left section being blank and the right section containing the diagram.\n\nThe diagram consists of a series of lines and boxes, with labels and text indicating the different components of the system. The main steam system is labeled on the right side of the diagram, with a box representing the steam generator and a line representing the steam pipe. The trip and speed governing throttle is also labeled on the right side of the diagram, with a box representing the throttle and a line representing the control valve.\n\nThe diagram is not clear enough to determine the exact location of each component, but it appears to be a simplified representation of a steam power plant or a similar industrial process. The diagram may be used to illustrate the basic principles of the system or to provide a general overview of the components involved.\n\nHere is the list of text and their bounding boxes in JSON format:\n\n*   {\"bbox_2d\": [0, 0, 100, 100], \"text\": \"MAIN STEAM SYSTEM\"}\n*   {\"bbox_2d\": [0, 0, 100, 100], \"text\": \"TRIP AND SPEED GOVERNING THROTTLE\"}",
+   "tokens_in": 108,
+   "tokens_out": 289,
+   "seconds": 16.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

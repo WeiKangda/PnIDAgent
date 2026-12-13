@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [357, 147, 557, 273], \"text\": \"Intake Filter\"},\n\t{\"bbox_2d\": [397, 730, 784, 962], \"text\": \"Diesel\"},\n\t{\"bbox_2d\": [30, 0, 70, 42], \"text\": \"M\"},\n\t{\"bbox_2d\": [30, 356, 70, 400], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 135,
+   "seconds": 5.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    357,
+    147,
+    557,
+    273
+   ],
+   "text": "Intake Filter"
+  },
+  {
+   "bbox_2d": [
+    397,
+    730,
+    784,
+    962
+   ],
+   "text": "Diesel"
+  },
+  {
+   "bbox_2d": [
+    30,
+    0,
+    70,
+    42
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    30,
+    356,
+    70,
+    400
+   ],
+   "text": "M"
+  }
+ ]
+}

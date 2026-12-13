@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [270, 100, 730, 200], \"text\": \"Figure 9.3-\\nRESIDUAL HEAT REMO\"},\n  {\"bbox_2d\": [270, 100, 730, 180], \"text\": \"Figure 9.3-\"},\n  {\"bbox_2d\": [270, 120, 730, 180], \"text\": \"RESIDUAL HEAT REMO\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 131,
+   "seconds": 12.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    270,
+    100,
+    730,
+    200
+   ],
+   "text": "Figure 9.3-\nRESIDUAL HEAT REMO"
+  },
+  {
+   "bbox_2d": [
+    270,
+    100,
+    730,
+    180
+   ],
+   "text": "Figure 9.3-"
+  },
+  {
+   "bbox_2d": [
+    270,
+    120,
+    730,
+    180
+   ],
+   "text": "RESIDUAL HEAT REMO"
+  }
+ ]
+}

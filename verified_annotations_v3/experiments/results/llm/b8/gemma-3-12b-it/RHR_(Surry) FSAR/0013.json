@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [131, 100, 261, 166], \"text\": \"Accumulator\\nNo. 2 Discharge\"},\n  {\"bbox_2d\": [343, 120, 413, 188], \"text\": \"Loop B\\nCold Leg\"},\n  {\"bbox_2d\": [343, 260, 413, 288], \"text\": \"Loop C\\nCold Leg\"},\n  {\"bbox_2d\": [533, 380, 563, 400], \"text\": \"RW\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 163,
+   "seconds": 15.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    131,
+    100,
+    261,
+    166
+   ],
+   "text": "Accumulator\nNo. 2 Discharge"
+  },
+  {
+   "bbox_2d": [
+    343,
+    120,
+    413,
+    188
+   ],
+   "text": "Loop B\nCold Leg"
+  },
+  {
+   "bbox_2d": [
+    343,
+    260,
+    413,
+    288
+   ],
+   "text": "Loop C\nCold Leg"
+  },
+  {
+   "bbox_2d": [
+    533,
+    380,
+    563,
+    400
+   ],
+   "text": "RW"
+  }
+ ]
+}

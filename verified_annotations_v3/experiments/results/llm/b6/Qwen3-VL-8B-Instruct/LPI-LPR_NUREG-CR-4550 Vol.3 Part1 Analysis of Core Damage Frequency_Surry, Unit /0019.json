@@ -1,0 +1,67 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [950, 0, 998, 58], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [688, 0, 736, 27], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [440, 0, 488, 27], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 0, 218, 27], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [17, 188, 48, 267], \"label\": \"valves\"},\n\t{\"bbox_2d\": [0, 188, 17, 267], \"label\": \"valves\"},\n\t{\"bbox_2d\": [0, 188, 17, 267], \"label\": \"valves\"},\n\t{\"bbox_2d\": [0, 188, 17, 267], \"label\": \"valves\"},\n\t{\"bbox_2d\": [0, 188, 17, 267], \"label\": \"valves\"},\n\t{\"bbox_2d\": [0, 188, 17, 267], \"label\": \"valves\"},\n\t{\"bbox_2d\": [0, 188, 17, 267], \"label\": \"valves\"},\n\t{\"bbox_2d\": [0, 188, 17, 267], \"label\": \"valves\"},\n\t{\"bbox_2d\": [0, 188, 17, 267",
+   "tokens_in": 461,
+   "tokens_out": 400,
+   "seconds": 15.7,
+   "stopped_loop": true
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [957, 0, 998, 57], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [687, 0, 728, 27], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [440, 0, 481, 27], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [175, 0, 216, 27], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [38, 188, 50, 262], \"label\": \"flanges\"}\n]\n```",
+   "tokens_in": 461,
+   "tokens_out": 163,
+   "seconds": 6.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    957,
+    0,
+    998,
+    57
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    687,
+    0,
+    728,
+    27
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    440,
+    0,
+    481,
+    27
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    175,
+    0,
+    216,
+    27
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    38,
+    188,
+    50,
+    262
+   ],
+   "label": "flanges"
+  }
+ ]
+}

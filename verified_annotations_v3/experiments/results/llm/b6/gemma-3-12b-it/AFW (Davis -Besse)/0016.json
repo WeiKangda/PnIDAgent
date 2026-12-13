@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"gate valve\", \"bbox\": [10, 10, 40, 60]},\n  {\"symbol\": \"check valve\", \"bbox\": [10, 120, 40, 160]},\n  {\"symbol\": \"gate valve\", \"bbox\": [10, 220, 40, 270]},\n  {\"symbol\": \"check valve\", \"bbox\": [10, 320, 40, 360]},\n  {\"symbol\": \"pump\", \"bbox\": [100, 150, 200, 250]},\n  {\"symbol\": \"gate valve\", \"bbox\": [220, 10, 260, 60]},\n  {\"symbol\": \"gate valve\", \"bbox\": [220, 120, 260, 160]},\n  {\"symbol\": \"gate valve\", \"bbox\": [220, 220, 260, 270]},\n  {\"symbol\": \"gate valve\", \"bbox\": [220, 320, 260, 360]},\n  {\"symbol\": \"tank\", \"bbox\": [300, 0, 600, 400]},\n  {\"symbol\": \"gate valve\", \"bbox\": [620, 10, 660, 60]},\n  {\"symbol\": \"gate valve\", \"bbox\": [620, 120, 660, 160]},\n  {\"symbol\": \"gate valve\", \"bbox\": [620, 220, 660, 270]},\n  {\"symbol\": \"gate valve\", \"bbox\": [620, 320, 660, 360]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 439,
+   "seconds": 41.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    10,
+    10,
+    40,
+    60
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    10,
+    120,
+    40,
+    160
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    10,
+    220,
+    40,
+    270
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    10,
+    320,
+    40,
+    360
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    100,
+    150,
+    200,
+    250
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    220,
+    10,
+    260,
+    60
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    220,
+    120,
+    260,
+    160
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    220,
+    220,
+    260,
+    270
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    220,
+    320,
+    260,
+    360
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    300,
+    0,
+    600,
+    400
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    620,
+    10,
+    660,
+    60
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    620,
+    120,
+    660,
+    160
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    620,
+    220,
+    660,
+    270
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    620,
+    320,
+    660,
+    360
+   ]
+  }
+ ]
+}

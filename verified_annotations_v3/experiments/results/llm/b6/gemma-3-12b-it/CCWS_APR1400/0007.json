@@ -1,0 +1,393 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [230, 20, 280, 120], \"label\": \"Pump\"},\n  {\"bbox\": [350, 20, 420, 120], \"label\": \"Tank\"},\n  {\"bbox\": [490, 20, 550, 120], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [590, 20, 630, 120], \"label\": \"Tank\"},\n  {\"bbox\": [670, 20, 710, 120], \"label\": \"Pump\"},\n  {\"bbox\": [20, 20, 50, 120], \"label\": \"Valve\"},\n  {\"bbox\": [230, 150, 280, 250], \"label\": \"Tank\"},\n  {\"bbox\": [350, 150, 420, 250], \"label\": \"Tank\"},\n  {\"bbox\": [490, 150, 550, 250], \"label\": \"Tank\"},\n  {\"bbox\": [590, 150, 630, 250], \"label\": \"Tank\"},\n  {\"bbox\": [670, 150, 710, 250], \"label\": \"Tank\"},\n  {\"bbox\": [20, 150, 50, 250], \"label\": \"Valve\"},\n  {\"bbox\": [230, 300, 280, 400], \"label\": \"Tank\"},\n  {\"bbox\": [350, 300, 420, 400], \"label\": \"Tank\"},\n  {\"bbox\": [490, 300, 550, 400], \"label\": \"Tank\"},\n  {\"bbox\": [590, 300, 630, 400], \"label\": \"Tank\"},\n  {\"bbox\": [670, 300, 710, 400], \"label\": \"Tank\"},\n  {\"bbox\": [20, 300, 50, 400], \"label\": \"Valve\"},\n  {\"bbox\": [230, 450, 280, 550], \"label\": \"Tank\"},\n  {\"bbox\": [350, 450, 420, 550], \"label\": \"Tank\"},\n  {\"bbox\": [490, 450, 550, 550], \"label\": \"Tank\"},\n  {\"bbox\": [590, 450, 630, 550], \"label\": \"Tank\"},\n  {\"bbox\": [670, 450, 710, 550], \"label\": \"Tank\"},\n  {\"bbox\": [20, 450, 50, 550], \"label\": \"Valve\"},\n  {\"bbox\": [230, 600, 280, 700], \"label\": \"Tank\"},\n  {\"bbox\": [350, 600, 420, 700], \"label\": \"Tank\"},\n  {\"bbox\": [490, 600, 550, 700], \"label\": \"Tank\"},\n  {\"bbox\": [590, 600, 630, 700], \"label\": \"Tank\"},\n  {\"bbox\": [670, 600, 710, 700], \"label\": \"Tank\"},\n  {\"bbox\": [20, 600, 50, 700], \"label\": \"Valve\"},\n  {\"bbox\": [230, 750, 280, 850], \"label\": \"Tank\"},\n  {\"bbox\": [350, 750, 420, 850], \"label\": \"Tank\"},\n  {\"bbox\": [490, 750, 550, 850], \"label\": \"Tank\"},\n  {\"bbox\": [590, 750, 630, 850], \"label\": \"Tank\"},\n  {\"bbox\": [670, 750, 710, 850], \"label\": \"Tank\"},\n  {\"bbox\": [20, 750, 50, 850], \"label\": \"Valve\"},\n  {\"bbox\": [230, 850, 280, 950], \"label\": \"Tank\"},\n  {\"bbox\": [350, 850, 420, 950], \"label\": \"Tank\"},\n  {\"bbox\": [490, 850, 550, 950], \"label\": \"Tank\"},\n  {\"bbox\": [590, 850, 630, 950], \"label\": \"Tank\"},\n  {\"bbox\": [670, 850, 710, 950], \"label\": \"Tank\"},\n  {\"bbox\": [20, 850, 50, 950], \"label\": \"Valve\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1293,
+   "seconds": 127.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    230,
+    20,
+    280,
+    120
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    350,
+    20,
+    420,
+    120
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    490,
+    20,
+    550,
+    120
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    590,
+    20,
+    630,
+    120
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    670,
+    20,
+    710,
+    120
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    20,
+    20,
+    50,
+    120
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    230,
+    150,
+    280,
+    250
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    350,
+    150,
+    420,
+    250
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    490,
+    150,
+    550,
+    250
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    590,
+    150,
+    630,
+    250
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    670,
+    150,
+    710,
+    250
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    20,
+    150,
+    50,
+    250
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    230,
+    300,
+    280,
+    400
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    350,
+    300,
+    420,
+    400
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    490,
+    300,
+    550,
+    400
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    590,
+    300,
+    630,
+    400
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    670,
+    300,
+    710,
+    400
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    20,
+    300,
+    50,
+    400
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    230,
+    450,
+    280,
+    550
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    350,
+    450,
+    420,
+    550
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    490,
+    450,
+    550,
+    550
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    590,
+    450,
+    630,
+    550
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    670,
+    450,
+    710,
+    550
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    20,
+    450,
+    50,
+    550
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    230,
+    600,
+    280,
+    700
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    350,
+    600,
+    420,
+    700
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    490,
+    600,
+    550,
+    700
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    590,
+    600,
+    630,
+    700
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    670,
+    600,
+    710,
+    700
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    20,
+    600,
+    50,
+    700
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    230,
+    750,
+    280,
+    850
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    350,
+    750,
+    420,
+    850
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    490,
+    750,
+    550,
+    850
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    590,
+    750,
+    630,
+    850
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    670,
+    750,
+    710,
+    850
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    20,
+    750,
+    50,
+    850
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    230,
+    850,
+    280,
+    950
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    350,
+    850,
+    420,
+    950
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    490,
+    850,
+    550,
+    950
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    590,
+    850,
+    630,
+    950
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    670,
+    850,
+    710,
+    950
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    20,
+    850,
+    50,
+    950
+   ],
+   "label": "Valve"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"RSS C\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"RSS B\"},\n    {\"bbox_2d\": [100, 300, 150, 350], \"text\": \"E\"},\n    {\"bbox_2d\": [400, 300, 450, 350], \"text\": \"F\"},\n    {\"bbox_2d\": [100, 400, 150, 450], \"text\": \"1B\"},\n    {\"bbox_2d\": [200, 400, 250, 450], \"text\": \"1C\"},\n    {\"bbox_2d\": [400, 400, 450, 450], \"text\": \"1H\"},\n    {\"bbox_2d\": [400, 500, 450, 550], \"text\": \"DG 1\"},\n    {\"bbox_2d\": [400, 600, 450, 650], \"text\": \"STUB\"},\n    {\"bbox_2d\": [100, 700, 150, 750], \"text\": \"DC V BUSES\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise measurement tools. The coordinates are given on a 0-1000 scale where (0,0) is the top-left corner and (1000,1000) is the bottom-right corner of the image.",
+   "tokens_in": 370,
+   "tokens_out": 445,
+   "seconds": 17.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "RSS C"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "RSS B"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    150,
+    350
+   ],
+   "text": "E"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    450,
+    350
+   ],
+   "text": "F"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    150,
+    450
+   ],
+   "text": "1B"
+  },
+  {
+   "bbox_2d": [
+    200,
+    400,
+    250,
+    450
+   ],
+   "text": "1C"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    450,
+    450
+   ],
+   "text": "1H"
+  },
+  {
+   "bbox_2d": [
+    400,
+    500,
+    450,
+    550
+   ],
+   "text": "DG 1"
+  },
+  {
+   "bbox_2d": [
+    400,
+    600,
+    450,
+    650
+   ],
+   "text": "STUB"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    150,
+    750
+   ],
+   "text": "DC V BUSES"
+  }
+ ]
+}

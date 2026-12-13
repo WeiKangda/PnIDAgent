@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 50, 200, 70], \"text\": \"AFWST\"},\n    {\"bbox_2d\": [250, 50, 350, 70], \"text\": \"CCWSTLAS\"},\n    {\"bbox_2d\": [400, 50, 500, 70], \"text\": \"CCW MAKEUP\"},\n    {\"bbox_2d\": [400, 80, 500, 100], \"text\": \"PUMP PP03B\"},\n    {\"bbox_2d\": [400, 110, 500, 130], \"text\": \"V1108\"},\n    {\"bbox_2d\": [550, 50, 650, 70], \"text\": \"SURGE\"},\n    {\"bbox_2d\": [550, 80, 650, 100], \"text\": \"TANK\"},\n    {\"bbox_2d\": [550, 110, 650, 130], \"text\": \"TK01B\"},\n    {\"bbox_2d\": [700, 50, 800, 70], \"text\": \"V012\"},\n    {\"bbox_2d\": [850, 50, 950, 70], \"text\": \"CCWSTLAS\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 406,
+   "seconds": 16.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    50,
+    200,
+    70
+   ],
+   "text": "AFWST"
+  },
+  {
+   "bbox_2d": [
+    250,
+    50,
+    350,
+    70
+   ],
+   "text": "CCWSTLAS"
+  },
+  {
+   "bbox_2d": [
+    400,
+    50,
+    500,
+    70
+   ],
+   "text": "CCW MAKEUP"
+  },
+  {
+   "bbox_2d": [
+    400,
+    80,
+    500,
+    100
+   ],
+   "text": "PUMP PP03B"
+  },
+  {
+   "bbox_2d": [
+    400,
+    110,
+    500,
+    130
+   ],
+   "text": "V1108"
+  },
+  {
+   "bbox_2d": [
+    550,
+    50,
+    650,
+    70
+   ],
+   "text": "SURGE"
+  },
+  {
+   "bbox_2d": [
+    550,
+    80,
+    650,
+    100
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    550,
+    110,
+    650,
+    130
+   ],
+   "text": "TK01B"
+  },
+  {
+   "bbox_2d": [
+    700,
+    50,
+    800,
+    70
+   ],
+   "text": "V012"
+  },
+  {
+   "bbox_2d": [
+    850,
+    50,
+    950,
+    70
+   ],
+   "text": "CCWSTLAS"
+  }
+ ]
+}

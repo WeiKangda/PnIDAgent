@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a table with text, but it is not a piping and instrumentation diagram (P&ID). It appears to be a table with text, possibly a table of contents or a list of some kind. The text is in a simple font and is not very large, so it may be difficult to read.\n\nHere are the lines of text in the image, along with their bounding box coordinates:\n\n* \"Simplified generic AFW system design\" (x: 0, y: 0, w: 1000, h: 50)\n* \"Listing of the AFW design classes.\" (x: 0, y: 50, w: 1000, h: 50)\n* \"Plant\" (x: 0, y: 100, w: 100, h: 50)\n* \"AFW\" (x: 0, y: 150, w: 100, h: 50)\n* \"Arkansas 2\" (x: 0, y: 200, w: 200, h: 50)\n* \"Braidwood 1\" (x: 0, y: 250, w: 200, h: 50)\n* \"Braidwood 2\" (x: 0, y: 300, w: 200, h: 50)\n* \"Byron 1\" (x: 0, y: 350, w: 200, h: 50)\n* \"Byron 2\" (x: 0, y: 400, w: 200, h: 50)\n\nNote that the coordinates are on a 0-1000 scale, where 0,0 is the top left corner of the image and 1000,1000 is the bottom right corner. The width and height of each text box are also given in pixels.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 1000, 50], \"text\": \"Simplified generic AFW system design\"}, {\"bbox_2d\": [0, 50, 1000, 100], \"text\": \"Listing of the AFW design classes.\"}, {\"bbox_2d\": [0, 100, 100, 150], \"text\": \"Plant\"}, {\"bbox_2d\": [0, 150, 100, 200], \"text\": \"AFW\"}, {\"bbox_2d\": [0, 200, 200, 250], \"text\": \"Arkansas 2\"}, {\"bbox_2d\": [0, 250, 200, 300], \"text\": \"Braidwood 1\"}, {\"bbox_2d\": [0, 300, 200, 350], \"text\": \"Braidwood 2\"}, {\"bbox_2d\": [0, 350, 200, 400], \"text\": \"Byron 1\"}, {\"bbox_2d\": [0, 400, 200, 450], \"text\": \"Byron 2\"}]",
+   "tokens_in": 108,
+   "tokens_out": 650,
+   "seconds": 36.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    50
+   ],
+   "text": "Simplified generic AFW system design"
+  },
+  {
+   "bbox_2d": [
+    0,
+    50,
+    1000,
+    100
+   ],
+   "text": "Listing of the AFW design classes."
+  },
+  {
+   "bbox_2d": [
+    0,
+    100,
+    100,
+    150
+   ],
+   "text": "Plant"
+  },
+  {
+   "bbox_2d": [
+    0,
+    150,
+    100,
+    200
+   ],
+   "text": "AFW"
+  },
+  {
+   "bbox_2d": [
+    0,
+    200,
+    200,
+    250
+   ],
+   "text": "Arkansas 2"
+  },
+  {
+   "bbox_2d": [
+    0,
+    250,
+    200,
+    300
+   ],
+   "text": "Braidwood 1"
+  },
+  {
+   "bbox_2d": [
+    0,
+    300,
+    200,
+    350
+   ],
+   "text": "Braidwood 2"
+  },
+  {
+   "bbox_2d": [
+    0,
+    350,
+    200,
+    400
+   ],
+   "text": "Byron 1"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    200,
+    450
+   ],
+   "text": "Byron 2"
+  }
+ ]
+}

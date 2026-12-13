@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [140, 100, 240, 130], \"text\": \"20\"},\n    {\"bbox_2d\": [260, 100, 300, 130], \"text\": \"DC BUS A\"},\n    {\"bbox_2d\": [380, 100, 420, 130], \"text\": \"19\"},\n    {\"bbox_2d\": [500, 100, 540, 130], \"text\": \"DC BUS A\"},\n    {\"bbox_2d\": [340, 150, 460, 180], \"text\": \"BATTERY 1A\"},\n    {\"bbox_2d\": [140, 650, 180, 680], \"text\": \"35\"},\n    {\"bbox_2d\": [820, 650, 860, 680], \"text\": \"35\"},\n    {\"bbox_2d\": [100, 830, 180, 860], \"text\": \"VITAL\"},\n    {\"bbox_2d\": [100, 860, 180, 890], \"text\": \"120 AC\"},\n    {\"bbox_2d\": [100, 890, 180, 920], \"text\": \"1-I\"},\n    {\"bbox_2d\": [560, 830, 640, 860], \"text\": \"VITAL\"},\n    {\"bbox_2d\": [560, 860, 640, 890], \"text\": \"120 AC\"},\n    {\"bbox_2d\": [560, 890, 640, 920], \"text\": \"1-III\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 504,
+   "seconds": 19.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    140,
+    100,
+    240,
+    130
+   ],
+   "text": "20"
+  },
+  {
+   "bbox_2d": [
+    260,
+    100,
+    300,
+    130
+   ],
+   "text": "DC BUS A"
+  },
+  {
+   "bbox_2d": [
+    380,
+    100,
+    420,
+    130
+   ],
+   "text": "19"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    540,
+    130
+   ],
+   "text": "DC BUS A"
+  },
+  {
+   "bbox_2d": [
+    340,
+    150,
+    460,
+    180
+   ],
+   "text": "BATTERY 1A"
+  },
+  {
+   "bbox_2d": [
+    140,
+    650,
+    180,
+    680
+   ],
+   "text": "35"
+  },
+  {
+   "bbox_2d": [
+    820,
+    650,
+    860,
+    680
+   ],
+   "text": "35"
+  },
+  {
+   "bbox_2d": [
+    100,
+    830,
+    180,
+    860
+   ],
+   "text": "VITAL"
+  },
+  {
+   "bbox_2d": [
+    100,
+    860,
+    180,
+    890
+   ],
+   "text": "120 AC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    890,
+    180,
+    920
+   ],
+   "text": "1-I"
+  },
+  {
+   "bbox_2d": [
+    560,
+    830,
+    640,
+    860
+   ],
+   "text": "VITAL"
+  },
+  {
+   "bbox_2d": [
+    560,
+    860,
+    640,
+    890
+   ],
+   "text": "120 AC"
+  },
+  {
+   "bbox_2d": [
+    560,
+    890,
+    640,
+    920
+   ],
+   "text": "1-III"
+  }
+ ]
+}

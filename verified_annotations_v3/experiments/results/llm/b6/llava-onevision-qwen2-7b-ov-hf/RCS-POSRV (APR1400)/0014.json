@@ -1,0 +1,64 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"check valve\",\n        \"x\": 183,\n        \"y\": 145,\n        \"width\": 44,\n        \"height\": 44\n    },\n    {\n        \"type\": \"pump\",\n        \"x\": 133,\n        \"y\": 145,\n        \"width\": 44,\n        \"height\": 44\n    },\n    {\n        \"type\": \"heat exchanger\",\n        \"x\": 103,\n        \"y\": 145,\n        \"width\": 44,\n        \"height\": 44\n    },\n    {\n        \"type\": \"reducer\",\n        \"x\": 73,\n        \"y\": 145,\n        \"width\": 44,\n        \"height\": 44\n    },\n    {\n        \"type\": \"flange\",\n        \"x\": 43,\n        \"y\": 145,\n        \"width\": 44,\n        \"height\": 44\n    },\n    {\n        \"type\": \"tank\",\n        \"x\": 1,\n        \"y\": 145,\n        \"width\": 44,\n        \"height\": 44\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 10,\n        \"y\": 145,\n        \"width\": 44,\n        \"height\": 44\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 324,
+   "seconds": 10.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "check valve",
+   "x": 183,
+   "y": 145,
+   "width": 44,
+   "height": 44
+  },
+  {
+   "type": "pump",
+   "x": 133,
+   "y": 145,
+   "width": 44,
+   "height": 44
+  },
+  {
+   "type": "heat exchanger",
+   "x": 103,
+   "y": 145,
+   "width": 44,
+   "height": 44
+  },
+  {
+   "type": "reducer",
+   "x": 73,
+   "y": 145,
+   "width": 44,
+   "height": 44
+  },
+  {
+   "type": "flange",
+   "x": 43,
+   "y": 145,
+   "width": 44,
+   "height": 44
+  },
+  {
+   "type": "tank",
+   "x": 1,
+   "y": 145,
+   "width": 44,
+   "height": 44
+  },
+  {
+   "type": "valve",
+   "x": 10,
+   "y": 145,
+   "width": 44,
+   "height": 44
+  }
+ ]
+}

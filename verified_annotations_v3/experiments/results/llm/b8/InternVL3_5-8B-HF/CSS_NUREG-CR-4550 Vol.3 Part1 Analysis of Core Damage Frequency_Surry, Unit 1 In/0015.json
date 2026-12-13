@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"MOVCS101D\"},\n    {\"bbox_2d\": [250, 100, 300, 150], \"text\": \"PS55\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"PS54\"},\n    {\"bbox_2d\": [250, 200, 300, 250], \"text\": \"MOVCS101C\"},\n    {\"bbox_2d\": [350, 200, 400, 250], \"text\": \"CV24\"},\n    {\"bbox_2d\": [400, 200, 450, 250], \"text\": \"CV 127\"},\n    {\"bbox_2d\": [450, 200, 500, 250], \"text\": \"PS57\"},\n    {\"bbox_2d\": [50, 500, 150, 550], \"text\": \"MDPCSIB\"},\n    {\"bbox_2d\": [160, 500, 250, 550], \"text\": \"(1-CS-P-1B)\"},\n    {\"bbox_2d\": [550, 400, 600, 450], \"text\": \"TO\"},\n    {\"bbox_2d\": [600, 400, 650, 450], \"text\": \"OSR\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise image analysis.",
+   "tokens_in": 370,
+   "tokens_out": 450,
+   "seconds": 17.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "MOVCS101D"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    300,
+    150
+   ],
+   "text": "PS55"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "PS54"
+  },
+  {
+   "bbox_2d": [
+    250,
+    200,
+    300,
+    250
+   ],
+   "text": "MOVCS101C"
+  },
+  {
+   "bbox_2d": [
+    350,
+    200,
+    400,
+    250
+   ],
+   "text": "CV24"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    450,
+    250
+   ],
+   "text": "CV 127"
+  },
+  {
+   "bbox_2d": [
+    450,
+    200,
+    500,
+    250
+   ],
+   "text": "PS57"
+  },
+  {
+   "bbox_2d": [
+    50,
+    500,
+    150,
+    550
+   ],
+   "text": "MDPCSIB"
+  },
+  {
+   "bbox_2d": [
+    160,
+    500,
+    250,
+    550
+   ],
+   "text": "(1-CS-P-1B)"
+  },
+  {
+   "bbox_2d": [
+    550,
+    400,
+    600,
+    450
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    600,
+    400,
+    650,
+    450
+   ],
+   "text": "OSR"
+  }
+ ]
+}

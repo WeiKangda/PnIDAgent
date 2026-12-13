@@ -1,0 +1,177 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [200, 100, 300, 150], \"text\": \"HE02B\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"ESW\"},\n    {\"bbox_2d\": [600, 100, 700, 150], \"text\": \"CCW HX\"},\n    {\"bbox_2d\": [200, 200, 300, 250], \"text\": \"HE03B\"},\n    {\"bbox_2d\": [400, 200, 500, 250], \"text\": \"V024\"},\n    {\"bbox_2d\": [400, 250, 500, 300], \"text\": \"M\"},\n    {\"bbox_2d\": [500, 250, 550, 300], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [400, 300, 500, 350], \"text\": \"V034\"},\n    {\"bbox_2d\": [200, 300, 300, 350], \"text\": \"V026\"},\n    {\"bbox_2d\": [400, 350, 500, 400], \"text\": \"M\"},\n    {\"bbox_2d\": [500, 350, 550, 400], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [400, 400, 500, 450], \"text\": \"V036\"},\n    {\"bbox_2d\": [200, 400, 300, 450], \"text\": \"V028\"},\n    {\"bbox_2d\": [400, 450, 500, 500], \"text\": \"M\"},\n    {\"bbox_2d\": [500, 450, 550, 500], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [600, 450, 700, 500], \"text\": \"V038\"},\n    {\"bbox_2d\": [200, 500, 300, 550], \"text\": \"M\"},\n    {\"bbox_2d\": [500, 500, 550, 550], \"text\": \"SIAS\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 684,
+   "seconds": 26.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    200,
+    100,
+    300,
+    150
+   ],
+   "text": "HE02B"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "ESW"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    700,
+    150
+   ],
+   "text": "CCW HX"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    300,
+    250
+   ],
+   "text": "HE03B"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    250
+   ],
+   "text": "V024"
+  },
+  {
+   "bbox_2d": [
+    400,
+    250,
+    500,
+    300
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    500,
+    250,
+    550,
+    300
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    500,
+    350
+   ],
+   "text": "V034"
+  },
+  {
+   "bbox_2d": [
+    200,
+    300,
+    300,
+    350
+   ],
+   "text": "V026"
+  },
+  {
+   "bbox_2d": [
+    400,
+    350,
+    500,
+    400
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    500,
+    350,
+    550,
+    400
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    500,
+    450
+   ],
+   "text": "V036"
+  },
+  {
+   "bbox_2d": [
+    200,
+    400,
+    300,
+    450
+   ],
+   "text": "V028"
+  },
+  {
+   "bbox_2d": [
+    400,
+    450,
+    500,
+    500
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    500,
+    450,
+    550,
+    500
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    600,
+    450,
+    700,
+    500
+   ],
+   "text": "V038"
+  },
+  {
+   "bbox_2d": [
+    200,
+    500,
+    300,
+    550
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    550,
+    550
+   ],
+   "text": "SIAS"
+  }
+ ]
+}

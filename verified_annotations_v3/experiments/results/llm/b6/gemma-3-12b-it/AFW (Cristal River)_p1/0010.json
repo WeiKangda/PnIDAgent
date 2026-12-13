@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [230, 800, 280, 900], \"label\": \"Pump\"},\n  {\"bbox\": [500, 800, 550, 900], \"label\": \"Pump\"},\n  {\"bbox\": [770, 800, 820, 900], \"label\": \"Pump\"},\n  {\"bbox\": [200, 200, 250, 250], \"label\": \"Tank\"},\n  {\"bbox\": [500, 200, 550, 250], \"label\": \"Tank\"},\n  {\"bbox\": [770, 200, 820, 250], \"label\": \"Tank\"},\n  {\"bbox\": [230, 350, 280, 400], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [500, 350, 550, 400], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [770, 350, 820, 400], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [200, 500, 250, 550], \"label\": \"Tank\"},\n  {\"bbox\": [500, 500, 550, 550], \"label\": \"Tank\"},\n  {\"bbox\": [770, 500, 820, 550], \"label\": \"Tank\"},\n  {\"bbox\": [230, 650, 280, 700], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [500, 650, 550, 700], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [770, 650, 820, 700], \"label\": \"Heat Exchanger\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 486,
+   "seconds": 46.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    230,
+    800,
+    280,
+    900
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    500,
+    800,
+    550,
+    900
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    770,
+    800,
+    820,
+    900
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    200,
+    200,
+    250,
+    250
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    500,
+    200,
+    550,
+    250
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    770,
+    200,
+    820,
+    250
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    230,
+    350,
+    280,
+    400
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    500,
+    350,
+    550,
+    400
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    770,
+    350,
+    820,
+    400
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    200,
+    500,
+    250,
+    550
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    500,
+    500,
+    550,
+    550
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    770,
+    500,
+    820,
+    550
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    230,
+    650,
+    280,
+    700
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    500,
+    650,
+    550,
+    700
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    770,
+    650,
+    820,
+    700
+   ],
+   "label": "Heat Exchanger"
+  }
+ ]
+}

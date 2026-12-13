@@ -1,0 +1,267 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [210, 750, 280, 850]},\n  {\"symbol\": \"pump\", \"bbox\": [210, 550, 280, 650]},\n  {\"symbol\": \"pump\", \"bbox\": [210, 350, 280, 450]},\n  {\"symbol\": \"pump\", \"bbox\": [210, 150, 280, 250]},\n  {\"symbol\": \"check valve\", \"bbox\": [310, 750, 350, 850]},\n  {\"symbol\": \"check valve\", \"bbox\": [310, 550, 350, 650]},\n  {\"symbol\": \"check valve\", \"bbox\": [310, 350, 350, 450]},\n  {\"symbol\": \"check valve\", \"bbox\": [310, 150, 350, 250]},\n  {\"symbol\": \"tank\", \"bbox\": [400, 700, 550, 850]},\n  {\"symbol\": \"tank\", \"bbox\": [400, 500, 550, 650]},\n  {\"symbol\": \"tank\", \"bbox\": [400, 300, 550, 450]},\n  {\"symbol\": \"tank\", \"bbox\": [400, 100, 550, 250]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [650, 700, 800, 850]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [650, 500, 800, 650]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [650, 300, 800, 450]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [650, 100, 800, 250]},\n  {\"symbol\": \"instrument\", \"bbox\": [20, 750, 80, 850]},\n  {\"symbol\": \"instrument\", \"bbox\": [20, 550, 80, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [20, 350, 80, 450]},\n  {\"symbol\": \"instrument\", \"bbox\": [20, 150, 80, 250]},\n  {\"symbol\": \"instrument\", \"bbox\": [850, 750, 910, 850]},\n  {\"symbol\": \"instrument\", \"bbox\": [850, 550, 910, 650]},\n  {\"symbol\": \"instrument\", \"bbox\": [850, 350, 910, 450]},\n  {\"symbol\": \"instrument\", \"bbox\": [850, 150, 910, 250]},\n  {\"symbol\": \"reducer\", \"bbox\": [370, 750, 410, 850]},\n  {\"symbol\": \"reducer\", \"bbox\": [370, 550, 410, 650]},\n  {\"symbol\": \"reducer\", \"bbox\": [370, 350, 410, 450]},\n  {\"symbol\": \"reducer\", \"bbox\": [370, 150, 410, 250]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 877,
+   "seconds": 82.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    210,
+    750,
+    280,
+    850
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    210,
+    550,
+    280,
+    650
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    210,
+    350,
+    280,
+    450
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    210,
+    150,
+    280,
+    250
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    310,
+    750,
+    350,
+    850
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    310,
+    550,
+    350,
+    650
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    310,
+    350,
+    350,
+    450
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    310,
+    150,
+    350,
+    250
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    400,
+    700,
+    550,
+    850
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    400,
+    500,
+    550,
+    650
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    400,
+    300,
+    550,
+    450
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    400,
+    100,
+    550,
+    250
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    650,
+    700,
+    800,
+    850
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    650,
+    500,
+    800,
+    650
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    650,
+    300,
+    800,
+    450
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    650,
+    100,
+    800,
+    250
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    20,
+    750,
+    80,
+    850
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    20,
+    550,
+    80,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    20,
+    350,
+    80,
+    450
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    20,
+    150,
+    80,
+    250
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    850,
+    750,
+    910,
+    850
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    850,
+    550,
+    910,
+    650
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    850,
+    350,
+    910,
+    450
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    850,
+    150,
+    910,
+    250
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    370,
+    750,
+    410,
+    850
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    370,
+    550,
+    410,
+    650
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    370,
+    350,
+    410,
+    450
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    370,
+    150,
+    410,
+    250
+   ]
+  }
+ ]
+}

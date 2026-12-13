@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [78, 12, 387, 62], \"text\": \"MDPCS1A\"},\n\t{\"bbox_2d\": [78, 72, 387, 122], \"text\": \"(1-CS-P-1A)\"},\n\t{\"bbox_2d\": [820, 12, 999, 62], \"text\": \"MDP\"},\n\t{\"bbox_2d\": [820, 72, 999, 122], \"text\": \"(1-C\"},\n\t{\"bbox_2d\": [378, 352, 478, 392], \"text\": \"PS50\"},\n\t{\"bbox_2d\": [378, 672, 478, 712], \"text\": \"PS51\"},\n\t{\"bbox_2d\": [12, 432, 278, 482], \"text\": \"1-CS-FL-1A\"},\n\t{\"bbox_2d\": [12, 752, 278, 802], \"text\": \"1-CS-FL-1B\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 287,
+   "seconds": 14.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    78,
+    12,
+    387,
+    62
+   ],
+   "text": "MDPCS1A"
+  },
+  {
+   "bbox_2d": [
+    78,
+    72,
+    387,
+    122
+   ],
+   "text": "(1-CS-P-1A)"
+  },
+  {
+   "bbox_2d": [
+    820,
+    12,
+    999,
+    62
+   ],
+   "text": "MDP"
+  },
+  {
+   "bbox_2d": [
+    820,
+    72,
+    999,
+    122
+   ],
+   "text": "(1-C"
+  },
+  {
+   "bbox_2d": [
+    378,
+    352,
+    478,
+    392
+   ],
+   "text": "PS50"
+  },
+  {
+   "bbox_2d": [
+    378,
+    672,
+    478,
+    712
+   ],
+   "text": "PS51"
+  },
+  {
+   "bbox_2d": [
+    12,
+    432,
+    278,
+    482
+   ],
+   "text": "1-CS-FL-1A"
+  },
+  {
+   "bbox_2d": [
+    12,
+    752,
+    278,
+    802
+   ],
+   "text": "1-CS-FL-1B"
+  }
+ ]
+}

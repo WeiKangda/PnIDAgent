@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\n    \"symbol\": \"Check Valve\",\n    \"bbox\": [\n      130,\n      250,\n      180,\n      350\n    ]\n  },\n  {\n    \"symbol\": \"Check Valve\",\n    \"bbox\": [\n      130,\n      550,\n      180,\n      750\n    ]\n  },\n  {\n    \"symbol\": \"Heat Exchanger\",\n    \"bbox\": [\n      180,\n      250,\n      420,\n      750\n    ]\n  },\n  {\n    \"symbol\": \"Ball Valve\",\n    \"bbox\": [\n      420,\n      250,\n      460,\n      300\n    ]\n  },\n  {\n    \"symbol\": \"Ball Valve\",\n    \"bbox\": [\n      420,\n      750,\n      460,\n      800\n    ]\n  },\n  {\n    \"symbol\": \"Ball Valve\",\n    \"bbox\": [\n      50,\n      250,\n      90,\n      300\n    ]\n  },\n  {\n    \"symbol\": \"Ball Valve\",\n    \"bbox\": [\n      50,\n      750,\n      90,\n      800\n    ]\n  }\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 335,
+   "seconds": 30.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    130,
+    250,
+    180,
+    350
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    130,
+    550,
+    180,
+    750
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    180,
+    250,
+    420,
+    750
+   ]
+  },
+  {
+   "symbol": "Ball Valve",
+   "bbox": [
+    420,
+    250,
+    460,
+    300
+   ]
+  },
+  {
+   "symbol": "Ball Valve",
+   "bbox": [
+    420,
+    750,
+    460,
+    800
+   ]
+  },
+  {
+   "symbol": "Ball Valve",
+   "bbox": [
+    50,
+    250,
+    90,
+    300
+   ]
+  },
+  {
+   "symbol": "Ball Valve",
+   "bbox": [
+    50,
+    750,
+    90,
+    800
+   ]
+  }
+ ]
+}

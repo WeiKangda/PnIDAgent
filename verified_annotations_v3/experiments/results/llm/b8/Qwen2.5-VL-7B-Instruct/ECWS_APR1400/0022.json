@@ -1,0 +1,103 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [340, 115, 408, 136], \"text\": \"V0917A\"},\n\t{\"bbox_2d\": [340, 136, 408, 156], \"text\": \"(V0917B)\"},\n\t{\"bbox_2d\": [440, 238, 550, 258], \"text\": \"EDG RM NORMAL\"},\n\t{\"bbox_2d\": [440, 258, 550, 278], \"text\": \"SUPPLY AIR HANDLING\"},\n\t{\"bbox_2d\": [340, 458, 408, 478], \"text\": \"V0906A\"},\n\t{\"bbox_2d\": [340, 478, 408, 498], \"text\": \"(V0906B)\"},\n\t{\"bbox_2d\": [1, 224, 100, 244], \"text\": \"SELECT. AND I/C\"},\n\t{\"bbox_2d\": [1, 244, 100, 264], \"text\": \"EQUIP. AREA\"},\n\t{\"bbox_2d\": [1, 264, 100, 284], \"text\": \"CUBICLE COOLERS\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 338,
+   "seconds": 9.6,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [354, 109, 426, 137], \"text\": \"V0917A\"},\n\t{\"bbox_2d\": [356, 138, 423, 156], \"text\": \"(V0917B)\"},\n\t{\"bbox_2d\": [455, 242, 574, 265], \"text\": \"EDG RM NORMAL\"},\n\t{\"bbox_2d\": [454, 265, 575, 287], \"text\": \"SUPPLY AIR HANDLING\"},\n\t{\"bbox_2d\": [354, 455, 426, 480], \"text\": \"V0906A\"},\n\t{\"bbox_2d\": [356, 481, 423, 500], \"text\": \"(V0906B)\"},\n\t{\"bbox_2d\": [1, 259, 254, 277], \"text\": \"SELECT. AND I/C\"},\n\t{\"bbox_2d\": [1, 277, 254, 296], \"text\": \"EQUIP. AREA\"},\n\t{\"bbox_2d\": [1, 296, 254, 315], \"text\": \"CUBICLE COOLERS\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 338,
+   "seconds": 10.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    354,
+    109,
+    426,
+    137
+   ],
+   "text": "V0917A"
+  },
+  {
+   "bbox_2d": [
+    356,
+    138,
+    423,
+    156
+   ],
+   "text": "(V0917B)"
+  },
+  {
+   "bbox_2d": [
+    455,
+    242,
+    574,
+    265
+   ],
+   "text": "EDG RM NORMAL"
+  },
+  {
+   "bbox_2d": [
+    454,
+    265,
+    575,
+    287
+   ],
+   "text": "SUPPLY AIR HANDLING"
+  },
+  {
+   "bbox_2d": [
+    354,
+    455,
+    426,
+    480
+   ],
+   "text": "V0906A"
+  },
+  {
+   "bbox_2d": [
+    356,
+    481,
+    423,
+    500
+   ],
+   "text": "(V0906B)"
+  },
+  {
+   "bbox_2d": [
+    1,
+    259,
+    254,
+    277
+   ],
+   "text": "SELECT. AND I/C"
+  },
+  {
+   "bbox_2d": [
+    1,
+    277,
+    254,
+    296
+   ],
+   "text": "EQUIP. AREA"
+  },
+  {
+   "bbox_2d": [
+    1,
+    296,
+    254,
+    315
+   ],
+   "text": "CUBICLE COOLERS"
+  }
+ ]
+}

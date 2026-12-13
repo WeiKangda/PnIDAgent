@@ -1,0 +1,28 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [103, 0, 245, 678], \"text\": \"CALVERT CLIFF\"},\n\t{\"bbox_2d\": [198, 20, 354, 436], \"text\": \"(Design Class 2)\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 76,
+   "seconds": 3.0,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [163, 0, 247, 58], \"text\": \"CALVERT\"},\n\t{\"bbox_2d\": [169, 58, 249, 115], \"text\": \"CLIFF\"},\n\t{\"bbox_2d\": [259, 107, 323, 163], \"text\": \"(Design\"},\n\t{\"bbox_2d\": [324, 105, 379, 162], \"text\": \"Class\"},\n\t{\"bbox_2d\": [380, 105, 409, 162], \"text\": \"2)\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 170,
+   "seconds": 6.5,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [60, 0, 236, 579], \"text\": \"CALVERT CLIFF\"},\n\t{\"bbox_2d\": [184, 102, 359, 401], \"text\": \"(Design Class 2)\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 76,
+   "seconds": 3.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

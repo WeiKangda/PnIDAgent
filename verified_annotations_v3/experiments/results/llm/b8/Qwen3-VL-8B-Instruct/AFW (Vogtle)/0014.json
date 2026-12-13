@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [244, 0, 312, 192], \"text\": \"BNL F\"},\n\t{\"bbox_2d\": [572, 0, 630, 123], \"text\": \"FSA\"},\n\t{\"bbox_2d\": [372, 342, 500, 999], \"text\": \"ELECTRIC GENERATING PLANT\"},\n\t{\"bbox_2d\": [500, 652, 550, 999], \"text\": \"1 AND UNIT 2\"},\n\t{\"bbox_2d\": [72, 93, 112, 158], \"text\": \"S138\"},\n\t{\"bbox_2d\": [72, 272, 108, 342], \"text\": \"046\"},\n\t{\"bbox_2d\": [60, 942, 92, 999], \"text\": \"155\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 249,
+   "seconds": 10.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    244,
+    0,
+    312,
+    192
+   ],
+   "text": "BNL F"
+  },
+  {
+   "bbox_2d": [
+    572,
+    0,
+    630,
+    123
+   ],
+   "text": "FSA"
+  },
+  {
+   "bbox_2d": [
+    372,
+    342,
+    500,
+    999
+   ],
+   "text": "ELECTRIC GENERATING PLANT"
+  },
+  {
+   "bbox_2d": [
+    500,
+    652,
+    550,
+    999
+   ],
+   "text": "1 AND UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    72,
+    93,
+    112,
+    158
+   ],
+   "text": "S138"
+  },
+  {
+   "bbox_2d": [
+    72,
+    272,
+    108,
+    342
+   ],
+   "text": "046"
+  },
+  {
+   "bbox_2d": [
+    60,
+    942,
+    92,
+    999
+   ],
+   "text": "155"
+  }
+ ]
+}

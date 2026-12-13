@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines and symbols. The diagram is divided into sections, each representing a different part of the system. The lines and symbols are used to represent the flow of fluids, the location of valves and other equipment, and the connections between different parts of the system.\n\nHere is the list of text in the image:\n\n* \"Flow Diagram\" (top left corner)\n* \"Pump\" (bottom left corner)\n* \"Valve\" (middle left)\n* \"Pipe\" (middle right)\n* \"Tank\" (bottom right corner)\n* \"Flow\" (top right corner)\n* \"Pressure\" (middle left)\n* \"Temperature\" (middle right)\n* \"Flow Rate\" (bottom left corner)\n* \"Pressure\" (bottom right corner)\n* \"Temperature\" (bottom right corner)\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 20], \"text\": \"Flow Diagram\"}, {\"bbox_2d\": [0, 200, 100, 300], \"text\": \"Pump\"}, {\"bbox_2d\": [0, 400, 100, 500], \"text\": \"Valve\"}, {\"bbox_2d\": [0, 600, 100, 700], \"text\": \"Pipe\"}, {\"bbox_2d\": [0, 800, 100, 900], \"text\": \"Tank\"}, {\"bbox_2d\": [0, 1000, 100, 1020], \"text\": \"Flow\"}, {\"bbox_2d\": [0, 200, 100, 300], \"text\": \"Pressure\"}, {\"bbox_2d\": [0, 400, 100, 500], \"text\": \"Temperature\"}, {\"bbox_2d\": [0, 600, 100, 700], \"text\": \"Flow Rate\"}, {\"bbox_2d\": [0, 800, 100, 900], \"text\": \"Pressure\"}, {\"bbox_2d\": [0, 1000, 100, 1020], \"text\": \"Temperature\"}]",
+   "tokens_in": 108,
+   "tokens_out": 451,
+   "seconds": 24.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    20
+   ],
+   "text": "Flow Diagram"
+  },
+  {
+   "bbox_2d": [
+    0,
+    200,
+    100,
+    300
+   ],
+   "text": "Pump"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    100,
+    500
+   ],
+   "text": "Valve"
+  },
+  {
+   "bbox_2d": [
+    0,
+    600,
+    100,
+    700
+   ],
+   "text": "Pipe"
+  },
+  {
+   "bbox_2d": [
+    0,
+    800,
+    100,
+    900
+   ],
+   "text": "Tank"
+  },
+  {
+   "bbox_2d": [
+    0,
+    1000,
+    100,
+    1020
+   ],
+   "text": "Flow"
+  },
+  {
+   "bbox_2d": [
+    0,
+    200,
+    100,
+    300
+   ],
+   "text": "Pressure"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    100,
+    500
+   ],
+   "text": "Temperature"
+  },
+  {
+   "bbox_2d": [
+    0,
+    600,
+    100,
+    700
+   ],
+   "text": "Flow Rate"
+  },
+  {
+   "bbox_2d": [
+    0,
+    800,
+    100,
+    900
+   ],
+   "text": "Pressure"
+  },
+  {
+   "bbox_2d": [
+    0,
+    1000,
+    100,
+    1020
+   ],
+   "text": "Temperature"
+  }
+ ]
+}

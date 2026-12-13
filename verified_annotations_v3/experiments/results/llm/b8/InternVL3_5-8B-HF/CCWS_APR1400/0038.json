@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"CCW PUMP PP02B\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"V1004\"},\n    {\"bbox_2d\": [50, 200, 150, 250], \"text\": \"CCW STAGE\"},\n    {\"bbox_2d\": [50, 300, 150, 350], \"text\": \"SWAS\"},\n    {\"bbox_2d\": [50, 400, 150, 450], \"text\": \"V940\"},\n    {\"bbox_2d\": [50, 500, 150, 550], \"text\": \"M\"},\n    {\"bbox_2d\": [50, 600, 150, 650], \"text\": \"3 N\"},\n    {\"bbox_2d\": [250, 600, 350, 650], \"text\": \"N 3\"}\n]\n```\n\nPlease note that the bounding box coordinates are approximations and may need to be adjusted based on precise measurements from the image.",
+   "tokens_in": 370,
+   "tokens_out": 343,
+   "seconds": 13.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "CCW PUMP PP02B"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "V1004"
+  },
+  {
+   "bbox_2d": [
+    50,
+    200,
+    150,
+    250
+   ],
+   "text": "CCW STAGE"
+  },
+  {
+   "bbox_2d": [
+    50,
+    300,
+    150,
+    350
+   ],
+   "text": "SWAS"
+  },
+  {
+   "bbox_2d": [
+    50,
+    400,
+    150,
+    450
+   ],
+   "text": "V940"
+  },
+  {
+   "bbox_2d": [
+    50,
+    500,
+    150,
+    550
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    50,
+    600,
+    150,
+    650
+   ],
+   "text": "3 N"
+  },
+  {
+   "bbox_2d": [
+    250,
+    600,
+    350,
+    650
+   ],
+   "text": "N 3"
+  }
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [170, 140, 210, 180], \"label\": \"Pump\"},\n  {\"bbox\": [320, 140, 360, 180], \"label\": \"Tank\"},\n  {\"bbox\": [470, 140, 510, 180], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [620, 140, 660, 180], \"label\": \"Tank\"},\n  {\"bbox\": [770, 140, 810, 180], \"label\": \"Pump\"},\n  {\"bbox\": [170, 260, 190, 290], \"label\": \"Valve\"},\n  {\"bbox\": [320, 260, 340, 290], \"label\": \"Valve\"},\n  {\"bbox\": [470, 260, 490, 290], \"label\": \"Valve\"},\n  {\"bbox\": [620, 260, 640, 290], \"label\": \"Valve\"},\n  {\"bbox\": [770, 260, 790, 290], \"label\": \"Valve\"},\n  {\"bbox\": [170, 380, 190, 410], \"label\": \"Check Valve\"},\n  {\"bbox\": [320, 380, 340, 410], \"label\": \"Check Valve\"},\n  {\"bbox\": [470, 380, 490, 410], \"label\": \"Check Valve\"},\n  {\"bbox\": [620, 380, 640, 410], \"label\": \"Check Valve\"},\n  {\"bbox\": [770, 380, 790, 410], \"label\": \"Check Valve\"},\n  {\"bbox\": [170, 500, 190, 530], \"label\": \"Valve\"},\n  {\"bbox\": [320, 500, 340, 530], \"label\": \"Valve\"},\n  {\"bbox\": [470, 500, 490, 530], \"label\": \"Valve\"},\n  {\"bbox\": [620, 500, 640, 530], \"label\": \"Valve\"},\n  {\"bbox\": [770, 500, 790, 530], \"label\": \"Valve\"},\n  {\"bbox\": [170, 620, 190, 650], \"label\": \"Check Valve\"},\n  {\"bbox\": [320, 620, 340, 650], \"label\": \"Check Valve\"},\n  {\"bbox\": [470, 620, 490, 650], \"label\": \"Check Valve\"},\n  {\"bbox\": [620, 620, 640, 650], \"label\": \"Check Valve\"},\n  {\"bbox\": [770, 620, 790, 650], \"label\": \"Check Valve\"},\n  {\"bbox\": [170, 740, 190, 770], \"label\": \"Valve\"},\n  {\"bbox\": [320, 740, 340, 770], \"label\": \"Valve\"},\n  {\"bbox\": [470, 740, 490, 770], \"label\": \"Valve\"},\n  {\"bbox\": [620, 740, 640, 770], \"label\": \"Valve\"},\n  {\"bbox\": [770, 740, 790, 770], \"label\": \"Valve\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 951,
+   "seconds": 89.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    170,
+    140,
+    210,
+    180
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    320,
+    140,
+    360,
+    180
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    470,
+    140,
+    510,
+    180
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    620,
+    140,
+    660,
+    180
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    770,
+    140,
+    810,
+    180
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    170,
+    260,
+    190,
+    290
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    320,
+    260,
+    340,
+    290
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    470,
+    260,
+    490,
+    290
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    620,
+    260,
+    640,
+    290
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    770,
+    260,
+    790,
+    290
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    170,
+    380,
+    190,
+    410
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    320,
+    380,
+    340,
+    410
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    470,
+    380,
+    490,
+    410
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    620,
+    380,
+    640,
+    410
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    770,
+    380,
+    790,
+    410
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    170,
+    500,
+    190,
+    530
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    320,
+    500,
+    340,
+    530
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    470,
+    500,
+    490,
+    530
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    620,
+    500,
+    640,
+    530
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    770,
+    500,
+    790,
+    530
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    170,
+    620,
+    190,
+    650
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    320,
+    620,
+    340,
+    650
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    470,
+    620,
+    490,
+    650
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    620,
+    620,
+    640,
+    650
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    770,
+    620,
+    790,
+    650
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    170,
+    740,
+    190,
+    770
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    320,
+    740,
+    340,
+    770
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    470,
+    740,
+    490,
+    770
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    620,
+    740,
+    640,
+    770
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    770,
+    740,
+    790,
+    770
+   ],
+   "label": "Valve"
+  }
+ ]
+}

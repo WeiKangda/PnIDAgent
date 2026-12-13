@@ -1,0 +1,303 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 100, 330, 150], \"text\": \"ASME CODE SECTION III CLASS\"},\n  {\"bbox_2d\": [230, 170, 260, 210], \"text\": \"N 3\"},\n  {\"bbox_2d\": [230, 350, 260, 390], \"text\": \"N 3\"},\n  {\"bbox_2d\": [230, 620, 260, 660], \"text\": \"N 3\"},\n  {\"bbox_2d\": [700, 100, 730, 140], \"text\": \"N 3\"},\n  {\"bbox_2d\": [100, 100, 160, 140], \"text\": \"NITROGEN\"},\n  {\"bbox_2d\": [100, 250, 160, 290], \"text\": \"DEPRESSURIZE\"},\n  {\"bbox_2d\": [100, 400, 160, 440], \"text\": \"SECONDARY FEEDWATER STORAGE TANK\"},\n  {\"bbox_2d\": [280, 100, 320, 140], \"text\": \"V1031A\"},\n  {\"bbox_2d\": [280, 150, 320, 190], \"text\": \"(V1031B)\"},\n  {\"bbox_2d\": [280, 250, 320, 290], \"text\": \"V907A\"},\n  {\"bbox_2d\": [280, 300, 320, 340], \"text\": \"(V907B)\"},\n  {\"bbox_2d\": [280, 450, 320, 490], \"text\": \"V1032A\"},\n  {\"bbox_2d\": [280, 500, 320, 540], \"text\": \"(V1032B)\"},\n  {\"bbox_2d\": [280, 650, 320, 690], \"text\": \"V1033A\"},\n  {\"bbox_2d\": [280, 700, 320, 740], \"text\": \"(V1033B)\"},\n  {\"bbox_2d\": [280, 800, 320, 840], \"text\": \"V1011A\"},\n  {\"bbox_2d\": [280, 850, 320, 890], \"text\": \"(V1011B)\"},\n  {\"bbox_2d\": [280, 950, 320, 990], \"text\": \"V1022A\"},\n  {\"bbox_2d\": [280, 1000, 320, 1040], \"text\": \"(V1022B)\"},\n  {\"bbox_2d\": [280, 300, 320, 340], \"text\": \"V1032A\"},\n  {\"bbox_2d\": [280, 350, 320, 390], \"text\": \"(V1032B)\"},\n  {\"bbox_2d\": [350, 200, 450, 250], \"text\": \"ECW COMPRESSION\"},\n  {\"bbox_2d\": [350, 260, 450, 300], \"text\": \"TANK TK01A\"},\n  {\"bbox_2d\": [350, 310, 450, 350], \"text\": \"(TK01B)\"},\n  {\"bbox_2d\": [480, 100, 520, 140], \"text\": \"V1001A\"},\n  {\"bbox_2d\": [480, 150, 520, 190], \"text\": \"(V1001B)\"},\n  {\"bbox_2d\": [500, 400, 560, 440], \"text\": \"ECW MAKE UP\"},\n  {\"bbox_2d\": [500, 450, 560, 490], \"text\": \"PUMP PP03A\"},\n  {\"bbox_2d\": [500, 540, 560, 580], \"text\": \"(PP03B)\"},\n  {\"bbox_2d\": [650, 300, 710, 340], \"text\": \"ECW AIR\"},\n  {\"bbox_2d\": [650, 350, 710, 390], \"text\": \"SEPARATOR\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 1233,
+   "seconds": 114.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    330,
+    150
+   ],
+   "text": "ASME CODE SECTION III CLASS"
+  },
+  {
+   "bbox_2d": [
+    230,
+    170,
+    260,
+    210
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    230,
+    350,
+    260,
+    390
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    230,
+    620,
+    260,
+    660
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    730,
+    140
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    160,
+    140
+   ],
+   "text": "NITROGEN"
+  },
+  {
+   "bbox_2d": [
+    100,
+    250,
+    160,
+    290
+   ],
+   "text": "DEPRESSURIZE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    160,
+    440
+   ],
+   "text": "SECONDARY FEEDWATER STORAGE TANK"
+  },
+  {
+   "bbox_2d": [
+    280,
+    100,
+    320,
+    140
+   ],
+   "text": "V1031A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    150,
+    320,
+    190
+   ],
+   "text": "(V1031B)"
+  },
+  {
+   "bbox_2d": [
+    280,
+    250,
+    320,
+    290
+   ],
+   "text": "V907A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    300,
+    320,
+    340
+   ],
+   "text": "(V907B)"
+  },
+  {
+   "bbox_2d": [
+    280,
+    450,
+    320,
+    490
+   ],
+   "text": "V1032A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    500,
+    320,
+    540
+   ],
+   "text": "(V1032B)"
+  },
+  {
+   "bbox_2d": [
+    280,
+    650,
+    320,
+    690
+   ],
+   "text": "V1033A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    700,
+    320,
+    740
+   ],
+   "text": "(V1033B)"
+  },
+  {
+   "bbox_2d": [
+    280,
+    800,
+    320,
+    840
+   ],
+   "text": "V1011A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    850,
+    320,
+    890
+   ],
+   "text": "(V1011B)"
+  },
+  {
+   "bbox_2d": [
+    280,
+    950,
+    320,
+    990
+   ],
+   "text": "V1022A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    1000,
+    320,
+    1040
+   ],
+   "text": "(V1022B)"
+  },
+  {
+   "bbox_2d": [
+    280,
+    300,
+    320,
+    340
+   ],
+   "text": "V1032A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    350,
+    320,
+    390
+   ],
+   "text": "(V1032B)"
+  },
+  {
+   "bbox_2d": [
+    350,
+    200,
+    450,
+    250
+   ],
+   "text": "ECW COMPRESSION"
+  },
+  {
+   "bbox_2d": [
+    350,
+    260,
+    450,
+    300
+   ],
+   "text": "TANK TK01A"
+  },
+  {
+   "bbox_2d": [
+    350,
+    310,
+    450,
+    350
+   ],
+   "text": "(TK01B)"
+  },
+  {
+   "bbox_2d": [
+    480,
+    100,
+    520,
+    140
+   ],
+   "text": "V1001A"
+  },
+  {
+   "bbox_2d": [
+    480,
+    150,
+    520,
+    190
+   ],
+   "text": "(V1001B)"
+  },
+  {
+   "bbox_2d": [
+    500,
+    400,
+    560,
+    440
+   ],
+   "text": "ECW MAKE UP"
+  },
+  {
+   "bbox_2d": [
+    500,
+    450,
+    560,
+    490
+   ],
+   "text": "PUMP PP03A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    540,
+    560,
+    580
+   ],
+   "text": "(PP03B)"
+  },
+  {
+   "bbox_2d": [
+    650,
+    300,
+    710,
+    340
+   ],
+   "text": "ECW AIR"
+  },
+  {
+   "bbox_2d": [
+    650,
+    350,
+    710,
+    390
+   ],
+   "text": "SEPARATOR"
+  }
+ ]
+}

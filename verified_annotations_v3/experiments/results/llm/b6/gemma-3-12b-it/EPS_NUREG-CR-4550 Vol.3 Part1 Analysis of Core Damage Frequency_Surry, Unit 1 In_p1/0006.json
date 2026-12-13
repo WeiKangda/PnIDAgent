@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"transformer\", \"bbox\": [170, 100, 280, 300]},\n  {\"symbol\": \"circuit breaker\", \"bbox\": [320, 150, 380, 250]},\n  {\"symbol\": \"circuit breaker\", \"bbox\": [420, 150, 480, 250]},\n  {\"symbol\": \"circuit breaker\", \"bbox\": [540, 150, 600, 250]},\n  {\"symbol\": \"busbar\", \"bbox\": [300, 350, 700, 550]},\n  {\"symbol\": \"circuit breaker\", \"bbox\": [320, 400, 380, 500]},\n  {\"symbol\": \"circuit breaker\", \"bbox\": [420, 400, 480, 500]},\n  {\"symbol\": \"circuit breaker\", \"bbox\": [540, 400, 600, 500]},\n  {\"symbol\": \"busbar\", \"bbox\": [300, 650, 700, 850]},\n  {\"symbol\": \"circuit breaker\", \"bbox\": [320, 700, 380, 800]},\n  {\"symbol\": \"circuit breaker\", \"bbox\": [420, 700, 480, 800]},\n  {\"symbol\": \"circuit breaker\", \"bbox\": [540, 700, 600, 800]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 392,
+   "seconds": 35.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "transformer",
+   "bbox": [
+    170,
+    100,
+    280,
+    300
+   ]
+  },
+  {
+   "symbol": "circuit breaker",
+   "bbox": [
+    320,
+    150,
+    380,
+    250
+   ]
+  },
+  {
+   "symbol": "circuit breaker",
+   "bbox": [
+    420,
+    150,
+    480,
+    250
+   ]
+  },
+  {
+   "symbol": "circuit breaker",
+   "bbox": [
+    540,
+    150,
+    600,
+    250
+   ]
+  },
+  {
+   "symbol": "busbar",
+   "bbox": [
+    300,
+    350,
+    700,
+    550
+   ]
+  },
+  {
+   "symbol": "circuit breaker",
+   "bbox": [
+    320,
+    400,
+    380,
+    500
+   ]
+  },
+  {
+   "symbol": "circuit breaker",
+   "bbox": [
+    420,
+    400,
+    480,
+    500
+   ]
+  },
+  {
+   "symbol": "circuit breaker",
+   "bbox": [
+    540,
+    400,
+    600,
+    500
+   ]
+  },
+  {
+   "symbol": "busbar",
+   "bbox": [
+    300,
+    650,
+    700,
+    850
+   ]
+  },
+  {
+   "symbol": "circuit breaker",
+   "bbox": [
+    320,
+    700,
+    380,
+    800
+   ]
+  },
+  {
+   "symbol": "circuit breaker",
+   "bbox": [
+    420,
+    700,
+    480,
+    800
+   ]
+  },
+  {
+   "symbol": "circuit breaker",
+   "bbox": [
+    540,
+    700,
+    600,
+    800
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [622, 277, 999, 312], \"text\": \"FROM UNIT 1\"},\n\t{\"bbox_2d\": [617, 312, 999, 352], \"text\": \"CONDENSER LINE\"},\n\t{\"bbox_2d\": [672, 652, 999, 687], \"text\": \"FROM UNIT 2\"},\n\t{\"bbox_2d\": [617, 687, 999, 727], \"text\": \"CONDENSER LINE\"},\n\t{\"bbox_2d\": [325, 687, 388, 822], \"text\": \"H2S\"},\n\t{\"bbox_2d\": [325, 842, 388, 999], \"text\": \"H2S\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 221,
+   "seconds": 11.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    622,
+    277,
+    999,
+    312
+   ],
+   "text": "FROM UNIT 1"
+  },
+  {
+   "bbox_2d": [
+    617,
+    312,
+    999,
+    352
+   ],
+   "text": "CONDENSER LINE"
+  },
+  {
+   "bbox_2d": [
+    672,
+    652,
+    999,
+    687
+   ],
+   "text": "FROM UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    617,
+    687,
+    999,
+    727
+   ],
+   "text": "CONDENSER LINE"
+  },
+  {
+   "bbox_2d": [
+    325,
+    687,
+    388,
+    822
+   ],
+   "text": "H2S"
+  },
+  {
+   "bbox_2d": [
+    325,
+    842,
+    388,
+    999
+   ],
+   "text": "H2S"
+  }
+ ]
+}

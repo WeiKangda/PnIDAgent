@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [370, 95, 468, 114], \"text\": \"13800-480V\"},\n\t{\"bbox_2d\": [370, 114, 468, 132], \"text\": \"TR\"},\n\t{\"bbox_2d\": [370, 222, 468, 240], \"text\": \"480V\"},\n\t{\"bbox_2d\": [370, 240, 468, 258], \"text\": \"L\"},\n\t{\"bbox_2d\": [474, 222, 550, 240], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [550, 556, 644, 574], \"text\": \"TO\"},\n\t{\"bbox_2d\": [550, 574, 644, 592], \"text\": \"GEN\"},\n\t{\"bbox_2d\": [550, 592, 644, 610], \"text\": \"(DIN)\"},\n\t{\"bbox_2d\": [550, 610, 644, 628], \"text\": \"PANEL\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 318,
+   "seconds": 11.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    370,
+    95,
+    468,
+    114
+   ],
+   "text": "13800-480V"
+  },
+  {
+   "bbox_2d": [
+    370,
+    114,
+    468,
+    132
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    370,
+    222,
+    468,
+    240
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    370,
+    240,
+    468,
+    258
+   ],
+   "text": "L"
+  },
+  {
+   "bbox_2d": [
+    474,
+    222,
+    550,
+    240
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    550,
+    556,
+    644,
+    574
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    550,
+    574,
+    644,
+    592
+   ],
+   "text": "GEN"
+  },
+  {
+   "bbox_2d": [
+    550,
+    592,
+    644,
+    610
+   ],
+   "text": "(DIN)"
+  },
+  {
+   "bbox_2d": [
+    550,
+    610,
+    644,
+    628
+   ],
+   "text": "PANEL"
+  }
+ ]
+}

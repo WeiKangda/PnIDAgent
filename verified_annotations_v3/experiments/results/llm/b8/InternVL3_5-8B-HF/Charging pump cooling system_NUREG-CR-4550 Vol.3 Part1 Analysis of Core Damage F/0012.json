@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"CPC\"},\n    {\"bbox_2d\": [100, 150, 200, 200], \"text\": \"System\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"Simplified\"},\n    {\"bbox_2d\": [100, 250, 200, 300], \"text\": \"Sketch\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"4.6-28\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"Figure\"},\n    {\"bbox_2d\": [300, 150, 400, 200], \"text\": \"4.6-4\"},\n    {\"bbox_2d\": [500, 500, 600, 550], \"text\": \"XV778\"},\n    {\"bbox_2d\": [500, 550, 600, 600], \"text\": \"XV723\"},\n    {\"bbox_2d\": [500, 600, 600, 650], \"text\": \"XV773\"},\n    {\"bbox_2d\": [500, 650, 600, 700], \"text\": \"XV773\"},\n    {\"bbox_2d\": [500, 700, 600, 750], \"text\": \"XV69\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 472,
+   "seconds": 18.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "CPC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    150,
+    200,
+    200
+   ],
+   "text": "System"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "Simplified"
+  },
+  {
+   "bbox_2d": [
+    100,
+    250,
+    200,
+    300
+   ],
+   "text": "Sketch"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "4.6-28"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "Figure"
+  },
+  {
+   "bbox_2d": [
+    300,
+    150,
+    400,
+    200
+   ],
+   "text": "4.6-4"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    550
+   ],
+   "text": "XV778"
+  },
+  {
+   "bbox_2d": [
+    500,
+    550,
+    600,
+    600
+   ],
+   "text": "XV723"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    650
+   ],
+   "text": "XV773"
+  },
+  {
+   "bbox_2d": [
+    500,
+    650,
+    600,
+    700
+   ],
+   "text": "XV773"
+  },
+  {
+   "bbox_2d": [
+    500,
+    700,
+    600,
+    750
+   ],
+   "text": "XV69"
+  }
+ ]
+}

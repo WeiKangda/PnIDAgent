@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"FROM\"},\n    {\"bbox_2d\": [100, 150, 200, 200], \"text\": \"PROTECTIVE\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"FITTING\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"FROM\"},\n    {\"bbox_2d\": [300, 150, 400, 200], \"text\": \"SERVICE\"},\n    {\"bbox_2d\": [300, 200, 400, 250], \"text\": \"WATER\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"CONDENSATE\"},\n    {\"bbox_2d\": [500, 150, 600, 200], \"text\": \"STORAGE\"},\n    {\"bbox_2d\": [500, 200, 600, 250], \"text\": \"TANK\"},\n    {\"bbox_2d\": [700, 500, 800, 550], \"text\": \"CR-5500, Vol. 1\"}\n]\n```\n\nNote: The coordinates are approximations based on visual inspection. Adjust them as needed for precision.",
+   "tokens_in": 370,
+   "tokens_out": 396,
+   "seconds": 15.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "FROM"
+  },
+  {
+   "bbox_2d": [
+    100,
+    150,
+    200,
+    200
+   ],
+   "text": "PROTECTIVE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "FITTING"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "FROM"
+  },
+  {
+   "bbox_2d": [
+    300,
+    150,
+    400,
+    200
+   ],
+   "text": "SERVICE"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    400,
+    250
+   ],
+   "text": "WATER"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    500,
+    150,
+    600,
+    200
+   ],
+   "text": "STORAGE"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    600,
+    250
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    700,
+    500,
+    800,
+    550
+   ],
+   "text": "CR-5500, Vol. 1"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n* \"VITAL BUS\" is located at (0, 0) to (1000, 100)\n* \"Figure 4.6-11 (Cont)\" is located at (0, 200) to (1000, 300)\n* \"EPS Simplified Sketc\" is located at (0, 400) to (1000, 500)\n* \"4.6-48\" is located at (0, 600) to (1000, 700)\n\nHere is the JSON output with the bounding box coordinates and the corresponding text:\n\n```json\n[\n  {\n    \"bbox_2d\": [0, 0, 1000, 100],\n    \"text\": \"VITAL BUS\"\n  },\n  {\n    \"bbox_2d\": [0, 200, 1000, 300],\n    \"text\": \"Figure 4.6-11 (Cont)\"\n  },\n  {\n    \"bbox_2d\": [0, 400, 1000, 500],\n    \"text\": \"EPS Simplified Sketc\"\n  },\n  {\n    \"bbox_2d\": [0, 600, 1000, 700],\n    \"text\": \"4.6-48\"\n  }\n]\n```",
+   "tokens_in": 108,
+   "tokens_out": 289,
+   "seconds": 15.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    100
+   ],
+   "text": "VITAL BUS"
+  },
+  {
+   "bbox_2d": [
+    0,
+    200,
+    1000,
+    300
+   ],
+   "text": "Figure 4.6-11 (Cont)"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    1000,
+    500
+   ],
+   "text": "EPS Simplified Sketc"
+  },
+  {
+   "bbox_2d": [
+    0,
+    600,
+    1000,
+    700
+   ],
+   "text": "4.6-48"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each line of text found in the image.\n\n```json\n[\n  {\"bbox_2d\": [170, 100, 230, 130], \"text\": \"TD-P2\"},\n  {\"bbox_2d\": [650, 100, 710, 130], \"text\": \"TD-P3\"},\n  {\"bbox_2d\": [20, 200, 100, 230], \"text\": \"E\"},\n  {\"bbox_2d\": [170, 350, 230, 380], \"text\": \"TD-P2\"},\n  {\"bbox_2d\": [650, 350, 710, 380], \"text\": \"TD-P3\"},\n  {\"bbox_2d\": [170, 500, 230, 530], \"text\": \"TD-P2\"},\n  {\"bbox_2d\": [650, 500, 710, 530], \"text\": \"TD-P3\"},\n  {\"bbox_2d\": [170, 650, 230, 680], \"text\": \"TD-P2\"},\n  {\"bbox_2d\": [650, 650, 710, 680], \"text\": \"TD-P3\"},\n  {\"bbox_2d\": [170, 800, 230, 830], \"text\": \"TD-P2\"},\n  {\"bbox_2d\": [650, 800, 710, 830], \"text\": \"TD-P3\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality and potential distortions.\n*   I've focused on the clearly legible text elements.",
+   "tokens_in": 371,
+   "tokens_out": 470,
+   "seconds": 43.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    100,
+    230,
+    130
+   ],
+   "text": "TD-P2"
+  },
+  {
+   "bbox_2d": [
+    650,
+    100,
+    710,
+    130
+   ],
+   "text": "TD-P3"
+  },
+  {
+   "bbox_2d": [
+    20,
+    200,
+    100,
+    230
+   ],
+   "text": "E"
+  },
+  {
+   "bbox_2d": [
+    170,
+    350,
+    230,
+    380
+   ],
+   "text": "TD-P2"
+  },
+  {
+   "bbox_2d": [
+    650,
+    350,
+    710,
+    380
+   ],
+   "text": "TD-P3"
+  },
+  {
+   "bbox_2d": [
+    170,
+    500,
+    230,
+    530
+   ],
+   "text": "TD-P2"
+  },
+  {
+   "bbox_2d": [
+    650,
+    500,
+    710,
+    530
+   ],
+   "text": "TD-P3"
+  },
+  {
+   "bbox_2d": [
+    170,
+    650,
+    230,
+    680
+   ],
+   "text": "TD-P2"
+  },
+  {
+   "bbox_2d": [
+    650,
+    650,
+    710,
+    680
+   ],
+   "text": "TD-P3"
+  },
+  {
+   "bbox_2d": [
+    170,
+    800,
+    230,
+    830
+   ],
+   "text": "TD-P2"
+  },
+  {
+   "bbox_2d": [
+    650,
+    800,
+    710,
+    830
+   ],
+   "text": "TD-P3"
+  }
+ ]
+}

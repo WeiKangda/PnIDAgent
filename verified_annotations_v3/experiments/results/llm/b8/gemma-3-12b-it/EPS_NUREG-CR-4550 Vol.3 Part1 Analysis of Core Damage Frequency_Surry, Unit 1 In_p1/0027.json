@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [136, 115, 226, 213], \"text\": \"TOTAL\\n120 AC\\n-III\"},\n  {\"bbox_2d\": [636, 115, 726, 213], \"text\": \"VITAL\\n120 AC\\n1-II\"},\n  {\"bbox_2d\": [366, 350, 466, 430], \"text\": \"Figure 4.6-11\"},\n  {\"bbox_2d\": [366, 445, 466, 525], \"text\": \"EPS Simplified Sketch\"},\n  {\"bbox_2d\": [366, 530, 466, 600], \"text\": \"4.6-47\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 215,
+   "seconds": 19.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    136,
+    115,
+    226,
+    213
+   ],
+   "text": "TOTAL\n120 AC\n-III"
+  },
+  {
+   "bbox_2d": [
+    636,
+    115,
+    726,
+    213
+   ],
+   "text": "VITAL\n120 AC\n1-II"
+  },
+  {
+   "bbox_2d": [
+    366,
+    350,
+    466,
+    430
+   ],
+   "text": "Figure 4.6-11"
+  },
+  {
+   "bbox_2d": [
+    366,
+    445,
+    466,
+    525
+   ],
+   "text": "EPS Simplified Sketch"
+  },
+  {
+   "bbox_2d": [
+    366,
+    530,
+    466,
+    600
+   ],
+   "text": "4.6-47"
+  }
+ ]
+}

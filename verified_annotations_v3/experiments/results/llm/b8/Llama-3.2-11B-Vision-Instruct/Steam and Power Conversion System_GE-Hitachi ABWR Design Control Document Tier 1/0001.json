@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components, including valves, pumps, and heat exchangers. The diagram is labeled with text that provides information about the system's operation and functionality.\n\nHere are the locations and text of the lines of text in the image:\n\n*   **REHEAT STEAM**: This label is located at the top center of the diagram, spanning across the width of the image. It indicates the purpose of the reheat steam system.\n*   **MSV**: This label is located near the top left of the diagram, above the valve labeled \"CV\". It stands for \"Manual Safety Valve\".\n*   **CV**: This label is located near the top left of the diagram, below the valve labeled \"MSV\". It stands for \"Control Valve\".\n*   **MS**: This label is located near the center of the diagram, above the valve labeled \"MSV\". It stands for \"Main Steam\".\n*   **Y**: This label is located near the bottom right of the diagram, below the valve labeled \"CV\". It is likely a tag or label for a specific component or connection.\n*   **X**: This label is located near the bottom right of the diagram, below the valve labeled \"Y\". It is likely a tag or label for a specific component or connection.\n\nTo provide the bounding box coordinates for each of these labels, we can use the following values:\n\n*   **REHEAT STEAM**: (200, 100, 800, 200)\n*   **MSV**: (150, 250, 300, 350)\n*   **CV**: (100, 350, 200, 400)\n*   **MS**: (400, 250, 600, 350)\n*   **Y**: (900, 400, 950, 450)\n*   **X**: (950, 400, 1000, 450)\n\nThese coordinates are based on the assumption that the image is a 1000x1000 pixel image, with the top left corner at (0,0) and the bottom right corner at (1000,1000). The coordinates are in the format (x1, y1, x2, y2), where (x1, y1) is the top left corner of the bounding box and (x2, y2) is the bottom right corner.\n\nHere is the JSON output for the above data:\n\n[{\"bbox_2d\": [200, 100, 800, 200], \"text\": \"REHEAT STEAM\"}, {\"bbox_2d\": [150, 250, 300, 350], \"text\": \"MSV\"}, {\"bbox_2d\": [100, 350, 200, 400], \"text\": \"CV\"}, {\"bbox_2d\": [400, 250, 600, 350], \"text\": \"MS\"}, {\"bbox_2d\": [900, 400, 950, 450], \"text\": \"Y\"}, {\"bbox_2d\": [950, 400, 1000, 450], \"text\": \"X\"}]",
+   "tokens_in": 108,
+   "tokens_out": 652,
+   "seconds": 35.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    200,
+    100,
+    800,
+    200
+   ],
+   "text": "REHEAT STEAM"
+  },
+  {
+   "bbox_2d": [
+    150,
+    250,
+    300,
+    350
+   ],
+   "text": "MSV"
+  },
+  {
+   "bbox_2d": [
+    100,
+    350,
+    200,
+    400
+   ],
+   "text": "CV"
+  },
+  {
+   "bbox_2d": [
+    400,
+    250,
+    600,
+    350
+   ],
+   "text": "MS"
+  },
+  {
+   "bbox_2d": [
+    900,
+    400,
+    950,
+    450
+   ],
+   "text": "Y"
+  },
+  {
+   "bbox_2d": [
+    950,
+    400,
+    1000,
+    450
+   ],
+   "text": "X"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 200, 50], \"text\": \"PS53\"},\n    {\"bbox_2d\": [300, 10, 400, 50], \"text\": \"PS52\"},\n    {\"bbox_2d\": [500, 10, 600, 50], \"text\": \"MOVCS101A\"},\n    {\"bbox_2d\": [700, 10, 800, 50], \"text\": \"CV13\"},\n    {\"bbox_2d\": [900, 10, 1000, 50], \"text\": \"PS56\"},\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"PS52\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"MOVCS101A\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"CV13\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"PS56\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"MOVCS101D\"},\n    {\"bbox_2d\": [300, 200, 400, 250], \"text\": \"PS55\"},\n    {\"bbox_2d\": [500, 200, 600, 250], \"text\": \"CV 105\"},\n    {\"bbox_2d\": [700, 200, 800, 250], \"text\": \"\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 522,
+   "seconds": 20.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    200,
+    50
+   ],
+   "text": "PS53"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    400,
+    50
+   ],
+   "text": "PS52"
+  },
+  {
+   "bbox_2d": [
+    500,
+    10,
+    600,
+    50
+   ],
+   "text": "MOVCS101A"
+  },
+  {
+   "bbox_2d": [
+    700,
+    10,
+    800,
+    50
+   ],
+   "text": "CV13"
+  },
+  {
+   "bbox_2d": [
+    900,
+    10,
+    1000,
+    50
+   ],
+   "text": "PS56"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "PS52"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "MOVCS101A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "CV13"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "PS56"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "MOVCS101D"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    400,
+    250
+   ],
+   "text": "PS55"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    600,
+    250
+   ],
+   "text": "CV 105"
+  },
+  {
+   "bbox_2d": [
+    700,
+    200,
+    800,
+    250
+   ],
+   "text": ""
+  }
+ ]
+}

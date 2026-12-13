@@ -1,0 +1,339 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [221, 241, 266, 281], \"label\": \"Pump\"},\n  {\"bbox\": [351, 241, 396, 281], \"label\": \"Pump\"},\n  {\"bbox\": [481, 241, 526, 281], \"label\": \"Pump\"},\n  {\"bbox\": [611, 241, 656, 281], \"label\": \"Pump\"},\n  {\"bbox\": [741, 241, 786, 281], \"label\": \"Pump\"},\n  {\"bbox\": [871, 241, 916, 281], \"label\": \"Pump\"},\n  {\"bbox\": [221, 351, 266, 391], \"label\": \"Tank\"},\n  {\"bbox\": [351, 351, 396, 391], \"label\": \"Tank\"},\n  {\"bbox\": [481, 351, 526, 391], \"label\": \"Tank\"},\n  {\"bbox\": [611, 351, 656, 391], \"label\": \"Tank\"},\n  {\"bbox\": [741, 351, 786, 391], \"label\": \"Tank\"},\n  {\"bbox\": [871, 351, 916, 391], \"label\": \"Tank\"},\n  {\"bbox\": [221, 461, 266, 501], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [351, 461, 396, 501], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [481, 461, 526, 501], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [611, 461, 656, 501], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [741, 461, 786, 501], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [871, 461, 916, 501], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [221, 571, 266, 611], \"label\": \"Tank\"},\n  {\"bbox\": [351, 571, 396, 611], \"label\": \"Tank\"},\n  {\"bbox\": [481, 571, 526, 611], \"label\": \"Tank\"},\n  {\"bbox\": [611, 571, 656, 611], \"label\": \"Tank\"},\n  {\"bbox\": [741, 571, 786, 611], \"label\": \"Tank\"},\n  {\"bbox\": [871, 571, 916, 611], \"label\": \"Tank\"},\n  {\"bbox\": [221, 681, 266, 721], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [351, 681, 396, 721], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [481, 681, 526, 721], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [611, 681, 656, 721], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [741, 681, 786, 721], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [871, 681, 916, 721], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [221, 791, 266, 831], \"label\": \"Tank\"},\n  {\"bbox\": [351, 791, 396, 831], \"label\": \"Tank\"},\n  {\"bbox\": [481, 791, 526, 831], \"label\": \"Tank\"},\n  {\"bbox\": [611, 791, 656, 831], \"label\": \"Tank\"},\n  {\"bbox\": [741, 791, 786, 831], \"label\": \"Tank\"},\n  {\"bbox\": [871, 791, 916, 831], \"label\": \"Tank\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1149,
+   "seconds": 108.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    221,
+    241,
+    266,
+    281
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    351,
+    241,
+    396,
+    281
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    481,
+    241,
+    526,
+    281
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    611,
+    241,
+    656,
+    281
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    741,
+    241,
+    786,
+    281
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    871,
+    241,
+    916,
+    281
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    221,
+    351,
+    266,
+    391
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    351,
+    351,
+    396,
+    391
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    481,
+    351,
+    526,
+    391
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    611,
+    351,
+    656,
+    391
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    741,
+    351,
+    786,
+    391
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    871,
+    351,
+    916,
+    391
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    221,
+    461,
+    266,
+    501
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    351,
+    461,
+    396,
+    501
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    481,
+    461,
+    526,
+    501
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    611,
+    461,
+    656,
+    501
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    741,
+    461,
+    786,
+    501
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    871,
+    461,
+    916,
+    501
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    221,
+    571,
+    266,
+    611
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    351,
+    571,
+    396,
+    611
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    481,
+    571,
+    526,
+    611
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    611,
+    571,
+    656,
+    611
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    741,
+    571,
+    786,
+    611
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    871,
+    571,
+    916,
+    611
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    221,
+    681,
+    266,
+    721
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    351,
+    681,
+    396,
+    721
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    481,
+    681,
+    526,
+    721
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    611,
+    681,
+    656,
+    721
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    741,
+    681,
+    786,
+    721
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    871,
+    681,
+    916,
+    721
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    221,
+    791,
+    266,
+    831
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    351,
+    791,
+    396,
+    831
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    481,
+    791,
+    526,
+    831
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    611,
+    791,
+    656,
+    831
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    741,
+    791,
+    786,
+    831
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    871,
+    791,
+    916,
+    831
+   ],
+   "label": "Tank"
+  }
+ ]
+}

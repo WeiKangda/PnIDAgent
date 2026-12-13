@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"DIARY FEEDWATER\"},\n    {\"bbox_2d\": [200, 100, 300, 150], \"text\": \"AGE TANK\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"ECW MAKE UP\"},\n    {\"bbox_2d\": [400, 150, 500, 200], \"text\": \"PUMP\"},\n    {\"bbox_2d\": [400, 200, 500, 250], \"text\": \"PP03A\"},\n    {\"bbox_2d\": [400, 250, 500, 300], \"text\": \"(PP03B)\"},\n    {\"bbox_2d\": [600, 100, 700, 150], \"text\": \"V1011A\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"V1022A\"},\n    {\"bbox_2d\": [600, 150, 700, 200], \"text\": \"(V1011B)\"},\n    {\"bbox_2d\": [700, 150, 800, 200], \"text\": \"(V1022B)\"},\n    {\"bbox_2d\": [900, 100, 1000, 150], \"text\": \"ECW AIR\"},\n    {\"bbox_2d\": [900, 150, 1000, 200], \"text\": \"SEPARATOR\"},\n    {\"bbox_2d\": [900, 200, 1000, 250], \"text\": \"TK02A\"},\n    {\"bbox_2d\": [900, 250, 1000, 300], \"text\": \"(TK02B)\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise image analysis.",
+   "tokens_in": 370,
+   "tokens_out": 571,
+   "seconds": 22.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "DIARY FEEDWATER"
+  },
+  {
+   "bbox_2d": [
+    200,
+    100,
+    300,
+    150
+   ],
+   "text": "AGE TANK"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "ECW MAKE UP"
+  },
+  {
+   "bbox_2d": [
+    400,
+    150,
+    500,
+    200
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    250
+   ],
+   "text": "PP03A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    250,
+    500,
+    300
+   ],
+   "text": "(PP03B)"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    700,
+    150
+   ],
+   "text": "V1011A"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "V1022A"
+  },
+  {
+   "bbox_2d": [
+    600,
+    150,
+    700,
+    200
+   ],
+   "text": "(V1011B)"
+  },
+  {
+   "bbox_2d": [
+    700,
+    150,
+    800,
+    200
+   ],
+   "text": "(V1022B)"
+  },
+  {
+   "bbox_2d": [
+    900,
+    100,
+    1000,
+    150
+   ],
+   "text": "ECW AIR"
+  },
+  {
+   "bbox_2d": [
+    900,
+    150,
+    1000,
+    200
+   ],
+   "text": "SEPARATOR"
+  },
+  {
+   "bbox_2d": [
+    900,
+    200,
+    1000,
+    250
+   ],
+   "text": "TK02A"
+  },
+  {
+   "bbox_2d": [
+    900,
+    250,
+    1000,
+    300
+   ],
+   "text": "(TK02B)"
+  }
+ ]
+}

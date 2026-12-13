@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 534, 67, 558], \"text\": \"N GEN.\"},\n\t{\"bbox_2d\": [159, 578, 250, 597], \"text\": \"GEN. CIRCUIT BRK.\"},\n\t{\"bbox_2d\": [470, 518, 508, 537], \"text\": \"IPB\"},\n\t{\"bbox_2d\": [368, 546, 470, 567], \"text\": \"EXCITATION\"},\n\t{\"bbox_2d\": [368, 567, 470, 587], \"text\": \"XFMR\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 182,
+   "seconds": 5.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    534,
+    67,
+    558
+   ],
+   "text": "N GEN."
+  },
+  {
+   "bbox_2d": [
+    159,
+    578,
+    250,
+    597
+   ],
+   "text": "GEN. CIRCUIT BRK."
+  },
+  {
+   "bbox_2d": [
+    470,
+    518,
+    508,
+    537
+   ],
+   "text": "IPB"
+  },
+  {
+   "bbox_2d": [
+    368,
+    546,
+    470,
+    567
+   ],
+   "text": "EXCITATION"
+  },
+  {
+   "bbox_2d": [
+    368,
+    567,
+    470,
+    587
+   ],
+   "text": "XFMR"
+  }
+ ]
+}

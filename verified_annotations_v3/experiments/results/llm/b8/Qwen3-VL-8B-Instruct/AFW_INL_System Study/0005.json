@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [478, 0, 798, 10], \"text\": \"LOW\"},\n\t{\"bbox_2d\": [478, 22, 798, 62], \"text\": \"EMERGENCY\"},\n\t{\"bbox_2d\": [538, 72, 730, 112], \"text\": \"SUPPLY\"},\n\t{\"bbox_2d\": [578, 412, 678, 452], \"text\": \"ESW\"},\n\t{\"bbox_2d\": [478, 462, 798, 502], \"text\": \"EMERGENCY\"},\n\t{\"bbox_2d\": [538, 512, 730, 552], \"text\": \"SUPPLY\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 206,
+   "seconds": 8.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    478,
+    0,
+    798,
+    10
+   ],
+   "text": "LOW"
+  },
+  {
+   "bbox_2d": [
+    478,
+    22,
+    798,
+    62
+   ],
+   "text": "EMERGENCY"
+  },
+  {
+   "bbox_2d": [
+    538,
+    72,
+    730,
+    112
+   ],
+   "text": "SUPPLY"
+  },
+  {
+   "bbox_2d": [
+    578,
+    412,
+    678,
+    452
+   ],
+   "text": "ESW"
+  },
+  {
+   "bbox_2d": [
+    478,
+    462,
+    798,
+    502
+   ],
+   "text": "EMERGENCY"
+  },
+  {
+   "bbox_2d": [
+    538,
+    512,
+    730,
+    552
+   ],
+   "text": "SUPPLY"
+  }
+ ]
+}

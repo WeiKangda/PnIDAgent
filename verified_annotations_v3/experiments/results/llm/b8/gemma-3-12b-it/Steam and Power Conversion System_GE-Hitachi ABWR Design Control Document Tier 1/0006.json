@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 116, 186, 146], \"text\": \"Description\"},\n  {\"bbox_2d\": [256, 386, 326, 416], \"text\": \"TURBINE\"},\n  {\"bbox_2d\": [256, 356, 326, 386], \"text\": \"BYPASS\"},\n  {\"bbox_2d\": [466, 766, 526, 806], \"text\": \"6A\"},\n  {\"bbox_2d\": [566, 766, 616, 806], \"text\": \"HEATER DR\"},\n  {\"bbox_2d\": [566, 736, 616, 766], \"text\": \"TANK\"},\n  {\"bbox_2d\": [386, 766, 436, 806], \"text\": \"TO\"},\n  {\"bbox_2d\": [386, 736, 436, 766], \"text\": \"REACTOR\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 287,
+   "seconds": 25.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    186,
+    146
+   ],
+   "text": "Description"
+  },
+  {
+   "bbox_2d": [
+    256,
+    386,
+    326,
+    416
+   ],
+   "text": "TURBINE"
+  },
+  {
+   "bbox_2d": [
+    256,
+    356,
+    326,
+    386
+   ],
+   "text": "BYPASS"
+  },
+  {
+   "bbox_2d": [
+    466,
+    766,
+    526,
+    806
+   ],
+   "text": "6A"
+  },
+  {
+   "bbox_2d": [
+    566,
+    766,
+    616,
+    806
+   ],
+   "text": "HEATER DR"
+  },
+  {
+   "bbox_2d": [
+    566,
+    736,
+    616,
+    766
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    386,
+    766,
+    436,
+    806
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    386,
+    736,
+    436,
+    766
+   ],
+   "text": "REACTOR"
+  }
+ ]
+}

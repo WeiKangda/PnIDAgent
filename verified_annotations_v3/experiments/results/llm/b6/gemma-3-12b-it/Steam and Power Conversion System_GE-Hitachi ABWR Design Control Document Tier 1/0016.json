@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [210, 650, 280, 750]},\n  {\"symbol\": \"pump\", \"bbox\": [450, 650, 520, 750]},\n  {\"symbol\": \"pump\", \"bbox\": [710, 650, 780, 750]},\n  {\"symbol\": \"pump\", \"bbox\": [100, 650, 170, 750]},\n  {\"symbol\": \"check valve\", \"bbox\": [210, 450, 280, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [450, 450, 520, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [710, 450, 780, 550]},\n  {\"symbol\": \"check valve\", \"bbox\": [100, 450, 170, 550]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [100, 200, 280, 350]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [450, 200, 520, 350]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [710, 200, 780, 350]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [100, 80, 280, 200]},\n  {\"symbol\": \"tank\", \"bbox\": [0, 0, 1000, 1000]},\n  {\"symbol\": \"tank\", \"bbox\": [0, 700, 1000, 800]},\n  {\"symbol\": \"tank\", \"bbox\": [0, 800, 1000, 900]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 477,
+   "seconds": 47.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    210,
+    650,
+    280,
+    750
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    450,
+    650,
+    520,
+    750
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    710,
+    650,
+    780,
+    750
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    100,
+    650,
+    170,
+    750
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    210,
+    450,
+    280,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    450,
+    450,
+    520,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    710,
+    450,
+    780,
+    550
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    100,
+    450,
+    170,
+    550
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    100,
+    200,
+    280,
+    350
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    450,
+    200,
+    520,
+    350
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    710,
+    200,
+    780,
+    350
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    100,
+    80,
+    280,
+    200
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    0,
+    0,
+    1000,
+    1000
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    0,
+    700,
+    1000,
+    800
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    0,
+    800,
+    1000,
+    900
+   ]
+  }
+ ]
+}

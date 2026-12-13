@@ -1,0 +1,240 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [50, 50, 150, 70], \"text\": \"16KV AAC SWGR 3N\"},\n    {\"bbox_2d\": [50, 80, 100, 100], \"text\": \"NO\"},\n    {\"bbox_2d\": [160, 80, 200, 100], \"text\": \"NO\"},\n    {\"bbox_2d\": [270, 80, 310, 100], \"text\": \"NO\"},\n    {\"bbox_2d\": [380, 80, 420, 100], \"text\": \"NO\"},\n    {\"bbox_2d\": [490, 80, 530, 100], \"text\": \"NO\"},\n    {\"bbox_2d\": [60, 110, 100, 130], \"text\": \"1A\"},\n    {\"bbox_2d\": [170, 110, 210, 130], \"text\": \"1B\"},\n    {\"bbox_2d\": [280, 110, 320, 130], \"text\": \"1M\"},\n    {\"bbox_2d\": [390, 110, 430, 130], \"text\": \"1N\"},\n    {\"bbox_2d\": [60, 140, 100, 160], \"text\": \"TO 416GR SWGR\"},\n    {\"bbox_2d\": [170, 140, 210, 160], \"text\": \"TO 416GR SWGR\"},\n    {\"bbox_2d\": [280, 140, 320, 160], \"text\": \"TO 416GR SWGR\"},\n    {\"bbox_2d\": [390, 140, 430, 160], \"text\": \"TO 416GR SWGR\"},\n    {\"bbox_2d\": [60, 170, 100, 190], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [60, 200, 100, 220], \"text\": \"TR\"},\n    {\"bbox_2d\": [60, 230, 100, 250], \"text\": \"480V AAC LC\"},\n    {\"bbox_2d\": [60, 260, 100, 280], \"text\": \"MCC\"},\n    {\"bbox_2d\": [60, 290, 100, 310], \"text\": \"H\"},\n    {\"bbox_2d\": [60, 320, 100, 340], \"text\": \"NO\"},\n    {\"bbox_2d\": [170, 320, 210, 340], \"text\": \"416GR SWGR\"},\n    {\"bbox_2d\": [280, 320, 320, 340], \"text\": \"416GR SWGR\"},\n    {\"bbox_2d\": [390, 320, 430, 340], \"text\": \"416GR SWGR\"},\n    {\"bbox_2d\": [400, 350, 440, 370], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [400, 380, 440, 400], \"text\": \"TR\"}\n]\n```\n\nThese coordinates and texts are approximations based on the visual layout of the diagram. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 951,
+   "seconds": 36.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    50,
+    50,
+    150,
+    70
+   ],
+   "text": "16KV AAC SWGR 3N"
+  },
+  {
+   "bbox_2d": [
+    50,
+    80,
+    100,
+    100
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    160,
+    80,
+    200,
+    100
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    270,
+    80,
+    310,
+    100
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    380,
+    80,
+    420,
+    100
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    490,
+    80,
+    530,
+    100
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    60,
+    110,
+    100,
+    130
+   ],
+   "text": "1A"
+  },
+  {
+   "bbox_2d": [
+    170,
+    110,
+    210,
+    130
+   ],
+   "text": "1B"
+  },
+  {
+   "bbox_2d": [
+    280,
+    110,
+    320,
+    130
+   ],
+   "text": "1M"
+  },
+  {
+   "bbox_2d": [
+    390,
+    110,
+    430,
+    130
+   ],
+   "text": "1N"
+  },
+  {
+   "bbox_2d": [
+    60,
+    140,
+    100,
+    160
+   ],
+   "text": "TO 416GR SWGR"
+  },
+  {
+   "bbox_2d": [
+    170,
+    140,
+    210,
+    160
+   ],
+   "text": "TO 416GR SWGR"
+  },
+  {
+   "bbox_2d": [
+    280,
+    140,
+    320,
+    160
+   ],
+   "text": "TO 416GR SWGR"
+  },
+  {
+   "bbox_2d": [
+    390,
+    140,
+    430,
+    160
+   ],
+   "text": "TO 416GR SWGR"
+  },
+  {
+   "bbox_2d": [
+    60,
+    170,
+    100,
+    190
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    60,
+    200,
+    100,
+    220
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    60,
+    230,
+    100,
+    250
+   ],
+   "text": "480V AAC LC"
+  },
+  {
+   "bbox_2d": [
+    60,
+    260,
+    100,
+    280
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    60,
+    290,
+    100,
+    310
+   ],
+   "text": "H"
+  },
+  {
+   "bbox_2d": [
+    60,
+    320,
+    100,
+    340
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    170,
+    320,
+    210,
+    340
+   ],
+   "text": "416GR SWGR"
+  },
+  {
+   "bbox_2d": [
+    280,
+    320,
+    320,
+    340
+   ],
+   "text": "416GR SWGR"
+  },
+  {
+   "bbox_2d": [
+    390,
+    320,
+    430,
+    340
+   ],
+   "text": "416GR SWGR"
+  },
+  {
+   "bbox_2d": [
+    400,
+    350,
+    440,
+    370
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    400,
+    380,
+    440,
+    400
+   ],
+   "text": "TR"
+  }
+ ]
+}

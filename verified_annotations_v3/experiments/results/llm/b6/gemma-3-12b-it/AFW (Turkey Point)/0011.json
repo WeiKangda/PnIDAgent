@@ -1,0 +1,456 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [120, 220, 160, 260]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [200, 200, 240, 240]},\n  {\"symbol\": \"Pump\", \"bbox\": [280, 220, 360, 320]},\n  {\"symbol\": \"Tank\", \"bbox\": [400, 100, 550, 250]},\n  {\"symbol\": \"Valve\", \"bbox\": [420, 230, 460, 270]},\n  {\"symbol\": \"Valve\", \"bbox\": [420, 280, 460, 320]},\n  {\"symbol\": \"Valve\", \"bbox\": [420, 330, 460, 370]},\n  {\"symbol\": \"Heat Exchanger\", \"bbox\": [100, 400, 200, 550]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 420, 160, 460]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 480, 160, 520]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 540, 160, 580]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 600, 160, 640]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 660, 160, 700]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 720, 160, 760]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 780, 160, 820]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 840, 160, 880]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 900, 160, 940]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 960, 160, 1000]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 230, 520, 270]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 280, 520, 320]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 330, 520, 370]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 380, 520, 420]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 430, 520, 470]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 480, 520, 520]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 530, 520, 570]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 580, 520, 620]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 630, 520, 670]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 680, 520, 720]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 730, 520, 770]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 780, 520, 820]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 830, 520, 870]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 880, 520, 920]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 930, 520, 970]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 980, 520, 1020]},\n  {\"symbol\": \"Flow Meter\", \"bbox\": [280, 400, 320, 450]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 220, 640, 260]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 280, 640, 320]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 340, 640, 380]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 400, 640, 440]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 460, 640, 500]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 520, 640, 560]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 580, 640, 620]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 640, 640, 680]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 700, 640, 740]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 760, 640, 800]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 820, 640, 860]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 880, 640, 920]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 940, 640, 980]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 1000, 640, 1040]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1536,
+   "seconds": 150.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    220,
+    160,
+    260
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    200,
+    200,
+    240,
+    240
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    280,
+    220,
+    360,
+    320
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    400,
+    100,
+    550,
+    250
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    420,
+    230,
+    460,
+    270
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    420,
+    280,
+    460,
+    320
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    420,
+    330,
+    460,
+    370
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    100,
+    400,
+    200,
+    550
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    420,
+    160,
+    460
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    480,
+    160,
+    520
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    540,
+    160,
+    580
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    600,
+    160,
+    640
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    660,
+    160,
+    700
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    720,
+    160,
+    760
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    780,
+    160,
+    820
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    840,
+    160,
+    880
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    900,
+    160,
+    940
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    960,
+    160,
+    1000
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    230,
+    520,
+    270
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    280,
+    520,
+    320
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    330,
+    520,
+    370
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    380,
+    520,
+    420
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    430,
+    520,
+    470
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    480,
+    520,
+    520
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    530,
+    520,
+    570
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    580,
+    520,
+    620
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    630,
+    520,
+    670
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    680,
+    520,
+    720
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    730,
+    520,
+    770
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    780,
+    520,
+    820
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    830,
+    520,
+    870
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    880,
+    520,
+    920
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    930,
+    520,
+    970
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    980,
+    520,
+    1020
+   ]
+  },
+  {
+   "symbol": "Flow Meter",
+   "bbox": [
+    280,
+    400,
+    320,
+    450
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    220,
+    640,
+    260
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    280,
+    640,
+    320
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    340,
+    640,
+    380
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    400,
+    640,
+    440
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    460,
+    640,
+    500
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    520,
+    640,
+    560
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    580,
+    640,
+    620
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    640,
+    640,
+    680
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    700,
+    640,
+    740
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    760,
+    640,
+    800
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    820,
+    640,
+    860
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    880,
+    640,
+    920
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    940,
+    640,
+    980
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    1000,
+    640,
+    1040
+   ]
+  }
+ ]
+}

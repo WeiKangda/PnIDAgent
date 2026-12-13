@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [12, 372, 52, 688], \"text\": \"STEAM\"},\n\t{\"bbox_2d\": [32, 300, 124, 700], \"text\": \"GENERATOR B\"},\n\t{\"bbox_2d\": [200, 480, 300, 800], \"text\": \"MD-B/SGB\"},\n\t{\"bbox_2d\": [420, 300, 520, 688], \"text\": \"TD/SGA\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 145,
+   "seconds": 5.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    12,
+    372,
+    52,
+    688
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    32,
+    300,
+    124,
+    700
+   ],
+   "text": "GENERATOR B"
+  },
+  {
+   "bbox_2d": [
+    200,
+    480,
+    300,
+    800
+   ],
+   "text": "MD-B/SGB"
+  },
+  {
+   "bbox_2d": [
+    420,
+    300,
+    520,
+    688
+   ],
+   "text": "TD/SGA"
+  }
+ ]
+}

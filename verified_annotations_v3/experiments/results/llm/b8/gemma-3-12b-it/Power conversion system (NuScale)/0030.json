@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [216, 11, 316, 116], \"text\": \"Entrance to\\nRXB\"},\n  {\"bbox_2d\": [413, 11, 513, 116], \"text\": \"Seismic\"},\n  {\"bbox_2d\": [613, 11, 713, 116], \"text\": \"III\"},\n  {\"bbox_2d\": [216, 156, 316, 256], \"text\": \"Water\\nValves\"},\n  {\"bbox_2d\": [613, 156, 713, 256], \"text\": \"I\"},\n  {\"bbox_2d\": [613, 296, 713, 356], \"text\": \"MSS\"},\n  {\"bbox_2d\": [413, 296, 513, 356], \"text\": \"CFWS\"},\n  {\"bbox_2d\": [356, 416, 644, 516], \"text\": \"HP Heater\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 290,
+   "seconds": 26.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    216,
+    11,
+    316,
+    116
+   ],
+   "text": "Entrance to\nRXB"
+  },
+  {
+   "bbox_2d": [
+    413,
+    11,
+    513,
+    116
+   ],
+   "text": "Seismic"
+  },
+  {
+   "bbox_2d": [
+    613,
+    11,
+    713,
+    116
+   ],
+   "text": "III"
+  },
+  {
+   "bbox_2d": [
+    216,
+    156,
+    316,
+    256
+   ],
+   "text": "Water\nValves"
+  },
+  {
+   "bbox_2d": [
+    613,
+    156,
+    713,
+    256
+   ],
+   "text": "I"
+  },
+  {
+   "bbox_2d": [
+    613,
+    296,
+    713,
+    356
+   ],
+   "text": "MSS"
+  },
+  {
+   "bbox_2d": [
+    413,
+    296,
+    513,
+    356
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    356,
+    416,
+    644,
+    516
+   ],
+   "text": "HP Heater"
+  }
+ ]
+}

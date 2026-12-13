@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image:\n\n```json\n[\n  {\"bbox_2d\": [116, 116, 266, 196], \"text\": \"CPC System Simplified Sketch\"},\n  {\"bbox_2d\": [116, 216, 266, 296], \"text\": \"4.6-28\"},\n  {\"bbox_2d\": [116, 316, 266, 396], \"text\": \"Figure 4.6-4\"},\n  {\"bbox_2d\": [786, 116, 886, 216], \"text\": \"CONDENSER LINE\"},\n  {\"bbox_2d\": [686, 116, 766, 216], \"text\": \"\u2192\"},\n  {\"bbox_2d\": [686, 256, 766, 356], \"text\": \"\u2192\"},\n  {\"bbox_2d\": [786, 216, 886, 316], \"text\": \"XV778\"},\n  {\"bbox_2d\": [786, 316, 886, 416], \"text\": \"XV723\"},\n  {\"bbox_2d\": [786, 416, 886, 516], \"text\": \"XV773\"},\n  {\"bbox_2d\": [786, 516, 886, 616], \"text\": \"XV773\"},\n  {\"bbox_2d\": [786, 616, 886, 716], \"text\": \"XV69\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 434,
+   "seconds": 40.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    266,
+    196
+   ],
+   "text": "CPC System Simplified Sketch"
+  },
+  {
+   "bbox_2d": [
+    116,
+    216,
+    266,
+    296
+   ],
+   "text": "4.6-28"
+  },
+  {
+   "bbox_2d": [
+    116,
+    316,
+    266,
+    396
+   ],
+   "text": "Figure 4.6-4"
+  },
+  {
+   "bbox_2d": [
+    786,
+    116,
+    886,
+    216
+   ],
+   "text": "CONDENSER LINE"
+  },
+  {
+   "bbox_2d": [
+    686,
+    116,
+    766,
+    216
+   ],
+   "text": "\u2192"
+  },
+  {
+   "bbox_2d": [
+    686,
+    256,
+    766,
+    356
+   ],
+   "text": "\u2192"
+  },
+  {
+   "bbox_2d": [
+    786,
+    216,
+    886,
+    316
+   ],
+   "text": "XV778"
+  },
+  {
+   "bbox_2d": [
+    786,
+    316,
+    886,
+    416
+   ],
+   "text": "XV723"
+  },
+  {
+   "bbox_2d": [
+    786,
+    416,
+    886,
+    516
+   ],
+   "text": "XV773"
+  },
+  {
+   "bbox_2d": [
+    786,
+    516,
+    886,
+    616
+   ],
+   "text": "XV773"
+  },
+  {
+   "bbox_2d": [
+    786,
+    616,
+    886,
+    716
+   ],
+   "text": "XV69"
+  }
+ ]
+}

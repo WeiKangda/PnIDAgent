@@ -1,0 +1,267 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [10, 180, 150, 200], \"text\": \"TO UNIT 2\"},\n    {\"bbox_2d\": [10, 200, 150, 220], \"text\": \"CH. PMP\"},\n    {\"bbox_2d\": [10, 220, 150, 240], \"text\": \"COOLING\"},\n    {\"bbox_2d\": [150, 220, 250, 240], \"text\": \"10A\"},\n    {\"bbox_2d\": [250, 220, 350, 240], \"text\": \"CV113\"},\n    {\"bbox_2d\": [350, 220, 450, 240], \"text\": \"XV114\"},\n    {\"bbox_2d\": [450, 220, 550, 240], \"text\": \"CV268\"},\n    {\"bbox_2d\": [550, 220, 650, 240], \"text\": \"XV1\"},\n    {\"bbox_2d\": [650, 220, 750, 240], \"text\": \"XV1\"},\n    {\"bbox_2d\": [750, 220, 850, 240], \"text\": \"P\"},\n    {\"bbox_2d\": [850, 220, 950, 240], \"text\": \"CROSS CONNECT\"},\n    {\"bbox_2d\": [950, 220, 1050, 240], \"text\": \"W/ UNIT 2\"},\n    {\"bbox_2d\": [10, 330, 150, 350], \"text\": \"TR2A\"},\n    {\"bbox_2d\": [150, 330, 250, 350], \"text\": \"MDPSW10A\"},\n    {\"bbox_2d\": [10, 450, 150, 470], \"text\": \"TO UNIT 2\"},\n    {\"bbox_2d\": [10, 470, 150, 490], \"text\": \"CH. PMP\"},\n    {\"bbox_2d\": [10, 490, 150, 510], \"text\": \"COOLING\"},\n    {\"bbox_2d\": [150, 490, 250, 510], \"text\": \"10B\"},\n    {\"bbox_2d\": [250, 490, 350, 510], \"text\": \"CV108\"},\n    {\"bbox_2d\": [350, 490, 450, 510], \"text\": \"XV109\"},\n    {\"bbox_2d\": [450, 490, 550, 510], \"text\": \"CV262\"},\n    {\"bbox_2d\": [550, 490, 650, 510], \"text\": \"XV1\"},\n    {\"bbox_2d\": [650, 490, 750, 510], \"text\": \"XV1\"},\n    {\"bbox_2d\": [750, 490, 850, 510], \"text\": \"P\"},\n    {\"bbox_2d\": [850, 490, 950, 510], \"text\": \"CROSSIE\"},\n    {\"bbox_2d\": [950, 490, 1050, 510], \"text\": \"W/ UNIT 2\"},\n    {\"bbox_2d\": [10, 600, 150, 620], \"text\": \"TR2B\"},\n    {\"bbox_2d\": [150, 600, 250, 620], \"text\": \"MDPSW10B\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on visual inspection and may need adjustment for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 1052,
+   "seconds": 41.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    180,
+    150,
+    200
+   ],
+   "text": "TO UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    10,
+    200,
+    150,
+    220
+   ],
+   "text": "CH. PMP"
+  },
+  {
+   "bbox_2d": [
+    10,
+    220,
+    150,
+    240
+   ],
+   "text": "COOLING"
+  },
+  {
+   "bbox_2d": [
+    150,
+    220,
+    250,
+    240
+   ],
+   "text": "10A"
+  },
+  {
+   "bbox_2d": [
+    250,
+    220,
+    350,
+    240
+   ],
+   "text": "CV113"
+  },
+  {
+   "bbox_2d": [
+    350,
+    220,
+    450,
+    240
+   ],
+   "text": "XV114"
+  },
+  {
+   "bbox_2d": [
+    450,
+    220,
+    550,
+    240
+   ],
+   "text": "CV268"
+  },
+  {
+   "bbox_2d": [
+    550,
+    220,
+    650,
+    240
+   ],
+   "text": "XV1"
+  },
+  {
+   "bbox_2d": [
+    650,
+    220,
+    750,
+    240
+   ],
+   "text": "XV1"
+  },
+  {
+   "bbox_2d": [
+    750,
+    220,
+    850,
+    240
+   ],
+   "text": "P"
+  },
+  {
+   "bbox_2d": [
+    850,
+    220,
+    950,
+    240
+   ],
+   "text": "CROSS CONNECT"
+  },
+  {
+   "bbox_2d": [
+    950,
+    220,
+    1050,
+    240
+   ],
+   "text": "W/ UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    10,
+    330,
+    150,
+    350
+   ],
+   "text": "TR2A"
+  },
+  {
+   "bbox_2d": [
+    150,
+    330,
+    250,
+    350
+   ],
+   "text": "MDPSW10A"
+  },
+  {
+   "bbox_2d": [
+    10,
+    450,
+    150,
+    470
+   ],
+   "text": "TO UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    10,
+    470,
+    150,
+    490
+   ],
+   "text": "CH. PMP"
+  },
+  {
+   "bbox_2d": [
+    10,
+    490,
+    150,
+    510
+   ],
+   "text": "COOLING"
+  },
+  {
+   "bbox_2d": [
+    150,
+    490,
+    250,
+    510
+   ],
+   "text": "10B"
+  },
+  {
+   "bbox_2d": [
+    250,
+    490,
+    350,
+    510
+   ],
+   "text": "CV108"
+  },
+  {
+   "bbox_2d": [
+    350,
+    490,
+    450,
+    510
+   ],
+   "text": "XV109"
+  },
+  {
+   "bbox_2d": [
+    450,
+    490,
+    550,
+    510
+   ],
+   "text": "CV262"
+  },
+  {
+   "bbox_2d": [
+    550,
+    490,
+    650,
+    510
+   ],
+   "text": "XV1"
+  },
+  {
+   "bbox_2d": [
+    650,
+    490,
+    750,
+    510
+   ],
+   "text": "XV1"
+  },
+  {
+   "bbox_2d": [
+    750,
+    490,
+    850,
+    510
+   ],
+   "text": "P"
+  },
+  {
+   "bbox_2d": [
+    850,
+    490,
+    950,
+    510
+   ],
+   "text": "CROSSIE"
+  },
+  {
+   "bbox_2d": [
+    950,
+    490,
+    1050,
+    510
+   ],
+   "text": "W/ UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    10,
+    600,
+    150,
+    620
+   ],
+   "text": "TR2B"
+  },
+  {
+   "bbox_2d": [
+    150,
+    600,
+    250,
+    620
+   ],
+   "text": "MDPSW10B"
+  }
+ ]
+}

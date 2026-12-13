@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [63, 11, 182, 42], \"text\": \"VITAL\"},\n\t{\"bbox_2d\": [63, 48, 195, 82], \"text\": \"120 AC\"},\n\t{\"bbox_2d\": [95, 87, 148, 118], \"text\": \"1-I\"},\n\t{\"bbox_2d\": [630, 11, 750, 42], \"text\": \"VITAL\"},\n\t{\"bbox_2d\": [630, 48, 762, 82], \"text\": \"120 AC\"},\n\t{\"bbox_2d\": [657, 87, 737, 118], \"text\": \"1-III\"},\n\t{\"bbox_2d\": [902, 500, 999, 555], \"text\": \"Fi\"},\n\t{\"bbox_2d\": [750, 615, 999, 677], \"text\": \"DPS Si\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 271,
+   "seconds": 10.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    63,
+    11,
+    182,
+    42
+   ],
+   "text": "VITAL"
+  },
+  {
+   "bbox_2d": [
+    63,
+    48,
+    195,
+    82
+   ],
+   "text": "120 AC"
+  },
+  {
+   "bbox_2d": [
+    95,
+    87,
+    148,
+    118
+   ],
+   "text": "1-I"
+  },
+  {
+   "bbox_2d": [
+    630,
+    11,
+    750,
+    42
+   ],
+   "text": "VITAL"
+  },
+  {
+   "bbox_2d": [
+    630,
+    48,
+    762,
+    82
+   ],
+   "text": "120 AC"
+  },
+  {
+   "bbox_2d": [
+    657,
+    87,
+    737,
+    118
+   ],
+   "text": "1-III"
+  },
+  {
+   "bbox_2d": [
+    902,
+    500,
+    999,
+    555
+   ],
+   "text": "Fi"
+  },
+  {
+   "bbox_2d": [
+    750,
+    615,
+    999,
+    677
+   ],
+   "text": "DPS Si"
+  }
+ ]
+}

@@ -1,0 +1,535 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [238, 157, 270, 207], \"label\": \"valves\"},\n\t{\"bbox_2d\": [420, 107, 452, 157], \"label\": \"valves\"},\n\t{\"bbox_2d\": [420, 477, 452, 527], \"label\": \"valves\"},\n\t{\"bbox_2d\": [420, 847, 452, 897], \"label\": \"valves\"},\n\t{\"bbox_2d\": [820, 357, 852, 407], \"label\": \"valves\"},\n\t{\"bbox_2d\": [10, 757, 42, 807], \"label\": \"valves\"},\n\t{\"bbox_2d\": [238, 207, 270, 257], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [420, 157, 452, 207], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [420, 527, 452, 577], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [420, 897, 452, 947], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [820, 407, 852, 457], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [10, 807, 42, 857], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [238, 257, 270, 307], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [420, 207, 452, 257], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [420, 577, 452, 627], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [420, 947, 452, 997], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [820, 457, 852, 507], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [10, 857, 42, 907], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [238, 307, 270, 357], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [420, 257, 452, 307], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [420, 627, 452, 677], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [420, 997, 452, 1047], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [820, 507, 852, 557], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [10, 907, 42, 957], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [238, 357, 270, 407], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [420, 307, 452, 357], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [420, 677, 452, 727], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [420, 727, 452, 777], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [820, 557, 852, 607], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [238, 407, 270, 457], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 357, 452, 407], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 407, 452, 457], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 457, 452, 507], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 507, 452, 557], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 557, 452, 607], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 607, 452, 657], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 657, 452, 707], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 707, 452, 757], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 757, 452, 807], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 807, 452, 857], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 857, 452, 907], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 907, 452, 957], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [420, 957, 452, 1007], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [820, 607, 852, 657], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [820, 657, 852, 707], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [820, 707, 852, 757], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [820, 757, 852, 807], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [820, 807, 852, 857], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [820, 857, 852, 907], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [820, 907, 852, 957], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [820, 957, 852, 1007], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [238, 457, 270, 507], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [420, 457, 452, 507], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [420, 507, 452, 557], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [420, 557, 452, 607], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [420, 607, 452, 657], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [420, 657, 452, 707], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [420, 707, 452, 757], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [420, 757, 452, 807], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [420, 807, 452, 857], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [",
+   "tokens_in": 461,
+   "tokens_out": 2048,
+   "seconds": 79.7,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [236, 168, 270, 212], \"label\": \"valves\"},\n\t{\"bbox_2d\": [236, 516, 270, 560], \"label\": \"valves\"},\n\t{\"bbox_2d\": [236, 864, 270, 908], \"label\": \"valves\"},\n\t{\"bbox_2d\": [236, 112, 270, 156], \"label\": \"valves\"},\n\t{\"bbox_2d\": [236, 420, 270, 464], \"label\": \"valves\"},\n\t{\"bbox_2d\": [236, 728, 270, 772], \"label\": \"valves\"},\n\t{\"bbox_2d\": [236, 256, 270, 300], \"label\": \"valves\"},\n\t{\"bbox_2d\": [236, 516, 270, 560], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [236, 864, 270, 908], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [236, 168, 270, 212], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [236, 112, 270, 156], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [236, 420, 270, 464], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [236, 728, 270, 772], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [236, 256, 270, 300], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [236, 516, 270, 560], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [236, 864, 270, 908], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [236, 168, 270, 212], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [236, 112, 270, 156], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [236, 420, 270, 464], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [236, 728, 270, 772], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [236, 256, 270, 300], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [236, 516, 270, 560], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [236, 864, 270, 908], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [236, 168, 270, 212], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [236, 112, 270, 156], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [236, 420, 270, 464], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [236, 728, 270, 772], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [236, 256, 270, 300], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [236, 516, 270, 560], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [236, 864, 270, 908], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [236, 168, 270, 212], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [236, 112, 270, 156], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [236, 420, 270, 464], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [236, 728, 270, 772], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [236, 256, 270, 300], \"label\": \"heat exchangers\"},\n\t{\"bbox_2d\": [236, 516, 270, 560], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [236, 864, 270, 908], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [236, 168, 270, 212], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [236, 112, 270, 156], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [236, 420, 270, 464], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [236, 728, 270, 772], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [236, 256, 270, 300], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [236, 516, 270, 560], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [236, 864, 270, 908], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [236, 168, 270, 212], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [236, 112, 270, 156], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [236, 420, 270, 464], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [236, 728, 270, 772], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [236, 256, 270, 300], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [236, 516, 270, 560], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [236, 864, 270, 908], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [236, 168, 270, 212], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [236, 112, 270, 156], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [236, 420, 270, 464], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [236, 728, 270, 772], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [236, 256, 270, 300], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [236, 516, 270, 560], \"label\": \"other equipment symbols\"}\n]\n```",
+   "tokens_in": 461,
+   "tokens_out": 1953,
+   "seconds": 78.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    236,
+    168,
+    270,
+    212
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    516,
+    270,
+    560
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    864,
+    270,
+    908
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    112,
+    270,
+    156
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    420,
+    270,
+    464
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    728,
+    270,
+    772
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    256,
+    270,
+    300
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    516,
+    270,
+    560
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    864,
+    270,
+    908
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    168,
+    270,
+    212
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    112,
+    270,
+    156
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    420,
+    270,
+    464
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    728,
+    270,
+    772
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    256,
+    270,
+    300
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    236,
+    516,
+    270,
+    560
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    236,
+    864,
+    270,
+    908
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    236,
+    168,
+    270,
+    212
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    236,
+    112,
+    270,
+    156
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    236,
+    420,
+    270,
+    464
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    236,
+    728,
+    270,
+    772
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    236,
+    256,
+    270,
+    300
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    236,
+    516,
+    270,
+    560
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    236,
+    864,
+    270,
+    908
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    236,
+    168,
+    270,
+    212
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    236,
+    112,
+    270,
+    156
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    236,
+    420,
+    270,
+    464
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    236,
+    728,
+    270,
+    772
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    236,
+    256,
+    270,
+    300
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    236,
+    516,
+    270,
+    560
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    864,
+    270,
+    908
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    168,
+    270,
+    212
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    112,
+    270,
+    156
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    420,
+    270,
+    464
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    728,
+    270,
+    772
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    256,
+    270,
+    300
+   ],
+   "label": "heat exchangers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    516,
+    270,
+    560
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    236,
+    864,
+    270,
+    908
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    236,
+    168,
+    270,
+    212
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    236,
+    112,
+    270,
+    156
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    236,
+    420,
+    270,
+    464
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    236,
+    728,
+    270,
+    772
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    236,
+    256,
+    270,
+    300
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    236,
+    516,
+    270,
+    560
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    864,
+    270,
+    908
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    168,
+    270,
+    212
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    112,
+    270,
+    156
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    420,
+    270,
+    464
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    728,
+    270,
+    772
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    256,
+    270,
+    300
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    236,
+    516,
+    270,
+    560
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    236,
+    864,
+    270,
+    908
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    236,
+    168,
+    270,
+    212
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    236,
+    112,
+    270,
+    156
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    236,
+    420,
+    270,
+    464
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    236,
+    728,
+    270,
+    772
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    236,
+    256,
+    270,
+    300
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    236,
+    516,
+    270,
+    560
+   ],
+   "label": "other equipment symbols"
+  }
+ ]
+}

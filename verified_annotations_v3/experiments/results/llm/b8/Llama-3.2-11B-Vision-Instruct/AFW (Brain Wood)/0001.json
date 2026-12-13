@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components and labels. The diagram is drawn in black on a white background.\n\nHere are the coordinates and text of each line of text in the image:\n\n1. **Condensate Storage Tank**\n\t* Bounding box: [0, 0.5, 0.5, 0.9]\n\t* Text: \"Condensate Storage Tank\"\n2. **x D**\n\t* Bounding box: [0.5, 0.9, 0.9, 0.99]\n\t* Text: \"x D\"\n3. **D**\n\t* Bounding box: [0.9, 0.9, 0.99, 0.99]\n\t* Text: \"D\"\n\nNote that the text \"D\" is partially cut off at the right edge of the image, so its bounding box is only partially visible.\n\nIn summary, the image contains three lines of text: \"Condensate Storage Tank\", \"x D\", and \"D\". The bounding boxes for these texts are located at the top left corner of the image, and the text \"D\" is partially cut off at the right edge.",
+   "tokens_in": 108,
+   "tokens_out": 249,
+   "seconds": 13.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n*   **MDPCSIA (1-CS-P-1A)**: This text is located at the top left corner of the image, in the middle of the diagram. The bounding box coordinates are [0, 0, 200, 100].\n*   **MDP (1-C)**: This text is located at the top right corner of the image, in the middle of the diagram. The bounding box coordinates are [800, 0, 1000, 100].\n*   **PS50**: This text is located below the MDPCSIA (1-CS-P-1A) text, in the middle of the diagram. The bounding box coordinates are [0, 150, 200, 250].\n*   **1-CS-FL-1A**: This text is located below the PS50 text, in the middle of the diagram. The bounding box coordinates are [0, 300, 200, 350].\n*   **1-CS-FL-1B**: This text is located below the 1-CS-FL-1A text, in the middle of the diagram. The bounding box coordinates are [0, 450, 200, 500].\n*   **PS51**: This text is located below the 1-CS-FL-1B text, in the middle of the diagram. The bounding box coordinates are [0, 600, 200, 650].\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 200, 100], \"text\": \"MDPCSIA (1-CS-P-1A)\"}, {\"bbox_2d\": [800, 0, 1000, 100], \"text\": \"MDP (1-C)\"}, {\"bbox_2d\": [0, 150, 200, 250], \"text\": \"PS50\"}, {\"bbox_2d\": [0, 300, 200, 350], \"text\": \"1-CS-FL-1A\"}, {\"bbox_2d\": [0, 450, 200, 500], \"text\": \"1-CS-FL-1B\"}, {\"bbox_2d\": [0, 600, 200, 650], \"text\": \"PS51\"}]",
+   "tokens_in": 108,
+   "tokens_out": 497,
+   "seconds": 28.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

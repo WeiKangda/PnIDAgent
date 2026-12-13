@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the top-left corner of the image, and it includes labels, tags, and notes. Here are the coordinates and text for each line of text:\n\n*   **V182**: (100, 100, 200, 200)\n*   **EDG-D**: (300, 100, 400, 200)\n*   **SIAS EDG START**: (400, 100, 600, 200)\n*   **2.2-1 Component Cooling Wa**: (600, 100, 800, 200)\n*   **2.7-103**: (800, 100, 900, 200)\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [100, 100, 200, 200], \"text\": \"V182\"}, {\"bbox_2d\": [300, 100, 400, 200], \"text\": \"EDG-D\"}, {\"bbox_2d\": [400, 100, 600, 200], \"text\": \"SIAS EDG START\"}, {\"bbox_2d\": [600, 100, 800, 200], \"text\": \"2.2-1 Component Cooling Wa\"}, {\"bbox_2d\": [800, 100, 900, 200], \"text\": \"2.7-103\"}]",
+   "tokens_in": 108,
+   "tokens_out": 299,
+   "seconds": 17.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "V182"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    200
+   ],
+   "text": "EDG-D"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    600,
+    200
+   ],
+   "text": "SIAS EDG START"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    800,
+    200
+   ],
+   "text": "2.2-1 Component Cooling Wa"
+  },
+  {
+   "bbox_2d": [
+    800,
+    100,
+    900,
+    200
+   ],
+   "text": "2.7-103"
+  }
+ ]
+}

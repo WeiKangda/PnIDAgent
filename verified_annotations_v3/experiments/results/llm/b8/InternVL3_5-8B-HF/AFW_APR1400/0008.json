@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 150, 30], \"text\": \"ATM\"},\n    {\"bbox_2d\": [200, 50, 250, 70], \"text\": \"FO\"},\n    {\"bbox_2d\": [300, 90, 350, 110], \"text\": \"AT-V009\"},\n    {\"bbox_2d\": [400, 130, 450, 150], \"text\": \"TURBINE DRIVEN\"},\n    {\"bbox_2d\": [400, 150, 450, 170], \"text\": \"AF PUMP\"},\n    {\"bbox_2d\": [400, 170, 450, 190], \"text\": \"PP01A\"},\n    {\"bbox_2d\": [500, 210, 550, 230], \"text\": \"V1014A\"},\n    {\"bbox_2d\": [600, 250, 650, 270], \"text\": \"V1\"},\n    {\"bbox_2d\": [700, 290, 750, 310], \"text\": \"V1014A\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 374,
+   "seconds": 14.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    150,
+    30
+   ],
+   "text": "ATM"
+  },
+  {
+   "bbox_2d": [
+    200,
+    50,
+    250,
+    70
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    300,
+    90,
+    350,
+    110
+   ],
+   "text": "AT-V009"
+  },
+  {
+   "bbox_2d": [
+    400,
+    130,
+    450,
+    150
+   ],
+   "text": "TURBINE DRIVEN"
+  },
+  {
+   "bbox_2d": [
+    400,
+    150,
+    450,
+    170
+   ],
+   "text": "AF PUMP"
+  },
+  {
+   "bbox_2d": [
+    400,
+    170,
+    450,
+    190
+   ],
+   "text": "PP01A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    210,
+    550,
+    230
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    600,
+    250,
+    650,
+    270
+   ],
+   "text": "V1"
+  },
+  {
+   "bbox_2d": [
+    700,
+    290,
+    750,
+    310
+   ],
+   "text": "V1014A"
+  }
+ ]
+}

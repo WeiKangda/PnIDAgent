@@ -1,0 +1,33 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with the text \"STEAM GENERATOR B\" and \"TD\" in the center. The text is written in a vertical orientation, with \"STEAM GENERATOR B\" on the left side of the diagram and \"TD\" on the right side.\n\nTo find the bounding box coordinates for each piece of text, we need to identify the top-left and bottom-right corners of each text block. \n\n*   For \"STEAM GENERATOR B\", the top-left corner is at (0, 0) and the bottom-right corner is at (400, 100).\n*   For \"TD\", the top-left corner is at (600, 0) and the bottom-right corner is at (1000, 100).\n\nHere is the JSON output with the bounding box coordinates and the text:\n\n[{\"bbox_2d\": [0, 0, 400, 100], \"text\": \"STEAM GENERATOR B\"}, {\"bbox_2d\": [600, 0, 1000, 100], \"text\": \"TD\"}]",
+   "tokens_in": 108,
+   "tokens_out": 225,
+   "seconds": 12.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    400,
+    100
+   ],
+   "text": "STEAM GENERATOR B"
+  },
+  {
+   "bbox_2d": [
+    600,
+    0,
+    1000,
+    100
+   ],
+   "text": "TD"
+  }
+ ]
+}

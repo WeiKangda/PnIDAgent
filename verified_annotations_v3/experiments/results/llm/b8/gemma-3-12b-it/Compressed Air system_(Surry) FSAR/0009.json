@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 100, 420, 180], \"text\": \"Unit 1 Instrument Air System Receiver\"},\n  {\"bbox_2d\": [100, 250, 300, 330], \"text\": \"Aftercooler\"},\n  {\"bbox_2d\": [600, 250, 750, 330], \"text\": \"Unit 1 Service Air Receiver\"},\n  {\"bbox_2d\": [20, 400, 150, 480], \"text\": \"Unit 1\"},\n  {\"bbox_2d\": [600, 400, 750, 480], \"text\": \"Service Air Receiver\"},\n  {\"bbox_2d\": [20, 100, 150, 180], \"text\": \"Unit 1\"},\n  {\"bbox_2d\": [100, 100, 300, 180], \"text\": \"Instrument Air\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 264,
+   "seconds": 23.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    420,
+    180
+   ],
+   "text": "Unit 1 Instrument Air System Receiver"
+  },
+  {
+   "bbox_2d": [
+    100,
+    250,
+    300,
+    330
+   ],
+   "text": "Aftercooler"
+  },
+  {
+   "bbox_2d": [
+    600,
+    250,
+    750,
+    330
+   ],
+   "text": "Unit 1 Service Air Receiver"
+  },
+  {
+   "bbox_2d": [
+    20,
+    400,
+    150,
+    480
+   ],
+   "text": "Unit 1"
+  },
+  {
+   "bbox_2d": [
+    600,
+    400,
+    750,
+    480
+   ],
+   "text": "Service Air Receiver"
+  },
+  {
+   "bbox_2d": [
+    20,
+    100,
+    150,
+    180
+   ],
+   "text": "Unit 1"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    300,
+    180
+   ],
+   "text": "Instrument Air"
+  }
+ ]
+}

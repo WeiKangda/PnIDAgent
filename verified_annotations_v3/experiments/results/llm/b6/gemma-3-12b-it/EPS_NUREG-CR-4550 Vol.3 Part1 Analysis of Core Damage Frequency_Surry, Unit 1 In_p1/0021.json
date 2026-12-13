@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"switch\", \"bbox\": [120, 150, 180, 210]},\n  {\"symbol\": \"switch\", \"bbox\": [320, 150, 380, 210]},\n  {\"symbol\": \"switch\", \"bbox\": [100, 400, 160, 460]},\n  {\"symbol\": \"switch\", \"bbox\": [300, 400, 360, 460]},\n  {\"symbol\": \"battery\", \"bbox\": [200, 550, 400, 650]},\n  {\"symbol\": \"vital equipment\", \"bbox\": [50, 700, 200, 850]},\n  {\"symbol\": \"vital equipment\", \"bbox\": [300, 700, 450, 850]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 227,
+   "seconds": 19.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "switch",
+   "bbox": [
+    120,
+    150,
+    180,
+    210
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    320,
+    150,
+    380,
+    210
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    100,
+    400,
+    160,
+    460
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    300,
+    400,
+    360,
+    460
+   ]
+  },
+  {
+   "symbol": "battery",
+   "bbox": [
+    200,
+    550,
+    400,
+    650
+   ]
+  },
+  {
+   "symbol": "vital equipment",
+   "bbox": [
+    50,
+    700,
+    200,
+    850
+   ]
+  },
+  {
+   "symbol": "vital equipment",
+   "bbox": [
+    300,
+    700,
+    450,
+    850
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [712, 112, 999, 156], \"text\": \"Discharge Can\"},\n\t{\"bbox_2d\": [730, 375, 856, 415], \"text\": \"MER 3\"},\n\t{\"bbox_2d\": [730, 435, 856, 475], \"text\": \"MER 4\"},\n\t{\"bbox_2d\": [242, 712, 402, 752], \"text\": \"CC HXS\"},\n\t{\"bbox_2d\": [242, 752, 402, 792], \"text\": \"(Common)\"},\n\t{\"bbox_2d\": [352, 802, 382, 832], \"text\": \"(4)\"},\n\t{\"bbox_2d\": [472, 922, 552, 962], \"text\": \"CCHX\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 248,
+   "seconds": 9.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    712,
+    112,
+    999,
+    156
+   ],
+   "text": "Discharge Can"
+  },
+  {
+   "bbox_2d": [
+    730,
+    375,
+    856,
+    415
+   ],
+   "text": "MER 3"
+  },
+  {
+   "bbox_2d": [
+    730,
+    435,
+    856,
+    475
+   ],
+   "text": "MER 4"
+  },
+  {
+   "bbox_2d": [
+    242,
+    712,
+    402,
+    752
+   ],
+   "text": "CC HXS"
+  },
+  {
+   "bbox_2d": [
+    242,
+    752,
+    402,
+    792
+   ],
+   "text": "(Common)"
+  },
+  {
+   "bbox_2d": [
+    352,
+    802,
+    382,
+    832
+   ],
+   "text": "(4)"
+  },
+  {
+   "bbox_2d": [
+    472,
+    922,
+    552,
+    962
+   ],
+   "text": "CCHX"
+  }
+ ]
+}

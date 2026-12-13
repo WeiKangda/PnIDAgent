@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"NT ROOM\"},\n  {\"bbox_2d\": [100, 280, 200, 320], \"text\": \"SW SERVICE WATER\"},\n  {\"bbox_2d\": [100, 330, 200, 370], \"text\": \"TB TURBINE BUILDING\"},\n  {\"bbox_2d\": [100, 380, 200, 420], \"text\": \"VP VACUUM PRIMING\"},\n  {\"bbox_2d\": [100, 450, 200, 500], \"text\": \"MOTOR OPERATED VALVE\"},\n  {\"bbox_2d\": [100, 510, 200, 540], \"text\": \"MOV\"},\n  {\"bbox_2d\": [600, 200, 700, 250], \"text\": \"(3)\"},\n  {\"bbox_2d\": [600, 280, 700, 320], \"text\": \"ESW PI\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 299,
+   "seconds": 26.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "NT ROOM"
+  },
+  {
+   "bbox_2d": [
+    100,
+    280,
+    200,
+    320
+   ],
+   "text": "SW SERVICE WATER"
+  },
+  {
+   "bbox_2d": [
+    100,
+    330,
+    200,
+    370
+   ],
+   "text": "TB TURBINE BUILDING"
+  },
+  {
+   "bbox_2d": [
+    100,
+    380,
+    200,
+    420
+   ],
+   "text": "VP VACUUM PRIMING"
+  },
+  {
+   "bbox_2d": [
+    100,
+    450,
+    200,
+    500
+   ],
+   "text": "MOTOR OPERATED VALVE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    510,
+    200,
+    540
+   ],
+   "text": "MOV"
+  },
+  {
+   "bbox_2d": [
+    600,
+    200,
+    700,
+    250
+   ],
+   "text": "(3)"
+  },
+  {
+   "bbox_2d": [
+    600,
+    280,
+    700,
+    320
+   ],
+   "text": "ESW PI"
+  }
+ ]
+}

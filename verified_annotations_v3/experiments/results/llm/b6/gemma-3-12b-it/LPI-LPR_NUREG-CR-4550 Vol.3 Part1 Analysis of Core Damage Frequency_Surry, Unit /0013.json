@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"valve\", \"bbox\": [140, 150, 180, 200]},\n  {\"symbol\": \"valve\", \"bbox\": [140, 260, 180, 300]},\n  {\"symbol\": \"valve\", \"bbox\": [140, 370, 180, 410]},\n  {\"symbol\": \"valve\", \"bbox\": [140, 480, 180, 520]},\n  {\"symbol\": \"check valve\", \"bbox\": [210, 150, 240, 180]},\n  {\"symbol\": \"check valve\", \"bbox\": [210, 260, 240, 290]},\n  {\"symbol\": \"check valve\", \"bbox\": [210, 370, 240, 400]},\n  {\"symbol\": \"check valve\", \"bbox\": [210, 480, 240, 510]},\n  {\"symbol\": \"pump\", \"bbox\": [320, 150, 380, 250]},\n  {\"symbol\": \"pump\", \"bbox\": [320, 480, 380, 580]},\n  {\"symbol\": \"instrument\", \"bbox\": [450, 150, 500, 200]},\n  {\"symbol\": \"instrument\", \"bbox\": [450, 480, 500, 530]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 385,
+   "seconds": 37.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "valve",
+   "bbox": [
+    140,
+    150,
+    180,
+    200
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    140,
+    260,
+    180,
+    300
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    140,
+    370,
+    180,
+    410
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    140,
+    480,
+    180,
+    520
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    210,
+    150,
+    240,
+    180
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    210,
+    260,
+    240,
+    290
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    210,
+    370,
+    240,
+    400
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    210,
+    480,
+    240,
+    510
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    320,
+    150,
+    380,
+    250
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    320,
+    480,
+    380,
+    580
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    450,
+    150,
+    500,
+    200
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    450,
+    480,
+    500,
+    530
+   ]
+  }
+ ]
+}

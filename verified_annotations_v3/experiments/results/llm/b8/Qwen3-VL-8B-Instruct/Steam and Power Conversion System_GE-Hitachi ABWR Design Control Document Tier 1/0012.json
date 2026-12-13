@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [372, 103, 587, 141], \"text\": \"TO REACTOR\"},\n\t{\"bbox_2d\": [672, 83, 950, 121], \"text\": \"HEATER D\"},\n\t{\"bbox_2d\": [796, 137, 950, 175], \"text\": \"TANK\"},\n\t{\"bbox_2d\": [372, 677, 887, 715], \"text\": \"RECIRC & CLEANUP\"},\n\t{\"bbox_2d\": [456, 731, 796, 769], \"text\": \"TO HOTWELL\"},\n\t{\"bbox_2d\": [796, 507, 872, 545], \"text\": \"6E\"},\n\t{\"bbox_2d\": [696, 953, 850, 991], \"text\": \"S I A F\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 254,
+   "seconds": 9.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    372,
+    103,
+    587,
+    141
+   ],
+   "text": "TO REACTOR"
+  },
+  {
+   "bbox_2d": [
+    672,
+    83,
+    950,
+    121
+   ],
+   "text": "HEATER D"
+  },
+  {
+   "bbox_2d": [
+    796,
+    137,
+    950,
+    175
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    372,
+    677,
+    887,
+    715
+   ],
+   "text": "RECIRC & CLEANUP"
+  },
+  {
+   "bbox_2d": [
+    456,
+    731,
+    796,
+    769
+   ],
+   "text": "TO HOTWELL"
+  },
+  {
+   "bbox_2d": [
+    796,
+    507,
+    872,
+    545
+   ],
+   "text": "6E"
+  },
+  {
+   "bbox_2d": [
+    696,
+    953,
+    850,
+    991
+   ],
+   "text": "S I A F"
+  }
+ ]
+}

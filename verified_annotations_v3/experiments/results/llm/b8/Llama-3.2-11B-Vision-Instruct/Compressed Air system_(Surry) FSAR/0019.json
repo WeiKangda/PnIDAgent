@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components and labels. The diagram is drawn in black lines on a white background.\n\nHere are the coordinates and text for each label:\n\n* Diesel: (0, 0, 200, 100)\n* Service Air Compressors: (0, 100, 300, 200)\n* Shared A Dryer: (0, 300, 400, 400)\n* SA Dryer: (0, 400, 500, 500)\n* SA Dryer: (0, 500, 600, 600)\n\nNote that the coordinates are in the format (x1, y1, x2, y2), where (x1, y1) is the top-left corner of the bounding box and (x2, y2) is the bottom-right corner. The coordinates are on a 0-1000 scale, with 0,0 being the top-left corner of the image and 1000,1000 being the bottom-right corner.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 200, 100], \"text\": \"Diesel\"}, {\"bbox_2d\": [0, 100, 300, 200], \"text\": \"Service Air Compressors\"}, {\"bbox_2d\": [0, 300, 400, 400], \"text\": \"Shared A Dryer\"}, {\"bbox_2d\": [0, 400, 500, 500], \"text\": \"SA Dryer\"}, {\"bbox_2d\": [0, 500, 600, 600], \"text\": \"SA Dryer\"}]",
+   "tokens_in": 108,
+   "tokens_out": 353,
+   "seconds": 20.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    200,
+    100
+   ],
+   "text": "Diesel"
+  },
+  {
+   "bbox_2d": [
+    0,
+    100,
+    300,
+    200
+   ],
+   "text": "Service Air Compressors"
+  },
+  {
+   "bbox_2d": [
+    0,
+    300,
+    400,
+    400
+   ],
+   "text": "Shared A Dryer"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    500,
+    500
+   ],
+   "text": "SA Dryer"
+  },
+  {
+   "bbox_2d": [
+    0,
+    500,
+    600,
+    600
+   ],
+   "text": "SA Dryer"
+  }
+ ]
+}

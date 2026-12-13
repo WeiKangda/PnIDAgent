@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [280, 650, 320, 700]},\n  {\"symbol\": \"Pressure Transmitter\", \"bbox\": [650, 250, 690, 300]},\n  {\"symbol\": \"Pressure Transmitter\", \"bbox\": [650, 350, 690, 400]},\n  {\"symbol\": \"Pressure Transmitter\", \"bbox\": [650, 450, 690, 500]},\n  {\"symbol\": \"Pressure Transmitter\", \"bbox\": [650, 550, 690, 600]},\n  {\"symbol\": \"Pressure Transmitter\", \"bbox\": [650, 650, 690, 700]},\n  {\"symbol\": \"RG System\", \"bbox\": [150, 150, 250, 250]},\n  {\"symbol\": \"Primary Sampling System\", \"bbox\": [150, 250, 250, 350]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 265,
+   "seconds": 26.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    280,
+    650,
+    320,
+    700
+   ]
+  },
+  {
+   "symbol": "Pressure Transmitter",
+   "bbox": [
+    650,
+    250,
+    690,
+    300
+   ]
+  },
+  {
+   "symbol": "Pressure Transmitter",
+   "bbox": [
+    650,
+    350,
+    690,
+    400
+   ]
+  },
+  {
+   "symbol": "Pressure Transmitter",
+   "bbox": [
+    650,
+    450,
+    690,
+    500
+   ]
+  },
+  {
+   "symbol": "Pressure Transmitter",
+   "bbox": [
+    650,
+    550,
+    690,
+    600
+   ]
+  },
+  {
+   "symbol": "Pressure Transmitter",
+   "bbox": [
+    650,
+    650,
+    690,
+    700
+   ]
+  },
+  {
+   "symbol": "RG System",
+   "bbox": [
+    150,
+    150,
+    250,
+    250
+   ]
+  },
+  {
+   "symbol": "Primary Sampling System",
+   "bbox": [
+    150,
+    250,
+    250,
+    350
+   ]
+  }
+ ]
+}

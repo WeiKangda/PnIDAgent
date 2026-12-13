@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [136, 11, 263, 96], \"text\": \"TRIP AND THROTTLE VALVE\"},\n  {\"bbox_2d\": [323, 11, 351, 86], \"text\": \"SPEED GOVERNING VALVE\"},\n  {\"bbox_2d\": [486, 11, 514, 86], \"text\": \"SV\"},\n  {\"bbox_2d\": [136, 112, 263, 197], \"text\": \"XV\"},\n  {\"bbox_2d\": [51, 255, 126, 330], \"text\": \"S106\"},\n  {\"bbox_2d\": [136, 366, 263, 451], \"text\": \"LO\"},\n  {\"bbox_2d\": [323, 366, 351, 451], \"text\": \"013 (1)\"},\n  {\"bbox_2d\": [51, 486, 126, 561], \"text\": \"LO\"},\n  {\"bbox_2d\": [51, 606, 126, 681], \"text\": \"093\"},\n  {\"bbox_2d\": [136, 606, 263, 681], \"text\": \"LO\"},\n  {\"bbox_2d\": [136, 721, 263, 806], \"text\": \"TRAIN C\"},\n  {\"bbox_2d\": [323, 721, 351, 806], \"text\": \"6\"},\n  {\"bbox_2d\": [136, 841, 263, 926], \"text\": \"2'X\"},\n  {\"bbox_2d\": [323, 841, 351, 926], \"text\": \"LO\"},\n  {\"bbox_2d\": [486, 841, 514, 926], \"text\": \"001\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality and potential distortions.\n*   The bounding boxes are drawn around the visible text, and may include some surrounding whitespace.",
+   "tokens_in": 371,
+   "tokens_out": 599,
+   "seconds": 55.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    136,
+    11,
+    263,
+    96
+   ],
+   "text": "TRIP AND THROTTLE VALVE"
+  },
+  {
+   "bbox_2d": [
+    323,
+    11,
+    351,
+    86
+   ],
+   "text": "SPEED GOVERNING VALVE"
+  },
+  {
+   "bbox_2d": [
+    486,
+    11,
+    514,
+    86
+   ],
+   "text": "SV"
+  },
+  {
+   "bbox_2d": [
+    136,
+    112,
+    263,
+    197
+   ],
+   "text": "XV"
+  },
+  {
+   "bbox_2d": [
+    51,
+    255,
+    126,
+    330
+   ],
+   "text": "S106"
+  },
+  {
+   "bbox_2d": [
+    136,
+    366,
+    263,
+    451
+   ],
+   "text": "LO"
+  },
+  {
+   "bbox_2d": [
+    323,
+    366,
+    351,
+    451
+   ],
+   "text": "013 (1)"
+  },
+  {
+   "bbox_2d": [
+    51,
+    486,
+    126,
+    561
+   ],
+   "text": "LO"
+  },
+  {
+   "bbox_2d": [
+    51,
+    606,
+    126,
+    681
+   ],
+   "text": "093"
+  },
+  {
+   "bbox_2d": [
+    136,
+    606,
+    263,
+    681
+   ],
+   "text": "LO"
+  },
+  {
+   "bbox_2d": [
+    136,
+    721,
+    263,
+    806
+   ],
+   "text": "TRAIN C"
+  },
+  {
+   "bbox_2d": [
+    323,
+    721,
+    351,
+    806
+   ],
+   "text": "6"
+  },
+  {
+   "bbox_2d": [
+    136,
+    841,
+    263,
+    926
+   ],
+   "text": "2'X"
+  },
+  {
+   "bbox_2d": [
+    323,
+    841,
+    351,
+    926
+   ],
+   "text": "LO"
+  },
+  {
+   "bbox_2d": [
+    486,
+    841,
+    514,
+    926
+   ],
+   "text": "001"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 100, 280, 130], \"text\": \"Condenser\"},\n  {\"bbox_2d\": [230, 140, 280, 170], \"text\": \"CFWS\"},\n  {\"bbox_2d\": [230, 180, 280, 210], \"text\": \"CARS\"},\n  {\"bbox_2d\": [350, 100, 390, 130], \"text\": \"From C\"},\n  {\"bbox_2d\": [350, 220, 390, 250], \"text\": \"CFWS\"},\n  {\"bbox_2d\": [350, 260, 390, 290], \"text\": \"CWS\"},\n  {\"bbox_2d\": [500, 350, 540, 380], \"text\": \"To Atm\"},\n  {\"bbox_2d\": [600, 350, 630, 380], \"text\": \"RT\"},\n  {\"bbox_2d\": [20, 800, 100, 830], \"text\": \"CFWS\"},\n  {\"bbox_2d\": [20, 850, 100, 880], \"text\": \"CARS\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 356,
+   "seconds": 32.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    280,
+    130
+   ],
+   "text": "Condenser"
+  },
+  {
+   "bbox_2d": [
+    230,
+    140,
+    280,
+    170
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    230,
+    180,
+    280,
+    210
+   ],
+   "text": "CARS"
+  },
+  {
+   "bbox_2d": [
+    350,
+    100,
+    390,
+    130
+   ],
+   "text": "From C"
+  },
+  {
+   "bbox_2d": [
+    350,
+    220,
+    390,
+    250
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    350,
+    260,
+    390,
+    290
+   ],
+   "text": "CWS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    350,
+    540,
+    380
+   ],
+   "text": "To Atm"
+  },
+  {
+   "bbox_2d": [
+    600,
+    350,
+    630,
+    380
+   ],
+   "text": "RT"
+  },
+  {
+   "bbox_2d": [
+    20,
+    800,
+    100,
+    830
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    20,
+    850,
+    100,
+    880
+   ],
+   "text": "CARS"
+  }
+ ]
+}

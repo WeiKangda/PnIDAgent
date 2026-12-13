@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image:\n\n```json\n[\n  {\"bbox_2d\": [230, 20, 350, 120], \"text\": \"MAIN STEAM SYSTEM\"},\n  {\"bbox_2d\": [10, 20, 130, 120], \"text\": \"TRIP AND THROTTLE\"},\n  {\"bbox_2d\": [600, 20, 720, 120], \"text\": \"SPEED GOVERNING\"},\n  {\"bbox_2d\": [150, 250, 180, 280], \"text\": \"4\\\"\"},\n  {\"bbox_2d\": [750, 250, 780, 280], \"text\": \"4\\\"\"}\n]\n```\n\n**Explanation of the coordinates:**\n\n*   **x1, y1:** Top-left corner of the bounding box.\n*   **x2, y2:** Bottom-right corner of the bounding box.\n\n**Note:** The coordinates are relative to the provided image and scaled to a 0-1000 range.",
+   "tokens_in": 371,
+   "tokens_out": 276,
+   "seconds": 25.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    20,
+    350,
+    120
+   ],
+   "text": "MAIN STEAM SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    10,
+    20,
+    130,
+    120
+   ],
+   "text": "TRIP AND THROTTLE"
+  },
+  {
+   "bbox_2d": [
+    600,
+    20,
+    720,
+    120
+   ],
+   "text": "SPEED GOVERNING"
+  },
+  {
+   "bbox_2d": [
+    150,
+    250,
+    180,
+    280
+   ],
+   "text": "4\""
+  },
+  {
+   "bbox_2d": [
+    750,
+    250,
+    780,
+    280
+   ],
+   "text": "4\""
+  }
+ ]
+}

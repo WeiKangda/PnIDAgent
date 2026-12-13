@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [171, 860, 226, 886], \"text\": \"G-B\"},\n  {\"bbox_2d\": [171, 760, 226, 786], \"text\": \"HX\"},\n  {\"bbox_2d\": [171, 660, 226, 686], \"text\": \"AL CHILLER\"},\n  {\"bbox_2d\": [171, 560, 226, 586], \"text\": \"FHX\"},\n  {\"bbox_2d\": [786, 100, 831, 150], \"text\": \"CCWS\"},\n  {\"bbox_2d\": [786, 150, 831, 190], \"text\": \"SIAS\"},\n  {\"bbox_2d\": [786, 190, 831, 230], \"text\": \"V149\"},\n  {\"bbox_2d\": [356, 700, 391, 726], \"text\": \"V902\"},\n  {\"bbox_2d\": [466, 700, 501, 726], \"text\": \"V384\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 332,
+   "seconds": 30.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    171,
+    860,
+    226,
+    886
+   ],
+   "text": "G-B"
+  },
+  {
+   "bbox_2d": [
+    171,
+    760,
+    226,
+    786
+   ],
+   "text": "HX"
+  },
+  {
+   "bbox_2d": [
+    171,
+    660,
+    226,
+    686
+   ],
+   "text": "AL CHILLER"
+  },
+  {
+   "bbox_2d": [
+    171,
+    560,
+    226,
+    586
+   ],
+   "text": "FHX"
+  },
+  {
+   "bbox_2d": [
+    786,
+    100,
+    831,
+    150
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    786,
+    150,
+    831,
+    190
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    786,
+    190,
+    831,
+    230
+   ],
+   "text": "V149"
+  },
+  {
+   "bbox_2d": [
+    356,
+    700,
+    391,
+    726
+   ],
+   "text": "V902"
+  },
+  {
+   "bbox_2d": [
+    466,
+    700,
+    501,
+    726
+   ],
+   "text": "V384"
+  }
+ ]
+}

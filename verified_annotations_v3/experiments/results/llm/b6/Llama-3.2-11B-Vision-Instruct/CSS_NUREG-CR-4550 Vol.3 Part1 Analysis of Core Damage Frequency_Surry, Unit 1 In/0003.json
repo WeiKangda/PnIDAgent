@@ -1,0 +1,40 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various symbols representing different components. The symbols are:\n\n*   MOVCS101B: A valve symbol, located at (200, 200)\n*   PS53: A pump symbol, located at (300, 300)\n*   PS52: A pump symbol, located at (400, 400)\n*   PS56: A pump symbol, located at (500, 500)\n*   PS56: A pump symbol, located at (600, 600)\n\nThe coordinates are on a 0-1000 scale of the image, where 0,0 is the top left corner and 1000,1000 is the bottom right corner.\n\nHere is the JSON output:\n\n```\n[\n  {\n    \"symbol\": \"MOVCS101B\",\n    \"x\": 200,\n    \"y\": 200\n  },\n  {\n    \"symbol\": \"PS53\",\n    \"x\": 300,\n    \"y\": 300\n  },\n  {\n    \"symbol\": \"PS52\",\n    \"x\": 400,\n    \"y\": 400\n  },\n  {\n    \"symbol\": \"PS56\",\n    \"x\": 500,\n    \"y\": 500\n  },\n  {\n    \"symbol\": \"PS56\",\n    \"x\": 600,\n    \"y\": 600\n  }\n]\n```",
+   "tokens_in": 96,
+   "tokens_out": 288,
+   "seconds": 16.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "MOVCS101B",
+   "x": 200,
+   "y": 200
+  },
+  {
+   "symbol": "PS53",
+   "x": 300,
+   "y": 300
+  },
+  {
+   "symbol": "PS52",
+   "x": 400,
+   "y": 400
+  },
+  {
+   "symbol": "PS56",
+   "x": 500,
+   "y": 500
+  },
+  {
+   "symbol": "PS56",
+   "x": 600,
+   "y": 600
+  }
+ ]
+}

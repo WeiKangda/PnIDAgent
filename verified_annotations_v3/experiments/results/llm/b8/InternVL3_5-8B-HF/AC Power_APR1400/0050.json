@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [490, 130, 510, 190], \"text\": \"CLASS 1E\"},\n    {\"bbox_2d\": [490, 370, 510, 430], \"text\": \"Distribution System\"},\n    {\"bbox_2d\": [530, 170, 570, 200], \"text\": \"NON-CLASS 1E\"},\n    {\"bbox_2d\": [600, 20, 650, 50], \"text\": \"PRESS HTRS\"},\n    {\"bbox_2d\": [600, 50, 650, 80], \"text\": \"BACK-UP\"},\n    {\"bbox_2d\": [600, 80, 650, 110], \"text\": \"GROUP B-2\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image.",
+   "tokens_in": 370,
+   "tokens_out": 252,
+   "seconds": 9.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    490,
+    130,
+    510,
+    190
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    490,
+    370,
+    510,
+    430
+   ],
+   "text": "Distribution System"
+  },
+  {
+   "bbox_2d": [
+    530,
+    170,
+    570,
+    200
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    600,
+    20,
+    650,
+    50
+   ],
+   "text": "PRESS HTRS"
+  },
+  {
+   "bbox_2d": [
+    600,
+    50,
+    650,
+    80
+   ],
+   "text": "BACK-UP"
+  },
+  {
+   "bbox_2d": [
+    600,
+    80,
+    650,
+    110
+   ],
+   "text": "GROUP B-2"
+  }
+ ]
+}

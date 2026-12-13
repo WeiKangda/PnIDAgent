@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 116, 253, 186], \"text\": \"PRIMARY FEEDWATER STORAGE TANK\"},\n  {\"bbox_2d\": [333, 116, 469, 216], \"text\": \"ECW MAKE UP PUMP\"},\n  {\"bbox_2d\": [333, 230, 469, 280], \"text\": \"PP03A\"},\n  {\"bbox_2d\": [333, 285, 469, 335], \"text\": \"(PP03B)\"},\n  {\"bbox_2d\": [523, 116, 589, 216], \"text\": \"V1011A\"},\n  {\"bbox_2d\": [523, 230, 589, 280], \"text\": \"V1011B\"},\n  {\"bbox_2d\": [523, 285, 589, 335], \"text\": \"V1022A\"},\n  {\"bbox_2d\": [523, 340, 589, 390], \"text\": \"(V1022B)\"},\n  {\"bbox_2d\": [663, 116, 789, 286], \"text\": \"ECW AIR SEPARATOR\"},\n  {\"bbox_2d\": [663, 295, 789, 345], \"text\": \"TK02A\"},\n  {\"bbox_2d\": [663, 350, 789, 400], \"text\": \"(TK02B)\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 432,
+   "seconds": 40.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    253,
+    186
+   ],
+   "text": "PRIMARY FEEDWATER STORAGE TANK"
+  },
+  {
+   "bbox_2d": [
+    333,
+    116,
+    469,
+    216
+   ],
+   "text": "ECW MAKE UP PUMP"
+  },
+  {
+   "bbox_2d": [
+    333,
+    230,
+    469,
+    280
+   ],
+   "text": "PP03A"
+  },
+  {
+   "bbox_2d": [
+    333,
+    285,
+    469,
+    335
+   ],
+   "text": "(PP03B)"
+  },
+  {
+   "bbox_2d": [
+    523,
+    116,
+    589,
+    216
+   ],
+   "text": "V1011A"
+  },
+  {
+   "bbox_2d": [
+    523,
+    230,
+    589,
+    280
+   ],
+   "text": "V1011B"
+  },
+  {
+   "bbox_2d": [
+    523,
+    285,
+    589,
+    335
+   ],
+   "text": "V1022A"
+  },
+  {
+   "bbox_2d": [
+    523,
+    340,
+    589,
+    390
+   ],
+   "text": "(V1022B)"
+  },
+  {
+   "bbox_2d": [
+    663,
+    116,
+    789,
+    286
+   ],
+   "text": "ECW AIR SEPARATOR"
+  },
+  {
+   "bbox_2d": [
+    663,
+    295,
+    789,
+    345
+   ],
+   "text": "TK02A"
+  },
+  {
+   "bbox_2d": [
+    663,
+    350,
+    789,
+    400
+   ],
+   "text": "(TK02B)"
+  }
+ ]
+}

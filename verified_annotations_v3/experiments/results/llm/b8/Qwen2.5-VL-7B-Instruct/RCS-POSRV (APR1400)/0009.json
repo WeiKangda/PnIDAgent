@@ -1,0 +1,121 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [108, 345, 267, 490], \"text\": \"The Path to IRWST\"},\n\t{\"bbox_2d\": [108, 284, 128, 300], \"text\": \"TE\"},\n\t{\"bbox_2d\": [108, 202, 128, 218], \"text\": \"TE\"},\n\t{\"bbox_2d\": [108, 120, 128, 136], \"text\": \"TE\"},\n\t{\"bbox_2d\": [138, 120, 182, 136], \"text\": \"390A01,\"},\n\t{\"bbox_2d\": [138, 136, 182, 152], \"text\": \"02,03\"},\n\t{\"bbox_2d\": [138, 202, 182, 218], \"text\": \"391B01,\"},\n\t{\"bbox_2d\": [138, 218, 182, 234], \"text\": \"02,03\"},\n\t{\"bbox_2d\": [138, 284, 182, 300], \"text\": \"392A01,\"},\n\t{\"bbox_2d\": [138, 300, 182, 316], \"text\": \"02,03\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 372,
+   "seconds": 13.5,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [90, 327, 164, 358], \"text\": \"The Path to IRWST\"},\n\t{\"bbox_2d\": [105, 200, 133, 222], \"text\": \"TE\"},\n\t{\"bbox_2d\": [110, 222, 131, 244], \"text\": \"TE\"},\n\t{\"bbox_2d\": [113, 244, 133, 267], \"text\": \"TE\"},\n\t{\"bbox_2d\": [140, 200, 171, 222], \"text\": \"390A01,\"},\n\t{\"bbox_2d\": [141, 222, 171, 244], \"text\": \"391B01,\"},\n\t{\"bbox_2d\": [141, 244, 171, 267], \"text\": \"392A01,\"},\n\t{\"bbox_2d\": [141, 267, 171, 288], \"text\": \"02.03\"},\n\t{\"bbox_2d\": [141, 288, 171, 310], \"text\": \"02.03\"},\n\t{\"bbox_2d\": [141, 310, 171, 332], \"text\": \"02.03\"},\n\t{\"bbox_2d\": [141, 332, 171, 354], \"text\": \"02.03\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 408,
+   "seconds": 15.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    90,
+    327,
+    164,
+    358
+   ],
+   "text": "The Path to IRWST"
+  },
+  {
+   "bbox_2d": [
+    105,
+    200,
+    133,
+    222
+   ],
+   "text": "TE"
+  },
+  {
+   "bbox_2d": [
+    110,
+    222,
+    131,
+    244
+   ],
+   "text": "TE"
+  },
+  {
+   "bbox_2d": [
+    113,
+    244,
+    133,
+    267
+   ],
+   "text": "TE"
+  },
+  {
+   "bbox_2d": [
+    140,
+    200,
+    171,
+    222
+   ],
+   "text": "390A01,"
+  },
+  {
+   "bbox_2d": [
+    141,
+    222,
+    171,
+    244
+   ],
+   "text": "391B01,"
+  },
+  {
+   "bbox_2d": [
+    141,
+    244,
+    171,
+    267
+   ],
+   "text": "392A01,"
+  },
+  {
+   "bbox_2d": [
+    141,
+    267,
+    171,
+    288
+   ],
+   "text": "02.03"
+  },
+  {
+   "bbox_2d": [
+    141,
+    288,
+    171,
+    310
+   ],
+   "text": "02.03"
+  },
+  {
+   "bbox_2d": [
+    141,
+    310,
+    171,
+    332
+   ],
+   "text": "02.03"
+  },
+  {
+   "bbox_2d": [
+    141,
+    332,
+    171,
+    354
+   ],
+   "text": "02.03"
+  }
+ ]
+}

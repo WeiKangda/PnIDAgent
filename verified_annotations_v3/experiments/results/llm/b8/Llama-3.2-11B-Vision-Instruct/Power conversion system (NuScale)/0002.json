@@ -1,0 +1,33 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with the following lines of text:\n\n*   \"Removable Spool Pieces\"\n*   \"Safety\"\n\nThe coordinates of these lines of text are as follows:\n\n*   \"Removable Spool Pieces\": (0, 0) - (1000, 100)\n*   \"Safety\": (0, 0) - (1000, 100)\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 1000, 100], \"text\": \"Removable Spool Pieces\"}, {\"bbox_2d\": [0, 0, 1000, 100], \"text\": \"Safety\"}]",
+   "tokens_in": 108,
+   "tokens_out": 145,
+   "seconds": 8.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    100
+   ],
+   "text": "Removable Spool Pieces"
+  },
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    100
+   ],
+   "text": "Safety"
+  }
+ ]
+}

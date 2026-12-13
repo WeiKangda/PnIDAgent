@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [150, 100, 250, 200], \"text\": \"CONTROL ROOM SUPPLY AIR HANDLING UNIT\"},\n  {\"bbox_2d\": [650, 100, 750, 200], \"text\": \"CONTROL ROOM SUPPLY AIR HANDLING\"},\n  {\"bbox_2d\": [650, 150, 700, 250], \"text\": \"V0906A\\n(V0906B)\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 135,
+   "seconds": 13.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    100,
+    250,
+    200
+   ],
+   "text": "CONTROL ROOM SUPPLY AIR HANDLING UNIT"
+  },
+  {
+   "bbox_2d": [
+    650,
+    100,
+    750,
+    200
+   ],
+   "text": "CONTROL ROOM SUPPLY AIR HANDLING"
+  },
+  {
+   "bbox_2d": [
+    650,
+    150,
+    700,
+    250
+   ],
+   "text": "V0906A\n(V0906B)"
+  }
+ ]
+}

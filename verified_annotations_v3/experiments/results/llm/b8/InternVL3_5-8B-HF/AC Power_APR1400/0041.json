@@ -1,0 +1,240 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"4.16kV SWGR 1B\"},\n    {\"bbox_2d\": [250, 100, 350, 150], \"text\": \"SC PUMP 2\"},\n    {\"bbox_2d\": [250, 150, 350, 200], \"text\": \"SIPUMP 2\"},\n    {\"bbox_2d\": [250, 200, 350, 250], \"text\": \"ESW PUMP 1B\"},\n    {\"bbox_2d\": [250, 250, 350, 300], \"text\": \"AF PUMP B\"},\n    {\"bbox_2d\": [250, 300, 350, 350], \"text\": \"CCWPUMP 1B\"},\n    {\"bbox_2d\": [250, 350, 350, 400], \"text\": \"ESS CHILLER 01B\"},\n    {\"bbox_2d\": [250, 400, 350, 450], \"text\": \"CHARGING PUMP 2\"},\n    {\"bbox_2d\": [250, 450, 350, 500], \"text\": \"COOLING TOWER\"},\n    {\"bbox_2d\": [250, 500, 350, 550], \"text\": \"FAN 1B\"},\n    {\"bbox_2d\": [100, 550, 200, 600], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [100, 600, 200, 650], \"text\": \"TR\"},\n    {\"bbox_2d\": [250, 550, 350, 600], \"text\": \"TO 480V LC (DIV.I)\"},\n    {\"bbox_2d\": [100, 650, 200, 700], \"text\": \"480V LC 1B\"},\n    {\"bbox_2d\": [100, 700, 200, 750], \"text\": \"NO\"},\n    {\"bbox_2d\": [100, 750, 200, 800], \"text\": \"CONNECTION\"},\n    {\"bbox_2d\": [100, 800, 200, 850], \"text\": \"480V MOBILE\"},\n    {\"bbox_2d\": [100, 850, 200, 900], \"text\": \"TG\"},\n    {\"bbox_2d\": [250, 650, 350, 700], \"text\": \"MCC\"},\n    {\"bbox_2d\": [250, 700, 350, 750], \"text\": \"1B, 2B, 3B, 4B, 5B\"},\n    {\"bbox_2d\": [500, 750, 600, 800], \"text\": \"PRESS HTRS\"},\n    {\"bbox_2d\": [500, 800, 600, 850], \"text\": \"BACK-UP\"},\n    {\"bbox_2d\": [500, 850, 600, 900], \"text\": \"GROUP B-2\"},\n    {\"bbox_2d\": [500, 900, 600, 950], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [500, 950, 600, 1000], \"text\": \"TR\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise image analysis.",
+   "tokens_in": 370,
+   "tokens_out": 998,
+   "seconds": 38.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "4.16kV SWGR 1B"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    350,
+    150
+   ],
+   "text": "SC PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    250,
+    150,
+    350,
+    200
+   ],
+   "text": "SIPUMP 2"
+  },
+  {
+   "bbox_2d": [
+    250,
+    200,
+    350,
+    250
+   ],
+   "text": "ESW PUMP 1B"
+  },
+  {
+   "bbox_2d": [
+    250,
+    250,
+    350,
+    300
+   ],
+   "text": "AF PUMP B"
+  },
+  {
+   "bbox_2d": [
+    250,
+    300,
+    350,
+    350
+   ],
+   "text": "CCWPUMP 1B"
+  },
+  {
+   "bbox_2d": [
+    250,
+    350,
+    350,
+    400
+   ],
+   "text": "ESS CHILLER 01B"
+  },
+  {
+   "bbox_2d": [
+    250,
+    400,
+    350,
+    450
+   ],
+   "text": "CHARGING PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    250,
+    450,
+    350,
+    500
+   ],
+   "text": "COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    250,
+    500,
+    350,
+    550
+   ],
+   "text": "FAN 1B"
+  },
+  {
+   "bbox_2d": [
+    100,
+    550,
+    200,
+    600
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    200,
+    650
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    250,
+    550,
+    350,
+    600
+   ],
+   "text": "TO 480V LC (DIV.I)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    650,
+    200,
+    700
+   ],
+   "text": "480V LC 1B"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    200,
+    750
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    100,
+    750,
+    200,
+    800
+   ],
+   "text": "CONNECTION"
+  },
+  {
+   "bbox_2d": [
+    100,
+    800,
+    200,
+    850
+   ],
+   "text": "480V MOBILE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    850,
+    200,
+    900
+   ],
+   "text": "TG"
+  },
+  {
+   "bbox_2d": [
+    250,
+    650,
+    350,
+    700
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    250,
+    700,
+    350,
+    750
+   ],
+   "text": "1B, 2B, 3B, 4B, 5B"
+  },
+  {
+   "bbox_2d": [
+    500,
+    750,
+    600,
+    800
+   ],
+   "text": "PRESS HTRS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    800,
+    600,
+    850
+   ],
+   "text": "BACK-UP"
+  },
+  {
+   "bbox_2d": [
+    500,
+    850,
+    600,
+    900
+   ],
+   "text": "GROUP B-2"
+  },
+  {
+   "bbox_2d": [
+    500,
+    900,
+    600,
+    950
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    500,
+    950,
+    600,
+    1000
+   ],
+   "text": "TR"
+  }
+ ]
+}

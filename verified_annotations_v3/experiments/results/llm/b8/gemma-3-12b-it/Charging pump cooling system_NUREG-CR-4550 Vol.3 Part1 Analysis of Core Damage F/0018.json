@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [116, 116, 223, 196], \"text\": \"Detailed Sketch\"},\n  {\"bbox_2d\": [683, 123, 738, 183], \"text\": \"XV773\"},\n  {\"bbox_2d\": [683, 193, 738, 253], \"text\": \"XV69\"},\n  {\"bbox_2d\": [683, 283, 738, 343], \"text\": \"XV770\"},\n  {\"bbox_2d\": [683, 353, 738, 413], \"text\": \"XV99\"},\n  {\"bbox_2d\": [783, 863, 853, 933], \"text\": \"SEAL COC\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 251,
+   "seconds": 22.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    223,
+    196
+   ],
+   "text": "Detailed Sketch"
+  },
+  {
+   "bbox_2d": [
+    683,
+    123,
+    738,
+    183
+   ],
+   "text": "XV773"
+  },
+  {
+   "bbox_2d": [
+    683,
+    193,
+    738,
+    253
+   ],
+   "text": "XV69"
+  },
+  {
+   "bbox_2d": [
+    683,
+    283,
+    738,
+    343
+   ],
+   "text": "XV770"
+  },
+  {
+   "bbox_2d": [
+    683,
+    353,
+    738,
+    413
+   ],
+   "text": "XV99"
+  },
+  {
+   "bbox_2d": [
+    783,
+    863,
+    853,
+    933
+   ],
+   "text": "SEAL COC"
+  }
+ ]
+}

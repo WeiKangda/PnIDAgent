@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n* \"MOTOR DRIVEN AF PUMP PP02B\" is located at the top center of the image, with a bounding box of [0, 0, 1000, 100] and a text value of \"MOTOR DRIVEN AF PUMP PP02B\".\n* \"V1012B\" is located below the first line of text, with a bounding box of [0, 100, 1000, 200] and a text value of \"V1012B\".\n* \"FROM CST\" is located below the second line of text, with a bounding box of [0, 200, 1000, 300] and a text value of \"FROM CST\".\n* \"Figure 2.7.1.5-1\" is located below the third line of text, with a bounding box of [0, 300, 1000, 400] and a text value of \"Figure 2.7.1.5-1\".\n* \"Auxiliary\" is located below the fourth line of text, with a bounding box of [0, 400, 1000, 500] and a text value of \"Auxiliary\".\n* \"2.7-54\" is located at the bottom right of the image, with a bounding box of [900, 500, 1000, 600] and a text value of \"2.7-54\".\n\nHere is the list of text and their corresponding bounding boxes in JSON format:\n\n[{\"bbox_2d\": [0, 0, 1000, 100], \"text\": \"MOTOR DRIVEN AF PUMP PP02B\"}, {\"bbox_2d\": [0, 100, 1000, 200], \"text\": \"V1012B\"}, {\"bbox_2d\": [0, 200, 1000, 300], \"text\": \"FROM CST\"}, {\"bbox_2d\": [0, 300, 1000, 400], \"text\": \"Figure 2.7.1.5-1\"}, {\"bbox_2d\": [0, 400, 1000, 500], \"text\": \"Auxiliary\"}, {\"bbox_2d\": [900, 500, 1000, 600], \"text\": \"2.7-54\"}]",
+   "tokens_in": 108,
+   "tokens_out": 511,
+   "seconds": 27.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines, symbols, and text. The diagram is divided into sections by dashed lines, and each section has a label or tag. The labels and tags are written in a vertical orientation, with some of them being partially cut off by the edges of the image.\n\nHere is the list of text in the image, along with their corresponding bounding box coordinates:\n\n* FEED/SG1: (100, 200, 300, 400)\n* GENER: (400, 200, 500, 400)\n* TDI-STM: (600, 200, 700, 400)\n* ST: (800, 200, 900, 400)\n* 2: (900, 400, 1000, 500)\n\nNote that the coordinates are on a 0-1000 scale, where (0,0) is the top-left corner of the image and (1000,1000) is the bottom-right corner.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [100, 200, 300, 400], \"text\": \"FEED/SG1\"}, {\"bbox_2d\": [400, 200, 500, 400], \"text\": \"GENER\"}, {\"bbox_2d\": [600, 200, 700, 400], \"text\": \"TDI-STM\"}, {\"bbox_2d\": [800, 200, 900, 400], \"text\": \"ST\"}, {\"bbox_2d\": [900, 400, 1000, 500], \"text\": \"2\"}]",
+   "tokens_in": 108,
+   "tokens_out": 343,
+   "seconds": 19.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    200,
+    300,
+    400
+   ],
+   "text": "FEED/SG1"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    400
+   ],
+   "text": "GENER"
+  },
+  {
+   "bbox_2d": [
+    600,
+    200,
+    700,
+    400
+   ],
+   "text": "TDI-STM"
+  },
+  {
+   "bbox_2d": [
+    800,
+    200,
+    900,
+    400
+   ],
+   "text": "ST"
+  },
+  {
+   "bbox_2d": [
+    900,
+    400,
+    1000,
+    500
+   ],
+   "text": "2"
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [10, 10, 100, 100], \"text\": \"010\"},\n  {\"bbox_2d\": [120, 10, 220, 100], \"text\": \"V1020B\"},\n  {\"bbox_2d\": [10, 120, 100, 220], \"text\": \"V1004B\"},\n  {\"bbox_2d\": [10, 230, 100, 330], \"text\": \"V1003B\"},\n  {\"bbox_2d\": [120, 230, 220, 330], \"text\": \"OUTSIDE CONTAINMENT\"},\n  {\"bbox_2d\": [120, 120, 220, 220], \"text\": \"TO CONDENSER\"},\n  {\"bbox_2d\": [250, 10, 350, 100], \"text\": \"FO AT-V008\"},\n  {\"bbox_2d\": [250, 120, 350, 220], \"text\": \"FO V036\"},\n  {\"bbox_2d\": [250, 230, 350, 330], \"text\": \"FO V038\"},\n  {\"bbox_2d\": [370, 10, 470, 100], \"text\": \"3 N\"},\n  {\"bbox_2d\": [370, 120, 470, 220], \"text\": \"DC\"},\n  {\"bbox_2d\": [370, 230, 470, 330], \"text\": \"M\"},\n  {\"bbox_2d\": [490, 10, 590, 100], \"text\": \"V044\"},\n  {\"bbox_2d\": [490, 120, 590, 220], \"text\": \"V046\"},\n  {\"bbox_2d\": [50, 350, 150, 450], \"text\": \"PC\"},\n  {\"bbox_2d\": [50, 460, 150, 560], \"text\": \"PC\"},\n  {\"bbox_2d\": [250, 350, 350, 450], \"text\": \"S\"},\n  {\"bbox_2d\": [250, 460, 350, 560], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 655,
+   "seconds": 59.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    100,
+    100
+   ],
+   "text": "010"
+  },
+  {
+   "bbox_2d": [
+    120,
+    10,
+    220,
+    100
+   ],
+   "text": "V1020B"
+  },
+  {
+   "bbox_2d": [
+    10,
+    120,
+    100,
+    220
+   ],
+   "text": "V1004B"
+  },
+  {
+   "bbox_2d": [
+    10,
+    230,
+    100,
+    330
+   ],
+   "text": "V1003B"
+  },
+  {
+   "bbox_2d": [
+    120,
+    230,
+    220,
+    330
+   ],
+   "text": "OUTSIDE CONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    120,
+    120,
+    220,
+    220
+   ],
+   "text": "TO CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    250,
+    10,
+    350,
+    100
+   ],
+   "text": "FO AT-V008"
+  },
+  {
+   "bbox_2d": [
+    250,
+    120,
+    350,
+    220
+   ],
+   "text": "FO V036"
+  },
+  {
+   "bbox_2d": [
+    250,
+    230,
+    350,
+    330
+   ],
+   "text": "FO V038"
+  },
+  {
+   "bbox_2d": [
+    370,
+    10,
+    470,
+    100
+   ],
+   "text": "3 N"
+  },
+  {
+   "bbox_2d": [
+    370,
+    120,
+    470,
+    220
+   ],
+   "text": "DC"
+  },
+  {
+   "bbox_2d": [
+    370,
+    230,
+    470,
+    330
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    490,
+    10,
+    590,
+    100
+   ],
+   "text": "V044"
+  },
+  {
+   "bbox_2d": [
+    490,
+    120,
+    590,
+    220
+   ],
+   "text": "V046"
+  },
+  {
+   "bbox_2d": [
+    50,
+    350,
+    150,
+    450
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    50,
+    460,
+    150,
+    560
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    250,
+    350,
+    350,
+    450
+   ],
+   "text": "S"
+  },
+  {
+   "bbox_2d": [
+    250,
+    460,
+    350,
+    560
+   ],
+   "text": "M"
+  }
+ ]
+}

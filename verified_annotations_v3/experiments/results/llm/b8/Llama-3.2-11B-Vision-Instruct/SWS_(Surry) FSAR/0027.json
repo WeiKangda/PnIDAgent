@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various labels and tags. The diagram is divided into two sections, with the top section showing a series of pipes and valves, and the bottom section showing a more detailed view of the equipment.\n\nHere are the lines of text in the image, along with their corresponding bounding box coordinates:\n\n* \"MER MECHANICAL EQUIPMENT ROOM\" (x: 100, y: 100, w: 300, h: 50)\n* \"PP PUMP\" (x: 400, y: 100, w: 150, h: 50)\n* \"RS RECIRC SPRAY\" (x: 550, y: 100, w: 200, h: 50)\n* \"RWMU RIVER WATER MAKE UP\" (x: 750, y: 100, w: 300, h: 50)\n* \"S STRAINER\" (x: 1050, y: 100, w: 150, h: 50)\n\nNote that the coordinates are on a 0-1000 scale, with 0,0 being the top left corner of the image and 1000,1000 being the bottom right corner.\n\nHere is the output in JSON format:\n\n[{\"bbox_2d\": [100, 100, 400, 150], \"text\": \"MER MECHANICAL EQUIPMENT ROOM\"}, {\"bbox_2d\": [400, 100, 550, 150], \"text\": \"PP PUMP\"}, {\"bbox_2d\": [550, 100, 750, 150], \"text\": \"RS RECIRC SPRAY\"}, {\"bbox_2d\": [750, 100, 1050, 150], \"text\": \"RWMU RIVER WATER MAKE UP\"}, {\"bbox_2d\": [1050, 100, 1200, 150], \"text\": \"S STRAINER\"}]",
+   "tokens_in": 108,
+   "tokens_out": 407,
+   "seconds": 23.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    400,
+    150
+   ],
+   "text": "MER MECHANICAL EQUIPMENT ROOM"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    550,
+    150
+   ],
+   "text": "PP PUMP"
+  },
+  {
+   "bbox_2d": [
+    550,
+    100,
+    750,
+    150
+   ],
+   "text": "RS RECIRC SPRAY"
+  },
+  {
+   "bbox_2d": [
+    750,
+    100,
+    1050,
+    150
+   ],
+   "text": "RWMU RIVER WATER MAKE UP"
+  },
+  {
+   "bbox_2d": [
+    1050,
+    100,
+    1200,
+    150
+   ],
+   "text": "S STRAINER"
+  }
+ ]
+}

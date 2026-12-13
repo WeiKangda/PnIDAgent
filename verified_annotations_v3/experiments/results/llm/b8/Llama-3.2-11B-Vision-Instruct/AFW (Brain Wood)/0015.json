@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n* \"BRAIDWOOD\" is located at the top of the image, centered horizontally.\n* \"PUMP\" is located at the bottom of the image, centered horizontally.\n* \"STATION\" is located at the bottom of the image, centered horizontally.\n* \"C\" is located at the bottom of the image, centered horizontally.\n\nTo find the bounding box coordinates for each piece of text, we need to determine the x and y coordinates of the top-left and bottom-right corners of each text block. Since the image is a 2D representation, we can assume that the x and y coordinates are on a 0-1000 scale, with 0,0 being the top-left corner and 1000,1000 being the bottom-right corner.\n\nBased on the image, we can estimate the following bounding box coordinates for each piece of text:\n\n* \"BRAIDWOOD\":\n\t+ Top-left corner: (0, 0)\n\t+ Bottom-right corner: (1000, 200)\n* \"PUMP\":\n\t+ Top-left corner: (0, 800)\n\t+ Bottom-right corner: (1000, 900)\n* \"STATION\":\n\t+ Top-left corner: (0, 900)\n\t+ Bottom-right corner: (1000, 1000)\n* \"C\":\n\t+ Top-left corner: (0, 950)\n\t+ Bottom-right corner: (1000, 1000)\n\nHere is the JSON output with the bounding box coordinates and the corresponding text:\n\n```json\n[\n  {\n    \"bbox_2d\": [0, 0, 1000, 200],\n    \"text\": \"BRAIDWOOD\"\n  },\n  {\n    \"bbox_2d\": [0, 800, 1000, 900],\n    \"text\": \"PUMP\"\n  },\n  {\n    \"bbox_2d\": [0, 900, 1000, 1000],\n    \"text\": \"STATION\"\n  },\n  {\n    \"bbox_2d\": [0, 950, 1000, 1000],\n    \"text\": \"C\"\n  }\n]\n```",
+   "tokens_in": 108,
+   "tokens_out": 473,
+   "seconds": 26.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    200
+   ],
+   "text": "BRAIDWOOD"
+  },
+  {
+   "bbox_2d": [
+    0,
+    800,
+    1000,
+    900
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    0,
+    900,
+    1000,
+    1000
+   ],
+   "text": "STATION"
+  },
+  {
+   "bbox_2d": [
+    0,
+    950,
+    1000,
+    1000
+   ],
+   "text": "C"
+  }
+ ]
+}

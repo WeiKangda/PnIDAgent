@@ -1,0 +1,229 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [584, 3, 644, 17], \"text\": \"TO SWITCHY\"},\n\t{\"bbox_2d\": [590, 120, 644, 134], \"text\": \"13.8KV\"},\n\t{\"bbox_2d\": [590, 140, 644, 154], \"text\": \"4.16KV\"},\n\t{\"bbox_2d\": [584, 357, 644, 371], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [584, 375, 644, 389], \"text\": \"EMERGENCY\"},\n\t{\"bbox_2d\": [584, 393, 644, 407], \"text\": \"DIESEL\"},\n\t{\"bbox_2d\": [584, 411, 644, 425], \"text\": \"GEN. 1B\"},\n\t{\"bbox_2d\": [584, 466, 644, 480], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [584, 484, 644, 498], \"text\": \"4.16KV\"},\n\t{\"bbox_2d\": [584, 502, 644, 516], \"text\": \"SWGR 1B\"},\n\t{\"bbox_2d\": [584, 557, 644, 571], \"text\": \"SC PUMP 2\"},\n\t{\"bbox_2d\": [584, 575, 644, 589], \"text\": \"SI PUMP 2\"},\n\t{\"bbox_2d\": [584, 593, 644, 607], \"text\": \"ESW PUMP 1B\"},\n\t{\"bbox_2d\": [355, 330, 476, 344], \"text\": \"CONNECTION\"},\n\t{\"bbox_2d\": [355, 348, 476, 362], \"text\": \"BOX FOR\"},\n\t{\"bbox_2d\": [355, 366, 476, 380], \"text\": \"MOBILE\"},\n\t{\"bbox_2d\": [355, 384, 476, 398], \"text\": \"GENERATOR\"},\n\t{\"bbox_2d\": [355, 424, 384, 438], \"text\": \"NO\"},\n\t{\"bbox_2d\": [414, 424, 443, 438], \"text\": \"NO\"},\n\t{\"bbox_2d\": [473, 424, 502, 438], \"text\": \"NO\"},\n\t{\"bbox_2d\": [584, 357, 644, 371], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [584, 375, 644, 389], \"text\": \"EMERGENCY\"},\n\t{\"bbox_2d\": [584, 393, 644, 407], \"text\": \"DIESEL\"},\n\t{\"bbox_2d\": [584, 411, 644, 425], \"text\": \"GEN. 1B\"},\n\t{\"bbox_2d\": [584, 466, 644, 480], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [584, 484, 644, 498], \"text\": \"4.16KV\"},\n\t{\"bbox_2d\": [584, 502, 644, 516], \"text\": \"SWGR 1B\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 967,
+   "seconds": 29.9,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [584, 3, 644, 17], \"text\": \"TO SWITCHY\"},\n\t{\"bbox_2d\": [590, 132, 644, 151], \"text\": \"13.8KV\"},\n\t{\"bbox_2d\": [590, 149, 644, 167], \"text\": \"4.16KV\"},\n\t{\"bbox_2d\": [590, 340, 644, 360], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [590, 358, 644, 378], \"text\": \"EMERGENCY\"},\n\t{\"bbox_2d\": [590, 376, 644, 396], \"text\": \"DIESEL\"},\n\t{\"bbox_2d\": [590, 394, 644, 414], \"text\": \"GEN. 1B\"},\n\t{\"bbox_2d\": [590, 470, 644, 490], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [590, 488, 644, 508], \"text\": \"4.16KV\"},\n\t{\"bbox_2d\": [590, 506, 644, 526], \"text\": \"SWGR 1B\"},\n\t{\"bbox_2d\": [590, 574, 644, 594], \"text\": \"SC PUMP 2\"},\n\t{\"bbox_2d\": [590, 592, 644, 612], \"text\": \"SI PUMP 2\"},\n\t{\"bbox_2d\": [590, 609, 644, 629], \"text\": \"ESW PUMP 1B\"},\n\t{\"bbox_2d\": [590, 328, 644, 348], \"text\": \"CONNECTION\"},\n\t{\"bbox_2d\": [590, 346, 644, 366], \"text\": \"BOX FOR\"},\n\t{\"bbox_2d\": [590, 364, 644, 384], \"text\": \"MOBILE\"},\n\t{\"bbox_2d\": [590, 382, 644, 402], \"text\": \"GENERATOR\"},\n\t{\"bbox_2d\": [590, 446, 644, 466], \"text\": \"NO\"},\n\t{\"bbox_2d\": [590, 464, 644, 484], \"text\": \"NO\"},\n\t{\"bbox_2d\": [590, 482, 644, 502], \"text\": \"NO\"},\n\t{\"bbox_2d\": [590, 546, 644, 566], \"text\": \"NO\"},\n\t{\"bbox_2d\": [590, 564, 644, 584], \"text\": \"NO\"},\n\t{\"bbox_2d\": [590, 582, 644, 602], \"text\": \"NO\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 813,
+   "seconds": 23.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    584,
+    3,
+    644,
+    17
+   ],
+   "text": "TO SWITCHY"
+  },
+  {
+   "bbox_2d": [
+    590,
+    132,
+    644,
+    151
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    590,
+    149,
+    644,
+    167
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    590,
+    340,
+    644,
+    360
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    590,
+    358,
+    644,
+    378
+   ],
+   "text": "EMERGENCY"
+  },
+  {
+   "bbox_2d": [
+    590,
+    376,
+    644,
+    396
+   ],
+   "text": "DIESEL"
+  },
+  {
+   "bbox_2d": [
+    590,
+    394,
+    644,
+    414
+   ],
+   "text": "GEN. 1B"
+  },
+  {
+   "bbox_2d": [
+    590,
+    470,
+    644,
+    490
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    590,
+    488,
+    644,
+    508
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    590,
+    506,
+    644,
+    526
+   ],
+   "text": "SWGR 1B"
+  },
+  {
+   "bbox_2d": [
+    590,
+    574,
+    644,
+    594
+   ],
+   "text": "SC PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    590,
+    592,
+    644,
+    612
+   ],
+   "text": "SI PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    590,
+    609,
+    644,
+    629
+   ],
+   "text": "ESW PUMP 1B"
+  },
+  {
+   "bbox_2d": [
+    590,
+    328,
+    644,
+    348
+   ],
+   "text": "CONNECTION"
+  },
+  {
+   "bbox_2d": [
+    590,
+    346,
+    644,
+    366
+   ],
+   "text": "BOX FOR"
+  },
+  {
+   "bbox_2d": [
+    590,
+    364,
+    644,
+    384
+   ],
+   "text": "MOBILE"
+  },
+  {
+   "bbox_2d": [
+    590,
+    382,
+    644,
+    402
+   ],
+   "text": "GENERATOR"
+  },
+  {
+   "bbox_2d": [
+    590,
+    446,
+    644,
+    466
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    590,
+    464,
+    644,
+    484
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    590,
+    482,
+    644,
+    502
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    590,
+    546,
+    644,
+    566
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    590,
+    564,
+    644,
+    584
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    590,
+    582,
+    644,
+    602
+   ],
+   "text": "NO"
+  }
+ ]
+}

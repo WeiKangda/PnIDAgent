@@ -1,0 +1,258 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 150, 30], \"text\": \"NO\"},\n    {\"bbox_2d\": [200, 10, 250, 30], \"text\": \"CV46B\"},\n    {\"bbox_2d\": [300, 10, 350, 30], \"text\": \"PS33\"},\n    {\"bbox_2d\": [100, 40, 150, 60], \"text\": \"FAI\"},\n    {\"bbox_2d\": [200, 40, 250, 60], \"text\": \"1862B\"},\n    {\"bbox_2d\": [300, 40, 350, 60], \"text\": \"PS31\"},\n    {\"bbox_2d\": [400, 40, 450, 60], \"text\": \"XV48\"},\n    {\"bbox_2d\": [500, 40, 550, 60], \"text\": \"NC\"},\n    {\"bbox_2d\": [200, 70, 250, 90], \"text\": \"FAI\"},\n    {\"bbox_2d\": [300, 70, 350, 90], \"text\": \"CV47\"},\n    {\"bbox_2d\": [400, 70, 450, 90], \"text\": \"1860B\"},\n    {\"bbox_2d\": [500, 70, 550, 90], \"text\": \"PS38\"},\n    {\"bbox_2d\": [600, 70, 650, 90], \"text\": \"NC\"},\n    {\"bbox_2d\": [200, 100, 250, 120], \"text\": \"FAI\"},\n    {\"bbox_2d\": [300, 100, 350, 120], \"text\": \"CV58\"},\n    {\"bbox_2d\": [400, 100, 450, 120], \"text\": \"1860A\"},\n    {\"bbox_2d\": [500, 100, 550, 120], \"text\": \"PS37\"},\n    {\"bbox_2d\": [100, 130, 150, 150], \"text\": \"NO\"},\n    {\"bbox_2d\": [200, 130, 250, 150], \"text\": \"FAI\"},\n    {\"bbox_2d\": [300, 130, 350, 150], \"text\": \"CV46A\"},\n    {\"bbox_2d\": [400, 130, 450, 150], \"text\": \"1862A\"},\n    {\"bbox_2d\": [500, 130, 550, 150], \"text\": \"PS30\"},\n    {\"bbox_2d\": [600, 130, 650, 150], \"text\": \"XV57\"},\n    {\"bbox_2d\": [700, 130, 750, 150], \"text\": \"(1-S)\"},\n    {\"bbox_2d\": [700, 160, 750, 180], \"text\": \"MD\"},\n    {\"bbox_2d\": [700, 190, 750, 210], \"text\": \"(1-S)\"},\n    {\"bbox_2d\": [700, 220, 750, 240], \"text\": \"MD\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 975,
+   "seconds": 38.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    150,
+    30
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    250,
+    30
+   ],
+   "text": "CV46B"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    350,
+    30
+   ],
+   "text": "PS33"
+  },
+  {
+   "bbox_2d": [
+    100,
+    40,
+    150,
+    60
+   ],
+   "text": "FAI"
+  },
+  {
+   "bbox_2d": [
+    200,
+    40,
+    250,
+    60
+   ],
+   "text": "1862B"
+  },
+  {
+   "bbox_2d": [
+    300,
+    40,
+    350,
+    60
+   ],
+   "text": "PS31"
+  },
+  {
+   "bbox_2d": [
+    400,
+    40,
+    450,
+    60
+   ],
+   "text": "XV48"
+  },
+  {
+   "bbox_2d": [
+    500,
+    40,
+    550,
+    60
+   ],
+   "text": "NC"
+  },
+  {
+   "bbox_2d": [
+    200,
+    70,
+    250,
+    90
+   ],
+   "text": "FAI"
+  },
+  {
+   "bbox_2d": [
+    300,
+    70,
+    350,
+    90
+   ],
+   "text": "CV47"
+  },
+  {
+   "bbox_2d": [
+    400,
+    70,
+    450,
+    90
+   ],
+   "text": "1860B"
+  },
+  {
+   "bbox_2d": [
+    500,
+    70,
+    550,
+    90
+   ],
+   "text": "PS38"
+  },
+  {
+   "bbox_2d": [
+    600,
+    70,
+    650,
+    90
+   ],
+   "text": "NC"
+  },
+  {
+   "bbox_2d": [
+    200,
+    100,
+    250,
+    120
+   ],
+   "text": "FAI"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    350,
+    120
+   ],
+   "text": "CV58"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    450,
+    120
+   ],
+   "text": "1860A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    550,
+    120
+   ],
+   "text": "PS37"
+  },
+  {
+   "bbox_2d": [
+    100,
+    130,
+    150,
+    150
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    200,
+    130,
+    250,
+    150
+   ],
+   "text": "FAI"
+  },
+  {
+   "bbox_2d": [
+    300,
+    130,
+    350,
+    150
+   ],
+   "text": "CV46A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    130,
+    450,
+    150
+   ],
+   "text": "1862A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    130,
+    550,
+    150
+   ],
+   "text": "PS30"
+  },
+  {
+   "bbox_2d": [
+    600,
+    130,
+    650,
+    150
+   ],
+   "text": "XV57"
+  },
+  {
+   "bbox_2d": [
+    700,
+    130,
+    750,
+    150
+   ],
+   "text": "(1-S)"
+  },
+  {
+   "bbox_2d": [
+    700,
+    160,
+    750,
+    180
+   ],
+   "text": "MD"
+  },
+  {
+   "bbox_2d": [
+    700,
+    190,
+    750,
+    210
+   ],
+   "text": "(1-S)"
+  },
+  {
+   "bbox_2d": [
+    700,
+    220,
+    750,
+    240
+   ],
+   "text": "MD"
+  }
+ ]
+}

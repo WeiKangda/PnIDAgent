@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 0, 75, 134], \"text\": \"FROM FIRE PROTECTION\"},\n\t{\"bbox_2d\": [168, 0, 219, 134], \"text\": \"FROM SERVICE WATER\"},\n\t{\"bbox_2d\": [336, 108, 448, 160], \"text\": \"Condensate Storage Tank\"},\n\t{\"bbox_2d\": [0, 290, 219, 320], \"text\": \"CR-5500, Vol. 1\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 149,
+   "seconds": 4.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    75,
+    134
+   ],
+   "text": "FROM FIRE PROTECTION"
+  },
+  {
+   "bbox_2d": [
+    168,
+    0,
+    219,
+    134
+   ],
+   "text": "FROM SERVICE WATER"
+  },
+  {
+   "bbox_2d": [
+    336,
+    108,
+    448,
+    160
+   ],
+   "text": "Condensate Storage Tank"
+  },
+  {
+   "bbox_2d": [
+    0,
+    290,
+    219,
+    320
+   ],
+   "text": "CR-5500, Vol. 1"
+  }
+ ]
+}

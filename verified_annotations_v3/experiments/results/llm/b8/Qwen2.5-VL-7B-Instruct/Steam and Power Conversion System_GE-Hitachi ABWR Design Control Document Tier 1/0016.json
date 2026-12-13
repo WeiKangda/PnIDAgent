@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [108, 0, 167, 14], \"text\": \"2H\"},\n\t{\"bbox_2d\": [359, 0, 414, 14], \"text\": \"3H\"},\n\t{\"bbox_2d\": [556, 0, 604, 14], \"text\": \"4H\"},\n\t{\"bbox_2d\": [148, 220, 187, 254], \"text\": \"11\"},\n\t{\"bbox_2d\": [358, 220, 402, 246], \"text\": \"4H\"},\n\t{\"bbox_2d\": [556, 220, 594, 246], \"text\": \"1H\"},\n\t{\"bbox_2d\": [0, 482, 156, 514], \"text\": \"NDENSER\"},\n\t{\"bbox_2d\": [335, 492, 578, 517], \"text\": \"HP CONDENSER\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 272,
+   "seconds": 7.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    108,
+    0,
+    167,
+    14
+   ],
+   "text": "2H"
+  },
+  {
+   "bbox_2d": [
+    359,
+    0,
+    414,
+    14
+   ],
+   "text": "3H"
+  },
+  {
+   "bbox_2d": [
+    556,
+    0,
+    604,
+    14
+   ],
+   "text": "4H"
+  },
+  {
+   "bbox_2d": [
+    148,
+    220,
+    187,
+    254
+   ],
+   "text": "11"
+  },
+  {
+   "bbox_2d": [
+    358,
+    220,
+    402,
+    246
+   ],
+   "text": "4H"
+  },
+  {
+   "bbox_2d": [
+    556,
+    220,
+    594,
+    246
+   ],
+   "text": "1H"
+  },
+  {
+   "bbox_2d": [
+    0,
+    482,
+    156,
+    514
+   ],
+   "text": "NDENSER"
+  },
+  {
+   "bbox_2d": [
+    335,
+    492,
+    578,
+    517
+   ],
+   "text": "HP CONDENSER"
+  }
+ ]
+}

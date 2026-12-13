@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [346, 507, 366, 572], \"text\": \"RDT\"},\n\t{\"bbox_2d\": [532, 577, 564, 672], \"text\": \"RD01B\"},\n\t{\"bbox_2d\": [564, 464, 600, 772], \"text\": \"TO S/G COMPARTMENT\"},\n\t{\"bbox_2d\": [366, 727, 426, 756], \"text\": \"V359\"},\n\t{\"bbox_2d\": [766, 737, 816, 766], \"text\": \"(1401)\"},\n\t{\"bbox_2d\": [766, 766, 816, 795], \"text\": \"1401\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 223,
+   "seconds": 8.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    346,
+    507,
+    366,
+    572
+   ],
+   "text": "RDT"
+  },
+  {
+   "bbox_2d": [
+    532,
+    577,
+    564,
+    672
+   ],
+   "text": "RD01B"
+  },
+  {
+   "bbox_2d": [
+    564,
+    464,
+    600,
+    772
+   ],
+   "text": "TO S/G COMPARTMENT"
+  },
+  {
+   "bbox_2d": [
+    366,
+    727,
+    426,
+    756
+   ],
+   "text": "V359"
+  },
+  {
+   "bbox_2d": [
+    766,
+    737,
+    816,
+    766
+   ],
+   "text": "(1401)"
+  },
+  {
+   "bbox_2d": [
+    766,
+    766,
+    816,
+    795
+   ],
+   "text": "1401"
+  }
+ ]
+}

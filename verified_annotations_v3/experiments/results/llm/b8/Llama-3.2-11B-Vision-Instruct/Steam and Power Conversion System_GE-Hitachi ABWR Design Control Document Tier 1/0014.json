@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines, symbols, and text. The diagram is drawn in black on a white background.\n\nThe text in the image is as follows:\n\n*   \"C.W.\" is located at the bottom center of the image, near the middle of the diagram.\n*   \"LP CON\" is located at the bottom right of the image, near the right edge of the diagram.\n*   \"4L\" is located in the middle right of the image, near the top of the diagram.\n*   \"M\" is located in the middle left of the image, near the top of the diagram.\n*   \"M\" is located in the middle left of the image, near the middle of the diagram.\n\nThe bounding box coordinates for each piece of text are as follows:\n\n*   \"C.W.\": [400, 600, 500, 700]\n*   \"LP CON\": [900, 700, 1000, 800]\n*   \"4L\": [800, 300, 900, 400]\n*   \"M\": [300, 200, 400, 300]\n*   \"M\": [300, 500, 400, 600]\n\nThe JSON output for the text and its corresponding bounding box coordinates is as follows:\n\n[{\"bbox_2d\": [400, 600, 500, 700], \"text\": \"C.W.\"}, {\"bbox_2d\": [900, 700, 1000, 800], \"text\": \"LP CON\"}, {\"bbox_2d\": [800, 300, 900, 400], \"text\": \"4L\"}, {\"bbox_2d\": [300, 200, 400, 300], \"text\": \"M\"}, {\"bbox_2d\": [300, 500, 400, 600], \"text\": \"M\"}]",
+   "tokens_in": 108,
+   "tokens_out": 398,
+   "seconds": 24.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

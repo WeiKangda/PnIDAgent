@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [176, 666, 323, 703], \"text\": \"Figure 2.7.1.5-1\"},\n  {\"bbox_2d\": [363, 666, 515, 703], \"text\": \"Auxiliar\"},\n  {\"bbox_2d\": [176, 742, 323, 778], \"text\": \"2.7-54\"},\n  {\"bbox_2d\": [221, 256, 386, 292], \"text\": \"MOTOR DRIVEN\"},\n  {\"bbox_2d\": [221, 292, 386, 328], \"text\": \"AF PUMP\"},\n  {\"bbox_2d\": [221, 328, 386, 364], \"text\": \"PP02B\"},\n  {\"bbox_2d\": [176, 176, 221, 212], \"text\": \"FROM CST\"},\n  {\"bbox_2d\": [176, 136, 221, 169], \"text\": \"V1012B\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 310,
+   "seconds": 28.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    176,
+    666,
+    323,
+    703
+   ],
+   "text": "Figure 2.7.1.5-1"
+  },
+  {
+   "bbox_2d": [
+    363,
+    666,
+    515,
+    703
+   ],
+   "text": "Auxiliar"
+  },
+  {
+   "bbox_2d": [
+    176,
+    742,
+    323,
+    778
+   ],
+   "text": "2.7-54"
+  },
+  {
+   "bbox_2d": [
+    221,
+    256,
+    386,
+    292
+   ],
+   "text": "MOTOR DRIVEN"
+  },
+  {
+   "bbox_2d": [
+    221,
+    292,
+    386,
+    328
+   ],
+   "text": "AF PUMP"
+  },
+  {
+   "bbox_2d": [
+    221,
+    328,
+    386,
+    364
+   ],
+   "text": "PP02B"
+  },
+  {
+   "bbox_2d": [
+    176,
+    176,
+    221,
+    212
+   ],
+   "text": "FROM CST"
+  },
+  {
+   "bbox_2d": [
+    176,
+    136,
+    221,
+    169
+   ],
+   "text": "V1012B"
+  }
+ ]
+}

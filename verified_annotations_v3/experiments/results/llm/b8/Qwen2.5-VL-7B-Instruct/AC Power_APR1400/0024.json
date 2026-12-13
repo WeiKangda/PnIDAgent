@@ -1,0 +1,301 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [364, 10, 457, 22], \"text\": \"CS PUMP 1\"},\n\t{\"bbox_2d\": [364, 32, 457, 44], \"text\": \"SI PUMP 3\"},\n\t{\"bbox_2d\": [364, 54, 457, 66], \"text\": \"ESW PUMP 2A\"},\n\t{\"bbox_2d\": [364, 76, 457, 88], \"text\": \"CCW PUMP 2A\"},\n\t{\"bbox_2d\": [364, 98, 457, 110], \"text\": \"ESS CHILLER 02A\"},\n\t{\"bbox_2d\": [364, 120, 457, 132], \"text\": \"COOLING TOWER\"},\n\t{\"bbox_2d\": [364, 142, 457, 154], \"text\": \"FAN 2A\"},\n\t{\"bbox_2d\": [364, 164, 457, 176], \"text\": \"M\"},\n\t{\"bbox_2d\": [1, 106, 100, 118], \"text\": \"4160-480V\"},\n\t{\"bbox_2d\": [1, 128, 100, 140], \"text\": \"TR\"},\n\t{\"bbox_2d\": [1, 334, 100, 346], \"text\": \"HTRS\"},\n\t{\"bbox_2d\": [1, 356, 100, 368], \"text\": \"UP\"},\n\t{\"bbox_2d\": [1, 378, 100, 390], \"text\": \"P-1\"},\n\t{\"bbox_2d\": [1, 400, 100, 412], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [1, 464, 100, 476], \"text\": \"S 1E\"},\n\t{\"bbox_2d\": [1, 522, 100, 534], \"text\": \"SWITCHYARD\"},\n\t{\"bbox_2d\": [1, 544, 100, 556], \"text\": \"H\"},\n\t{\"bbox_2d\": [364, 224, 457, 236], \"text\": \"480V\"},\n\t{\"bbox_2d\": [364, 246, 457, 258], \"text\": \"LC 1C\"},\n\t{\"bbox_2d\": [364, 306, 457, 318], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [364, 328, 457, 340], \"text\": \"1C, 2C, 3C, 4C\"},\n\t{\"bbox_2d\": [364, 350, 457, 362], \"text\": \"1C\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 782,
+   "seconds": 22.4,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [358, 90, 374, 106], \"text\": \"M\"},\n\t{\"bbox_2d\": [360, 106, 408, 124], \"text\": \"CS PUMP 1\"},\n\t{\"bbox_2d\": [360, 124, 433, 142], \"text\": \"SI PUMP 3\"},\n\t{\"bbox_2d\": [360, 142, 433, 160], \"text\": \"ESW PUMP 2A\"},\n\t{\"bbox_2d\": [360, 160, 442, 178], \"text\": \"CCW PUMP 2A\"},\n\t{\"bbox_2d\": [360, 178, 450, 196], \"text\": \"ESS CHILLER 02A\"},\n\t{\"bbox_2d\": [360, 196, 450, 214], \"text\": \"COOLING TOWER\"},\n\t{\"bbox_2d\": [360, 214, 427, 232], \"text\": \"FAN 2A\"},\n\t{\"bbox_2d\": [1, 106, 42, 124], \"text\": \"4160-480V\"},\n\t{\"bbox_2d\": [1, 124, 42, 142], \"text\": \"TR\"},\n\t{\"bbox_2d\": [1, 333, 42, 351], \"text\": \"HTRS\"},\n\t{\"bbox_2d\": [1, 351, 42, 369], \"text\": \"UP\"},\n\t{\"bbox_2d\": [1, 369, 42, 387], \"text\": \"P-1\"},\n\t{\"bbox_2d\": [0, 409, 42, 427], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [0, 447, 42, 465], \"text\": \"S 1E\"},\n\t{\"bbox_2d\": [0, 522, 101, 539], \"text\": \"SWITCHYARD\"},\n\t{\"bbox_2d\": [0, 557, 10, 574], \"text\": \"H\"},\n\t{\"bbox_2d\": [1, 160, 42, 178], \"text\": \"4160-480V\"},\n\t{\"bbox_2d\": [1, 178, 42, 196], \"text\": \"TR\"},\n\t{\"bbox_2d\": [1, 256, 42, 274], \"text\": \"480V\"},\n\t{\"bbox_2d\": [1, 274, 42, 292], \"text\": \"LC 1C\"},\n\t{\"bbox_2d\": [1, 351, 42, 369], \"text\": \"UP\"},\n\t{\"bbox_2d\": [1, 369, 42, 387], \"text\": \"P-1\"},\n\t{\"bbox_2d\": [1, 409, 42, 427], \"text\": \"CLASS 1E\"},\n\t{\"bbox_2d\": [1, 447, 42, 465], \"text\": \"S 1E\"},\n\t{\"bbox_2d\": [1, 522, 101, 539], \"text\": \"SWITCHYARD\"},\n\t{\"bbox_2d\": [1, 557, 10, 574], \"text\": \"H\"},\n\t{\"bbox_2d\": [1, 595, 42, 613], \"text\": \"480V\"},\n\t{\"bbox_2d\": [1, 613, 42, 631], \"text\": \"LC 1C\"},\n\t{\"bbox_2d\": [1, 651, 42, 669], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [1, 669, 42, 687], \"text\": \"1C, 2C, 3C, 4C\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 1062,
+   "seconds": 30.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    358,
+    90,
+    374,
+    106
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    360,
+    106,
+    408,
+    124
+   ],
+   "text": "CS PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    360,
+    124,
+    433,
+    142
+   ],
+   "text": "SI PUMP 3"
+  },
+  {
+   "bbox_2d": [
+    360,
+    142,
+    433,
+    160
+   ],
+   "text": "ESW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    360,
+    160,
+    442,
+    178
+   ],
+   "text": "CCW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    360,
+    178,
+    450,
+    196
+   ],
+   "text": "ESS CHILLER 02A"
+  },
+  {
+   "bbox_2d": [
+    360,
+    196,
+    450,
+    214
+   ],
+   "text": "COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    360,
+    214,
+    427,
+    232
+   ],
+   "text": "FAN 2A"
+  },
+  {
+   "bbox_2d": [
+    1,
+    106,
+    42,
+    124
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    1,
+    124,
+    42,
+    142
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    1,
+    333,
+    42,
+    351
+   ],
+   "text": "HTRS"
+  },
+  {
+   "bbox_2d": [
+    1,
+    351,
+    42,
+    369
+   ],
+   "text": "UP"
+  },
+  {
+   "bbox_2d": [
+    1,
+    369,
+    42,
+    387
+   ],
+   "text": "P-1"
+  },
+  {
+   "bbox_2d": [
+    0,
+    409,
+    42,
+    427
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    0,
+    447,
+    42,
+    465
+   ],
+   "text": "S 1E"
+  },
+  {
+   "bbox_2d": [
+    0,
+    522,
+    101,
+    539
+   ],
+   "text": "SWITCHYARD"
+  },
+  {
+   "bbox_2d": [
+    0,
+    557,
+    10,
+    574
+   ],
+   "text": "H"
+  },
+  {
+   "bbox_2d": [
+    1,
+    160,
+    42,
+    178
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    1,
+    178,
+    42,
+    196
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    1,
+    256,
+    42,
+    274
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    1,
+    274,
+    42,
+    292
+   ],
+   "text": "LC 1C"
+  },
+  {
+   "bbox_2d": [
+    1,
+    351,
+    42,
+    369
+   ],
+   "text": "UP"
+  },
+  {
+   "bbox_2d": [
+    1,
+    369,
+    42,
+    387
+   ],
+   "text": "P-1"
+  },
+  {
+   "bbox_2d": [
+    1,
+    409,
+    42,
+    427
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    1,
+    447,
+    42,
+    465
+   ],
+   "text": "S 1E"
+  },
+  {
+   "bbox_2d": [
+    1,
+    522,
+    101,
+    539
+   ],
+   "text": "SWITCHYARD"
+  },
+  {
+   "bbox_2d": [
+    1,
+    557,
+    10,
+    574
+   ],
+   "text": "H"
+  },
+  {
+   "bbox_2d": [
+    1,
+    595,
+    42,
+    613
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    1,
+    613,
+    42,
+    631
+   ],
+   "text": "LC 1C"
+  },
+  {
+   "bbox_2d": [
+    1,
+    651,
+    42,
+    669
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    1,
+    669,
+    42,
+    687
+   ],
+   "text": "1C, 2C, 3C, 4C"
+  }
+ ]
+}

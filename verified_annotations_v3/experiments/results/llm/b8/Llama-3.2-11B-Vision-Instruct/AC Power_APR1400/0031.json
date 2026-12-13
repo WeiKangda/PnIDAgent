@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following locations:\n\n* \"NO\" is located at the bottom left of the image, near the center.\n* \"NON-CLASS 1E 4.16kV SWGR\" is located at the bottom left of the image, near the center.\n* \"CLASS 1 EMERGENCY DIESEL\" is located at the top right of the image, near the center.\n* \"CLASS 4.16kV\" is located at the bottom right of the image, near the center.\n\nTo find the bounding box coordinates for each piece of text, we can use the following steps:\n\n1. Identify the top-left and bottom-right coordinates of each piece of text.\n2. Calculate the width and height of each piece of text.\n3. Use the coordinates and dimensions to calculate the bounding box coordinates.\n\nHere are the bounding box coordinates for each piece of text:\n\n* \"NO\":\n\t+ Top-left: (200, 400)\n\t+ Bottom-right: (300, 500)\n\t+ Width: 100\n\t+ Height: 100\n* \"NON-CLASS 1E 4.16kV SWGR\":\n\t+ Top-left: (200, 500)\n\t+ Bottom-right: (400, 600)\n\t+ Width: 200\n\t+ Height: 100\n* \"CLASS 1 EMERGENCY DIESEL\":\n\t+ Top-left: (600, 400)\n\t+ Bottom-right: (800, 500)\n\t+ Width: 200\n\t+ Height: 100\n* \"CLASS 4.16kV\":\n\t+ Top-left: (600, 600)\n\t+ Bottom-right: (800, 700)\n\t+ Width: 200\n\t+ Height: 100\n\nHere is the JSON output with the bounding box coordinates and text:\n\n[{\"bbox_2d\": [200, 400, 300, 500], \"text\": \"NO\"}, {\"bbox_2d\": [200, 500, 400, 600], \"text\": \"NON-CLASS 1E 4.16kV SWGR\"}, {\"bbox_2d\": [600, 400, 800, 500], \"text\": \"CLASS 1 EMERGENCY DIESEL\"}, {\"bbox_2d\": [600, 600, 800, 700], \"text\": \"CLASS 4.16kV\"}]",
+   "tokens_in": 108,
+   "tokens_out": 519,
+   "seconds": 27.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    200,
+    400,
+    300,
+    500
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    200,
+    500,
+    400,
+    600
+   ],
+   "text": "NON-CLASS 1E 4.16kV SWGR"
+  },
+  {
+   "bbox_2d": [
+    600,
+    400,
+    800,
+    500
+   ],
+   "text": "CLASS 1 EMERGENCY DIESEL"
+  },
+  {
+   "bbox_2d": [
+    600,
+    600,
+    800,
+    700
+   ],
+   "text": "CLASS 4.16kV"
+  }
+ ]
+}

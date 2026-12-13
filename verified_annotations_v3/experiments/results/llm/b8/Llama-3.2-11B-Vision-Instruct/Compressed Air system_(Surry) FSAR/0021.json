@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components, including a unit 2 vice air receiver, an aftercooler, and other equipment. The diagram is labeled with text that provides information about the different parts of the system.\n\nHere are the locations and text of each label in the diagram:\n\n*   **Unit 2 Vice Air Receiver**: This label is located at the top left of the diagram, near the center. The text is written in a vertical orientation, with the words \"Unit 2\" on one line and \"Vice Air Receiver\" on the next.\n*   **Aftercooler**: This label is located at the bottom left of the diagram, near the center. The text is written in a horizontal orientation, with the word \"Aftercooler\" on one line.\n*   **Un**: This label is located at the bottom right of the diagram, near the center. The text is written in a vertical orientation, with the letter \"Un\" on one line.\n\nTo provide the coordinates of each label in JSON format, we can use the following code:\n\n```json\n[\n    {\n        \"bbox_2d\": [100, 200, 300, 400],\n        \"text\": \"Unit 2 Vice Air Receiver\"\n    },\n    {\n        \"bbox_2d\": [400, 500, 600, 700],\n        \"text\": \"Aftercooler\"\n    },\n    {\n        \"bbox_2d\": [700, 800, 900, 1000],\n        \"text\": \"Un\"\n    }\n]\n```\n\nThis code represents the coordinates of each label as a bounding box with x and y coordinates, and the corresponding text. The coordinates are on a 0-1000 scale, with 0,0 being the top left corner and 1000,1000 being the bottom right corner.",
+   "tokens_in": 108,
+   "tokens_out": 383,
+   "seconds": 21.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    200,
+    300,
+    400
+   ],
+   "text": "Unit 2 Vice Air Receiver"
+  },
+  {
+   "bbox_2d": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "text": "Aftercooler"
+  },
+  {
+   "bbox_2d": [
+    700,
+    800,
+    900,
+    1000
+   ],
+   "text": "Un"
+  }
+ ]
+}

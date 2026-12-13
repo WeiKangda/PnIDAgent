@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [242, 356, 320, 500], \"text\": \"SG4B\"},\n\t{\"bbox_2d\": [630, 356, 708, 500], \"text\": \"SG4C\"},\n\t{\"bbox_2d\": [170, 580, 210, 680], \"text\": \"2B\"},\n\t{\"bbox_2d\": [340, 580, 380, 680], \"text\": \"1C\"},\n\t{\"bbox_2d\": [510, 580, 550, 680], \"text\": \"2C\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 179,
+   "seconds": 7.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    242,
+    356,
+    320,
+    500
+   ],
+   "text": "SG4B"
+  },
+  {
+   "bbox_2d": [
+    630,
+    356,
+    708,
+    500
+   ],
+   "text": "SG4C"
+  },
+  {
+   "bbox_2d": [
+    170,
+    580,
+    210,
+    680
+   ],
+   "text": "2B"
+  },
+  {
+   "bbox_2d": [
+    340,
+    580,
+    380,
+    680
+   ],
+   "text": "1C"
+  },
+  {
+   "bbox_2d": [
+    510,
+    580,
+    550,
+    680
+   ],
+   "text": "2C"
+  }
+ ]
+}

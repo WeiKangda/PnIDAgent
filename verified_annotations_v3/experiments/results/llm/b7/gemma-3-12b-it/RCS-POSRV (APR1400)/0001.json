@@ -1,0 +1,143 @@
+{
+ "prompt": "Locate every straight segment of pipe line in this piping and instrumentation diagram (solid horizontal or vertical lines that carry the process fluid; not dashed signal lines, not the drawing border, not text), output the bbox coordinates of each segment in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [100, 100, 100, 600]},\n  {\"bbox\": [100, 600, 300, 600]},\n  {\"bbox\": [300, 600, 300, 700]},\n  {\"bbox\": [300, 700, 700, 700]},\n  {\"bbox\": [700, 700, 700, 800]},\n  {\"bbox\": [700, 800, 900, 800]},\n  {\"bbox\": [100, 100, 300, 100]},\n  {\"bbox\": [300, 100, 300, 150]},\n  {\"bbox\": [300, 150, 700, 150]},\n  {\"bbox\": [700, 150, 700, 200]},\n  {\"bbox\": [700, 200, 900, 200]},\n  {\"bbox\": [100, 600, 100, 700]},\n  {\"bbox\": [100, 700, 300, 700]},\n  {\"bbox\": [300, 700, 300, 750]},\n  {\"bbox\": [300, 750, 700, 750]},\n  {\"bbox\": [700, 750, 700, 800]}\n]\n```",
+   "tokens_in": 358,
+   "tokens_out": 409,
+   "seconds": 36.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    100,
+    100,
+    100,
+    600
+   ]
+  },
+  {
+   "bbox": [
+    100,
+    600,
+    300,
+    600
+   ]
+  },
+  {
+   "bbox": [
+    300,
+    600,
+    300,
+    700
+   ]
+  },
+  {
+   "bbox": [
+    300,
+    700,
+    700,
+    700
+   ]
+  },
+  {
+   "bbox": [
+    700,
+    700,
+    700,
+    800
+   ]
+  },
+  {
+   "bbox": [
+    700,
+    800,
+    900,
+    800
+   ]
+  },
+  {
+   "bbox": [
+    100,
+    100,
+    300,
+    100
+   ]
+  },
+  {
+   "bbox": [
+    300,
+    100,
+    300,
+    150
+   ]
+  },
+  {
+   "bbox": [
+    300,
+    150,
+    700,
+    150
+   ]
+  },
+  {
+   "bbox": [
+    700,
+    150,
+    700,
+    200
+   ]
+  },
+  {
+   "bbox": [
+    700,
+    200,
+    900,
+    200
+   ]
+  },
+  {
+   "bbox": [
+    100,
+    600,
+    100,
+    700
+   ]
+  },
+  {
+   "bbox": [
+    100,
+    700,
+    300,
+    700
+   ]
+  },
+  {
+   "bbox": [
+    300,
+    700,
+    300,
+    750
+   ]
+  },
+  {
+   "bbox": [
+    300,
+    750,
+    700,
+    750
+   ]
+  },
+  {
+   "bbox": [
+    700,
+    750,
+    700,
+    800
+   ]
+  }
+ ]
+}

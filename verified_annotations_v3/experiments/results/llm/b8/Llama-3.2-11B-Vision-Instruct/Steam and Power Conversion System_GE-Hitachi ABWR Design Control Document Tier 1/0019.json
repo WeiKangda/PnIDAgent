@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components, including condensate polishers, filters, and other equipment. The diagram is labeled with text that provides information about the different parts of the system.\n\nHere is the list of text in the image, along with their corresponding bounding box coordinates:\n\n*   **CONDENSATE POLISHERS**: (100, 100, 300, 200)\n*   **CONDENSATE FILTERS**: (400, 100, 600, 200)\n*   **AE**: (50, 300, 150, 400)\n*   **C**: (200, 300, 250, 350)\n*   **GAS**: (350, 300, 450, 400)\n*   **AE**: (550, 300, 650, 400)\n\nTo find the bounding box coordinates, we can use the following steps:\n\n1.  Identify the text in the image and its position.\n2.  Determine the x and y coordinates of the top-left corner of the text.\n3.  Determine the x and y coordinates of the bottom-right corner of the text.\n4.  Calculate the width and height of the text.\n\nThe bounding box coordinates are in the format (x1, y1, x2, y2), where (x1, y1) is the top-left corner and (x2, y2) is the bottom-right corner.\n\nThe text in the image is:\n\n*   **CONDENSATE POLISHERS**: 100, 100, 300, 200\n*   **CONDENSATE FILTERS**: 400, 100, 600, 200\n*   **AE**: 50, 300, 150, 400\n*   **C**: 200, 300, 250, 350\n*   **GAS**: 350, 300, 450, 400\n*   **AE**: 550, 300, 650, 400\n\nNote that the coordinates are in a 0-1000 scale, where 0,0 is the top-left corner and 1000,1000 is the bottom-right corner.",
+   "tokens_in": 108,
+   "tokens_out": 454,
+   "seconds": 24.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located at the bottom of the image, and it includes labels, tags, and notes.\n\nHere are the coordinates and text for each line of text in the image:\n\n* \"TO UNIT 2\" - (100, 1000, 200, 900)\n* \"CH. PMP COOLING\" - (200, 1000, 400, 900)\n* \"CROSS CONNECT W/ UNIT 2\" - (400, 1000, 600, 900)\n* \"PUMP\" - (600, 1000, 800, 900)\n* \"COOLING\" - (800, 1000, 900, 900)\n* \"CROSS\" - (900, 1000, 1000, 900)\n\nNote that the coordinates are on a 0-1000 scale, with 0,0 being the top left corner and 1000,1000 being the bottom right corner.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [100, 1000, 200, 900], \"text\": \"TO UNIT 2\"}, {\"bbox_2d\": [200, 1000, 400, 900], \"text\": \"CH. PMP COOLING\"}, {\"bbox_2d\": [400, 1000, 600, 900], \"text\": \"CROSS CONNECT W/ UNIT 2\"}, {\"bbox_2d\": [600, 1000, 800, 900], \"text\": \"PUMP\"}, {\"bbox_2d\": [800, 1000, 900, 900], \"text\": \"COOLING\"}, {\"bbox_2d\": [900, 1000, 1000, 900], \"text\": \"CROSS\"}]",
+   "tokens_in": 108,
+   "tokens_out": 396,
+   "seconds": 22.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    1000,
+    200,
+    900
+   ],
+   "text": "TO UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    200,
+    1000,
+    400,
+    900
+   ],
+   "text": "CH. PMP COOLING"
+  },
+  {
+   "bbox_2d": [
+    400,
+    1000,
+    600,
+    900
+   ],
+   "text": "CROSS CONNECT W/ UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    600,
+    1000,
+    800,
+    900
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    800,
+    1000,
+    900,
+    900
+   ],
+   "text": "COOLING"
+  },
+  {
+   "bbox_2d": [
+    900,
+    1000,
+    1000,
+    900
+   ],
+   "text": "CROSS"
+  }
+ ]
+}

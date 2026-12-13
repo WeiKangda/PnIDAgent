@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image:\n\n```json\n[\n  {\"bbox_2d\": [130, 860, 223, 910], \"text\": \"Double\\nstem\"},\n  {\"bbox_2d\": [650, 10, 743, 60], \"text\": \"Revision 53\u2014Up-\\nstream\"},\n  {\"bbox_2d\": [130, 860, 223, 910], \"text\": \"Double\\nstem\"}\n]\n```\n",
+   "tokens_in": 371,
+   "tokens_out": 144,
+   "seconds": 13.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    130,
+    860,
+    223,
+    910
+   ],
+   "text": "Double\nstem"
+  },
+  {
+   "bbox_2d": [
+    650,
+    10,
+    743,
+    60
+   ],
+   "text": "Revision 53\u2014Up-\nstream"
+  },
+  {
+   "bbox_2d": [
+    130,
+    860,
+    223,
+    910
+   ],
+   "text": "Double\nstem"
+  }
+ ]
+}

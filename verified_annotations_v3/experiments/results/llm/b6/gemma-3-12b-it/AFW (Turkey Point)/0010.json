@@ -1,0 +1,231 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"valve\", \"bbox\": [170, 660, 210, 700]},\n  {\"symbol\": \"valve\", \"bbox\": [380, 660, 420, 700]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 550, 210, 590]},\n  {\"symbol\": \"check valve\", \"bbox\": [380, 550, 420, 590]},\n  {\"symbol\": \"pump\", \"bbox\": [170, 440, 210, 490]},\n  {\"symbol\": \"pump\", \"bbox\": [380, 440, 420, 490]},\n  {\"symbol\": \"tank\", \"bbox\": [170, 330, 210, 380]},\n  {\"symbol\": \"tank\", \"bbox\": [380, 330, 420, 380]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [170, 220, 210, 270]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [380, 220, 420, 270]},\n  {\"symbol\": \"instrument\", \"bbox\": [170, 110, 210, 150]},\n  {\"symbol\": \"instrument\", \"bbox\": [380, 110, 420, 150]},\n  {\"symbol\": \"reducer\", \"bbox\": [170, 750, 210, 790]},\n  {\"symbol\": \"reducer\", \"bbox\": [380, 750, 420, 790]},\n  {\"symbol\": \"flange\", \"bbox\": [170, 850, 210, 890]},\n  {\"symbol\": \"flange\", \"bbox\": [380, 850, 420, 890]},\n  {\"symbol\": \"instrument\", \"bbox\": [550, 440, 590, 490]},\n  {\"symbol\": \"instrument\", \"bbox\": [550, 330, 590, 380]},\n  {\"symbol\": \"instrument\", \"bbox\": [550, 220, 590, 270]},\n  {\"symbol\": \"instrument\", \"bbox\": [550, 110, 590, 150]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 660, 590, 700]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 550, 590, 590]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 750, 590, 790]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 850, 590, 890]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 759,
+   "seconds": 69.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    660,
+    210,
+    700
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    380,
+    660,
+    420,
+    700
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    550,
+    210,
+    590
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    380,
+    550,
+    420,
+    590
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    170,
+    440,
+    210,
+    490
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    380,
+    440,
+    420,
+    490
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    170,
+    330,
+    210,
+    380
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    380,
+    330,
+    420,
+    380
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    170,
+    220,
+    210,
+    270
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    380,
+    220,
+    420,
+    270
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    170,
+    110,
+    210,
+    150
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    380,
+    110,
+    420,
+    150
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    170,
+    750,
+    210,
+    790
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    380,
+    750,
+    420,
+    790
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    170,
+    850,
+    210,
+    890
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    380,
+    850,
+    420,
+    890
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    550,
+    440,
+    590,
+    490
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    550,
+    330,
+    590,
+    380
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    550,
+    220,
+    590,
+    270
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    550,
+    110,
+    590,
+    150
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    660,
+    590,
+    700
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    550,
+    590,
+    590
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    750,
+    590,
+    790
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    850,
+    590,
+    890
+   ]
+  }
+ ]
+}

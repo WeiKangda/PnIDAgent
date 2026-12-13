@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each label in the provided piping and instrumentation diagram:\n\n```json\n[\n  {\"bbox_2d\": [116, 116, 173, 142], \"text\": \"TD-P3\"},\n  {\"bbox_2d\": [233, 116, 290, 142], \"text\": \"P\"},\n  {\"bbox_2d\": [253, 223, 310, 249], \"text\": \"COM_SUCT\"},\n  {\"bbox_2d\": [363, 223, 420, 249], \"text\": \"Configuration\"},\n  {\"bbox_2d\": [363, 255, 420, 281], \"text\": \"Smart\"},\n  {\"bbox_2d\": [363, 287, 420, 313], \"text\": \"Valve\"},\n  {\"bbox_2d\": [473, 223, 530, 249], \"text\": \"TD-P3\"},\n  {\"bbox_2d\": [116, 363, 173, 389], \"text\": \"TD-P3\"},\n  {\"bbox_2d\": [233, 363, 290, 389], \"text\": \"P\"},\n  {\"bbox_2d\": [116, 498, 173, 524], \"text\": \"TD-P3\"},\n  {\"bbox_2d\": [233, 498, 290, 524], \"text\": \"P\"},\n  {\"bbox_2d\": [116, 633, 173, 659], \"text\": \"TD-P3\"},\n  {\"bbox_2d\": [233, 633, 290, 659], \"text\": \"P\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are based on the provided image and scaled to a 0-1000 range.\n*   The bounding boxes are approximate and may vary slightly depending on the method used for detection.",
+   "tokens_in": 371,
+   "tokens_out": 542,
+   "seconds": 49.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    173,
+    142
+   ],
+   "text": "TD-P3"
+  },
+  {
+   "bbox_2d": [
+    233,
+    116,
+    290,
+    142
+   ],
+   "text": "P"
+  },
+  {
+   "bbox_2d": [
+    253,
+    223,
+    310,
+    249
+   ],
+   "text": "COM_SUCT"
+  },
+  {
+   "bbox_2d": [
+    363,
+    223,
+    420,
+    249
+   ],
+   "text": "Configuration"
+  },
+  {
+   "bbox_2d": [
+    363,
+    255,
+    420,
+    281
+   ],
+   "text": "Smart"
+  },
+  {
+   "bbox_2d": [
+    363,
+    287,
+    420,
+    313
+   ],
+   "text": "Valve"
+  },
+  {
+   "bbox_2d": [
+    473,
+    223,
+    530,
+    249
+   ],
+   "text": "TD-P3"
+  },
+  {
+   "bbox_2d": [
+    116,
+    363,
+    173,
+    389
+   ],
+   "text": "TD-P3"
+  },
+  {
+   "bbox_2d": [
+    233,
+    363,
+    290,
+    389
+   ],
+   "text": "P"
+  },
+  {
+   "bbox_2d": [
+    116,
+    498,
+    173,
+    524
+   ],
+   "text": "TD-P3"
+  },
+  {
+   "bbox_2d": [
+    233,
+    498,
+    290,
+    524
+   ],
+   "text": "P"
+  },
+  {
+   "bbox_2d": [
+    116,
+    633,
+    173,
+    659
+   ],
+   "text": "TD-P3"
+  },
+  {
+   "bbox_2d": [
+    233,
+    633,
+    290,
+    659
+   ],
+   "text": "P"
+  }
+ ]
+}

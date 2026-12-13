@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 150, 30], \"text\": \"Description\"},\n    {\"bbox_2d\": [400, 450, 450, 600], \"text\": \"TURBINE BYPASS\"},\n    {\"bbox_2d\": [100, 750, 150, 850], \"text\": \"TO REACTOR\"},\n    {\"bbox_2d\": [500, 650, 550, 750], \"text\": \"6A\"},\n    {\"bbox_2d\": [500, 850, 550, 950], \"text\": \"HEATER D I TANK\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 229,
+   "seconds": 9.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    150,
+    30
+   ],
+   "text": "Description"
+  },
+  {
+   "bbox_2d": [
+    400,
+    450,
+    450,
+    600
+   ],
+   "text": "TURBINE BYPASS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    750,
+    150,
+    850
+   ],
+   "text": "TO REACTOR"
+  },
+  {
+   "bbox_2d": [
+    500,
+    650,
+    550,
+    750
+   ],
+   "text": "6A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    850,
+    550,
+    950
+   ],
+   "text": "HEATER D I TANK"
+  }
+ ]
+}

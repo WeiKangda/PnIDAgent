@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"valve\", \"bbox\": [120, 150, 180, 220]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 150, 280, 220]},\n  {\"symbol\": \"valve\", \"bbox\": [340, 150, 400, 220]},\n  {\"symbol\": \"pump\", \"bbox\": [250, 250, 350, 400]},\n  {\"symbol\": \"valve\", \"bbox\": [420, 150, 480, 220]},\n  {\"symbol\": \"valve\", \"bbox\": [120, 280, 180, 350]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 280, 280, 350]},\n  {\"symbol\": \"valve\", \"bbox\": [340, 280, 400, 350]},\n  {\"symbol\": \"valve\", \"bbox\": [420, 280, 480, 350]},\n  {\"symbol\": \"tank\", \"bbox\": [100, 380, 500, 600]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 319,
+   "seconds": 31.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "valve",
+   "bbox": [
+    120,
+    150,
+    180,
+    220
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    150,
+    280,
+    220
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    340,
+    150,
+    400,
+    220
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    250,
+    250,
+    350,
+    400
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    420,
+    150,
+    480,
+    220
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    120,
+    280,
+    180,
+    350
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    280,
+    280,
+    350
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    340,
+    280,
+    400,
+    350
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    420,
+    280,
+    480,
+    350
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    100,
+    380,
+    500,
+    600
+   ]
+  }
+ ]
+}

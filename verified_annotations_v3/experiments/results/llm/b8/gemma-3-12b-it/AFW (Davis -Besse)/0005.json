@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image:\n\n```json\n[\n  {\"bbox_2d\": [170, 100, 230, 160], \"text\": \"FEED/SG1\"},\n  {\"bbox_2d\": [170, 200, 230, 260], \"text\": \"SG1\"},\n  {\"bbox_2d\": [170, 300, 230, 360], \"text\": \"SG1\"},\n  {\"bbox_2d\": [170, 400, 230, 460], \"text\": \"SG1\"},\n  {\"bbox_2d\": [170, 500, 230, 560], \"text\": \"SG1\"},\n  {\"bbox_2d\": [170, 600, 230, 660], \"text\": \"SG1\"},\n  {\"bbox_2d\": [170, 700, 230, 760], \"text\": \"SG1\"},\n  {\"bbox_2d\": [170, 800, 230, 860], \"text\": \"SG1\"},\n  {\"bbox_2d\": [170, 900, 230, 960], \"text\": \"SG1\"}\n]\n```\n\n**Explanation of the format:**\n\n*   `bbox_2d`:  An array of four numbers `[x1, y1, x2, y2]` representing the top-left and bottom-right coordinates of the bounding box.\n*   `text`: The text string extracted from the image within that bounding box.\n\n**Note:** The coordinates are relative to the image dimensions (0-1000 scale).",
+   "tokens_in": 371,
+   "tokens_out": 436,
+   "seconds": 40.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

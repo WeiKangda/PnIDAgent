@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 150, 50], \"text\": \"FROM DEAERATOR\"},\n    {\"bbox_2d\": [160, 10, 250, 50], \"text\": \"STORAGE TANKS\"},\n    {\"bbox_2d\": [260, 10, 350, 50], \"text\": \"TD1\"},\n    {\"bbox_2d\": [10, 60, 150, 100], \"text\": \"\"},\n    {\"bbox_2d\": [160, 60, 250, 100], \"text\": \"\"},\n    {\"bbox_2d\": [260, 60, 350, 100], \"text\": \"\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. The exact coordinates may need fine-tuning for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 262,
+   "seconds": 10.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    50
+   ],
+   "text": "FROM DEAERATOR"
+  },
+  {
+   "bbox_2d": [
+    160,
+    10,
+    250,
+    50
+   ],
+   "text": "STORAGE TANKS"
+  },
+  {
+   "bbox_2d": [
+    260,
+    10,
+    350,
+    50
+   ],
+   "text": "TD1"
+  },
+  {
+   "bbox_2d": [
+    10,
+    60,
+    150,
+    100
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    160,
+    60,
+    250,
+    100
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    260,
+    60,
+    350,
+    100
+   ],
+   "text": ""
+  }
+ ]
+}

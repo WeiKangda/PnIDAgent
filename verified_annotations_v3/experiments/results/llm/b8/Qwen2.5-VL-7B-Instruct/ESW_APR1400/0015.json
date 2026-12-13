@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [350, 237, 442, 268], \"text\": \"FROM\"},\n\t{\"bbox_2d\": [350, 270, 500, 300], \"text\": \"ULTIMATE\"},\n\t{\"bbox_2d\": [350, 309, 433, 338], \"text\": \"HEAT\"},\n\t{\"bbox_2d\": [350, 344, 423, 374], \"text\": \"SINK\"},\n\t{\"bbox_2d\": [350, 588, 432, 618], \"text\": \"FROM\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 175,
+   "seconds": 5.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    350,
+    237,
+    442,
+    268
+   ],
+   "text": "FROM"
+  },
+  {
+   "bbox_2d": [
+    350,
+    270,
+    500,
+    300
+   ],
+   "text": "ULTIMATE"
+  },
+  {
+   "bbox_2d": [
+    350,
+    309,
+    433,
+    338
+   ],
+   "text": "HEAT"
+  },
+  {
+   "bbox_2d": [
+    350,
+    344,
+    423,
+    374
+   ],
+   "text": "SINK"
+  },
+  {
+   "bbox_2d": [
+    350,
+    588,
+    432,
+    618
+   ],
+   "text": "FROM"
+  }
+ ]
+}

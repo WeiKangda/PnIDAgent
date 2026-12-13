@@ -1,0 +1,195 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [150, 200, 200, 250]},\n  {\"symbol\": \"Valve\", \"bbox\": [250, 200, 300, 250]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [350, 150, 380, 200]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [450, 150, 480, 200]},\n  {\"symbol\": \"Valve\", \"bbox\": [350, 300, 380, 350]},\n  {\"symbol\": \"Valve\", \"bbox\": [450, 300, 480, 350]},\n  {\"symbol\": \"Pump\", \"bbox\": [100, 400, 200, 500]},\n  {\"symbol\": \"Tank\", \"bbox\": [250, 400, 450, 500]},\n  {\"symbol\": \"Heat Exchanger\", \"bbox\": [500, 400, 650, 500]},\n  {\"symbol\": \"Flange\", \"bbox\": [100, 100, 120, 120]},\n  {\"symbol\": \"Flange\", \"bbox\": [250, 100, 270, 120]},\n  {\"symbol\": \"Flange\", \"bbox\": [350, 100, 370, 120]},\n  {\"symbol\": \"Flange\", \"bbox\": [450, 100, 470, 120]},\n  {\"symbol\": \"Flange\", \"bbox\": [550, 100, 570, 120]},\n  {\"symbol\": \"Reducer\", \"bbox\": [500, 100, 550, 150]},\n  {\"symbol\": \"Valve\", \"bbox\": [700, 200, 750, 250]},\n  {\"symbol\": \"Valve\", \"bbox\": [700, 300, 750, 350]},\n  {\"symbol\": \"Tank\", \"bbox\": [700, 400, 850, 500]},\n  {\"symbol\": \"Flange\", \"bbox\": [700, 100, 720, 120]},\n  {\"symbol\": \"Flange\", \"bbox\": [800, 100, 820, 120]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 640,
+   "seconds": 60.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    200,
+    200,
+    250
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    250,
+    200,
+    300,
+    250
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    350,
+    150,
+    380,
+    200
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    450,
+    150,
+    480,
+    200
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    350,
+    300,
+    380,
+    350
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    450,
+    300,
+    480,
+    350
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    100,
+    400,
+    200,
+    500
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    250,
+    400,
+    450,
+    500
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    500,
+    400,
+    650,
+    500
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    100,
+    100,
+    120,
+    120
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    250,
+    100,
+    270,
+    120
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    350,
+    100,
+    370,
+    120
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    450,
+    100,
+    470,
+    120
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    550,
+    100,
+    570,
+    120
+   ]
+  },
+  {
+   "symbol": "Reducer",
+   "bbox": [
+    500,
+    100,
+    550,
+    150
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    700,
+    200,
+    750,
+    250
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    700,
+    300,
+    750,
+    350
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    700,
+    400,
+    850,
+    500
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    700,
+    100,
+    720,
+    120
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    800,
+    100,
+    820,
+    120
+   ]
+  }
+ ]
+}

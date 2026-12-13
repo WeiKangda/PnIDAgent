@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Diesel Engine\", \"bbox\": [150, 150, 250, 250]},\n  {\"symbol\": \"Compressor\", \"bbox\": [400, 250, 500, 350]},\n  {\"symbol\": \"Dryer\", \"bbox\": [100, 350, 200, 450]},\n  {\"symbol\": \"Dryer\", \"bbox\": [250, 400, 350, 500]},\n  {\"symbol\": \"Dryer\", \"bbox\": [250, 500, 350, 600]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 169,
+   "seconds": 14.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Diesel Engine",
+   "bbox": [
+    150,
+    150,
+    250,
+    250
+   ]
+  },
+  {
+   "symbol": "Compressor",
+   "bbox": [
+    400,
+    250,
+    500,
+    350
+   ]
+  },
+  {
+   "symbol": "Dryer",
+   "bbox": [
+    100,
+    350,
+    200,
+    450
+   ]
+  },
+  {
+   "symbol": "Dryer",
+   "bbox": [
+    250,
+    400,
+    350,
+    500
+   ]
+  },
+  {
+   "symbol": "Dryer",
+   "bbox": [
+    250,
+    500,
+    350,
+    600
+   ]
+  }
+ ]
+}

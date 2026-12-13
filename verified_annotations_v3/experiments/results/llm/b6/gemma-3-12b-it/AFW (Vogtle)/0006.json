@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [120, 750, 180, 800]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [260, 750, 320, 800]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [400, 750, 460, 800]},\n  {\"symbol\": \"Level Indicator\", \"bbox\": [120, 650, 180, 700]},\n  {\"symbol\": \"Level Indicator\", \"bbox\": [260, 650, 320, 700]},\n  {\"symbol\": \"Level Indicator\", \"bbox\": [400, 650, 460, 700]},\n  {\"symbol\": \"Valve\", \"bbox\": [120, 500, 180, 550]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [260, 500, 320, 550]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [400, 500, 460, 550]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 295,
+   "seconds": 28.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    750,
+    180,
+    800
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    260,
+    750,
+    320,
+    800
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    400,
+    750,
+    460,
+    800
+   ]
+  },
+  {
+   "symbol": "Level Indicator",
+   "bbox": [
+    120,
+    650,
+    180,
+    700
+   ]
+  },
+  {
+   "symbol": "Level Indicator",
+   "bbox": [
+    260,
+    650,
+    320,
+    700
+   ]
+  },
+  {
+   "symbol": "Level Indicator",
+   "bbox": [
+    400,
+    650,
+    460,
+    700
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    500,
+    180,
+    550
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    260,
+    500,
+    320,
+    550
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    400,
+    500,
+    460,
+    550
+   ]
+  }
+ ]
+}

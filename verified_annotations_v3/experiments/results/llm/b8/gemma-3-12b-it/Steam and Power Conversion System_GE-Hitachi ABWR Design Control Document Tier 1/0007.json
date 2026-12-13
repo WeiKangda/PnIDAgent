@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [171, 766, 221, 786], \"text\": \"REACTOR FEED\"},\n  {\"bbox_2d\": [251, 766, 301, 786], \"text\": \"PUMP\"},\n  {\"bbox_2d\": [17, 963, 67, 983], \"text\": \"WATER DRAIN\"},\n  {\"bbox_2d\": [17, 886, 67, 906], \"text\": \"TANK\"},\n  {\"bbox_2d\": [221, 151, 261, 171], \"text\": \"MS\"},\n  {\"bbox_2d\": [221, 121, 261, 141], \"text\": \"CV\"},\n  {\"bbox_2d\": [221, 21, 261, 41], \"text\": \"MS\"},\n  {\"bbox_2d\": [351, 951, 391, 971], \"text\": \"6A\"},\n  {\"bbox_2d\": [351, 851, 391, 871], \"text\": \"5A\"},\n  {\"bbox_2d\": [421, 951, 461, 971], \"text\": \"Y\"},\n  {\"bbox_2d\": [421, 851, 461, 871], \"text\": \"X\"},\n  {\"bbox_2d\": [651, 951, 691, 971], \"text\": \"Y\"},\n  {\"bbox_2d\": [651, 851, 691, 871], \"text\": \"X\"},\n  {\"bbox_2d\": [751, 766, 791, 786], \"text\": \"M\"},\n  {\"bbox_2d\": [17, 766, 67, 786], \"text\": \"6A\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 518,
+   "seconds": 46.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    171,
+    766,
+    221,
+    786
+   ],
+   "text": "REACTOR FEED"
+  },
+  {
+   "bbox_2d": [
+    251,
+    766,
+    301,
+    786
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    17,
+    963,
+    67,
+    983
+   ],
+   "text": "WATER DRAIN"
+  },
+  {
+   "bbox_2d": [
+    17,
+    886,
+    67,
+    906
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    221,
+    151,
+    261,
+    171
+   ],
+   "text": "MS"
+  },
+  {
+   "bbox_2d": [
+    221,
+    121,
+    261,
+    141
+   ],
+   "text": "CV"
+  },
+  {
+   "bbox_2d": [
+    221,
+    21,
+    261,
+    41
+   ],
+   "text": "MS"
+  },
+  {
+   "bbox_2d": [
+    351,
+    951,
+    391,
+    971
+   ],
+   "text": "6A"
+  },
+  {
+   "bbox_2d": [
+    351,
+    851,
+    391,
+    871
+   ],
+   "text": "5A"
+  },
+  {
+   "bbox_2d": [
+    421,
+    951,
+    461,
+    971
+   ],
+   "text": "Y"
+  },
+  {
+   "bbox_2d": [
+    421,
+    851,
+    461,
+    871
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    651,
+    951,
+    691,
+    971
+   ],
+   "text": "Y"
+  },
+  {
+   "bbox_2d": [
+    651,
+    851,
+    691,
+    871
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    751,
+    766,
+    791,
+    786
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    17,
+    766,
+    67,
+    786
+   ],
+   "text": "6A"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 11, 166, 56], \"text\": \"REHEAT STEAM\"},\n  {\"bbox_2d\": [10, 11, 56, 56], \"text\": \"MOTOR\"},\n  {\"bbox_2d\": [223, 11, 256, 56], \"text\": \"MSV\"},\n  {\"bbox_2d\": [283, 11, 316, 56], \"text\": \"CV\"},\n  {\"bbox_2d\": [383, 11, 416, 56], \"text\": \"MS\"},\n  {\"bbox_2d\": [483, 11, 516, 56], \"text\": \"X\"},\n  {\"bbox_2d\": [563, 11, 596, 56], \"text\": \"Y\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 234,
+   "seconds": 21.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    11,
+    166,
+    56
+   ],
+   "text": "REHEAT STEAM"
+  },
+  {
+   "bbox_2d": [
+    10,
+    11,
+    56,
+    56
+   ],
+   "text": "MOTOR"
+  },
+  {
+   "bbox_2d": [
+    223,
+    11,
+    256,
+    56
+   ],
+   "text": "MSV"
+  },
+  {
+   "bbox_2d": [
+    283,
+    11,
+    316,
+    56
+   ],
+   "text": "CV"
+  },
+  {
+   "bbox_2d": [
+    383,
+    11,
+    416,
+    56
+   ],
+   "text": "MS"
+  },
+  {
+   "bbox_2d": [
+    483,
+    11,
+    516,
+    56
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    563,
+    11,
+    596,
+    56
+   ],
+   "text": "Y"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 957, 999, 1000], \"text\": \"Simplified generic AEW system di\"},\n\t{\"bbox_2d\": [820, 630, 999, 673], \"text\": \"TUR\"},\n\t{\"bbox_2d\": [820, 673, 999, 716], \"text\": \"PU\"},\n\t{\"bbox_2d\": [0, 716, 120, 759], \"text\": \"GATE\"},\n\t{\"bbox_2d\": [0, 759, 120, 802], \"text\": \"GE\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 175,
+   "seconds": 7.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    957,
+    999,
+    1000
+   ],
+   "text": "Simplified generic AEW system di"
+  },
+  {
+   "bbox_2d": [
+    820,
+    630,
+    999,
+    673
+   ],
+   "text": "TUR"
+  },
+  {
+   "bbox_2d": [
+    820,
+    673,
+    999,
+    716
+   ],
+   "text": "PU"
+  },
+  {
+   "bbox_2d": [
+    0,
+    716,
+    120,
+    759
+   ],
+   "text": "GATE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    759,
+    120,
+    802
+   ],
+   "text": "GE"
+  }
+ ]
+}

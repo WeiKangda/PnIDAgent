@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [252, 557, 748, 617], \"text\": \"Feedwater Pumps\"},\n\t{\"bbox_2d\": [880, 623, 999, 677], \"text\": \"Ste\"},\n\t{\"bbox_2d\": [588, 210, 772, 347], \"text\": \"VFD\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 110,
+   "seconds": 4.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    252,
+    557,
+    748,
+    617
+   ],
+   "text": "Feedwater Pumps"
+  },
+  {
+   "bbox_2d": [
+    880,
+    623,
+    999,
+    677
+   ],
+   "text": "Ste"
+  },
+  {
+   "bbox_2d": [
+    588,
+    210,
+    772,
+    347
+   ],
+   "text": "VFD"
+  }
+ ]
+}

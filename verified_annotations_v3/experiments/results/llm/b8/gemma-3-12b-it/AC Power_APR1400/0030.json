@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 100, 380, 160], \"text\": \"UNIT AUX. XFMR 1N\"},\n  {\"bbox_2d\": [400, 120, 450, 180], \"text\": \"13.8KV\"},\n  {\"bbox_2d\": [400, 210, 450, 270], \"text\": \"4.16KV\"},\n  {\"bbox_2d\": [600, 100, 650, 160], \"text\": \"1N TO AAC SWGR\"},\n  {\"bbox_2d\": [100, 300, 200, 360], \"text\": \"EMAMENT\"},\n  {\"bbox_2d\": [100, 400, 200, 460], \"text\": \"N-SAFETY\"},\n  {\"bbox_2d\": [100, 500, 200, 560], \"text\": \"6KV SWGR 1N\"},\n  {\"bbox_2d\": [300, 300, 350, 360], \"text\": \"NO\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 311,
+   "seconds": 29.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    380,
+    160
+   ],
+   "text": "UNIT AUX. XFMR 1N"
+  },
+  {
+   "bbox_2d": [
+    400,
+    120,
+    450,
+    180
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    400,
+    210,
+    450,
+    270
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    650,
+    160
+   ],
+   "text": "1N TO AAC SWGR"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    360
+   ],
+   "text": "EMAMENT"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    460
+   ],
+   "text": "N-SAFETY"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    200,
+    560
+   ],
+   "text": "6KV SWGR 1N"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    350,
+    360
+   ],
+   "text": "NO"
+  }
+ ]
+}

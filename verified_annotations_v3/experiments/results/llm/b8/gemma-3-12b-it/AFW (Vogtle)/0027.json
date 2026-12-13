@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image.\n\n```json\n[\n  {\"bbox_2d\": [231, 110, 266, 136], \"text\": \"LO1\"},\n  {\"bbox_2d\": [286, 110, 321, 136], \"text\": \"LO1\"},\n  {\"bbox_2d\": [356, 110, 391, 136], \"text\": \"LO1\"},\n  {\"bbox_2d\": [150, 110, 185, 136], \"text\": \"LO1\"},\n  {\"bbox_2d\": [150, 150, 185, 176], \"text\": \"Z1\"},\n  {\"bbox_2d\": [150, 190, 185, 216], \"text\": \"Z2\"},\n  {\"bbox_2d\": [150, 230, 185, 256], \"text\": \"Z3\"},\n  {\"bbox_2d\": [286, 150, 321, 176], \"text\": \"Z1\"},\n  {\"bbox_2d\": [286, 190, 321, 216], \"text\": \"Z2\"},\n  {\"bbox_2d\": [286, 230, 321, 256], \"text\": \"Z3\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 379,
+   "seconds": 35.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    231,
+    110,
+    266,
+    136
+   ],
+   "text": "LO1"
+  },
+  {
+   "bbox_2d": [
+    286,
+    110,
+    321,
+    136
+   ],
+   "text": "LO1"
+  },
+  {
+   "bbox_2d": [
+    356,
+    110,
+    391,
+    136
+   ],
+   "text": "LO1"
+  },
+  {
+   "bbox_2d": [
+    150,
+    110,
+    185,
+    136
+   ],
+   "text": "LO1"
+  },
+  {
+   "bbox_2d": [
+    150,
+    150,
+    185,
+    176
+   ],
+   "text": "Z1"
+  },
+  {
+   "bbox_2d": [
+    150,
+    190,
+    185,
+    216
+   ],
+   "text": "Z2"
+  },
+  {
+   "bbox_2d": [
+    150,
+    230,
+    185,
+    256
+   ],
+   "text": "Z3"
+  },
+  {
+   "bbox_2d": [
+    286,
+    150,
+    321,
+    176
+   ],
+   "text": "Z1"
+  },
+  {
+   "bbox_2d": [
+    286,
+    190,
+    321,
+    216
+   ],
+   "text": "Z2"
+  },
+  {
+   "bbox_2d": [
+    286,
+    230,
+    321,
+    256
+   ],
+   "text": "Z3"
+  }
+ ]
+}

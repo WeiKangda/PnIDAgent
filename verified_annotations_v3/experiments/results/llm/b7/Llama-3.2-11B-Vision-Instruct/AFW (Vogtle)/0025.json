@@ -1,0 +1,21 @@
+{
+ "prompt": "Locate every straight segment of pipe line in this piping and instrumentation diagram (solid horizontal or vertical lines that carry the process fluid; not dashed signal lines, not the drawing border, not text), output the bbox coordinates of each segment in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image is a black and white image with a large square in the upper right corner. The square is a solid black line, and the rest of the image is a light gray color. There are no other straight segments of pipe lines in the image.\n\nHere is the JSON output for the coordinates of the square:\n\n```\n[\n  {\n    \"x1\": 0,\n    \"y1\": 0,\n    \"x2\": 1000,\n    \"y2\": 1000\n  }\n]\n```\n\nThis represents the bounding box coordinates of the square in the image. The x1 and y1 coordinates represent the top left corner of the square, and the x2 and y2 coordinates represent the bottom right corner. The coordinates are on a 0-1000 scale, where 0,0 is the top left corner of the image and 1000,1000 is the bottom right corner.",
+   "tokens_in": 95,
+   "tokens_out": 189,
+   "seconds": 11.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "x1": 0,
+   "y1": 0,
+   "x2": 1000,
+   "y2": 1000
+  }
+ ]
+}

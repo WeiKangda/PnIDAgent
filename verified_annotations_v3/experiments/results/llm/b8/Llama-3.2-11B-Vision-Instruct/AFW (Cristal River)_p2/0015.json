@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n*   \"STEAM GENERATOR 12\" is located at the bottom of the image, approximately at (0, 950) to (1000, 950).\n*   \"TD/SG-11\" is located on the right side of the image, approximately at (950, 0) to (1000, 1000).\n*   \"2)\" is located below \"STEAM GENERATOR 12\", approximately at (0, 950) to (1000, 950).\n*   \"IFS\" is located on the left side of the image, approximately at (0, 0) to (100, 1000).\n\nThe text is written in a standard font and is easily readable. The image does not show any other text or labels.\n\nHere is the JSON output for the text and their corresponding bounding box coordinates:\n\n[{\"bbox_2d\": [0, 950, 1000, 950], \"text\": \"STEAM GENERATOR 12\"}, {\"bbox_2d\": [950, 0, 1000, 1000], \"text\": \"TD/SG-11\"}, {\"bbox_2d\": [0, 950, 1000, 950], \"text\": \"2\"}, {\"bbox_2d\": [0, 0, 100, 1000], \"text\": \"IFS\"}]",
+   "tokens_in": 108,
+   "tokens_out": 309,
+   "seconds": 19.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    950,
+    1000,
+    950
+   ],
+   "text": "STEAM GENERATOR 12"
+  },
+  {
+   "bbox_2d": [
+    950,
+    0,
+    1000,
+    1000
+   ],
+   "text": "TD/SG-11"
+  },
+  {
+   "bbox_2d": [
+    0,
+    950,
+    1000,
+    950
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    1000
+   ],
+   "text": "IFS"
+  }
+ ]
+}

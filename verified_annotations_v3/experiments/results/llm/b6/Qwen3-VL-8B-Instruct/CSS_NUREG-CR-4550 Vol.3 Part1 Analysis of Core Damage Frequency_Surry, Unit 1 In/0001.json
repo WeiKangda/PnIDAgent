@@ -1,0 +1,65 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [14, 957, 34, 977], \"label\": \"valve\"},\n\t{\"bbox_2d\": [31, 957, 51, 977], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 977, 34, 997], \"label\": \"valve\"},\n\t{\"bbox_2d\": [31, 977, 51, 997], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 957, 51, 997], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 977, 51, 997], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 957, 51, 977], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 977, 51, 997], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 957, 51, 977], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 977, 51, 997], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 957, 51, 977], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 977, 51, 997], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 957, 51, 977], \"label\":",
+   "tokens_in": 461,
+   "tokens_out": 416,
+   "seconds": 16.4,
+   "stopped_loop": true
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [14, 962, 35, 980], \"label\": \"valve\"},\n\t{\"bbox_2d\": [310, 952, 328, 970], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 972, 35, 990], \"label\": \"valve\"},\n\t{\"bbox_2d\": [310, 962, 328, 980], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 982, 35, 999], \"label\": \"valve\"},\n\t{\"bbox_2d\": [310, 972, 328, 990], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 992, 35, 1000], \"label\": \"valve\"},\n\t{\"bbox_2d\": [310, 982, 328, 999], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 999, 35, 1000], \"label\": \"valve\"},\n\t{\"bbox_2d\": [310, 992, 328, 1000], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 1000, 35, 1000], \"label\": \"valve\"},\n\t{\"bbox_2d\": [310, 1000, 328, 1000], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 1000, 35, 1000], \"label\": \"valve\"},\n\t{\"bbox_2d\": [310, 1000, 328, 1000], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 1000, 35, 1000], \"label\": \"valve\"},\n\t{\"bbox_2d\": [310, 1000, 328, 1000], \"label\": \"valve\"},\n\t{\"bbox_2d\": [14, 1000, 35, 1000], \"label\": \"valve\"},\n\t{\"bbox_2d\": [310, 1000, 328, 100",
+   "tokens_in": 461,
+   "tokens_out": 608,
+   "seconds": 24.3,
+   "stopped_loop": true
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [14, 960, 35, 977], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [14, 977, 35, 995], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [14, 960, 35, 977], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [14, 977, 35, 995], \"label\": \"flanges\"}\n]\n```",
+   "tokens_in": 461,
+   "tokens_out": 135,
+   "seconds": 5.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    14,
+    960,
+    35,
+    977
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    14,
+    977,
+    35,
+    995
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    14,
+    960,
+    35,
+    977
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    14,
+    977,
+    35,
+    995
+   ],
+   "label": "flanges"
+  }
+ ]
+}

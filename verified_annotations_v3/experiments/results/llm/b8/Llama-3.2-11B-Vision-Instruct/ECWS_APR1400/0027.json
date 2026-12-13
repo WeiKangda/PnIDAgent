@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n*   **FUEL HANDLING AREA CUBICLE COOLERS**: This text is located at the top left of the image, near the center. The bounding box coordinates are [0, 0.2, 0.4, 0.3].\n*   **V0906C (V0906D)**: This text is located at the top right of the image, near the center. The bounding box coordinates are [0.8, 0.2, 0.9, 0.3].\n*   **CONTROL SUPPLY A**: This text is located at the top right of the image, near the center. The bounding box coordinates are [0.8, 0.2, 0.9, 0.3].\n*   **.7-118**: This text is located at the bottom left of the image, near the center. The bounding box coordinates are [0.1, 0.8, 0.2, 0.9].\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0.2, 0.4, 0.3], \"text\": \"FUEL HANDLING AREA CUBICLE COOLERS\"}, {\"bbox_2d\": [0.8, 0.2, 0.9, 0.3], \"text\": \"V0906C (V0906D)\"}, {\"bbox_2d\": [0.8, 0.2, 0.9, 0.3], \"text\": \"CONTROL SUPPLY A\"}, {\"bbox_2d\": [0.1, 0.8, 0.2, 0.9], \"text\": \".7-118\"}]",
+   "tokens_in": 108,
+   "tokens_out": 389,
+   "seconds": 21.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

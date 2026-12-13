@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [319, 583, 527, 757], \"text\": \"AUXILIARY\\nFEEDWATER\\nSTORAGE\\nTANK A\\nTK01A\"},\n\t{\"bbox_2d\": [0, 543, 43, 573], \"text\": \"N 3\"},\n\t{\"bbox_2d\": [23, 767, 67, 797], \"text\": \"N 3\"},\n\t{\"bbox_2d\": [487, 357, 521, 387], \"text\": \"N\"},\n\t{\"bbox_2d\": [487, 387, 521, 417], \"text\": \"3\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 191,
+   "seconds": 7.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    319,
+    583,
+    527,
+    757
+   ],
+   "text": "AUXILIARY\nFEEDWATER\nSTORAGE\nTANK A\nTK01A"
+  },
+  {
+   "bbox_2d": [
+    0,
+    543,
+    43,
+    573
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    23,
+    767,
+    67,
+    797
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    487,
+    357,
+    521,
+    387
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    487,
+    387,
+    521,
+    417
+   ],
+   "text": "3"
+  }
+ ]
+}

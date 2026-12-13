@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [150, 650, 265, 710], \"text\": \"ELECT. AND I&C\"},\n  {\"bbox_2d\": [150, 710, 265, 770], \"text\": \"EQUIP. AREA\"},\n  {\"bbox_2d\": [150, 770, 265, 830], \"text\": \"SUBICICLE COOLERS\"},\n  {\"bbox_2d\": [650, 150, 725, 200], \"text\": \"EDG RM NORMAL\"},\n  {\"bbox_2d\": [650, 200, 725, 250], \"text\": \"SUPPLY AIR HANDLING\"},\n  {\"bbox_2d\": [250, 150, 300, 200], \"text\": \"V0917A\"},\n  {\"bbox_2d\": [250, 200, 300, 250], \"text\": \"(V0917B)\"},\n  {\"bbox_2d\": [250, 600, 300, 650], \"text\": \"V0906A\"},\n  {\"bbox_2d\": [250, 650, 300, 700], \"text\": \"(V0906B)\"},\n  {\"bbox_2d\": [150, 350, 265, 400], \"text\": \"AREA 1\"},\n  {\"bbox_2d\": [650, 650, 725, 700], \"text\": \"AREA 2\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 427,
+   "seconds": 39.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    650,
+    265,
+    710
+   ],
+   "text": "ELECT. AND I&C"
+  },
+  {
+   "bbox_2d": [
+    150,
+    710,
+    265,
+    770
+   ],
+   "text": "EQUIP. AREA"
+  },
+  {
+   "bbox_2d": [
+    150,
+    770,
+    265,
+    830
+   ],
+   "text": "SUBICICLE COOLERS"
+  },
+  {
+   "bbox_2d": [
+    650,
+    150,
+    725,
+    200
+   ],
+   "text": "EDG RM NORMAL"
+  },
+  {
+   "bbox_2d": [
+    650,
+    200,
+    725,
+    250
+   ],
+   "text": "SUPPLY AIR HANDLING"
+  },
+  {
+   "bbox_2d": [
+    250,
+    150,
+    300,
+    200
+   ],
+   "text": "V0917A"
+  },
+  {
+   "bbox_2d": [
+    250,
+    200,
+    300,
+    250
+   ],
+   "text": "(V0917B)"
+  },
+  {
+   "bbox_2d": [
+    250,
+    600,
+    300,
+    650
+   ],
+   "text": "V0906A"
+  },
+  {
+   "bbox_2d": [
+    250,
+    650,
+    300,
+    700
+   ],
+   "text": "(V0906B)"
+  },
+  {
+   "bbox_2d": [
+    150,
+    350,
+    265,
+    400
+   ],
+   "text": "AREA 1"
+  },
+  {
+   "bbox_2d": [
+    650,
+    650,
+    725,
+    700
+   ],
+   "text": "AREA 2"
+  }
+ ]
+}

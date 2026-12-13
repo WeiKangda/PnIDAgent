@@ -1,0 +1,393 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 150, 30], \"text\": \"IP CONDENSER\"},\n    {\"bbox_2d\": [150, 10, 290, 30], \"text\": \"IP CONDENSER\"},\n    {\"bbox_2d\": [300, 10, 440, 30], \"text\": \"IP CONDENSER\"},\n    {\"bbox_2d\": [450, 10, 590, 30], \"text\": \"IP CONDENSER\"},\n    {\"bbox_2d\": [600, 10, 740, 30], \"text\": \"IP CONDENSER\"},\n    {\"bbox_2d\": [750, 10, 890, 30], \"text\": \"IP CONDENSER\"},\n    {\"bbox_2d\": [900, 10, 1040, 30], \"text\": \"IP CONDENSER\"},\n    {\"bbox_2d\": [10, 330, 150, 350], \"text\": \"\"},\n    {\"bbox_2d\": [150, 330, 290, 350], \"text\": \"\"},\n    {\"bbox_2d\": [300, 330, 440, 350], \"text\": \"\"},\n    {\"bbox_2d\": [450, 330, 590, 350], \"text\": \"\"},\n    {\"bbox_2d\": [600, 330, 740, 350], \"text\": \"\"},\n    {\"bbox_2d\": [750, 330, 890, 350], \"text\": \"\"},\n    {\"bbox_2d\": [900, 330, 1040, 350], \"text\": \"\"},\n    {\"bbox_2d\": [10, 630, 150, 650], \"text\": \"\"},\n    {\"bbox_2d\": [150, 630, 290, 650], \"text\": \"\"},\n    {\"bbox_2d\": [300, 630, 440, 650], \"text\": \"\"},\n    {\"bbox_2d\": [450, 630, 590, 650], \"text\": \"\"},\n    {\"bbox_2d\": [600, 630, 740, 650], \"text\": \"\"},\n    {\"bbox_2d\": [750, 630, 890, 650], \"text\": \"\"},\n    {\"bbox_2d\": [900, 630, 1040, 650], \"text\": \"\"},\n    {\"bbox_2d\": [10, 930, 150, 950], \"text\": \"\"},\n    {\"bbox_2d\": [150, 930, 290, 950], \"text\": \"\"},\n    {\"bbox_2d\": [300, 930, 440, 950], \"text\": \"\"},\n    {\"bbox_2d\": [450, 930, 590, 950], \"text\": \"\"},\n    {\"bbox_2d\": [600, 930, 740, 950], \"text\": \"\"},\n    {\"bbox_2d\": [750, 930, 890, 950], \"text\": \"\"},\n    {\"bbox_2d\": [900, 930, 1040, 950], \"text\": \"\"},\n    {\"bbox_2d\": [10, 960, 150, 980], \"text\": \"\"},\n    {\"bbox_2d\": [150, 960, 290, 980], \"text\": \"\"},\n    {\"bbox_2d\": [300, 960, 440, 980], \"text\": \"\"},\n    {\"bbox_2d\": [450, 960, 590, 980], \"text\": \"\"},\n    {\"bbox_2d\": [600, 960, 740, 980], \"text\": \"\"},\n    {\"bbox_2d\": [750, 960, 890, 980], \"text\": \"\"},\n    {\"bbox_2d\": [900, 960, 1040, 980], \"text\": \"\"},\n    {\"bbox_2d\": [10, 990, 150, 1000], \"text\": \"\"},\n    {\"bbox_2d\": [150, 990, 290, 1000], \"text\": \"\"},\n    {\"bbox_2d\": [300, 990, 440, 1000], \"text\": \"\"},\n    {\"bbox_2d\": [450, 990, 590, 1000], \"text\": \"\"},\n    {\"bbox_2d\": [600, 990, 740, 1000], \"text\": \"\"},\n    {\"bbox_2d\": [750, 990, 890, 1000], \"text\": \"\"},\n    {\"bbox_2d\": [900, 990, 1040, 1000], \"text\": \"\"}\n]\n```\n\nNote: The bounding boxes are approximations based on the visible text in the image. The coordinates are estimated to the nearest pixel for simplicity.",
+   "tokens_in": 370,
+   "tokens_out": 1404,
+   "seconds": 54.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    30
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    150,
+    10,
+    290,
+    30
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    440,
+    30
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    450,
+    10,
+    590,
+    30
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    600,
+    10,
+    740,
+    30
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    750,
+    10,
+    890,
+    30
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    900,
+    10,
+    1040,
+    30
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    10,
+    330,
+    150,
+    350
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    150,
+    330,
+    290,
+    350
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    300,
+    330,
+    440,
+    350
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    450,
+    330,
+    590,
+    350
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    600,
+    330,
+    740,
+    350
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    750,
+    330,
+    890,
+    350
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    900,
+    330,
+    1040,
+    350
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    10,
+    630,
+    150,
+    650
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    150,
+    630,
+    290,
+    650
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    300,
+    630,
+    440,
+    650
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    450,
+    630,
+    590,
+    650
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    600,
+    630,
+    740,
+    650
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    750,
+    630,
+    890,
+    650
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    900,
+    630,
+    1040,
+    650
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    10,
+    930,
+    150,
+    950
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    150,
+    930,
+    290,
+    950
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    300,
+    930,
+    440,
+    950
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    450,
+    930,
+    590,
+    950
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    600,
+    930,
+    740,
+    950
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    750,
+    930,
+    890,
+    950
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    900,
+    930,
+    1040,
+    950
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    10,
+    960,
+    150,
+    980
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    150,
+    960,
+    290,
+    980
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    300,
+    960,
+    440,
+    980
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    450,
+    960,
+    590,
+    980
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    600,
+    960,
+    740,
+    980
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    750,
+    960,
+    890,
+    980
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    900,
+    960,
+    1040,
+    980
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    10,
+    990,
+    150,
+    1000
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    150,
+    990,
+    290,
+    1000
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    300,
+    990,
+    440,
+    1000
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    450,
+    990,
+    590,
+    1000
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    600,
+    990,
+    740,
+    1000
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    750,
+    990,
+    890,
+    1000
+   ],
+   "text": ""
+  },
+  {
+   "bbox_2d": [
+    900,
+    990,
+    1040,
+    1000
+   ],
+   "text": ""
+  }
+ ]
+}

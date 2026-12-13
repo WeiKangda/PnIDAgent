@@ -1,0 +1,28 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 168, 73, 194], \"text\": \"UNIT 1\"},\n\t{\"bbox_2d\": [158, 176, 220, 194], \"text\": \"SER LINE\"},\n\t{\"bbox_2d\": [230, 176, 272, 194], \"text\": \"XV301\"},\n\t{\"bbox_2d\": [300, 256, 350, 274], \"text\": \"STR1A\"},\n\t{\"bbox_2d\": [385, 95, 433, 113], \"text\": \"XV444\"},\n\t{\"bbox_2d\": [443, 105, 500, 123], \"text\": \"TO UNIT\"},\n\t{\"bbox_2d\": [509, 113, 555, 131], \"text\": \"CH.\"},\n\t{\"bbox_2d\": [564, 113, 608, 131], \"text\": \"PM\"},\n\t{\"bbox_2d\": [515, 131, 560, 149], \"text\": \"COOLING\"},\n\t{\"bbox_2d\": [0, 350, 73, 376], \"text\": \"UNIT 2\"},\n\t{\"bbox_2d\": [158, 356, 220, 376], \"text\": \"SER LINE\"},\n\t{\"bbox_2d\": [230, 356, 272, 376], \"text\": \"XV305\"},\n\t{\"bbox_2d\": [300, 436, 350, 454], \"text\": \"STR1B\"},\n\t{\"bbox_2d\": [385, 356, 433, 376], \"text\": \"XV306\"},\n\t{\"bbox_2d\": [443, 436, 500, 454], \"text\": \"STR2B\"},\n\t{\"bbox_2d\": [515, 436, 560, 454], \"text\": \"TO\"},\n\t{\"bbox_2d\": [564, 436, 608, 454], \"text\": \"CH.\"},\n\t{\"bbox_2d\": [509, 454, 555, 472], \"text\": \"PM\"},\n\t{\"bbox_2d\": [385, 376, 433, 394], \"text\": \"XV261\"},\n\t{\"bbox_2d\": [443, 454, 499, 472], \"text\": \"XV441\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 699,
+   "seconds": 19.9,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 143, 95, 167], \"text\": \"UNIT 1\"},\n\t{\"bbox_2d\": [178, 151, 227, 171], \"text\": \"SER LINE\"},\n\t{\"bbox_2d\": [246, 170, 300, 190], \"text\": \"STR1A\"},\n\t{\"bbox_2d\": [325, 170, 372, 190], \"text\": \"XV302\"},\n\t{\"bbox_2d\": [398, 168, 446, 188], \"text\": \"XV267\"},\n\t{\"bbox_2d\": [471, 168, 520, 188], \"text\": \"STR2A\"},\n\t{\"bbox_2d\": [544, 168, 596, 188], \"text\": \"M\"},\n\t{\"bbox_2d\": [472, 77, 514, 95], \"text\": \"XV444\"},\n\t{\"bbox_2d\": [536, 77, 579, 95], \"text\": \"TO UNIT\"},\n\t{\"bbox_2d\": [542, 94, 579, 112], \"text\": \"CH.\"},\n\t{\"bbox_2d\": [542, 112, 596, 130], \"text\": \"PM\"},\n\t{\"bbox_2d\": [542, 130, 596, 148], \"text\": \"COOLING\"},\n\t{\"bbox_2d\": [0, 343, 95, 363], \"text\": \"UNIT 2\"},\n\t{\"bbox_2d\": [178, 343, 227, 363], \"text\": \"SER LINE\"},\n\t{\"bbox_2d\": [246, 343, 300, 363], \"text\": \"STR1B\"},\n\t{\"bbox_2d\": [325, 343, 372, 363], \"text\": \"XV306\"},\n\t{\"bbox_2d\": [398, 343, 446, 363], \"text\": \"XV261\"},\n\t{\"bbox_2d\": [471, 343, 520, 363], \"text\": \"STR2B\"},\n\t{\"bbox_2d\": [544, 343, 596, 363], \"text\": \"M\"},\n\t{\"bbox_2d\": [472, 535, 514, 554], \"text\": \"XV441\"},\n\t{\"bbox_2d\": [536, 535, 579, 554], \"text\": \"TO\"},\n\t{\"bbox_2d\": [542, 553, 596, 571], \"text\": \"CH.\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 763,
+   "seconds": 22.2,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [396, 70, 458, 92], \"text\": \"XV444\"},\n\t{\"bbox_2d\": [462, 70, 560, 92], \"text\": \"TO UNIT\"},\n\t{\"bbox_2d\": [566, 70, 644, 92], \"text\": \"CH. PM\"},\n\t{\"bbox_2d\": [566, 92, 644, 114], \"text\": \"COOLING\"},\n\t{\"bbox_2d\": [396, 114, 458, 135], \"text\": \"XV267\"},\n\t{\"bbox_2d\": [462, 114, 560, 135], \"text\": \"STR2A\"},\n\t{\"bbox_2d\": [566, 114, 644, 135], \"text\": \"M\"},\n\t{\"bbox_2d\": [0, 142, 85, 163], \"text\": \"UNIT 1\"},\n\t{\"bbox_2d\": [111, 142, 185, 163], \"text\": \"SER LINE\"},\n\t{\"bbox_2d\": [202, 142, 262, 163], \"text\": \"XV301\"},\n\t{\"bbox_2d\": [320, 142, 380, 163], \"text\": \"XV302\"},\n\t{\"bbox_2d\": [202, 234, 262, 254], \"text\": \"STR1A\"},\n\t{\"bbox_2d\": [0, 310, 85, 332], \"text\": \"UNIT 2\"},\n\t{\"bbox_2d\": [111, 310, 185, 332], \"text\": \"SER LINE\"},\n\t{\"bbox_2d\": [202, 310, 262, 332], \"text\": \"XV305\"},\n\t{\"bbox_2d\": [320, 310, 380, 332], \"text\": \"XV306\"},\n\t{\"bbox_2d\": [202, 406, 262, 426], \"text\": \"STR1B\"},\n\t{\"bbox_2d\": [320, 406, 380, 426], \"text\": \"XV261\"},\n\t{\"bbox_2d\": [462, 406, 560, 426], \"text\": \"STR2B\"},\n\t{\"bbox_2d\": [566, 406, 644, 426], \"text\": \"M\"},\n\t{\"bbox_2d\": [396, 530, 458, 551], \"text\": \"XV441\"},\n\t{\"bbox_2d\": [462, 530, 560, 551], \"text\": \"TO\"},\n\t{\"bbox_2d\": [566, 530, 644, 551], \"text\": \"CH. PM\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 806,
+   "seconds": 23.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,177 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [121, 118, 166, 142], \"text\": \"V1010A\"},\n  {\"bbox_2d\": [121, 146, 166, 170], \"text\": \"(V1010B)\"},\n  {\"bbox_2d\": [388, 118, 433, 142], \"text\": \"V1019A\"},\n  {\"bbox_2d\": [388, 146, 433, 170], \"text\": \"(V1019B)\"},\n  {\"bbox_2d\": [655, 118, 700, 142], \"text\": \"ESSENTIAL\"},\n  {\"bbox_2d\": [655, 146, 700, 170], \"text\": \"CHILLER\"},\n  {\"bbox_2d\": [655, 203, 700, 227], \"text\": \"CH01A\"},\n  {\"bbox_2d\": [655, 231, 700, 255], \"text\": \"(CH01B)\"},\n  {\"bbox_2d\": [121, 386, 166, 410], \"text\": \"V1014A\"},\n  {\"bbox_2d\": [121, 414, 166, 438], \"text\": \"(V1014B)\"},\n  {\"bbox_2d\": [388, 386, 433, 410], \"text\": \"V1023A\"},\n  {\"bbox_2d\": [388, 414, 433, 438], \"text\": \"(V1023B)\"},\n  {\"bbox_2d\": [655, 386, 700, 410], \"text\": \"ESSENTIAL\"},\n  {\"bbox_2d\": [655, 414, 700, 438], \"text\": \"CHILLER\"},\n  {\"bbox_2d\": [655, 461, 700, 485], \"text\": \"CH01A\"},\n  {\"bbox_2d\": [655, 489, 700, 513], \"text\": \"(CH01B)\"},\n  {\"bbox_2d\": [235, 231, 280, 255], \"text\": \"V1025A\"},\n  {\"bbox_2d\": [235, 259, 280, 283], \"text\": \"(V1025B)\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 696,
+   "seconds": 63.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    121,
+    118,
+    166,
+    142
+   ],
+   "text": "V1010A"
+  },
+  {
+   "bbox_2d": [
+    121,
+    146,
+    166,
+    170
+   ],
+   "text": "(V1010B)"
+  },
+  {
+   "bbox_2d": [
+    388,
+    118,
+    433,
+    142
+   ],
+   "text": "V1019A"
+  },
+  {
+   "bbox_2d": [
+    388,
+    146,
+    433,
+    170
+   ],
+   "text": "(V1019B)"
+  },
+  {
+   "bbox_2d": [
+    655,
+    118,
+    700,
+    142
+   ],
+   "text": "ESSENTIAL"
+  },
+  {
+   "bbox_2d": [
+    655,
+    146,
+    700,
+    170
+   ],
+   "text": "CHILLER"
+  },
+  {
+   "bbox_2d": [
+    655,
+    203,
+    700,
+    227
+   ],
+   "text": "CH01A"
+  },
+  {
+   "bbox_2d": [
+    655,
+    231,
+    700,
+    255
+   ],
+   "text": "(CH01B)"
+  },
+  {
+   "bbox_2d": [
+    121,
+    386,
+    166,
+    410
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    121,
+    414,
+    166,
+    438
+   ],
+   "text": "(V1014B)"
+  },
+  {
+   "bbox_2d": [
+    388,
+    386,
+    433,
+    410
+   ],
+   "text": "V1023A"
+  },
+  {
+   "bbox_2d": [
+    388,
+    414,
+    433,
+    438
+   ],
+   "text": "(V1023B)"
+  },
+  {
+   "bbox_2d": [
+    655,
+    386,
+    700,
+    410
+   ],
+   "text": "ESSENTIAL"
+  },
+  {
+   "bbox_2d": [
+    655,
+    414,
+    700,
+    438
+   ],
+   "text": "CHILLER"
+  },
+  {
+   "bbox_2d": [
+    655,
+    461,
+    700,
+    485
+   ],
+   "text": "CH01A"
+  },
+  {
+   "bbox_2d": [
+    655,
+    489,
+    700,
+    513
+   ],
+   "text": "(CH01B)"
+  },
+  {
+   "bbox_2d": [
+    235,
+    231,
+    280,
+    255
+   ],
+   "text": "V1025A"
+  },
+  {
+   "bbox_2d": [
+    235,
+    259,
+    280,
+    283
+   ],
+   "text": "(V1025B)"
+  }
+ ]
+}

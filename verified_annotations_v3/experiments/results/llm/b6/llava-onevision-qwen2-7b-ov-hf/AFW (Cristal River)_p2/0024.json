@@ -1,0 +1,71 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"check valve\",\n        \"x\": 190,\n        \"y\": 240,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 130,\n        \"y\": 240,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"heat exchanger\",\n        \"x\": 10,\n        \"y\": 240,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"pump\",\n        \"x\": 10,\n        \"y\": 240,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"tanks\",\n        \"x\": 10,\n        \"y\": 240,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"reducer\",\n        \"x\": 10,\n        \"y\": 240,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"flange\",\n        \"x\": 10,\n        \"y\": 240,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"instrument\",\n        \"x\": 10,\n        \"y\": 240,\n        \"width\": 100,\n        \"height\": 100\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 381,
+   "seconds": 13.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "check valve",
+   "x": 190,
+   "y": 240,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "valve",
+   "x": 130,
+   "y": 240,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "heat exchanger",
+   "x": 10,
+   "y": 240,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "pump",
+   "x": 10,
+   "y": 240,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "tanks",
+   "x": 10,
+   "y": 240,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "reducer",
+   "x": 10,
+   "y": 240,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "flange",
+   "x": 10,
+   "y": 240,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "instrument",
+   "x": 10,
+   "y": 240,
+   "width": 100,
+   "height": 100
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [526, 178, 643, 220], \"text\": \"APR\"},\n\t{\"bbox_2d\": [500, 529, 520, 547], \"text\": \"M\"},\n\t{\"bbox_2d\": [472, 584, 520, 600], \"text\": \"V0045\"},\n\t{\"bbox_2d\": [336, 608, 374, 622], \"text\": \"M110\"},\n\t{\"bbox_2d\": [336, 622, 374, 636], \"text\": \"M110\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 183,
+   "seconds": 5.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    526,
+    178,
+    643,
+    220
+   ],
+   "text": "APR"
+  },
+  {
+   "bbox_2d": [
+    500,
+    529,
+    520,
+    547
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    472,
+    584,
+    520,
+    600
+   ],
+   "text": "V0045"
+  },
+  {
+   "bbox_2d": [
+    336,
+    608,
+    374,
+    622
+   ],
+   "text": "M110"
+  },
+  {
+   "bbox_2d": [
+    336,
+    622,
+    374,
+    636
+   ],
+   "text": "M110"
+  }
+ ]
+}

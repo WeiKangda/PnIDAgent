@@ -1,0 +1,177 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 150, 50], \"text\": \"M\"},\n    {\"bbox_2d\": [100, 60, 150, 100], \"text\": \"V0045\"},\n    {\"bbox_2d\": [450, 10, 500, 50], \"text\": \"PDI\"},\n    {\"bbox_2d\": [450, 60, 500, 100], \"text\": \"F\"},\n    {\"bbox_2d\": [450, 110, 500, 150], \"text\": \"ESW\"},\n    {\"bbox_2d\": [450, 160, 500, 200], \"text\": \"DEBRIS\"},\n    {\"bbox_2d\": [450, 210, 500, 250], \"text\": \"FILTER\"},\n    {\"bbox_2d\": [450, 260, 500, 300], \"text\": \"FT01A\"},\n    {\"bbox_2d\": [800, 10, 850, 50], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [100, 290, 150, 330], \"text\": \"M\"},\n    {\"bbox_2d\": [100, 340, 150, 380], \"text\": \"V0047\"},\n    {\"bbox_2d\": [450, 340, 500, 380], \"text\": \"PDI\"},\n    {\"bbox_2d\": [450, 390, 500, 430], \"text\": \"F\"},\n    {\"bbox_2d\": [450, 440, 500, 480], \"text\": \"ESW\"},\n    {\"bbox_2d\": [450, 490, 500, 530], \"text\": \"DEBRIS\"},\n    {\"bbox_2d\": [450, 540, 500, 580], \"text\": \"FILTER\"},\n    {\"bbox_2d\": [450, 590, 500, 630], \"text\": \"FT02A\"},\n    {\"bbox_2d\": [800, 290, 850, 330], \"text\": \"CCWS\"}\n]\n```\n\nThis JSON output includes the bounding box coordinates and the text for each label, tag, and note in the diagram. The coordinates are based on a 0-1000 scale where (0,0) is the top-left corner and (1000,1000) is the bottom-right corner of the image.",
+   "tokens_in": 370,
+   "tokens_out": 718,
+   "seconds": 28.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    150,
+    50
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    100,
+    60,
+    150,
+    100
+   ],
+   "text": "V0045"
+  },
+  {
+   "bbox_2d": [
+    450,
+    10,
+    500,
+    50
+   ],
+   "text": "PDI"
+  },
+  {
+   "bbox_2d": [
+    450,
+    60,
+    500,
+    100
+   ],
+   "text": "F"
+  },
+  {
+   "bbox_2d": [
+    450,
+    110,
+    500,
+    150
+   ],
+   "text": "ESW"
+  },
+  {
+   "bbox_2d": [
+    450,
+    160,
+    500,
+    200
+   ],
+   "text": "DEBRIS"
+  },
+  {
+   "bbox_2d": [
+    450,
+    210,
+    500,
+    250
+   ],
+   "text": "FILTER"
+  },
+  {
+   "bbox_2d": [
+    450,
+    260,
+    500,
+    300
+   ],
+   "text": "FT01A"
+  },
+  {
+   "bbox_2d": [
+    800,
+    10,
+    850,
+    50
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    290,
+    150,
+    330
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    100,
+    340,
+    150,
+    380
+   ],
+   "text": "V0047"
+  },
+  {
+   "bbox_2d": [
+    450,
+    340,
+    500,
+    380
+   ],
+   "text": "PDI"
+  },
+  {
+   "bbox_2d": [
+    450,
+    390,
+    500,
+    430
+   ],
+   "text": "F"
+  },
+  {
+   "bbox_2d": [
+    450,
+    440,
+    500,
+    480
+   ],
+   "text": "ESW"
+  },
+  {
+   "bbox_2d": [
+    450,
+    490,
+    500,
+    530
+   ],
+   "text": "DEBRIS"
+  },
+  {
+   "bbox_2d": [
+    450,
+    540,
+    500,
+    580
+   ],
+   "text": "FILTER"
+  },
+  {
+   "bbox_2d": [
+    450,
+    590,
+    500,
+    630
+   ],
+   "text": "FT02A"
+  },
+  {
+   "bbox_2d": [
+    800,
+    290,
+    850,
+    330
+   ],
+   "text": "CCWS"
+  }
+ ]
+}

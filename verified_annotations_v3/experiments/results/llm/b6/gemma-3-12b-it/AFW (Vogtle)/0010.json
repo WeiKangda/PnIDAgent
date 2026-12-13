@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Gate Valve\", \"bbox\": [160, 160, 220, 220]},\n  {\"symbol\": \"Gate Valve\", \"bbox\": [380, 160, 440, 220]},\n  {\"symbol\": \"Gate Valve\", \"bbox\": [160, 380, 220, 440]},\n  {\"symbol\": \"Gate Valve\", \"bbox\": [380, 380, 440, 440]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [100, 560, 160, 620]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [320, 560, 380, 620]},\n  {\"symbol\": \"Pump\", \"bbox\": [120, 740, 200, 840]},\n  {\"symbol\": \"Pump\", \"bbox\": [340, 740, 420, 840]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 263,
+   "seconds": 25.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Gate Valve",
+   "bbox": [
+    160,
+    160,
+    220,
+    220
+   ]
+  },
+  {
+   "symbol": "Gate Valve",
+   "bbox": [
+    380,
+    160,
+    440,
+    220
+   ]
+  },
+  {
+   "symbol": "Gate Valve",
+   "bbox": [
+    160,
+    380,
+    220,
+    440
+   ]
+  },
+  {
+   "symbol": "Gate Valve",
+   "bbox": [
+    380,
+    380,
+    440,
+    440
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    100,
+    560,
+    160,
+    620
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    320,
+    560,
+    380,
+    620
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    120,
+    740,
+    200,
+    840
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    340,
+    740,
+    420,
+    840
+   ]
+  }
+ ]
+}

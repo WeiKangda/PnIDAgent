@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"T-junction\", \"bbox\": [130, 150, 180, 250]},\n  {\"symbol\": \"T-junction\", \"bbox\": [130, 350, 180, 450]},\n  {\"symbol\": \"Arrow\", \"bbox\": [0, 150, 120, 250]},\n  {\"symbol\": \"Arrow\", \"bbox\": [0, 350, 120, 450]},\n  {\"symbol\": \"Arrow\", \"bbox\": [180, 150, 250, 250]},\n  {\"symbol\": \"Arrow\", \"bbox\": [180, 350, 250, 450]},\n  {\"symbol\": \"Vertical Line\", \"bbox\": [600, 0, 650, 1000]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 226,
+   "seconds": 23.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "T-junction",
+   "bbox": [
+    130,
+    150,
+    180,
+    250
+   ]
+  },
+  {
+   "symbol": "T-junction",
+   "bbox": [
+    130,
+    350,
+    180,
+    450
+   ]
+  },
+  {
+   "symbol": "Arrow",
+   "bbox": [
+    0,
+    150,
+    120,
+    250
+   ]
+  },
+  {
+   "symbol": "Arrow",
+   "bbox": [
+    0,
+    350,
+    120,
+    450
+   ]
+  },
+  {
+   "symbol": "Arrow",
+   "bbox": [
+    180,
+    150,
+    250,
+    250
+   ]
+  },
+  {
+   "symbol": "Arrow",
+   "bbox": [
+    180,
+    350,
+    250,
+    450
+   ]
+  },
+  {
+   "symbol": "Vertical Line",
+   "bbox": [
+    600,
+    0,
+    650,
+    1000
+   ]
+  }
+ ]
+}

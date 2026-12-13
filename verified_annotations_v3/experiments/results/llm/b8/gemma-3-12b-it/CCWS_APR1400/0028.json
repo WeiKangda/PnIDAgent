@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [171, 51, 268, 118], \"text\": \"AFWST\"},\n  {\"bbox_2d\": [323, 118, 453, 223], \"text\": \"CCW MAKEUP\\nPUMP PP03B\"},\n  {\"bbox_2d\": [485, 118, 582, 195], \"text\": \"CCWSTLAS\"},\n  {\"bbox_2d\": [588, 118, 675, 195], \"text\": \"CCWSTLAS\"},\n  {\"bbox_2d\": [698, 118, 785, 195], \"text\": \"CCWSTLAS\"},\n  {\"bbox_2d\": [799, 118, 886, 195], \"text\": \"CCWSTLAS\"},\n  {\"bbox_2d\": [899, 118, 986, 195], \"text\": \"CCWSTLAS\"},\n  {\"bbox_2d\": [286, 263, 323, 295], \"text\": \"V1108\"},\n  {\"bbox_2d\": [623, 263, 660, 295], \"text\": \"V012\"},\n  {\"bbox_2d\": [386, 388, 453, 433], \"text\": \"SURGE\\nTANK\\nTK01B\"},\n  {\"bbox_2d\": [723, 388, 760, 433], \"text\": \"N\"},\n  {\"bbox_2d\": [760, 388, 797, 433], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 460,
+   "seconds": 42.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    171,
+    51,
+    268,
+    118
+   ],
+   "text": "AFWST"
+  },
+  {
+   "bbox_2d": [
+    323,
+    118,
+    453,
+    223
+   ],
+   "text": "CCW MAKEUP\nPUMP PP03B"
+  },
+  {
+   "bbox_2d": [
+    485,
+    118,
+    582,
+    195
+   ],
+   "text": "CCWSTLAS"
+  },
+  {
+   "bbox_2d": [
+    588,
+    118,
+    675,
+    195
+   ],
+   "text": "CCWSTLAS"
+  },
+  {
+   "bbox_2d": [
+    698,
+    118,
+    785,
+    195
+   ],
+   "text": "CCWSTLAS"
+  },
+  {
+   "bbox_2d": [
+    799,
+    118,
+    886,
+    195
+   ],
+   "text": "CCWSTLAS"
+  },
+  {
+   "bbox_2d": [
+    899,
+    118,
+    986,
+    195
+   ],
+   "text": "CCWSTLAS"
+  },
+  {
+   "bbox_2d": [
+    286,
+    263,
+    323,
+    295
+   ],
+   "text": "V1108"
+  },
+  {
+   "bbox_2d": [
+    623,
+    263,
+    660,
+    295
+   ],
+   "text": "V012"
+  },
+  {
+   "bbox_2d": [
+    386,
+    388,
+    453,
+    433
+   ],
+   "text": "SURGE\nTANK\nTK01B"
+  },
+  {
+   "bbox_2d": [
+    723,
+    388,
+    760,
+    433
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    760,
+    388,
+    797,
+    433
+   ],
+   "text": "M"
+  }
+ ]
+}

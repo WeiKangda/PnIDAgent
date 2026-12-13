@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [330, 120, 390, 140], \"text\": \"N 2\"},\n    {\"bbox_2d\": [330, 160, 390, 180], \"text\": \"Y1686\"},\n    {\"bbox_2d\": [330, 190, 390, 210], \"text\": \"M\"},\n    {\"bbox_2d\": [400, 190, 460, 210], \"text\": \"CIAS\"},\n    {\"bbox_2d\": [330, 220, 390, 240], \"text\": \"V301\"},\n    {\"bbox_2d\": [330, 250, 390, 270], \"text\": \"N 2\"},\n    {\"bbox_2d\": [630, 250, 690, 270], \"text\": \"M\"},\n    {\"bbox_2d\": [700, 250, 760, 270], \"text\": \"CIAS\"},\n    {\"bbox_2d\": [630, 280, 690, 300], \"text\": \"V302\"},\n    {\"bbox_2d\": [630, 310, 690, 330], \"text\": \"2 N\"},\n    {\"bbox_2d\": [930, 310, 990, 330], \"text\": \"IX\"}\n]\n```\n\nThese coordinates and texts are approximations based on the visual elements in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 444,
+   "seconds": 17.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    330,
+    120,
+    390,
+    140
+   ],
+   "text": "N 2"
+  },
+  {
+   "bbox_2d": [
+    330,
+    160,
+    390,
+    180
+   ],
+   "text": "Y1686"
+  },
+  {
+   "bbox_2d": [
+    330,
+    190,
+    390,
+    210
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    400,
+    190,
+    460,
+    210
+   ],
+   "text": "CIAS"
+  },
+  {
+   "bbox_2d": [
+    330,
+    220,
+    390,
+    240
+   ],
+   "text": "V301"
+  },
+  {
+   "bbox_2d": [
+    330,
+    250,
+    390,
+    270
+   ],
+   "text": "N 2"
+  },
+  {
+   "bbox_2d": [
+    630,
+    250,
+    690,
+    270
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    700,
+    250,
+    760,
+    270
+   ],
+   "text": "CIAS"
+  },
+  {
+   "bbox_2d": [
+    630,
+    280,
+    690,
+    300
+   ],
+   "text": "V302"
+  },
+  {
+   "bbox_2d": [
+    630,
+    310,
+    690,
+    330
+   ],
+   "text": "2 N"
+  },
+  {
+   "bbox_2d": [
+    930,
+    310,
+    990,
+    330
+   ],
+   "text": "IX"
+  }
+ ]
+}

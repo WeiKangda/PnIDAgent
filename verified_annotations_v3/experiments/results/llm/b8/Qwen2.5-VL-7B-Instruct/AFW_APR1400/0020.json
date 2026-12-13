@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [456, 0, 532, 27], \"text\": \"AT-V010\"},\n\t{\"bbox_2d\": [289, 232, 408, 250], \"text\": \"TURBINE DRIVEN\"},\n\t{\"bbox_2d\": [289, 250, 408, 268], \"text\": \"AF PUMP\"},\n\t{\"bbox_2d\": [289, 268, 358, 286], \"text\": \"PP01B\"},\n\t{\"bbox_2d\": [140, 340, 208, 360], \"text\": \"V1014B\"},\n\t{\"bbox_2d\": [456, 398, 532, 418], \"text\": \"V1012B\"},\n\t{\"bbox_2d\": [289, 480, 408, 500], \"text\": \"MOTOR DRIVEN\"},\n\t{\"bbox_2d\": [289, 500, 408, 518], \"text\": \"AF PUMP\"},\n\t{\"bbox_2d\": [289, 518, 358, 536], \"text\": \"PP02B\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 333,
+   "seconds": 9.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    456,
+    0,
+    532,
+    27
+   ],
+   "text": "AT-V010"
+  },
+  {
+   "bbox_2d": [
+    289,
+    232,
+    408,
+    250
+   ],
+   "text": "TURBINE DRIVEN"
+  },
+  {
+   "bbox_2d": [
+    289,
+    250,
+    408,
+    268
+   ],
+   "text": "AF PUMP"
+  },
+  {
+   "bbox_2d": [
+    289,
+    268,
+    358,
+    286
+   ],
+   "text": "PP01B"
+  },
+  {
+   "bbox_2d": [
+    140,
+    340,
+    208,
+    360
+   ],
+   "text": "V1014B"
+  },
+  {
+   "bbox_2d": [
+    456,
+    398,
+    532,
+    418
+   ],
+   "text": "V1012B"
+  },
+  {
+   "bbox_2d": [
+    289,
+    480,
+    408,
+    500
+   ],
+   "text": "MOTOR DRIVEN"
+  },
+  {
+   "bbox_2d": [
+    289,
+    500,
+    408,
+    518
+   ],
+   "text": "AF PUMP"
+  },
+  {
+   "bbox_2d": [
+    289,
+    518,
+    358,
+    536
+   ],
+   "text": "PP02B"
+  }
+ ]
+}

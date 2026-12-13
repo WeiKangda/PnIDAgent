@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "To provide the bounding box coordinates and text from the image, I'll identify each line of text and its approximate position. Here's the JSON output:\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"Figure D-3.\"},\n    {\"bbox_2d\": [300, 200, 400, 250], \"text\": \"Denotes secondary bounding\"},\n    {\"bbox_2d\": [50, 300, 150, 350], \"text\": \"CR-5500, Vol. 1\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 169,
+   "seconds": 6.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "Figure D-3."
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    400,
+    250
+   ],
+   "text": "Denotes secondary bounding"
+  },
+  {
+   "bbox_2d": [
+    50,
+    300,
+    150,
+    350
+   ],
+   "text": "CR-5500, Vol. 1"
+  }
+ ]
+}

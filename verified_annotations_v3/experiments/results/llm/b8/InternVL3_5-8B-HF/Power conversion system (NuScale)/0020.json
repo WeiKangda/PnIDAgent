@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"CNTS\"},\n    {\"bbox_2d\": [200, 100, 250, 150], \"text\": \"SG\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"CNTS\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"MSS\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"CNTS\"},\n    {\"bbox_2d\": [600, 100, 700, 150], \"text\": \"Aux Steam\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"Isolator\"},\n    {\"bbox_2d\": [800, 100, 900, 150], \"text\": \"Valves\"},\n    {\"bbox_2d\": [500, 200, 600, 250], \"text\": \"Secondary\"},\n    {\"bbox_2d\": [500, 300, 600, 350], \"text\": \"Steam\"},\n    {\"bbox_2d\": [500, 400, 600, 450], \"text\": \"Seismic\"},\n    {\"bbox_2d\": [500, 500, 600, 550], \"text\": \"Load\"},\n    {\"bbox_2d\": [500, 600, 600, 650], \"text\": \"End\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 507,
+   "seconds": 19.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "CNTS"
+  },
+  {
+   "bbox_2d": [
+    200,
+    100,
+    250,
+    150
+   ],
+   "text": "SG"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "CNTS"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "MSS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "CNTS"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    700,
+    150
+   ],
+   "text": "Aux Steam"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "Isolator"
+  },
+  {
+   "bbox_2d": [
+    800,
+    100,
+    900,
+    150
+   ],
+   "text": "Valves"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    600,
+    250
+   ],
+   "text": "Secondary"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    350
+   ],
+   "text": "Steam"
+  },
+  {
+   "bbox_2d": [
+    500,
+    400,
+    600,
+    450
+   ],
+   "text": "Seismic"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    550
+   ],
+   "text": "Load"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    650
+   ],
+   "text": "End"
+  }
+ ]
+}

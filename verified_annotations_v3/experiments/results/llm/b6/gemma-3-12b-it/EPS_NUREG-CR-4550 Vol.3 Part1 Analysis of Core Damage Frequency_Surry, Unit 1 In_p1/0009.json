@@ -1,0 +1,330 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [216, 131, 266, 181], \"label\": \"Valve\"},\n  {\"bbox\": [356, 131, 386, 181], \"label\": \"Check Valve\"},\n  {\"bbox\": [516, 131, 566, 181], \"label\": \"Valve\"},\n  {\"bbox\": [676, 131, 726, 181], \"label\": \"Valve\"},\n  {\"bbox\": [796, 131, 846, 181], \"label\": \"Valve\"},\n  {\"bbox\": [83, 256, 133, 306], \"label\": \"Instrument\"},\n  {\"bbox\": [83, 386, 133, 436], \"label\": \"Instrument\"},\n  {\"bbox\": [83, 516, 133, 566], \"label\": \"Instrument\"},\n  {\"bbox\": [83, 646, 133, 696], \"label\": \"Instrument\"},\n  {\"bbox\": [83, 776, 133, 826], \"label\": \"Instrument\"},\n  {\"bbox\": [216, 256, 266, 306], \"label\": \"Instrument\"},\n  {\"bbox\": [216, 386, 266, 436], \"label\": \"Instrument\"},\n  {\"bbox\": [216, 516, 266, 566], \"label\": \"Instrument\"},\n  {\"bbox\": [216, 646, 266, 696], \"label\": \"Instrument\"},\n  {\"bbox\": [216, 776, 266, 826], \"label\": \"Instrument\"},\n  {\"bbox\": [356, 256, 386, 306], \"label\": \"Instrument\"},\n  {\"bbox\": [356, 386, 386, 436], \"label\": \"Instrument\"},\n  {\"bbox\": [356, 516, 386, 566], \"label\": \"Instrument\"},\n  {\"bbox\": [356, 646, 386, 696], \"label\": \"Instrument\"},\n  {\"bbox\": [356, 776, 386, 826], \"label\": \"Instrument\"},\n  {\"bbox\": [516, 256, 566, 306], \"label\": \"Instrument\"},\n  {\"bbox\": [516, 386, 566, 436], \"label\": \"Instrument\"},\n  {\"bbox\": [516, 516, 566, 566], \"label\": \"Instrument\"},\n  {\"bbox\": [516, 646, 566, 696], \"label\": \"Instrument\"},\n  {\"bbox\": [516, 776, 566, 826], \"label\": \"Instrument\"},\n  {\"bbox\": [676, 256, 726, 306], \"label\": \"Instrument\"},\n  {\"bbox\": [676, 386, 726, 436], \"label\": \"Instrument\"},\n  {\"bbox\": [676, 516, 726, 566], \"label\": \"Instrument\"},\n  {\"bbox\": [676, 646, 726, 696], \"label\": \"Instrument\"},\n  {\"bbox\": [676, 776, 726, 826], \"label\": \"Instrument\"},\n  {\"bbox\": [796, 256, 846, 306], \"label\": \"Instrument\"},\n  {\"bbox\": [796, 386, 846, 436], \"label\": \"Instrument\"},\n  {\"bbox\": [796, 516, 846, 566], \"label\": \"Instrument\"},\n  {\"bbox\": [796, 646, 846, 696], \"label\": \"Instrument\"},\n  {\"bbox\": [796, 776, 846, 826], \"label\": \"Instrument\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1090,
+   "seconds": 100.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    216,
+    131,
+    266,
+    181
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    356,
+    131,
+    386,
+    181
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    516,
+    131,
+    566,
+    181
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    676,
+    131,
+    726,
+    181
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    796,
+    131,
+    846,
+    181
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    83,
+    256,
+    133,
+    306
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    83,
+    386,
+    133,
+    436
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    83,
+    516,
+    133,
+    566
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    83,
+    646,
+    133,
+    696
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    83,
+    776,
+    133,
+    826
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    216,
+    256,
+    266,
+    306
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    216,
+    386,
+    266,
+    436
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    216,
+    516,
+    266,
+    566
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    216,
+    646,
+    266,
+    696
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    216,
+    776,
+    266,
+    826
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    356,
+    256,
+    386,
+    306
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    356,
+    386,
+    386,
+    436
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    356,
+    516,
+    386,
+    566
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    356,
+    646,
+    386,
+    696
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    356,
+    776,
+    386,
+    826
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    516,
+    256,
+    566,
+    306
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    516,
+    386,
+    566,
+    436
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    516,
+    516,
+    566,
+    566
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    516,
+    646,
+    566,
+    696
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    516,
+    776,
+    566,
+    826
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    676,
+    256,
+    726,
+    306
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    676,
+    386,
+    726,
+    436
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    676,
+    516,
+    726,
+    566
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    676,
+    646,
+    726,
+    696
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    676,
+    776,
+    726,
+    826
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    796,
+    256,
+    846,
+    306
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    796,
+    386,
+    846,
+    436
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    796,
+    516,
+    846,
+    566
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    796,
+    646,
+    846,
+    696
+   ],
+   "label": "Instrument"
+  },
+  {
+   "bbox": [
+    796,
+    776,
+    846,
+    826
+   ],
+   "label": "Instrument"
+  }
+ ]
+}

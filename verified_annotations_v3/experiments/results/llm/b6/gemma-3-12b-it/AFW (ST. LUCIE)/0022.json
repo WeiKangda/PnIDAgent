@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"valve\", \"bbox\": [230, 250, 280, 300]},\n  {\"symbol\": \"valve\", \"bbox\": [230, 330, 280, 380]},\n  {\"symbol\": \"valve\", \"bbox\": [230, 410, 280, 460]},\n  {\"symbol\": \"valve\", \"bbox\": [230, 490, 280, 540]},\n  {\"symbol\": \"check valve\", \"bbox\": [290, 250, 320, 280]},\n  {\"symbol\": \"check valve\", \"bbox\": [290, 330, 320, 360]},\n  {\"symbol\": \"check valve\", \"bbox\": [290, 410, 320, 440]},\n  {\"symbol\": \"check valve\", \"bbox\": [290, 490, 320, 520]},\n  {\"symbol\": \"tank\", \"bbox\": [10, 600, 150, 950]},\n  {\"symbol\": \"pump\", \"bbox\": [450, 600, 550, 950]},\n  {\"symbol\": \"reducer\", \"bbox\": [650, 600, 700, 700]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 353,
+   "seconds": 33.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "valve",
+   "bbox": [
+    230,
+    250,
+    280,
+    300
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    230,
+    330,
+    280,
+    380
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    230,
+    410,
+    280,
+    460
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    230,
+    490,
+    280,
+    540
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    290,
+    250,
+    320,
+    280
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    290,
+    330,
+    320,
+    360
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    290,
+    410,
+    320,
+    440
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    290,
+    490,
+    320,
+    520
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    10,
+    600,
+    150,
+    950
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    450,
+    600,
+    550,
+    950
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    650,
+    600,
+    700,
+    700
+   ]
+  }
+ ]
+}

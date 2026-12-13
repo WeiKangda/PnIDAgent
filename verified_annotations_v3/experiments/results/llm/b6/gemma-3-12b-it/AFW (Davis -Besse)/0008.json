@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [170, 200, 250, 350]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 280, 210, 320]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 330, 210, 370]},\n  {\"symbol\": \"valve\", \"bbox\": [650, 280, 730, 320]},\n  {\"symbol\": \"check valve\", \"bbox\": [650, 330, 730, 370]},\n  {\"symbol\": \"tank\", \"bbox\": [10, 100, 150, 250]},\n  {\"symbol\": \"tank\", \"bbox\": [850, 100, 990, 250]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [10, 300, 150, 450]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [850, 300, 990, 450]},\n  {\"symbol\": \"flange\", \"bbox\": [10, 500, 150, 550]},\n  {\"symbol\": \"flange\", \"bbox\": [850, 500, 990, 550]},\n  {\"symbol\": \"reducer\", \"bbox\": [10, 600, 150, 650]},\n  {\"symbol\": \"reducer\", \"bbox\": [850, 600, 990, 650]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 414,
+   "seconds": 38.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    170,
+    200,
+    250,
+    350
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    280,
+    210,
+    320
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    330,
+    210,
+    370
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    650,
+    280,
+    730,
+    320
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    650,
+    330,
+    730,
+    370
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    10,
+    100,
+    150,
+    250
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    850,
+    100,
+    990,
+    250
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    10,
+    300,
+    150,
+    450
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    850,
+    300,
+    990,
+    450
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    10,
+    500,
+    150,
+    550
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    850,
+    500,
+    990,
+    550
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    10,
+    600,
+    150,
+    650
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    850,
+    600,
+    990,
+    650
+   ]
+  }
+ ]
+}

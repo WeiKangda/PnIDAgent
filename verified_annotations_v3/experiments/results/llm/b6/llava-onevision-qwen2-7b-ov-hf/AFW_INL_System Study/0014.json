@@ -1,0 +1,85 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"check valve\",\n        \"x\": 100,\n        \"y\": 200,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"check valve\",\n        \"x\": 500,\n        \"y\": 200,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"steam generator\",\n        \"x\": 250,\n        \"y\": 200,\n        \"width\": 150,\n        \"height\": 150\n    },\n    {\n        \"type\": \"steam generator\",\n        \"x\": 550,\n        \"y\": 200,\n        \"width\": 150,\n        \"height\": 150\n    },\n    {\n        \"type\": \"main feed\",\n        \"x\": 100,\n        \"y\": 300,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"main feed\",\n        \"x\": 500,\n        \"y\": 300,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"steam\",\n        \"x\": 100,\n        \"y\": 400,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"steam\",\n        \"x\": 500,\n        \"y\": 400,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"steam\",\n        \"x\": 250,\n        \"y\": 500,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"steam\",\n        \"x\": 550,\n        \"y\": 500,\n        \"width\": 100,\n        \"height\": 100\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 483,
+   "seconds": 14.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "check valve",
+   "x": 100,
+   "y": 200,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "check valve",
+   "x": 500,
+   "y": 200,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "steam generator",
+   "x": 250,
+   "y": 200,
+   "width": 150,
+   "height": 150
+  },
+  {
+   "type": "steam generator",
+   "x": 550,
+   "y": 200,
+   "width": 150,
+   "height": 150
+  },
+  {
+   "type": "main feed",
+   "x": 100,
+   "y": 300,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "main feed",
+   "x": 500,
+   "y": 300,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "steam",
+   "x": 100,
+   "y": 400,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "steam",
+   "x": 500,
+   "y": 400,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "steam",
+   "x": 250,
+   "y": 500,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "steam",
+   "x": 550,
+   "y": 500,
+   "width": 100,
+   "height": 100
+  }
+ ]
+}

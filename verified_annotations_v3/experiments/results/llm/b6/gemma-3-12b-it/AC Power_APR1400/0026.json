@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here are the bounding box detections for the symbols in the image, formatted as a JSON array:\n\n```json\n[\n  {\"bbox\": [200, 100, 220, 120], \"label\": \"Valve\"},\n  {\"bbox\": [200, 200, 220, 220], \"label\": \"Valve\"},\n  {\"bbox\": [200, 300, 220, 320], \"label\": \"Valve\"},\n  {\"bbox\": [200, 400, 220, 420], \"label\": \"Valve\"},\n  {\"bbox\": [200, 500, 220, 520], \"label\": \"Valve\"},\n  {\"bbox\": [200, 600, 220, 620], \"label\": \"Valve\"},\n  {\"bbox\": [200, 700, 220, 720], \"label\": \"Valve\"},\n  {\"bbox\": [200, 800, 220, 820], \"label\": \"Valve\"},\n  {\"bbox\": [200, 900, 220, 920], \"label\": \"Valve\"}\n]\n```\n\n**Note:**\n\n*   The bounding boxes are approximate due to the image resolution and potential slight variations in symbol appearance.\n*   I've identified the symbols as \"Valve\" based on their appearance.  More specific valve types (e.g., globe valve, gate valve) would require more detailed analysis.",
+   "tokens_in": 357,
+   "tokens_out": 373,
+   "seconds": 36.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    200,
+    100,
+    220,
+    120
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    200,
+    200,
+    220,
+    220
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    200,
+    300,
+    220,
+    320
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    200,
+    400,
+    220,
+    420
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    200,
+    500,
+    220,
+    520
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    200,
+    600,
+    220,
+    620
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    200,
+    700,
+    220,
+    720
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    200,
+    800,
+    220,
+    820
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    200,
+    900,
+    220,
+    920
+   ],
+   "label": "Valve"
+  }
+ ]
+}

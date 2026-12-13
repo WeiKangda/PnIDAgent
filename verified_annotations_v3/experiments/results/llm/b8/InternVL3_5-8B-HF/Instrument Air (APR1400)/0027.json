@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [150, 150, 250, 170], \"text\": \"AIR COMPRESSOR\"},\n    {\"bbox_2d\": [260, 150, 360, 170], \"text\": \"PACKAGE\"},\n    {\"bbox_2d\": [370, 150, 470, 170], \"text\": \"CHG\"},\n    {\"bbox_2d\": [480, 150, 580, 170], \"text\": \"V1\"},\n    {\"bbox_2d\": [590, 150, 690, 170], \"text\": \"-\"},\n    {\"bbox_2d\": [700, 150, 800, 170], \"text\": \"TRIANGLE\"},\n    {\"bbox_2d\": [810, 150, 910, 170], \"text\": \"V1\"},\n    {\"bbox_2d\": [920, 150, 1000, 170], \"text\": \"ARROW\"}\n]\n```\n\nNote: The coordinates are approximations based on visual inspection. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 334,
+   "seconds": 13.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    150,
+    250,
+    170
+   ],
+   "text": "AIR COMPRESSOR"
+  },
+  {
+   "bbox_2d": [
+    260,
+    150,
+    360,
+    170
+   ],
+   "text": "PACKAGE"
+  },
+  {
+   "bbox_2d": [
+    370,
+    150,
+    470,
+    170
+   ],
+   "text": "CHG"
+  },
+  {
+   "bbox_2d": [
+    480,
+    150,
+    580,
+    170
+   ],
+   "text": "V1"
+  },
+  {
+   "bbox_2d": [
+    590,
+    150,
+    690,
+    170
+   ],
+   "text": "-"
+  },
+  {
+   "bbox_2d": [
+    700,
+    150,
+    800,
+    170
+   ],
+   "text": "TRIANGLE"
+  },
+  {
+   "bbox_2d": [
+    810,
+    150,
+    910,
+    170
+   ],
+   "text": "V1"
+  },
+  {
+   "bbox_2d": [
+    920,
+    150,
+    1000,
+    170
+   ],
+   "text": "ARROW"
+  }
+ ]
+}

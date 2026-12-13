@@ -1,0 +1,33 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the top-left corner of the image and includes the following labels:\n\n* MDPCSIB (1-CS-P-1B)\n* TO OSR\n\nThe text is written in a simple, sans-serif font and is centered within the image. The background of the image is white, providing a clean and neutral backdrop for the text.\n\nTo determine the bounding box coordinates for each line of text, we can use the following measurements:\n\n* MDPCSIB (1-CS-P-1B):\n\t+ x1: 50\n\t+ y1: 50\n\t+ x2: 200\n\t+ y2: 100\n* TO OSR:\n\t+ x1: 300\n\t+ y1: 50\n\t+ x2: 400\n\t+ y2: 100\n\nThese coordinates are based on the assumption that the image is 1000 pixels wide and 1000 pixels tall, with the origin (0,0) located at the top-left corner of the image.\n\nHere is the JSON output for each line of text:\n\n```\n[\n  {\n    \"bbox_2d\": [50, 50, 200, 100],\n    \"text\": \"MDPCSIB (1-CS-P-1B)\"\n  },\n  {\n    \"bbox_2d\": [300, 50, 400, 100],\n    \"text\": \"TO OSR\"\n  }\n]\n```\n\nNote that the exact coordinates may vary depending on the specific requirements of the application or system using this data.",
+   "tokens_in": 108,
+   "tokens_out": 336,
+   "seconds": 18.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    50,
+    50,
+    200,
+    100
+   ],
+   "text": "MDPCSIB (1-CS-P-1B)"
+  },
+  {
+   "bbox_2d": [
+    300,
+    50,
+    400,
+    100
+   ],
+   "text": "TO OSR"
+  }
+ ]
+}

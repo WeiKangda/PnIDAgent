@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n* \"TO SWITCH\" is located at (0, 0.5)\n* \"III)\" is located at (0, 0.8)\n* \"3.8KV\" is located at (0.5, 0.8)\n* \"X\" is located at (0.5, 0.9)\n* \"H\" is located at (0.5, 0.7)\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0.5, 0.5, 0.5], \"text\": \"TO SWITCH\"}, {\"bbox_2d\": [0, 0.8, 0.5, 0.8], \"text\": \"III)\"}, {\"bbox_2d\": [0.5, 0.8, 0.5, 0.9], \"text\": \"3.8KV\"}, {\"bbox_2d\": [0.5, 0.9, 0.5, 0.9], \"text\": \"X\"}, {\"bbox_2d\": [0.5, 0.7, 0.5, 0.7], \"text\": \"H\"}]",
+   "tokens_in": 108,
+   "tokens_out": 279,
+   "seconds": 17.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "text": "TO SWITCH"
+  },
+  {
+   "bbox_2d": [
+    0,
+    0.8,
+    0.5,
+    0.8
+   ],
+   "text": "III)"
+  },
+  {
+   "bbox_2d": [
+    0.5,
+    0.8,
+    0.5,
+    0.9
+   ],
+   "text": "3.8KV"
+  },
+  {
+   "bbox_2d": [
+    0.5,
+    0.9,
+    0.5,
+    0.9
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    0.5,
+    0.7,
+    0.5,
+    0.7
+   ],
+   "text": "H"
+  }
+ ]
+}

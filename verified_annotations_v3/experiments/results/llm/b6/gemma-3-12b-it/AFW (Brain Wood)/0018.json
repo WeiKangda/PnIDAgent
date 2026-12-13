@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Tank\", \"bbox\": [150, 650, 250, 750]},\n  {\"symbol\": \"Tank\", \"bbox\": [350, 650, 450, 750]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [100, 550, 150, 600]},\n  {\"symbol\": \"Valve\", \"bbox\": [100, 500, 150, 550]},\n  {\"symbol\": \"Valve\", \"bbox\": [100, 400, 150, 450]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [100, 300, 150, 350]},\n  {\"symbol\": \"Valve\", \"bbox\": [100, 200, 150, 250]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [300, 550, 350, 600]},\n  {\"symbol\": \"Valve\", \"bbox\": [300, 500, 350, 550]},\n  {\"symbol\": \"Valve\", \"bbox\": [300, 400, 350, 450]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [300, 300, 350, 350]},\n  {\"symbol\": \"Valve\", \"bbox\": [300, 200, 350, 250]},\n  {\"symbol\": \"Pump\", \"bbox\": [100, 100, 150, 150]},\n  {\"symbol\": \"Pump\", \"bbox\": [300, 100, 350, 150]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 447,
+   "seconds": 41.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Tank",
+   "bbox": [
+    150,
+    650,
+    250,
+    750
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    350,
+    650,
+    450,
+    750
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    100,
+    550,
+    150,
+    600
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    100,
+    500,
+    150,
+    550
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    100,
+    400,
+    150,
+    450
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    100,
+    300,
+    150,
+    350
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    100,
+    200,
+    150,
+    250
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    300,
+    550,
+    350,
+    600
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    300,
+    500,
+    350,
+    550
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    300,
+    400,
+    350,
+    450
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    300,
+    300,
+    350,
+    350
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    300,
+    200,
+    350,
+    250
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    100,
+    100,
+    150,
+    150
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    300,
+    100,
+    350,
+    150
+   ]
+  }
+ ]
+}

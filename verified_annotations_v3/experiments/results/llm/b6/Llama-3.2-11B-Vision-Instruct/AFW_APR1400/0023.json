@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various symbols. The symbols are:\n\n*   **PC**: A pressure controller, located at the top left of the diagram, with coordinates (100, 100).\n*   **SG2**: A steam generator, located at the bottom left of the diagram, with coordinates (100, 500).\n*   **MAIN STEAM**: A main steam line, located at the top right of the diagram, with coordinates (900, 100).\n\nThe following is the JSON output of the coordinates:\n\n```\n{\n    \"PC\": [100, 100],\n    \"SG2\": [100, 500],\n    \"MAIN STEAM\": [900, 100]\n}\n```",
+   "tokens_in": 96,
+   "tokens_out": 147,
+   "seconds": 9.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

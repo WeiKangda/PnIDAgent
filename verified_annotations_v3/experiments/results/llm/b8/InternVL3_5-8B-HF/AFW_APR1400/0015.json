@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 150, 150], \"text\": \"V1003A\"},\n    {\"bbox_2d\": [200, 100, 250, 150], \"text\": \"V1022B\"},\n    {\"bbox_2d\": [300, 100, 350, 150], \"text\": \"V1020B\"},\n    {\"bbox_2d\": [400, 100, 450, 150], \"text\": \"AT-V008\"},\n    {\"bbox_2d\": [500, 100, 550, 150], \"text\": \"FO\"},\n    {\"bbox_2d\": [600, 100, 650, 150], \"text\": \"DC\"},\n    {\"bbox_2d\": [700, 100, 750, 150], \"text\": \"V043\"},\n    {\"bbox_2d\": [800, 100, 850, 150], \"text\": \"PC\"},\n    {\"bbox_2d\": [900, 100, 950, 150], \"text\": \"OUTSIDE\"},\n    {\"bbox_2d\": [900, 200, 950, 250], \"text\": \"CONTAINMENT\"},\n    {\"bbox_2d\": [100, 300, 150, 350], \"text\": \"3\"},\n    {\"bbox_2d\": [200, 300, 250, 350], \"text\": \"2\"},\n    {\"bbox_2d\": [300, 300, 350, 350], \"text\": \"N\"},\n    {\"bbox_2d\": [400, 300, 450, 350], \"text\": \"FROM AUX. STEAM\"},\n    {\"bbox_2d\": [500, 300, 550, 350], \"text\": \"3\"},\n    {\"bbox_2d\": [600, 300, 650, 350], \"text\": \"2\"},\n    {\"bbox_2d\": [700, 300, 750, 350], \"text\": \"N\"},\n    {\"bbox_2d\": [800, 300, 850, 350], \"text\": \"TO CONDENSER\"},\n    {\"bbox_2d\": [900, 300, 950, 350, \"FO\"],\n    {\"bbox_2d\": [100, 400, 150, 450], \"text\": \"S\"},\n    {\"bbox_2d\": [200, 400, 250, 450], \"text\": \"M\"},\n    {\"bbox_2d\": [300, 400, 350, 450], \"text\": \"DC\"},\n    {\"bbox_2d\": [400, 400, 450, 450], \"text\": \"FO\"},\n    {\"bbox_2d\": [500, 400, 550, 450], \"text\": \"AT-V008\"},\n    {\"bbox_2d\": [600, 400, 650, 450], \"text\": \"S\"},\n    {\"bbox_2d\": [700, 400, 750, 450], \"text\": \"M\"},\n    {\"bbox_2d\": [800, 400, 850, 450], \"text\": \"DC\"},\n    {\"bbox_2d\": [900, 400, 950, 450], \"text\": \"PC\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise image analysis.",
+   "tokens_in": 370,
+   "tokens_out": 1014,
+   "seconds": 39.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

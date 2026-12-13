@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram (P&ID) with various components and labels. The diagram is divided into sections, each representing a different part of the system.\n\nHere are the coordinates and text for each line of text in the image:\n\n*   **Title**\n    *   Bounding box: [0, 0, 1000, 100]\n    *   Text: \"P&ID\"\n*   **Section 1**\n    *   Bounding box: [0, 100, 1000, 200]\n    *   Text: \"Pump\"\n*   **Section 2**\n    *   Bounding box: [0, 200, 1000, 300]\n    *   Text: \"Valve\"\n*   **Section 3**\n    *   Bounding box: [0, 300, 1000, 400]\n    *   Text: \"Tank\"\n*   **Section 4**\n    *   Bounding box: [0, 400, 1000, 500]\n    *   Text: \"Pump\"\n*   **Section 5**\n    *   Bounding box: [0, 500, 1000, 600]\n    *   Text: \"Valve\"\n*   **Section 6**\n    *   Bounding box: [0, 600, 1000, 700]\n    *   Text: \"Tank\"\n*   **Section 7**\n    *   Bounding box: [0, 700, 1000, 800]\n    *   Text: \"Pump\"\n*   **Section 8**\n    *   Bounding box: [0, 800, 1000, 900]\n    *   Text: \"Valve\"\n*   **Section 9**\n    *   Bounding box: [0, 900, 1000, 1000]\n    *   Text: \"Tank\"\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 1000, 100], \"text\": \"P&ID\"}, {\"bbox_2d\": [0, 100, 1000, 200], \"text\": \"Pump\"}, {\"bbox_2d\": [0, 200, 1000, 300], \"text\": \"Valve\"}, {\"bbox_2d\": [0, 300, 1000, 400], \"text\": \"Tank\"}, {\"bbox_2d\": [0, 400, 1000, 500], \"text\": \"Pump\"}, {\"bbox_2d\": [0, 500, 1000, 600], \"text\": \"Valve\"}, {\"bbox_2d\": [0, 600, 1000, 700], \"text\": \"Tank\"}, {\"bbox_2d\": [0, 700, 1000, 800], \"text\": \"Pump\"}, {\"bbox_2d\": [0, 800, 1000, 900], \"text\": \"Valve\"}, {\"bbox_2d\": [0, 900, 1000, 1000], \"text\": \"Tank\"}]",
+   "tokens_in": 108,
+   "tokens_out": 675,
+   "seconds": 36.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

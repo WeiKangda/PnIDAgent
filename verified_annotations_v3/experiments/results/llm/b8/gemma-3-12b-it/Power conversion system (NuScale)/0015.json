@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here\u2019s the JSON output containing the bounding box coordinates and the text for each label, tag, and note in the image:\n\n```json\n[\n  {\"bbox_2d\": [100, 100, 250, 180], \"text\": \"Filter\"},\n  {\"bbox_2d\": [350, 150, 400, 180], \"text\": \"TGS\"},\n  {\"bbox_2d\": [350, 250, 400, 280], \"text\": \"CFWS\"},\n  {\"bbox_2d\": [600, 150, 650, 180], \"text\": \"TGS\"},\n  {\"bbox_2d\": [600, 250, 650, 280], \"text\": \"CFWS\"},\n  {\"bbox_2d\": [100, 400, 200, 450], \"text\": \"Duct\"},\n  {\"bbox_2d\": [100, 600, 200, 650], \"text\": \"From Ci\"},\n  {\"bbox_2d\": [600, 600, 650, 650], \"text\": \"To Cooli\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 316,
+   "seconds": 29.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    250,
+    180
+   ],
+   "text": "Filter"
+  },
+  {
+   "bbox_2d": [
+    350,
+    150,
+    400,
+    180
+   ],
+   "text": "TGS"
+  },
+  {
+   "bbox_2d": [
+    350,
+    250,
+    400,
+    280
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    600,
+    150,
+    650,
+    180
+   ],
+   "text": "TGS"
+  },
+  {
+   "bbox_2d": [
+    600,
+    250,
+    650,
+    280
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    450
+   ],
+   "text": "Duct"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    200,
+    650
+   ],
+   "text": "From Ci"
+  },
+  {
+   "bbox_2d": [
+    600,
+    600,
+    650,
+    650
+   ],
+   "text": "To Cooli"
+  }
+ ]
+}

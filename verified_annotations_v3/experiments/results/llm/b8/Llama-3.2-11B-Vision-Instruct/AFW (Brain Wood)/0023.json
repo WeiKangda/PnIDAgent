@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various symbols and labels. The diagram is divided into sections by vertical dashed lines, and each section has a label or tag. The labels are written in a vertical orientation, with the text running from top to bottom.\n\nHere is the list of text and their corresponding bounding box coordinates:\n\n*   **DD/SG-1B**: \n    *   Bounding box coordinates: [0, 0, 1000, 100]\n    *   Text: DD/SG-1B\n*   **MD**: \n    *   Bounding box coordinates: [0, 0, 1000, 100]\n    *   Text: MD\n*   **MW**: \n    *   Bounding box coordinates: [0, 0, 1000, 100]\n    *   Text: MW\n\nThe bounding box coordinates are given in the format [x1, y1, x2, y2], where (x1, y1) is the top-left corner of the bounding box and (x2, y2) is the bottom-right corner. The coordinates are on a 0-1000 scale, with 0,0 being the top-left corner of the image and 1000,1000 being the bottom-right corner.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 1000, 100], \"text\": \"DD/SG-1B\"}, {\"bbox_2d\": [0, 0, 1000, 100], \"text\": \"MD\"}, {\"bbox_2d\": [0, 0, 1000, 100], \"text\": \"MW\"}]",
+   "tokens_in": 108,
+   "tokens_out": 357,
+   "seconds": 20.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

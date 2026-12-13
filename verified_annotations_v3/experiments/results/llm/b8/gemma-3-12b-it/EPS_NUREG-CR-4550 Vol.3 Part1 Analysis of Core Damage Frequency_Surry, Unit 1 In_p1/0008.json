@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here\u2019s the JSON output containing the bounding box coordinates and text for each label in the provided P&ID image:\n\n```json\n[\n  {\"bbox_2d\": [10, 10, 60, 60], \"text\": \"RSS A\"},\n  {\"bbox_2d\": [10, 80, 60, 120], \"text\": \"RSS B\"},\n  {\"bbox_2d\": [150, 10, 200, 60], \"text\": \"TO UNIT 2\"},\n  {\"bbox_2d\": [200, 10, 250, 60], \"text\": \"DG 3\"},\n  {\"bbox_2d\": [300, 10, 350, 60], \"text\": \"1H\"},\n  {\"bbox_2d\": [300, 80, 350, 120], \"text\": \"STUB\"},\n  {\"bbox_2d\": [400, 10, 450, 60], \"text\": \"1J\"},\n  {\"bbox_2d\": [400, 80, 450, 120], \"text\": \"STUB\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 300,
+   "seconds": 27.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    60,
+    60
+   ],
+   "text": "RSS A"
+  },
+  {
+   "bbox_2d": [
+    10,
+    80,
+    60,
+    120
+   ],
+   "text": "RSS B"
+  },
+  {
+   "bbox_2d": [
+    150,
+    10,
+    200,
+    60
+   ],
+   "text": "TO UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    250,
+    60
+   ],
+   "text": "DG 3"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    350,
+    60
+   ],
+   "text": "1H"
+  },
+  {
+   "bbox_2d": [
+    300,
+    80,
+    350,
+    120
+   ],
+   "text": "STUB"
+  },
+  {
+   "bbox_2d": [
+    400,
+    10,
+    450,
+    60
+   ],
+   "text": "1J"
+  },
+  {
+   "bbox_2d": [
+    400,
+    80,
+    450,
+    120
+   ],
+   "text": "STUB"
+  }
+ ]
+}

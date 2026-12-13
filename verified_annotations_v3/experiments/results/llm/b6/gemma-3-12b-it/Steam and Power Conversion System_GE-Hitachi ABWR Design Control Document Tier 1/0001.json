@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"MSV\", \"bbox\": [230, 260, 280, 320]},\n  {\"symbol\": \"CV\", \"bbox\": [230, 360, 280, 420]},\n  {\"symbol\": \"MS\", \"bbox\": [450, 360, 550, 460]},\n  {\"symbol\": \"X\", \"bbox\": [570, 380, 610, 420]},\n  {\"symbol\": \"Y\", \"bbox\": [720, 380, 760, 420]},\n  {\"symbol\": \"Heat Exchanger\", \"bbox\": [600, 300, 750, 450]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 198,
+   "seconds": 16.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "MSV",
+   "bbox": [
+    230,
+    260,
+    280,
+    320
+   ]
+  },
+  {
+   "symbol": "CV",
+   "bbox": [
+    230,
+    360,
+    280,
+    420
+   ]
+  },
+  {
+   "symbol": "MS",
+   "bbox": [
+    450,
+    360,
+    550,
+    460
+   ]
+  },
+  {
+   "symbol": "X",
+   "bbox": [
+    570,
+    380,
+    610,
+    420
+   ]
+  },
+  {
+   "symbol": "Y",
+   "bbox": [
+    720,
+    380,
+    760,
+    420
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    600,
+    300,
+    750,
+    450
+   ]
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines and symbols. The diagram is divided into sections, each representing a different part of the system. The lines are labeled with numbers and letters, indicating the different components and their connections.\n\nHere are the details of the diagram:\n\n*   **Section 1:**\n    *   The first section shows a large tank with a pipe connected to it. The tank is labeled \"T-1\" and the pipe is labeled \"P-1\".\n    *   There is a valve labeled \"V-1\" located near the tank.\n*   **Section 2:**\n    *   The second section shows a series of pipes connected to each other. The pipes are labeled \"P-2\", \"P-3\", and \"P-4\".\n    *   There is a valve labeled \"V-2\" located near the middle of the section.\n*   **Section 3:**\n    *   The third section shows a large pump with a pipe connected to it. The pump is labeled \"P-5\" and the pipe is labeled \"P-6\".\n    *   There is a valve labeled \"V-3\" located near the pump.\n*   **Section 4:**\n    *   The fourth section shows a series of pipes connected to each other. The pipes are labeled \"P-7\", \"P-8\", and \"P-9\".\n    *   There is a valve labeled \"V-4\" located near the middle of the section.\n\nOverall, the diagram shows a complex system with multiple components and connections. The labels and symbols provide important information about the system's operation and functionality.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"T-1\"}, {\"bbox_2d\": [200, 0, 300, 100], \"text\": \"P-1\"}, {\"bbox_2d\": [400, 0, 500, 100], \"text\": \"V-1\"}, {\"bbox_2d\": [600, 0, 700, 100], \"text\": \"P-2\"}, {\"bbox_2d\": [800, 0, 900, 100], \"text\": \"P-3\"}, {\"bbox_2d\": [1000, 0, 1100, 100], \"text\": \"P-4\"}, {\"bbox_2d\": [1200, 0, 1300, 100], \"text\": \"V-2\"}, {\"bbox_2d\": [1400, 0, 1500, 100], \"text\": \"P-5\"}, {\"bbox_2d\": [1600, 0, 1700, 100], \"text\": \"P-6\"}, {\"bbox_2d\": [1800, 0, 1900, 100], \"text\": \"V-3\"}, {\"bbox_2d\": [2000, 0, 2100, 100], \"text\": \"P-7\"}, {\"bbox_2d\": [2200, 0, 2300, 100], \"text\": \"P-8\"}, {\"bbox_2d\": [2400, 0, 2500, 100], \"text\": \"P-9\"}, {\"bbox_2d\": [2600, 0, 2700, 100], \"text\": \"V-4\"}]",
+   "tokens_in": 108,
+   "tokens_out": 729,
+   "seconds": 38.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "text": "T-1"
+  },
+  {
+   "bbox_2d": [
+    200,
+    0,
+    300,
+    100
+   ],
+   "text": "P-1"
+  },
+  {
+   "bbox_2d": [
+    400,
+    0,
+    500,
+    100
+   ],
+   "text": "V-1"
+  },
+  {
+   "bbox_2d": [
+    600,
+    0,
+    700,
+    100
+   ],
+   "text": "P-2"
+  },
+  {
+   "bbox_2d": [
+    800,
+    0,
+    900,
+    100
+   ],
+   "text": "P-3"
+  },
+  {
+   "bbox_2d": [
+    1000,
+    0,
+    1100,
+    100
+   ],
+   "text": "P-4"
+  },
+  {
+   "bbox_2d": [
+    1200,
+    0,
+    1300,
+    100
+   ],
+   "text": "V-2"
+  },
+  {
+   "bbox_2d": [
+    1400,
+    0,
+    1500,
+    100
+   ],
+   "text": "P-5"
+  },
+  {
+   "bbox_2d": [
+    1600,
+    0,
+    1700,
+    100
+   ],
+   "text": "P-6"
+  },
+  {
+   "bbox_2d": [
+    1800,
+    0,
+    1900,
+    100
+   ],
+   "text": "V-3"
+  },
+  {
+   "bbox_2d": [
+    2000,
+    0,
+    2100,
+    100
+   ],
+   "text": "P-7"
+  },
+  {
+   "bbox_2d": [
+    2200,
+    0,
+    2300,
+    100
+   ],
+   "text": "P-8"
+  },
+  {
+   "bbox_2d": [
+    2400,
+    0,
+    2500,
+    100
+   ],
+   "text": "P-9"
+  },
+  {
+   "bbox_2d": [
+    2600,
+    0,
+    2700,
+    100
+   ],
+   "text": "V-4"
+  }
+ ]
+}

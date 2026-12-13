@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [170, 660, 250, 760]},\n  {\"symbol\": \"pump\", \"bbox\": [170, 780, 250, 880]},\n  {\"symbol\": \"pump\", \"bbox\": [580, 660, 660, 760]},\n  {\"symbol\": \"pump\", \"bbox\": [580, 780, 660, 880]},\n  {\"symbol\": \"pump\", \"bbox\": [580, 900, 660, 1000]},\n  {\"symbol\": \"pump\", \"bbox\": [170, 900, 250, 1000]},\n  {\"symbol\": \"transformer\", \"bbox\": [300, 450, 450, 550]},\n  {\"symbol\": \"motor\", \"bbox\": [450, 500, 500, 600]},\n  {\"symbol\": \"switchgear\", \"bbox\": [0, 0, 150, 100]},\n  {\"symbol\": \"switchgear\", \"bbox\": [850, 0, 1000, 100]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 318,
+   "seconds": 29.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    170,
+    660,
+    250,
+    760
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    170,
+    780,
+    250,
+    880
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    580,
+    660,
+    660,
+    760
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    580,
+    780,
+    660,
+    880
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    580,
+    900,
+    660,
+    1000
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    170,
+    900,
+    250,
+    1000
+   ]
+  },
+  {
+   "symbol": "transformer",
+   "bbox": [
+    300,
+    450,
+    450,
+    550
+   ]
+  },
+  {
+   "symbol": "motor",
+   "bbox": [
+    450,
+    500,
+    500,
+    600
+   ]
+  },
+  {
+   "symbol": "switchgear",
+   "bbox": [
+    0,
+    0,
+    150,
+    100
+   ]
+  },
+  {
+   "symbol": "switchgear",
+   "bbox": [
+    850,
+    0,
+    1000,
+    100
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The text in the image is as follows:\n\n* CVCS\n* FCV\n* HCV\n* RHR\n* RWST\n* CHEMICAL AND VOLUME FLOW CONTROL VALVE\n* HAND CONTROL VALVE\n* RESIDUAL HEAT REMOVAL\n* REFUELING WATER STOP\n* MOTOR OPERATED VALVE\n\nThe bounding box coordinates for each line of text are as follows:\n\n* CVCS: [0, 0, 100, 20]\n* FCV: [0, 0, 100, 20]\n* HCV: [0, 0, 100, 20]\n* RHR: [0, 0, 100, 20]\n* RWST: [0, 0, 100, 20]\n* CHEMICAL AND VOLUME FLOW CONTROL VALVE: [0, 20, 100, 40]\n* HAND CONTROL VALVE: [0, 20, 100, 40]\n* RESIDUAL HEAT REMOVAL: [0, 20, 100, 40]\n* REFUELING WATER STOP: [0, 20, 100, 40]\n* MOTOR OPERATED VALVE: [0, 40, 100, 60]\n\nThe JSON output is as follows:\n\n[{\"bbox_2d\": [0, 0, 100, 20], \"text\": \"CVCS\"}, {\"bbox_2d\": [0, 0, 100, 20], \"text\": \"FCV\"}, {\"bbox_2d\": [0, 0, 100, 20], \"text\": \"HCV\"}, {\"bbox_2d\": [0, 0, 100, 20], \"text\": \"RHR\"}, {\"bbox_2d\": [0, 0, 100, 20], \"text\": \"RWST\"}, {\"bbox_2d\": [0, 20, 100, 40], \"text\": \"CHEMICAL AND VOLUME FLOW CONTROL VALVE\"}, {\"bbox_2d\": [0, 20, 100, 40], \"text\": \"HAND CONTROL VALVE\"}, {\"bbox_2d\": [0, 20, 100, 40], \"text\": \"RESIDUAL HEAT REMOVAL\"}, {\"bbox_2d\": [0, 20, 100, 40], \"text\": \"REFUELING WATER STOP\"}, {\"bbox_2d\": [0, 40, 100, 60], \"text\": \"MOTOR OPERATED VALVE\"}]",
+   "tokens_in": 108,
+   "tokens_out": 552,
+   "seconds": 30.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

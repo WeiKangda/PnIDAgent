@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [136, 136, 226, 186], \"text\": \"ESW\\nPUMP\\nPP01B\"},\n  {\"bbox_2d\": [413, 136, 436, 166], \"text\": \"V0046\"},\n  {\"bbox_2d\": [436, 136, 456, 156], \"text\": \"M\"},\n  {\"bbox_2d\": [413, 336, 436, 366], \"text\": \"V0048\"},\n  {\"bbox_2d\": [436, 336, 456, 356], \"text\": \"M\"},\n  {\"bbox_2d\": [413, 186, 436, 216], \"text\": \"V1002\"},\n  {\"bbox_2d\": [10, 10, 110, 40], \"text\": \"ATE\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 266,
+   "seconds": 23.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    136,
+    136,
+    226,
+    186
+   ],
+   "text": "ESW\nPUMP\nPP01B"
+  },
+  {
+   "bbox_2d": [
+    413,
+    136,
+    436,
+    166
+   ],
+   "text": "V0046"
+  },
+  {
+   "bbox_2d": [
+    436,
+    136,
+    456,
+    156
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    413,
+    336,
+    436,
+    366
+   ],
+   "text": "V0048"
+  },
+  {
+   "bbox_2d": [
+    436,
+    336,
+    456,
+    356
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    413,
+    186,
+    436,
+    216
+   ],
+   "text": "V1002"
+  },
+  {
+   "bbox_2d": [
+    10,
+    10,
+    110,
+    40
+   ],
+   "text": "ATE"
+  }
+ ]
+}

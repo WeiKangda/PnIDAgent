@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image.\n\n```json\n[\n  {\"bbox_2d\": [100, 100, 150, 150], \"text\": \"1\"},\n  {\"bbox_2d\": [100, 200, 150, 250], \"text\": \"2\"},\n  {\"bbox_2d\": [100, 300, 150, 350], \"text\": \"3\"},\n  {\"bbox_2d\": [100, 400, 150, 450], \"text\": \"4\"},\n  {\"bbox_2d\": [100, 500, 150, 550], \"text\": \"5\"},\n  {\"bbox_2d\": [100, 600, 150, 650], \"text\": \"6\"},\n  {\"bbox_2d\": [100, 700, 150, 750], \"text\": \"7\"},\n  {\"bbox_2d\": [100, 800, 150, 850], \"text\": \"8\"},\n  {\"bbox_2d\": [100, 900, 150, 950], \"text\": \"9\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the nature of image analysis.\n*   The text is extracted based on the visible characters in the image.",
+   "tokens_in": 371,
+   "tokens_out": 370,
+   "seconds": 33.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    150,
+    150
+   ],
+   "text": "1"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    150,
+    250
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    150,
+    350
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    150,
+    450
+   ],
+   "text": "4"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    150,
+    550
+   ],
+   "text": "5"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    150,
+    650
+   ],
+   "text": "6"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    150,
+    750
+   ],
+   "text": "7"
+  },
+  {
+   "bbox_2d": [
+    100,
+    800,
+    150,
+    850
+   ],
+   "text": "8"
+  },
+  {
+   "bbox_2d": [
+    100,
+    900,
+    150,
+    950
+   ],
+   "text": "9"
+  }
+ ]
+}

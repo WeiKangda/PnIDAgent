@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [137, 0, 157, 12], \"text\": \"V\"},\n\t{\"bbox_2d\": [177, 48, 207, 108], \"text\": \"V4003\"},\n\t{\"bbox_2d\": [137, 157, 157, 207], \"text\": \"V\"},\n\t{\"bbox_2d\": [177, 266, 207, 326], \"text\": \"V4004\"},\n\t{\"bbox_2d\": [117, 166, 137, 446], \"text\": \"CLOSED LOOP COOLING TOWER\"},\n\t{\"bbox_2d\": [157, 266, 177, 326], \"text\": \"HE03\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 218,
+   "seconds": 11.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    137,
+    0,
+    157,
+    12
+   ],
+   "text": "V"
+  },
+  {
+   "bbox_2d": [
+    177,
+    48,
+    207,
+    108
+   ],
+   "text": "V4003"
+  },
+  {
+   "bbox_2d": [
+    137,
+    157,
+    157,
+    207
+   ],
+   "text": "V"
+  },
+  {
+   "bbox_2d": [
+    177,
+    266,
+    207,
+    326
+   ],
+   "text": "V4004"
+  },
+  {
+   "bbox_2d": [
+    117,
+    166,
+    137,
+    446
+   ],
+   "text": "CLOSED LOOP COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    157,
+    266,
+    177,
+    326
+   ],
+   "text": "HE03"
+  }
+ ]
+}

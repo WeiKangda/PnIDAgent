@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [156, 232, 256, 657], \"text\": \"FEED/SG1\"},\n\t{\"bbox_2d\": [516, 0, 576, 157], \"text\": \"ST\"},\n\t{\"bbox_2d\": [516, 157, 576, 315], \"text\": \"GENER\"},\n\t{\"bbox_2d\": [676, 0, 776, 157], \"text\": \"TDI-STM-\"},\n\t{\"bbox_2d\": [156, 912, 256, 999], \"text\": \"SG1\"},\n\t{\"bbox_2d\": [356, 912, 456, 999], \"text\": \"SG2\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 211,
+   "seconds": 8.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    156,
+    232,
+    256,
+    657
+   ],
+   "text": "FEED/SG1"
+  },
+  {
+   "bbox_2d": [
+    516,
+    0,
+    576,
+    157
+   ],
+   "text": "ST"
+  },
+  {
+   "bbox_2d": [
+    516,
+    157,
+    576,
+    315
+   ],
+   "text": "GENER"
+  },
+  {
+   "bbox_2d": [
+    676,
+    0,
+    776,
+    157
+   ],
+   "text": "TDI-STM-"
+  },
+  {
+   "bbox_2d": [
+    156,
+    912,
+    256,
+    999
+   ],
+   "text": "SG1"
+  },
+  {
+   "bbox_2d": [
+    356,
+    912,
+    456,
+    999
+   ],
+   "text": "SG2"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [50, 870, 92, 1000], \"text\": \"STEAM\"},\n\t{\"bbox_2d\": [104, 856, 138, 1000], \"text\": \"ERATOR\"},\n\t{\"bbox_2d\": [158, 888, 192, 1000], \"text\": \"TAKE\"},\n\t{\"bbox_2d\": [392, 870, 430, 1000], \"text\": \"STEAM\"},\n\t{\"bbox_2d\": [444, 856, 478, 1000], \"text\": \"ERATOR\"},\n\t{\"bbox_2d\": [496, 888, 530, 1000], \"text\": \"TAKE\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 215,
+   "seconds": 8.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    50,
+    870,
+    92,
+    1000
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    104,
+    856,
+    138,
+    1000
+   ],
+   "text": "ERATOR"
+  },
+  {
+   "bbox_2d": [
+    158,
+    888,
+    192,
+    1000
+   ],
+   "text": "TAKE"
+  },
+  {
+   "bbox_2d": [
+    392,
+    870,
+    430,
+    1000
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    444,
+    856,
+    478,
+    1000
+   ],
+   "text": "ERATOR"
+  },
+  {
+   "bbox_2d": [
+    496,
+    888,
+    530,
+    1000
+   ],
+   "text": "TAKE"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [10, 10, 110, 110], \"text\": \"CTION\"},\n  {\"bbox_2d\": [200, 10, 300, 110], \"text\": \"13.8KV\"},\n  {\"bbox_2d\": [200, 130, 300, 230], \"text\": \"4.16KV\"},\n  {\"bbox_2d\": [400, 10, 500, 110], \"text\": \"UNIT AUX. XFMR 1M\"},\n  {\"bbox_2d\": [10, 250, 110, 350], \"text\": \"CONDENSATE PUMP A\\nW BOOSTER A.C.\"},\n  {\"bbox_2d\": [200, 350, 300, 450], \"text\": \"PERMANENT\\nNON-SAFETY\\n4.16KV SWGR 1M\"},\n  {\"bbox_2d\": [400, 350, 500, 450], \"text\": \"M\"},\n  {\"bbox_2d\": [600, 10, 700, 110], \"text\": \"TO AAC SW\"},\n  {\"bbox_2d\": [600, 350, 700, 450], \"text\": \"1M\"},\n  {\"bbox_2d\": [150, 250, 160, 260], \"text\": \"NO\"},\n  {\"bbox_2d\": [350, 250, 360, 260], \"text\": \"NO\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 428,
+   "seconds": 38.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    110,
+    110
+   ],
+   "text": "CTION"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    300,
+    110
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    200,
+    130,
+    300,
+    230
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    400,
+    10,
+    500,
+    110
+   ],
+   "text": "UNIT AUX. XFMR 1M"
+  },
+  {
+   "bbox_2d": [
+    10,
+    250,
+    110,
+    350
+   ],
+   "text": "CONDENSATE PUMP A\nW BOOSTER A.C."
+  },
+  {
+   "bbox_2d": [
+    200,
+    350,
+    300,
+    450
+   ],
+   "text": "PERMANENT\nNON-SAFETY\n4.16KV SWGR 1M"
+  },
+  {
+   "bbox_2d": [
+    400,
+    350,
+    500,
+    450
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    600,
+    10,
+    700,
+    110
+   ],
+   "text": "TO AAC SW"
+  },
+  {
+   "bbox_2d": [
+    600,
+    350,
+    700,
+    450
+   ],
+   "text": "1M"
+  },
+  {
+   "bbox_2d": [
+    150,
+    250,
+    160,
+    260
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    350,
+    250,
+    360,
+    260
+   ],
+   "text": "NO"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [136, 116, 186, 141], \"text\": \"CCWS\"},\n  {\"bbox_2d\": [136, 266, 186, 291], \"text\": \"CCWS\"},\n  {\"bbox_2d\": [221, 146, 281, 181], \"text\": \"CCWS HX\"},\n  {\"bbox_2d\": [221, 296, 281, 329], \"text\": \"CCWS HX\"},\n  {\"bbox_2d\": [221, 116, 281, 141], \"text\": \"HE01A\"},\n  {\"bbox_2d\": [221, 266, 281, 291], \"text\": \"HE02A\"},\n  {\"bbox_2d\": [526, 116, 586, 141], \"text\": \"TO\"},\n  {\"bbox_2d\": [526, 146, 586, 181], \"text\": \"ULT\"},\n  {\"bbox_2d\": [526, 206, 586, 231], \"text\": \"HE\"},\n  {\"bbox_2d\": [526, 266, 586, 291], \"text\": \"SIN\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 361,
+   "seconds": 32.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    136,
+    116,
+    186,
+    141
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    136,
+    266,
+    186,
+    291
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    221,
+    146,
+    281,
+    181
+   ],
+   "text": "CCWS HX"
+  },
+  {
+   "bbox_2d": [
+    221,
+    296,
+    281,
+    329
+   ],
+   "text": "CCWS HX"
+  },
+  {
+   "bbox_2d": [
+    221,
+    116,
+    281,
+    141
+   ],
+   "text": "HE01A"
+  },
+  {
+   "bbox_2d": [
+    221,
+    266,
+    281,
+    291
+   ],
+   "text": "HE02A"
+  },
+  {
+   "bbox_2d": [
+    526,
+    116,
+    586,
+    141
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    526,
+    146,
+    586,
+    181
+   ],
+   "text": "ULT"
+  },
+  {
+   "bbox_2d": [
+    526,
+    206,
+    586,
+    231
+   ],
+   "text": "HE"
+  },
+  {
+   "bbox_2d": [
+    526,
+    266,
+    586,
+    291
+   ],
+   "text": "SIN"
+  }
+ ]
+}

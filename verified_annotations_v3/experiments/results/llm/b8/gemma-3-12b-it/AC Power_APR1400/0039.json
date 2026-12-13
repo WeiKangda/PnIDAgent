@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [216, 110, 313, 166], \"text\": \"6KV SWGR 1N\"},\n  {\"bbox_2d\": [680, 123, 787, 177], \"text\": \"MP\"},\n  {\"bbox_2d\": [350, 350, 537, 433], \"text\": \"4160-480V TR\"},\n  {\"bbox_2d\": [423, 523, 500, 577], \"text\": \"480V LC\"},\n  {\"bbox_2d\": [450, 666, 527, 711], \"text\": \"MCC\"},\n  {\"bbox_2d\": [216, 723, 537, 833], \"text\": \"CENTRAL CHILLER 03, 04\\nCENTRAL CHILLER WATER\\nPUMP 2\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 256,
+   "seconds": 23.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    216,
+    110,
+    313,
+    166
+   ],
+   "text": "6KV SWGR 1N"
+  },
+  {
+   "bbox_2d": [
+    680,
+    123,
+    787,
+    177
+   ],
+   "text": "MP"
+  },
+  {
+   "bbox_2d": [
+    350,
+    350,
+    537,
+    433
+   ],
+   "text": "4160-480V TR"
+  },
+  {
+   "bbox_2d": [
+    423,
+    523,
+    500,
+    577
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    450,
+    666,
+    527,
+    711
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    216,
+    723,
+    537,
+    833
+   ],
+   "text": "CENTRAL CHILLER 03, 04\nCENTRAL CHILLER WATER\nPUMP 2"
+  }
+ ]
+}

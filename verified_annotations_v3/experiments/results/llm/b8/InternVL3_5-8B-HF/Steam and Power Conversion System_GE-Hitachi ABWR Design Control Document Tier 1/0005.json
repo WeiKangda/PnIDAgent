@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\"bbox_2d\": [830, 470, 870, 580], \"text\": \"ABWR\"},\n    {\"bbox_2d\": [0, 670, 100, 710], \"text\": \"BINNE\"},\n    {\"bbox_2d\": [100, 910, 140, 960], \"text\": \"CIV\"},\n    {\"bbox_2d\": [200, 910, 240, 960], \"text\": \"CEN\"}\n]\n```",
+   "tokens_in": 370,
+   "tokens_out": 141,
+   "seconds": 5.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    830,
+    470,
+    870,
+    580
+   ],
+   "text": "ABWR"
+  },
+  {
+   "bbox_2d": [
+    0,
+    670,
+    100,
+    710
+   ],
+   "text": "BINNE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    910,
+    140,
+    960
+   ],
+   "text": "CIV"
+  },
+  {
+   "bbox_2d": [
+    200,
+    910,
+    240,
+    960
+   ],
+   "text": "CEN"
+  }
+ ]
+}

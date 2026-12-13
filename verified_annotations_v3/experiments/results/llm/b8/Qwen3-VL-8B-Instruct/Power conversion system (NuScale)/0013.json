@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [488, 17, 627, 61], \"text\": \"Valve\"},\n\t{\"bbox_2d\": [677, 372, 912, 416], \"text\": \"Turbine\"},\n\t{\"bbox_2d\": [634, 443, 912, 487], \"text\": \"Stop Valve\"},\n\t{\"bbox_2d\": [112, 700, 220, 744], \"text\": \"MSS\"},\n\t{\"bbox_2d\": [398, 700, 488, 744], \"text\": \"TGS\"},\n\t{\"bbox_2d\": [877, 927, 999, 971], \"text\": \"TGS\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 210,
+   "seconds": 8.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    488,
+    17,
+    627,
+    61
+   ],
+   "text": "Valve"
+  },
+  {
+   "bbox_2d": [
+    677,
+    372,
+    912,
+    416
+   ],
+   "text": "Turbine"
+  },
+  {
+   "bbox_2d": [
+    634,
+    443,
+    912,
+    487
+   ],
+   "text": "Stop Valve"
+  },
+  {
+   "bbox_2d": [
+    112,
+    700,
+    220,
+    744
+   ],
+   "text": "MSS"
+  },
+  {
+   "bbox_2d": [
+    398,
+    700,
+    488,
+    744
+   ],
+   "text": "TGS"
+  },
+  {
+   "bbox_2d": [
+    877,
+    927,
+    999,
+    971
+   ],
+   "text": "TGS"
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 200, 30], \"text\": \"TO STEAM GENERATOR\"},\n    {\"bbox_2d\": [300, 10, 400, 30], \"text\": \"TO STEAM GENERATOR\"},\n    {\"bbox_2d\": [500, 10, 600, 30], \"text\": \"TO STEAM GENERATOR\"},\n    {\"bbox_2d\": [100, 40, 200, 60], \"text\": \"JMTAKE\"},\n    {\"bbox_2d\": [300, 40, 400, 60], \"text\": \"JMTAKE\"},\n    {\"bbox_2d\": [500, 40, 600, 60], \"text\": \"JMTAKE\"},\n    {\"bbox_2d\": [100, 70, 200, 90], \"text\": \"2\"},\n    {\"bbox_2d\": [300, 70, 400, 90], \"text\": \"2\"},\n    {\"bbox_2d\": [500, 70, 600, 90], \"text\": \"2\"},\n    {\"bbox_2d\": [100, 100, 200, 120], \"text\": \"L0\"},\n    {\"bbox_2d\": [100, 130, 200, 150], \"text\": \"032\"},\n    {\"bbox_2d\": [100, 160, 200, 180], \"text\": \"517%\"},\n    {\"bbox_2d\": [300, 100, 400, 120], \"text\": \"L0\"},\n    {\"bbox_2d\": [300, 130, 400, 150], \"text\": \"036\"},\n    {\"bbox_2d\": [300, 160, 400, 180], \"text\": \"517%\"},\n    {\"bbox_2d\": [500, 100, 600, 120], \"text\": \"L0\"},\n    {\"bbox_2d\": [500, 130, 600, 150], \"text\": \"037\"},\n    {\"bbox_2d\": [500, 160, 600, 180], \"text\": \"512%\"},\n    {\"bbox_2d\": [700, 100, 800, 120], \"text\": \"L0\"},\n    {\"bbox_2d\": [700, 130, 800, 150], \"text\": \"038\"},\n    {\"bbox_2d\": [700, 160, 800, 180], \"text\": \"512%\"}\n]\n```\n\nThese coordinates and texts are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 781,
+   "seconds": 30.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    200,
+    30
+   ],
+   "text": "TO STEAM GENERATOR"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    400,
+    30
+   ],
+   "text": "TO STEAM GENERATOR"
+  },
+  {
+   "bbox_2d": [
+    500,
+    10,
+    600,
+    30
+   ],
+   "text": "TO STEAM GENERATOR"
+  },
+  {
+   "bbox_2d": [
+    100,
+    40,
+    200,
+    60
+   ],
+   "text": "JMTAKE"
+  },
+  {
+   "bbox_2d": [
+    300,
+    40,
+    400,
+    60
+   ],
+   "text": "JMTAKE"
+  },
+  {
+   "bbox_2d": [
+    500,
+    40,
+    600,
+    60
+   ],
+   "text": "JMTAKE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    70,
+    200,
+    90
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    300,
+    70,
+    400,
+    90
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    500,
+    70,
+    600,
+    90
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    120
+   ],
+   "text": "L0"
+  },
+  {
+   "bbox_2d": [
+    100,
+    130,
+    200,
+    150
+   ],
+   "text": "032"
+  },
+  {
+   "bbox_2d": [
+    100,
+    160,
+    200,
+    180
+   ],
+   "text": "517%"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    120
+   ],
+   "text": "L0"
+  },
+  {
+   "bbox_2d": [
+    300,
+    130,
+    400,
+    150
+   ],
+   "text": "036"
+  },
+  {
+   "bbox_2d": [
+    300,
+    160,
+    400,
+    180
+   ],
+   "text": "517%"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    120
+   ],
+   "text": "L0"
+  },
+  {
+   "bbox_2d": [
+    500,
+    130,
+    600,
+    150
+   ],
+   "text": "037"
+  },
+  {
+   "bbox_2d": [
+    500,
+    160,
+    600,
+    180
+   ],
+   "text": "512%"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    120
+   ],
+   "text": "L0"
+  },
+  {
+   "bbox_2d": [
+    700,
+    130,
+    800,
+    150
+   ],
+   "text": "038"
+  },
+  {
+   "bbox_2d": [
+    700,
+    160,
+    800,
+    180
+   ],
+   "text": "512%"
+  }
+ ]
+}

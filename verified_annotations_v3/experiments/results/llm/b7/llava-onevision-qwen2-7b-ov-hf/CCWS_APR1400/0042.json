@@ -1,0 +1,71 @@
+{
+ "prompt": "Locate every straight segment of pipe line in this piping and instrumentation diagram (solid horizontal or vertical lines that carry the process fluid; not dashed signal lines, not the drawing border, not text), output the bbox coordinates of each segment in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\"x1\": 0, \"x2\": 1000, \"y1\": 0, \"y2\": 100, \"label\": \"C\"},\n    {\"x1\": 0, \"x2\": 1000, \"y1\": 100, \"y2\": 200, \"label\": \"Central Chiller\"},\n    {\"x1\": 0, \"x2\": 1000, \"y1\": 200, \"y2\": 300, \"label\": \"BORIC ACID\"},\n    {\"x1\": 0, \"x2\": 1000, \"y1\": 300, \"y2\": 400, \"label\": \"BORIC ACID CONCENTRATOR\"},\n    {\"x1\": 0, \"x2\": 1000, \"y1\": 400, \"y2\": 500, \"label\": \"C/R TANK WENT CONDENSER\"},\n    {\"x1\": 0, \"x2\": 1000, \"y1\": 500, \"y2\": 600, \"label\": \"Sampling System\"},\n    {\"x1\": 0, \"x2\": 1000, \"y1\": 600, \"y2\": 700, \"label\": \"LRS SEAL WATER HX\"},\n    {\"x1\": 0, \"x2\": 1000, \"y1\": 700, \"y2\": 800, \"label\": \"COMPOUND BLDG WATER CHILLER\"}\n]\n```",
+   "tokens_in": 3797,
+   "tokens_out": 376,
+   "seconds": 11.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "x1": 0,
+   "x2": 1000,
+   "y1": 0,
+   "y2": 100,
+   "label": "C"
+  },
+  {
+   "x1": 0,
+   "x2": 1000,
+   "y1": 100,
+   "y2": 200,
+   "label": "Central Chiller"
+  },
+  {
+   "x1": 0,
+   "x2": 1000,
+   "y1": 200,
+   "y2": 300,
+   "label": "BORIC ACID"
+  },
+  {
+   "x1": 0,
+   "x2": 1000,
+   "y1": 300,
+   "y2": 400,
+   "label": "BORIC ACID CONCENTRATOR"
+  },
+  {
+   "x1": 0,
+   "x2": 1000,
+   "y1": 400,
+   "y2": 500,
+   "label": "C/R TANK WENT CONDENSER"
+  },
+  {
+   "x1": 0,
+   "x2": 1000,
+   "y1": 500,
+   "y2": 600,
+   "label": "Sampling System"
+  },
+  {
+   "x1": 0,
+   "x2": 1000,
+   "y1": 600,
+   "y2": 700,
+   "label": "LRS SEAL WATER HX"
+  },
+  {
+   "x1": 0,
+   "x2": 1000,
+   "y1": 700,
+   "y2": 800,
+   "label": "COMPOUND BLDG WATER CHILLER"
+  }
+ ]
+}

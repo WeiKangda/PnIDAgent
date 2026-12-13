@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [216, 110, 246, 136], \"text\": \"CIV\"},\n  {\"bbox_2d\": [661, 110, 691, 136], \"text\": \"CIV\"},\n  {\"bbox_2d\": [121, 256, 141, 272], \"text\": \"2I\"},\n  {\"bbox_2d\": [616, 256, 646, 272], \"text\": \"3H\"},\n  {\"bbox_2d\": [751, 256, 781, 272], \"text\": \"2H\"},\n  {\"bbox_2d\": [121, 416, 141, 432], \"text\": \"2I\"},\n  {\"bbox_2d\": [616, 416, 646, 432], \"text\": \"3H\"},\n  {\"bbox_2d\": [751, 416, 781, 432], \"text\": \"2H\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 287,
+   "seconds": 26.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    216,
+    110,
+    246,
+    136
+   ],
+   "text": "CIV"
+  },
+  {
+   "bbox_2d": [
+    661,
+    110,
+    691,
+    136
+   ],
+   "text": "CIV"
+  },
+  {
+   "bbox_2d": [
+    121,
+    256,
+    141,
+    272
+   ],
+   "text": "2I"
+  },
+  {
+   "bbox_2d": [
+    616,
+    256,
+    646,
+    272
+   ],
+   "text": "3H"
+  },
+  {
+   "bbox_2d": [
+    751,
+    256,
+    781,
+    272
+   ],
+   "text": "2H"
+  },
+  {
+   "bbox_2d": [
+    121,
+    416,
+    141,
+    432
+   ],
+   "text": "2I"
+  },
+  {
+   "bbox_2d": [
+    616,
+    416,
+    646,
+    432
+   ],
+   "text": "3H"
+  },
+  {
+   "bbox_2d": [
+    751,
+    416,
+    781,
+    432
+   ],
+   "text": "2H"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here\u2019s the JSON output containing the bounding box coordinates and text for each label in the provided P&ID image:\n\n```json\n[\n  {\"bbox_2d\": [231, 766, 263, 786], \"text\": \"V359\"},\n  {\"bbox_2d\": [302, 755, 328, 775], \"text\": \"RDT\"},\n  {\"bbox_2d\": [423, 736, 448, 756], \"text\": \"RD01B\"},\n  {\"bbox_2d\": [463, 726, 488, 746], \"text\": \"TO S/G COMPARTMENT\"},\n  {\"bbox_2d\": [553, 766, 583, 786], \"text\": \"1401\"}\n]\n```\n\n**Explanation of the format:**\n\n*   `bbox_2d`:  An array of four numbers `[x1, y1, x2, y2]` representing the top-left and bottom-right coordinates of the bounding box around the text.\n*   `text`: The actual text string found within that bounding box.\n\n**Note:** The coordinates are based on the provided image and scaled to a 0-1000 range.",
+   "tokens_in": 371,
+   "tokens_out": 315,
+   "seconds": 28.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

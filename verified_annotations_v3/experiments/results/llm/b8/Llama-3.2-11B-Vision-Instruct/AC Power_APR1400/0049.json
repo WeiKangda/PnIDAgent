@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various labels, tags, and notes. The diagram is divided into sections, each with its own set of labels and tags.\n\nHere are the coordinates and text for each section:\n\n**Section 1:**\n\n* BBox: [0, 0, 100, 100]\n* Text: \"AC Electrical Power Distribution\"\n\n**Section 2:**\n\n* BBox: [200, 200, 400, 400]\n* Text: \"2.6-16\"\n\n**Section 3:**\n\n* BBox: [500, 500, 700, 700]\n* Text: \"CONNECTOR BOX FOR 480V MOBILE GTG\"\n\n**Section 4:**\n\n* BBox: [800, 800, 900, 900]\n* Text: \"H\"\n\n**Section 5:**\n\n* BBox: [900, 900, 1000, 1000]\n* Text: \"DIV.II\"\n\nNote that the coordinates are on a 0-1000 scale, where 0,0 is the top left corner and 1000,1000 is the bottom right corner. The text is centered within each section's bounding box.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"AC Electrical Power Distribution\"}, {\"bbox_2d\": [200, 200, 400, 400], \"text\": \"2.6-16\"}, {\"bbox_2d\": [500, 500, 700, 700], \"text\": \"CONNECTOR BOX FOR 480V MOBILE GTG\"}, {\"bbox_2d\": [800, 800, 900, 900], \"text\": \"H\"}, {\"bbox_2d\": [900, 900, 1000, 1000], \"text\": \"DIV.II\"}]",
+   "tokens_in": 108,
+   "tokens_out": 403,
+   "seconds": 23.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

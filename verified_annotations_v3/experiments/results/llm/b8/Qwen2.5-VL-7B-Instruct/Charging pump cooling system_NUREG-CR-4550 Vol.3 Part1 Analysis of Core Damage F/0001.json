@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [397, 540, 468, 560], \"text\": \"XV444\"},\n\t{\"bbox_2d\": [471, 540, 540, 560], \"text\": \"TO UNIT\"},\n\t{\"bbox_2d\": [471, 560, 540, 580], \"text\": \"CH. P\"},\n\t{\"bbox_2d\": [471, 580, 540, 600], \"text\": \"COOLING\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 148,
+   "seconds": 4.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    397,
+    540,
+    468,
+    560
+   ],
+   "text": "XV444"
+  },
+  {
+   "bbox_2d": [
+    471,
+    540,
+    540,
+    560
+   ],
+   "text": "TO UNIT"
+  },
+  {
+   "bbox_2d": [
+    471,
+    560,
+    540,
+    580
+   ],
+   "text": "CH. P"
+  },
+  {
+   "bbox_2d": [
+    471,
+    580,
+    540,
+    600
+   ],
+   "text": "COOLING"
+  }
+ ]
+}

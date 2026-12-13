@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [10, 950, 120, 980], \"text\": \"MER MECHANICAL EQUIPMENT ROOM\"},\n  {\"bbox_2d\": [10, 920, 80, 940], \"text\": \"PP PUMP\"},\n  {\"bbox_2d\": [10, 880, 150, 900], \"text\": \"RS RECIRC SPRAY\"},\n  {\"bbox_2d\": [200, 950, 350, 980], \"text\": \"High Level\"},\n  {\"bbox_2d\": [10, 700, 150, 720], \"text\": \"Lake Canal\"},\n  {\"bbox_2d\": [200, 680, 350, 700], \"text\": \"ING\"},\n  {\"bbox_2d\": [200, 650, 350, 670], \"text\": \"ER\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 253,
+   "seconds": 23.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    950,
+    120,
+    980
+   ],
+   "text": "MER MECHANICAL EQUIPMENT ROOM"
+  },
+  {
+   "bbox_2d": [
+    10,
+    920,
+    80,
+    940
+   ],
+   "text": "PP PUMP"
+  },
+  {
+   "bbox_2d": [
+    10,
+    880,
+    150,
+    900
+   ],
+   "text": "RS RECIRC SPRAY"
+  },
+  {
+   "bbox_2d": [
+    200,
+    950,
+    350,
+    980
+   ],
+   "text": "High Level"
+  },
+  {
+   "bbox_2d": [
+    10,
+    700,
+    150,
+    720
+   ],
+   "text": "Lake Canal"
+  },
+  {
+   "bbox_2d": [
+    200,
+    680,
+    350,
+    700
+   ],
+   "text": "ING"
+  },
+  {
+   "bbox_2d": [
+    200,
+    650,
+    350,
+    670
+   ],
+   "text": "ER"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [772, 103, 945, 135], \"text\": \"ESSENTIAL\"},\n\t{\"bbox_2d\": [772, 135, 945, 167], \"text\": \"CHILLER\"},\n\t{\"bbox_2d\": [800, 247, 900, 279], \"text\": \"CH02A\"},\n\t{\"bbox_2d\": [800, 279, 900, 311], \"text\": \"(CH02B)\"},\n\t{\"bbox_2d\": [48, 171, 148, 203], \"text\": \"V1014A\"},\n\t{\"bbox_2d\": [48, 203, 148, 235], \"text\": \"(V1014B)\"},\n\t{\"bbox_2d\": [480, 171, 580, 203], \"text\": \"V1023A\"},\n\t{\"bbox_2d\": [480, 203, 580, 235], \"text\": \"(V1023B)\"},\n\t{\"bbox_2d\": [380, 0, 480, 32], \"text\": \"V1023\"},\n\t{\"bbox_2d\": [380, 32, 480, 64], \"text\": \"(V1023B)\"},\n\t{\"bbox_2d\": [380, 64, 480, 96], \"text\": \"V1014\"},\n\t{\"bbox_2d\": [380, 96, 480, 128], \"text\": \"(V1014B)\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 442,
+   "seconds": 17.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    772,
+    103,
+    945,
+    135
+   ],
+   "text": "ESSENTIAL"
+  },
+  {
+   "bbox_2d": [
+    772,
+    135,
+    945,
+    167
+   ],
+   "text": "CHILLER"
+  },
+  {
+   "bbox_2d": [
+    800,
+    247,
+    900,
+    279
+   ],
+   "text": "CH02A"
+  },
+  {
+   "bbox_2d": [
+    800,
+    279,
+    900,
+    311
+   ],
+   "text": "(CH02B)"
+  },
+  {
+   "bbox_2d": [
+    48,
+    171,
+    148,
+    203
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    48,
+    203,
+    148,
+    235
+   ],
+   "text": "(V1014B)"
+  },
+  {
+   "bbox_2d": [
+    480,
+    171,
+    580,
+    203
+   ],
+   "text": "V1023A"
+  },
+  {
+   "bbox_2d": [
+    480,
+    203,
+    580,
+    235
+   ],
+   "text": "(V1023B)"
+  },
+  {
+   "bbox_2d": [
+    380,
+    0,
+    480,
+    32
+   ],
+   "text": "V1023"
+  },
+  {
+   "bbox_2d": [
+    380,
+    32,
+    480,
+    64
+   ],
+   "text": "(V1023B)"
+  },
+  {
+   "bbox_2d": [
+    380,
+    64,
+    480,
+    96
+   ],
+   "text": "V1014"
+  },
+  {
+   "bbox_2d": [
+    380,
+    96,
+    480,
+    128
+   ],
+   "text": "(V1014B)"
+  }
+ ]
+}

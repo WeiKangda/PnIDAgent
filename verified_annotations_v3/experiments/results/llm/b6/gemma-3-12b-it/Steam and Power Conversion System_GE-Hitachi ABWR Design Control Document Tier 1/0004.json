@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"CIV Valve\", \"bbox\": [150, 650, 200, 750]},\n  {\"symbol\": \"CIV Valve\", \"bbox\": [650, 650, 700, 750]},\n  {\"symbol\": \"HP Turbine\", \"bbox\": [100, 200, 150, 250]},\n  {\"symbol\": \"LP Turbine\", \"bbox\": [600, 200, 650, 250]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 137,
+   "seconds": 11.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "CIV Valve",
+   "bbox": [
+    150,
+    650,
+    200,
+    750
+   ]
+  },
+  {
+   "symbol": "CIV Valve",
+   "bbox": [
+    650,
+    650,
+    700,
+    750
+   ]
+  },
+  {
+   "symbol": "HP Turbine",
+   "bbox": [
+    100,
+    200,
+    150,
+    250
+   ]
+  },
+  {
+   "symbol": "LP Turbine",
+   "bbox": [
+    600,
+    200,
+    650,
+    250
+   ]
+  }
+ ]
+}

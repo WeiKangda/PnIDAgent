@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [12, 175, 116, 213], \"text\": \"Revision 53\u2014Up\"},\n  {\"bbox_2d\": [12, 225, 116, 263], \"text\": \"Date: 11/15/2019\"},\n  {\"bbox_2d\": [12, 275, 116, 313], \"text\": \"Scale: NTS\"},\n  {\"bbox_2d\": [12, 325, 116, 363], \"text\": \"Drawn by: J.M.\"},\n  {\"bbox_2d\": [12, 375, 116, 413], \"text\": \"Checked by: J.M.\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 206,
+   "seconds": 19.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    12,
+    175,
+    116,
+    213
+   ],
+   "text": "Revision 53\u2014Up"
+  },
+  {
+   "bbox_2d": [
+    12,
+    225,
+    116,
+    263
+   ],
+   "text": "Date: 11/15/2019"
+  },
+  {
+   "bbox_2d": [
+    12,
+    275,
+    116,
+    313
+   ],
+   "text": "Scale: NTS"
+  },
+  {
+   "bbox_2d": [
+    12,
+    325,
+    116,
+    363
+   ],
+   "text": "Drawn by: J.M."
+  },
+  {
+   "bbox_2d": [
+    12,
+    375,
+    116,
+    413
+   ],
+   "text": "Checked by: J.M."
+  }
+ ]
+}

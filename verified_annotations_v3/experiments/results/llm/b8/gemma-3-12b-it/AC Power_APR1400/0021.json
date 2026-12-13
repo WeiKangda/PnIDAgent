@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 116, 266, 216], \"text\": \"CONDENSATE PUMP A\\nW BOOSTER A, C\\nW PUMP A, C, E\"},\n  {\"bbox_2d\": [663, 116, 813, 216], \"text\": \"CENTRAL\\nCHILLER 01, 02\\nCENTRAL\\nCHILLER\\nWATER PUMP 1\"},\n  {\"bbox_2d\": [866, 116, 916, 166], \"text\": \"M\"},\n  {\"bbox_2d\": [866, 226, 916, 276], \"text\": \"4\"},\n  {\"bbox_2d\": [866, 286, 916, 336], \"text\": \"T\"},\n  {\"bbox_2d\": [286, 316, 436, 366], \"text\": \"4160-480V\\nTR\"},\n  {\"bbox_2d\": [286, 416, 436, 466], \"text\": \"480V LC\"},\n  {\"bbox_2d\": [286, 516, 436, 566], \"text\": \"MCC\"},\n  {\"bbox_2d\": [116, 666, 813, 716], \"text\": \"NON-CLASS 1E\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 386,
+   "seconds": 34.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    266,
+    216
+   ],
+   "text": "CONDENSATE PUMP A\nW BOOSTER A, C\nW PUMP A, C, E"
+  },
+  {
+   "bbox_2d": [
+    663,
+    116,
+    813,
+    216
+   ],
+   "text": "CENTRAL\nCHILLER 01, 02\nCENTRAL\nCHILLER\nWATER PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    866,
+    116,
+    916,
+    166
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    866,
+    226,
+    916,
+    276
+   ],
+   "text": "4"
+  },
+  {
+   "bbox_2d": [
+    866,
+    286,
+    916,
+    336
+   ],
+   "text": "T"
+  },
+  {
+   "bbox_2d": [
+    286,
+    316,
+    436,
+    366
+   ],
+   "text": "4160-480V\nTR"
+  },
+  {
+   "bbox_2d": [
+    286,
+    416,
+    436,
+    466
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    286,
+    516,
+    436,
+    566
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    116,
+    666,
+    813,
+    716
+   ],
+   "text": "NON-CLASS 1E"
+  }
+ ]
+}

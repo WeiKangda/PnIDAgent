@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various symbols and labels. The diagram is drawn in black on a white background.\n\nHere are the lines of text in the image, along with their bounding box coordinates:\n\n*   **FROM FIRE PROTECTION**: (0, 0.5, 0.5, 0.5)\n*   **FROM SERVICE WATER**: (0.5, 0.5, 0.5, 0.5)\n*   **alc**: (0.5, 0.5, 0.5, 0.5)\n\nThe text is located at the bottom of the image, and the bounding box coordinates are measured from the top-left corner of the image. The x-axis represents the horizontal position, and the y-axis represents the vertical position.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0.5, 0.5, 0.5], \"text\": \"FROM FIRE PROTECTION\"}, {\"bbox_2d\": [0.5, 0.5, 0.5, 0.5], \"text\": \"FROM SERVICE WATER\"}, {\"bbox_2d\": [0.5, 0.5, 0.5, 0.5], \"text\": \"alc\"}]",
+   "tokens_in": 108,
+   "tokens_out": 272,
+   "seconds": 15.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "text": "FROM FIRE PROTECTION"
+  },
+  {
+   "bbox_2d": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "text": "FROM SERVICE WATER"
+  },
+  {
+   "bbox_2d": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "text": "alc"
+  }
+ ]
+}

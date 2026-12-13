@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [150, 420, 350, 447], \"text\": \"AUX. BUILDING\"},\n\t{\"bbox_2d\": [150, 447, 350, 474], \"text\": \"CONTROLLED AREA\"},\n\t{\"bbox_2d\": [150, 474, 350, 501], \"text\": \"CUBICLE COOLERS\"},\n\t{\"bbox_2d\": [750, 420, 950, 447], \"text\": \"ELECT. AND I\"},\n\t{\"bbox_2d\": [750, 447, 950, 474], \"text\": \"EQUIP. AREA\"},\n\t{\"bbox_2d\": [750, 474, 950, 501], \"text\": \"CUBICLE COO\"},\n\t{\"bbox_2d\": [750, 770, 850, 797], \"text\": \"V0906C\"},\n\t{\"bbox_2d\": [750, 797, 850, 824], \"text\": \"(V0906D)\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 305,
+   "seconds": 12.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    420,
+    350,
+    447
+   ],
+   "text": "AUX. BUILDING"
+  },
+  {
+   "bbox_2d": [
+    150,
+    447,
+    350,
+    474
+   ],
+   "text": "CONTROLLED AREA"
+  },
+  {
+   "bbox_2d": [
+    150,
+    474,
+    350,
+    501
+   ],
+   "text": "CUBICLE COOLERS"
+  },
+  {
+   "bbox_2d": [
+    750,
+    420,
+    950,
+    447
+   ],
+   "text": "ELECT. AND I"
+  },
+  {
+   "bbox_2d": [
+    750,
+    447,
+    950,
+    474
+   ],
+   "text": "EQUIP. AREA"
+  },
+  {
+   "bbox_2d": [
+    750,
+    474,
+    950,
+    501
+   ],
+   "text": "CUBICLE COO"
+  },
+  {
+   "bbox_2d": [
+    750,
+    770,
+    850,
+    797
+   ],
+   "text": "V0906C"
+  },
+  {
+   "bbox_2d": [
+    750,
+    797,
+    850,
+    824
+   ],
+   "text": "(V0906D)"
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here\u2019s the JSON output containing the bounding box coordinates and text for each line of text in the provided P&ID image:\n\n```json\n[\n  {\"bbox_2d\": [216, 110, 286, 136], \"text\": \"PS33\"},\n  {\"bbox_2d\": [316, 110, 386, 136], \"text\": \"8\"},\n  {\"bbox_2d\": [186, 156, 326, 216], \"text\": \"(1-SI-P-1B)\\nMDPSI1B\"},\n  {\"bbox_2d\": [366, 156, 416, 186], \"text\": \"CV50\"},\n  {\"bbox_2d\": [436, 110, 486, 136], \"text\": \"NO FAI\"},\n  {\"bbox_2d\": [436, 176, 486, 206], \"text\": \"PS35\"},\n  {\"bbox_2d\": [436, 236, 486, 266], \"text\": \"NO FAI\"},\n  {\"bbox_2d\": [436, 306, 486, 336], \"text\": \"PS34\"},\n  {\"bbox_2d\": [516, 176, 566, 206], \"text\": \"1864B\"},\n  {\"bbox_2d\": [516, 236, 566, 266], \"text\": \"1864A\"},\n  {\"bbox_2d\": [516, 306, 566, 336], \"text\": \"1863A\"},\n  {\"bbox_2d\": [216, 370, 286, 396], \"text\": \"PS39\"},\n  {\"bbox_2d\": [186, 396, 326, 456], \"text\": \"(1-SI-P-1A)\\nMDPSI1A\"},\n  {\"bbox_2d\": [366, 396, 416, 416], \"text\": \"CV58\"},\n  {\"bbox_2d\": [436, 370, 486, 396], \"text\": \"NC-FAI\"},\n  {\"bbox_2d\": [516, 370, 566, 396], \"text\": \"TO CHARGING\"},\n  {\"bbox_2d\": [7, 7, 963, 977], \"text\": \"TO CHARGING\"}\n]\n```\n",
+   "tokens_in": 371,
+   "tokens_out": 671,
+   "seconds": 62.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    216,
+    110,
+    286,
+    136
+   ],
+   "text": "PS33"
+  },
+  {
+   "bbox_2d": [
+    316,
+    110,
+    386,
+    136
+   ],
+   "text": "8"
+  },
+  {
+   "bbox_2d": [
+    186,
+    156,
+    326,
+    216
+   ],
+   "text": "(1-SI-P-1B)\nMDPSI1B"
+  },
+  {
+   "bbox_2d": [
+    366,
+    156,
+    416,
+    186
+   ],
+   "text": "CV50"
+  },
+  {
+   "bbox_2d": [
+    436,
+    110,
+    486,
+    136
+   ],
+   "text": "NO FAI"
+  },
+  {
+   "bbox_2d": [
+    436,
+    176,
+    486,
+    206
+   ],
+   "text": "PS35"
+  },
+  {
+   "bbox_2d": [
+    436,
+    236,
+    486,
+    266
+   ],
+   "text": "NO FAI"
+  },
+  {
+   "bbox_2d": [
+    436,
+    306,
+    486,
+    336
+   ],
+   "text": "PS34"
+  },
+  {
+   "bbox_2d": [
+    516,
+    176,
+    566,
+    206
+   ],
+   "text": "1864B"
+  },
+  {
+   "bbox_2d": [
+    516,
+    236,
+    566,
+    266
+   ],
+   "text": "1864A"
+  },
+  {
+   "bbox_2d": [
+    516,
+    306,
+    566,
+    336
+   ],
+   "text": "1863A"
+  },
+  {
+   "bbox_2d": [
+    216,
+    370,
+    286,
+    396
+   ],
+   "text": "PS39"
+  },
+  {
+   "bbox_2d": [
+    186,
+    396,
+    326,
+    456
+   ],
+   "text": "(1-SI-P-1A)\nMDPSI1A"
+  },
+  {
+   "bbox_2d": [
+    366,
+    396,
+    416,
+    416
+   ],
+   "text": "CV58"
+  },
+  {
+   "bbox_2d": [
+    436,
+    370,
+    486,
+    396
+   ],
+   "text": "NC-FAI"
+  },
+  {
+   "bbox_2d": [
+    516,
+    370,
+    566,
+    396
+   ],
+   "text": "TO CHARGING"
+  },
+  {
+   "bbox_2d": [
+    7,
+    7,
+    963,
+    977
+   ],
+   "text": "TO CHARGING"
+  }
+ ]
+}

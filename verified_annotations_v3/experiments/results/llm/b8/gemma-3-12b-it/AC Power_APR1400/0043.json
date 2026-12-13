@@ -1,0 +1,159 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [10, 10, 110, 50], \"text\": \"416KV AAC SWGR 3N\"},\n  {\"bbox_2d\": [150, 10, 250, 50], \"text\": \"TO 4.16KV\"},\n  {\"bbox_2d\": [150, 70, 250, 110], \"text\": \"SWGR 1A\"},\n  {\"bbox_2d\": [150, 150, 250, 190], \"text\": \"SWGR 1B\"},\n  {\"bbox_2d\": [150, 230, 250, 270], \"text\": \"SWGR 1M\"},\n  {\"bbox_2d\": [150, 290, 250, 330], \"text\": \"SWGR 1N\"},\n  {\"bbox_2d\": [280, 10, 320, 50], \"text\": \"1A\"},\n  {\"bbox_2d\": [280, 70, 320, 110], \"text\": \"1B\"},\n  {\"bbox_2d\": [280, 150, 320, 190], \"text\": \"1M\"},\n  {\"bbox_2d\": [280, 230, 320, 270], \"text\": \"1N\"},\n  {\"bbox_2d\": [370, 10, 430, 50], \"text\": \"H\"},\n  {\"bbox_2d\": [370, 70, 430, 110], \"text\": \"NO\"},\n  {\"bbox_2d\": [450, 10, 550, 50], \"text\": \"4160-480V\"},\n  {\"bbox_2d\": [450, 70, 550, 110], \"text\": \"TR\"},\n  {\"bbox_2d\": [580, 10, 680, 50], \"text\": \"480V AAC LC\"},\n  {\"bbox_2d\": [680, 10, 750, 50], \"text\": \"MCC\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 582,
+   "seconds": 53.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    110,
+    50
+   ],
+   "text": "416KV AAC SWGR 3N"
+  },
+  {
+   "bbox_2d": [
+    150,
+    10,
+    250,
+    50
+   ],
+   "text": "TO 4.16KV"
+  },
+  {
+   "bbox_2d": [
+    150,
+    70,
+    250,
+    110
+   ],
+   "text": "SWGR 1A"
+  },
+  {
+   "bbox_2d": [
+    150,
+    150,
+    250,
+    190
+   ],
+   "text": "SWGR 1B"
+  },
+  {
+   "bbox_2d": [
+    150,
+    230,
+    250,
+    270
+   ],
+   "text": "SWGR 1M"
+  },
+  {
+   "bbox_2d": [
+    150,
+    290,
+    250,
+    330
+   ],
+   "text": "SWGR 1N"
+  },
+  {
+   "bbox_2d": [
+    280,
+    10,
+    320,
+    50
+   ],
+   "text": "1A"
+  },
+  {
+   "bbox_2d": [
+    280,
+    70,
+    320,
+    110
+   ],
+   "text": "1B"
+  },
+  {
+   "bbox_2d": [
+    280,
+    150,
+    320,
+    190
+   ],
+   "text": "1M"
+  },
+  {
+   "bbox_2d": [
+    280,
+    230,
+    320,
+    270
+   ],
+   "text": "1N"
+  },
+  {
+   "bbox_2d": [
+    370,
+    10,
+    430,
+    50
+   ],
+   "text": "H"
+  },
+  {
+   "bbox_2d": [
+    370,
+    70,
+    430,
+    110
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    450,
+    10,
+    550,
+    50
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    450,
+    70,
+    550,
+    110
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    580,
+    10,
+    680,
+    50
+   ],
+   "text": "480V AAC LC"
+  },
+  {
+   "bbox_2d": [
+    680,
+    10,
+    750,
+    50
+   ],
+   "text": "MCC"
+  }
+ ]
+}

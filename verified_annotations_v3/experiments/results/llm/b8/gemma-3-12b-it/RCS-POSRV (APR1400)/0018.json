@@ -1,0 +1,159 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 100, 280, 130], \"text\": \"PRESSURIZER\"},\n  {\"bbox_2d\": [260, 140, 310, 170], \"text\": \"PZ01\"},\n  {\"bbox_2d\": [10, 10, 60, 40], \"text\": \"T\"},\n  {\"bbox_2d\": [10, 50, 60, 80], \"text\": \"C\"},\n  {\"bbox_2d\": [10, 90, 60, 110], \"text\": \"A\"},\n  {\"bbox_2d\": [10, 130, 60, 150], \"text\": \"X\"},\n  {\"bbox_2d\": [10, 170, 60, 190], \"text\": \"D\"},\n  {\"bbox_2d\": [750, 10, 810, 40], \"text\": \"TE 101\"},\n  {\"bbox_2d\": [750, 50, 810, 80], \"text\": \"TE 102\"},\n  {\"bbox_2d\": [750, 90, 810, 120], \"text\": \"PT 100Y\"},\n  {\"bbox_2d\": [750, 130, 810, 160], \"text\": \"PT 119Y\"},\n  {\"bbox_2d\": [750, 170, 810, 200], \"text\": \"PT 104B\"},\n  {\"bbox_2d\": [750, 210, 810, 240], \"text\": \"PT 101B\"},\n  {\"bbox_2d\": [750, 250, 810, 280], \"text\": \"PT 102B\"},\n  {\"bbox_2d\": [750, 290, 810, 320], \"text\": \"PT 101D\"},\n  {\"bbox_2d\": [750, 330, 810, 360], \"text\": \"PT 106D\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 581,
+   "seconds": 53.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    280,
+    130
+   ],
+   "text": "PRESSURIZER"
+  },
+  {
+   "bbox_2d": [
+    260,
+    140,
+    310,
+    170
+   ],
+   "text": "PZ01"
+  },
+  {
+   "bbox_2d": [
+    10,
+    10,
+    60,
+    40
+   ],
+   "text": "T"
+  },
+  {
+   "bbox_2d": [
+    10,
+    50,
+    60,
+    80
+   ],
+   "text": "C"
+  },
+  {
+   "bbox_2d": [
+    10,
+    90,
+    60,
+    110
+   ],
+   "text": "A"
+  },
+  {
+   "bbox_2d": [
+    10,
+    130,
+    60,
+    150
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    10,
+    170,
+    60,
+    190
+   ],
+   "text": "D"
+  },
+  {
+   "bbox_2d": [
+    750,
+    10,
+    810,
+    40
+   ],
+   "text": "TE 101"
+  },
+  {
+   "bbox_2d": [
+    750,
+    50,
+    810,
+    80
+   ],
+   "text": "TE 102"
+  },
+  {
+   "bbox_2d": [
+    750,
+    90,
+    810,
+    120
+   ],
+   "text": "PT 100Y"
+  },
+  {
+   "bbox_2d": [
+    750,
+    130,
+    810,
+    160
+   ],
+   "text": "PT 119Y"
+  },
+  {
+   "bbox_2d": [
+    750,
+    170,
+    810,
+    200
+   ],
+   "text": "PT 104B"
+  },
+  {
+   "bbox_2d": [
+    750,
+    210,
+    810,
+    240
+   ],
+   "text": "PT 101B"
+  },
+  {
+   "bbox_2d": [
+    750,
+    250,
+    810,
+    280
+   ],
+   "text": "PT 102B"
+  },
+  {
+   "bbox_2d": [
+    750,
+    290,
+    810,
+    320
+   ],
+   "text": "PT 101D"
+  },
+  {
+   "bbox_2d": [
+    750,
+    330,
+    810,
+    360
+   ],
+   "text": "PT 106D"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [78, 0, 165, 24], \"text\": \"22 KV\"},\n\t{\"bbox_2d\": [3, 309, 40, 340], \"text\": \"EN\"},\n\t{\"bbox_2d\": [252, 160, 270, 180], \"text\": \"D\"},\n\t{\"bbox_2d\": [438, 186, 456, 205], \"text\": \"E\"},\n\t{\"bbox_2d\": [194, 418, 224, 440], \"text\": \"1A\"},\n\t{\"bbox_2d\": [284, 615, 448, 635], \"text\": \"NORMAL 4160 V BUSES\"},\n\t{\"bbox_2d\": [284, 418, 313, 440], \"text\": \"1B\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 243,
+   "seconds": 7.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    78,
+    0,
+    165,
+    24
+   ],
+   "text": "22 KV"
+  },
+  {
+   "bbox_2d": [
+    3,
+    309,
+    40,
+    340
+   ],
+   "text": "EN"
+  },
+  {
+   "bbox_2d": [
+    252,
+    160,
+    270,
+    180
+   ],
+   "text": "D"
+  },
+  {
+   "bbox_2d": [
+    438,
+    186,
+    456,
+    205
+   ],
+   "text": "E"
+  },
+  {
+   "bbox_2d": [
+    194,
+    418,
+    224,
+    440
+   ],
+   "text": "1A"
+  },
+  {
+   "bbox_2d": [
+    284,
+    615,
+    448,
+    635
+   ],
+   "text": "NORMAL 4160 V BUSES"
+  },
+  {
+   "bbox_2d": [
+    284,
+    418,
+    313,
+    440
+   ],
+   "text": "1B"
+  }
+ ]
+}

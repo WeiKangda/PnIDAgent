@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 300, 150], \"text\": \"To Unit 1 Instrument Air\"},\n    {\"bbox_2d\": [300, 150, 500, 200], \"text\": \"System (Dryer Inlet)\"},\n    {\"bbox_2d\": [100, 300, 300, 350], \"text\": \"To Unit 1\"},\n    {\"bbox_2d\": [300, 350, 500, 400], \"text\": \"Service Air\"},\n    {\"bbox_2d\": [100, 400, 300, 450], \"text\": \"Loads\"}\n]\n```\n\nNote: The coordinates are approximations based on visual inspection. Adjust them as needed for precision.",
+   "tokens_in": 370,
+   "tokens_out": 227,
+   "seconds": 11.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    300,
+    150
+   ],
+   "text": "To Unit 1 Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    300,
+    150,
+    500,
+    200
+   ],
+   "text": "System (Dryer Inlet)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    300,
+    350
+   ],
+   "text": "To Unit 1"
+  },
+  {
+   "bbox_2d": [
+    300,
+    350,
+    500,
+    400
+   ],
+   "text": "Service Air"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    300,
+    450
+   ],
+   "text": "Loads"
+  }
+ ]
+}

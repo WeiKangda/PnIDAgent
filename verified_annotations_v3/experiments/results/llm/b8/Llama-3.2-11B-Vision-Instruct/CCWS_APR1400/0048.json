@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image contains the following text:\n\n* \"Figure 2.7.2.2-1\" (centered at (500, 200))\n* \"V028\" (centered at (500, 150))\n* \"V038\" (centered at (500, 100))\n\nThe text is in black and is located at the top of the image. The text is centered horizontally and is aligned with the top of the image.\n\nHere is the JSON output:\n\n```json\n[\n  {\n    \"bbox_2d\": [0, 0, 1000, 200],\n    \"text\": \"Figure 2.7.2.2-1\"\n  },\n  {\n    \"bbox_2d\": [0, 0, 1000, 150],\n    \"text\": \"V028\"\n  },\n  {\n    \"bbox_2d\": [0, 0, 1000, 100],\n    \"text\": \"V038\"\n  }\n]\n```",
+   "tokens_in": 108,
+   "tokens_out": 209,
+   "seconds": 11.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    200
+   ],
+   "text": "Figure 2.7.2.2-1"
+  },
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    150
+   ],
+   "text": "V028"
+  },
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    100
+   ],
+   "text": "V038"
+  }
+ ]
+}

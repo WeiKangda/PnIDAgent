@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [140, 10, 200, 25], \"text\": \"PUMP\"},\n    {\"bbox_2d\": [140, 30, 200, 45], \"text\": \"A\"},\n    {\"bbox_2d\": [270, 600, 330, 615], \"text\": \"TURBINE\"},\n    {\"bbox_2d\": [270, 620, 330, 635], \"text\": \"PUMP\"}\n]\n```",
+   "tokens_in": 370,
+   "tokens_out": 161,
+   "seconds": 6.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    140,
+    10,
+    200,
+    25
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    140,
+    30,
+    200,
+    45
+   ],
+   "text": "A"
+  },
+  {
+   "bbox_2d": [
+    270,
+    600,
+    330,
+    615
+   ],
+   "text": "TURBINE"
+  },
+  {
+   "bbox_2d": [
+    270,
+    620,
+    330,
+    635
+   ],
+   "text": "PUMP"
+  }
+ ]
+}

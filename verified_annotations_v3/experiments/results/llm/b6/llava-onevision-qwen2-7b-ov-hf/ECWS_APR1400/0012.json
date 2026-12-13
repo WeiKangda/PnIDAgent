@@ -1,0 +1,43 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"auxiliary_feed\",\n        \"x\": 100,\n        \"y\": 100,\n        \"width\": 200,\n        \"height\": 200\n    },\n    {\n        \"type\": \"storage_tank\",\n        \"x\": 300,\n        \"y\": 100,\n        \"width\": 200,\n        \"height\": 200\n    },\n    {\n        \"type\": \"auxiliary_feed\",\n        \"x\": 500,\n        \"y\": 100,\n        \"width\": 200,\n        \"height\": 200\n    },\n    {\n        \"type\": \"auxiliary_feed\",\n        \"x\": 700,\n        \"y\": 100,\n        \"width\": 200,\n        \"height\": 200\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 203,
+   "seconds": 6.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "auxiliary_feed",
+   "x": 100,
+   "y": 100,
+   "width": 200,
+   "height": 200
+  },
+  {
+   "type": "storage_tank",
+   "x": 300,
+   "y": 100,
+   "width": 200,
+   "height": 200
+  },
+  {
+   "type": "auxiliary_feed",
+   "x": 500,
+   "y": 100,
+   "width": 200,
+   "height": 200
+  },
+  {
+   "type": "auxiliary_feed",
+   "x": 700,
+   "y": 100,
+   "width": 200,
+   "height": 200
+  }
+ ]
+}

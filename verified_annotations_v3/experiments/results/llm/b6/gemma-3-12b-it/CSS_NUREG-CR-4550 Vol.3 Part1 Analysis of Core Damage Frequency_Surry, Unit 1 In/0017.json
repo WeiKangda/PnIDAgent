@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"triangle\", \"bbox\": [170, 250, 200, 300]},\n  {\"symbol\": \"triangle\", \"bbox\": [280, 200, 310, 250]},\n  {\"symbol\": \"triangle\", \"bbox\": [390, 250, 420, 300]},\n  {\"symbol\": \"triangle\", \"bbox\": [500, 200, 530, 250]},\n  {\"symbol\": \"triangle\", \"bbox\": [610, 250, 640, 300]},\n  {\"symbol\": \"circle\", \"bbox\": [150, 150, 650, 350]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 195,
+   "seconds": 20.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "triangle",
+   "bbox": [
+    170,
+    250,
+    200,
+    300
+   ]
+  },
+  {
+   "symbol": "triangle",
+   "bbox": [
+    280,
+    200,
+    310,
+    250
+   ]
+  },
+  {
+   "symbol": "triangle",
+   "bbox": [
+    390,
+    250,
+    420,
+    300
+   ]
+  },
+  {
+   "symbol": "triangle",
+   "bbox": [
+    500,
+    200,
+    530,
+    250
+   ]
+  },
+  {
+   "symbol": "triangle",
+   "bbox": [
+    610,
+    250,
+    640,
+    300
+   ]
+  },
+  {
+   "symbol": "circle",
+   "bbox": [
+    150,
+    150,
+    650,
+    350
+   ]
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [230, 100, 350, 250]},\n  {\"symbol\": \"tank\", \"bbox\": [500, 100, 650, 250]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [230, 300, 350, 450]},\n  {\"symbol\": \"tank\", \"bbox\": [500, 300, 650, 450]},\n  {\"symbol\": \"valve\", \"bbox\": [100, 150, 150, 200]},\n  {\"symbol\": \"valve\", \"bbox\": [300, 150, 350, 200]},\n  {\"symbol\": \"valve\", \"bbox\": [400, 150, 450, 200]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 150, 600, 200]},\n  {\"symbol\": \"valve\", \"bbox\": [230, 350, 280, 400]},\n  {\"symbol\": \"valve\", \"bbox\": [400, 350, 450, 400]},\n  {\"symbol\": \"valve\", \"bbox\": [550, 350, 600, 400]},\n  {\"symbol\": \"flow meter\", \"bbox\": [100, 250, 150, 300]},\n  {\"symbol\": \"pressure gauge\", \"bbox\": [300, 250, 350, 300]},\n  {\"symbol\": \"pressure gauge\", \"bbox\": [400, 250, 450, 300]},\n  {\"symbol\": \"pressure gauge\", \"bbox\": [550, 250, 600, 300]},\n  {\"symbol\": \"reducer\", \"bbox\": [100, 400, 150, 450]},\n  {\"symbol\": \"reducer\", \"bbox\": [300, 400, 350, 450]},\n  {\"symbol\": \"reducer\", \"bbox\": [400, 400, 450, 450]},\n  {\"symbol\": \"reducer\", \"bbox\": [550, 400, 600, 450]},\n  {\"symbol\": \"flange\", \"bbox\": [100, 50, 150, 100]},\n  {\"symbol\": \"flange\", \"bbox\": [300, 50, 350, 100]},\n  {\"symbol\": \"flange\", \"bbox\": [400, 50, 450, 100]},\n  {\"symbol\": \"flange\", \"bbox\": [550, 50, 600, 100]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 727,
+   "seconds": 67.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    230,
+    100,
+    350,
+    250
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    500,
+    100,
+    650,
+    250
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    230,
+    300,
+    350,
+    450
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    500,
+    300,
+    650,
+    450
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    100,
+    150,
+    150,
+    200
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    300,
+    150,
+    350,
+    200
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    400,
+    150,
+    450,
+    200
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    150,
+    600,
+    200
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    230,
+    350,
+    280,
+    400
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    400,
+    350,
+    450,
+    400
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    550,
+    350,
+    600,
+    400
+   ]
+  },
+  {
+   "symbol": "flow meter",
+   "bbox": [
+    100,
+    250,
+    150,
+    300
+   ]
+  },
+  {
+   "symbol": "pressure gauge",
+   "bbox": [
+    300,
+    250,
+    350,
+    300
+   ]
+  },
+  {
+   "symbol": "pressure gauge",
+   "bbox": [
+    400,
+    250,
+    450,
+    300
+   ]
+  },
+  {
+   "symbol": "pressure gauge",
+   "bbox": [
+    550,
+    250,
+    600,
+    300
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    100,
+    400,
+    150,
+    450
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    300,
+    400,
+    350,
+    450
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    400,
+    400,
+    450,
+    450
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    550,
+    400,
+    600,
+    450
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    100,
+    50,
+    150,
+    100
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    300,
+    50,
+    350,
+    100
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    400,
+    50,
+    450,
+    100
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    550,
+    50,
+    600,
+    100
+   ]
+  }
+ ]
+}

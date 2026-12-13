@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [250, 650, 450, 750], \"text\": \"TO\"},\n  {\"bbox_2d\": [250, 750, 450, 850], \"text\": \"ULTIMATE\"},\n  {\"bbox_2d\": [250, 850, 450, 950], \"text\": \"HEAT\"},\n  {\"bbox_2d\": [250, 950, 450, 1050], \"text\": \"SINK\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 172,
+   "seconds": 15.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    250,
+    650,
+    450,
+    750
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    250,
+    750,
+    450,
+    850
+   ],
+   "text": "ULTIMATE"
+  },
+  {
+   "bbox_2d": [
+    250,
+    850,
+    450,
+    950
+   ],
+   "text": "HEAT"
+  },
+  {
+   "bbox_2d": [
+    250,
+    950,
+    450,
+    1050
+   ],
+   "text": "SINK"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines and symbols. The diagram is divided into two sections, with the top section showing a circle with arrows pointing towards the center, and the bottom section showing a similar circle with arrows pointing away from the center.\n\nHere are the coordinates and text of the lines of text in the image:\n\n*   The top section of the diagram has the following lines of text:\n    *   \"P-1\" (located at the top left corner of the circle)\n    *   \"P-2\" (located at the top right corner of the circle)\n    *   \"P-3\" (located at the bottom left corner of the circle)\n    *   \"P-4\" (located at the bottom right corner of the circle)\n*   The bottom section of the diagram has the following lines of text:\n    *   \"P-5\" (located at the top left corner of the circle)\n    *   \"P-6\" (located at the top right corner of the circle)\n    *   \"P-7\" (located at the bottom left corner of the circle)\n    *   \"P-8\" (located at the bottom right corner of the circle)\n\nThe text is written in a simple, sans-serif font and is located at the corners of the circles. The text is not bold or italicized, and there are no other visual effects or embellishments.\n\nHere is the JSON output for the lines of text in the image:\n\n[{\"bbox_2d\": [100, 100, 200, 200], \"text\": \"P-1\"}, {\"bbox_2d\": [900, 100, 1000, 200], \"text\": \"P-2\"}, {\"bbox_2d\": [100, 900, 200, 1000], \"text\": \"P-3\"}, {\"bbox_2d\": [900, 900, 1000, 1000], \"text\": \"P-4\"}, {\"bbox_2d\": [100, 100, 200, 200], \"text\": \"P-5\"}, {\"bbox_2d\": [900, 100, 1000, 200], \"text\": \"P-6\"}, {\"bbox_2d\": [100, 900, 200, 1000], \"text\": \"P-7\"}, {\"bbox_2d\": [900, 900, 1000, 1000], \"text\": \"P-8\"}]",
+   "tokens_in": 108,
+   "tokens_out": 523,
+   "seconds": 30.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "P-1"
+  },
+  {
+   "bbox_2d": [
+    900,
+    100,
+    1000,
+    200
+   ],
+   "text": "P-2"
+  },
+  {
+   "bbox_2d": [
+    100,
+    900,
+    200,
+    1000
+   ],
+   "text": "P-3"
+  },
+  {
+   "bbox_2d": [
+    900,
+    900,
+    1000,
+    1000
+   ],
+   "text": "P-4"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "P-5"
+  },
+  {
+   "bbox_2d": [
+    900,
+    100,
+    1000,
+    200
+   ],
+   "text": "P-6"
+  },
+  {
+   "bbox_2d": [
+    100,
+    900,
+    200,
+    1000
+   ],
+   "text": "P-7"
+  },
+  {
+   "bbox_2d": [
+    900,
+    900,
+    1000,
+    1000
+   ],
+   "text": "P-8"
+  }
+ ]
+}

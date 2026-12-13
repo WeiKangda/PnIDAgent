@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [110, 110, 210, 150], \"text\": \"4.16KV SWGR 1D\"},\n  {\"bbox_2d\": [780, 110, 880, 150], \"text\": \"4.16KV AAC\"},\n  {\"bbox_2d\": [110, 220, 210, 260], \"text\": \"CS PUMP 2\"},\n  {\"bbox_2d\": [110, 270, 210, 310], \"text\": \"SI PUMP 4\"},\n  {\"bbox_2d\": [110, 320, 210, 360], \"text\": \"ESW PUMP 2B\"},\n  {\"bbox_2d\": [110, 370, 210, 410], \"text\": \"CCW PUMP 2B\"},\n  {\"bbox_2d\": [110, 420, 210, 460], \"text\": \"ESS CHILLER 02B\"},\n  {\"bbox_2d\": [110, 470, 210, 510], \"text\": \"COOLING TOWER\"},\n  {\"bbox_2d\": [110, 520, 210, 560], \"text\": \"FAN 2B\"},\n  {\"bbox_2d\": [350, 200, 450, 240], \"text\": \"4160-480V\"},\n  {\"bbox_2d\": [350, 250, 450, 290], \"text\": \"TR\"},\n  {\"bbox_2d\": [110, 620, 210, 660], \"text\": \"480V LC 1D\"},\n  {\"bbox_2d\": [110, 720, 210, 760], \"text\": \"MCC\"},\n  {\"bbox_2d\": [110, 770, 210, 810], \"text\": \"1D, 2D, 3D, 4D\"},\n  {\"bbox_2d\": [780, 720, 880, 760], \"text\": \"TO 4.16KV\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 600,
+   "seconds": 55.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    110,
+    110,
+    210,
+    150
+   ],
+   "text": "4.16KV SWGR 1D"
+  },
+  {
+   "bbox_2d": [
+    780,
+    110,
+    880,
+    150
+   ],
+   "text": "4.16KV AAC"
+  },
+  {
+   "bbox_2d": [
+    110,
+    220,
+    210,
+    260
+   ],
+   "text": "CS PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    110,
+    270,
+    210,
+    310
+   ],
+   "text": "SI PUMP 4"
+  },
+  {
+   "bbox_2d": [
+    110,
+    320,
+    210,
+    360
+   ],
+   "text": "ESW PUMP 2B"
+  },
+  {
+   "bbox_2d": [
+    110,
+    370,
+    210,
+    410
+   ],
+   "text": "CCW PUMP 2B"
+  },
+  {
+   "bbox_2d": [
+    110,
+    420,
+    210,
+    460
+   ],
+   "text": "ESS CHILLER 02B"
+  },
+  {
+   "bbox_2d": [
+    110,
+    470,
+    210,
+    510
+   ],
+   "text": "COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    110,
+    520,
+    210,
+    560
+   ],
+   "text": "FAN 2B"
+  },
+  {
+   "bbox_2d": [
+    350,
+    200,
+    450,
+    240
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    350,
+    250,
+    450,
+    290
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    110,
+    620,
+    210,
+    660
+   ],
+   "text": "480V LC 1D"
+  },
+  {
+   "bbox_2d": [
+    110,
+    720,
+    210,
+    760
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    110,
+    770,
+    210,
+    810
+   ],
+   "text": "1D, 2D, 3D, 4D"
+  },
+  {
+   "bbox_2d": [
+    780,
+    720,
+    880,
+    760
+   ],
+   "text": "TO 4.16KV"
+  }
+ ]
+}

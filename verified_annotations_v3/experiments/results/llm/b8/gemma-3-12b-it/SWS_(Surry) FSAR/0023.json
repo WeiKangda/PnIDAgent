@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [220, 100, 280, 150], \"text\": \"TB SW\"},\n  {\"bbox_2d\": [100, 200, 160, 250], \"text\": \"MU PP\"},\n  {\"bbox_2d\": [300, 200, 380, 250], \"text\": \"Low Level\"},\n  {\"bbox_2d\": [300, 260, 380, 280], \"text\": \"Intake\"},\n  {\"bbox_2d\": [320, 320, 340, 340], \"text\": \"(8)\"},\n  {\"bbox_2d\": [300, 360, 380, 380], \"text\": \"CW PPS\"},\n  {\"bbox_2d\": [320, 400, 340, 420], \"text\": \"(3)\"},\n  {\"bbox_2d\": [300, 440, 380, 460], \"text\": \"ESW PPS\"},\n  {\"bbox_2d\": [0, 0, 100, 100], \"text\": \"SPS UF SAR\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 323,
+   "seconds": 30.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    220,
+    100,
+    280,
+    150
+   ],
+   "text": "TB SW"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    160,
+    250
+   ],
+   "text": "MU PP"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    380,
+    250
+   ],
+   "text": "Low Level"
+  },
+  {
+   "bbox_2d": [
+    300,
+    260,
+    380,
+    280
+   ],
+   "text": "Intake"
+  },
+  {
+   "bbox_2d": [
+    320,
+    320,
+    340,
+    340
+   ],
+   "text": "(8)"
+  },
+  {
+   "bbox_2d": [
+    300,
+    360,
+    380,
+    380
+   ],
+   "text": "CW PPS"
+  },
+  {
+   "bbox_2d": [
+    320,
+    400,
+    340,
+    420
+   ],
+   "text": "(3)"
+  },
+  {
+   "bbox_2d": [
+    300,
+    440,
+    380,
+    460
+   ],
+   "text": "ESW PPS"
+  },
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "text": "SPS UF SAR"
+  }
+ ]
+}

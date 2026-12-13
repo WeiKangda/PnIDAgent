@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [46, 202, 175, 242], \"text\": \"MAIN\"},\n\t{\"bbox_2d\": [46, 252, 175, 292], \"text\": \"FEED\"},\n\t{\"bbox_2d\": [265, 292, 437, 332], \"text\": \"STEAM\"},\n\t{\"bbox_2d\": [205, 342, 505, 382], \"text\": \"GENERATOR\"},\n\t{\"bbox_2d\": [46, 712, 175, 752], \"text\": \"MAIN\"},\n\t{\"bbox_2d\": [46, 762, 175, 802], \"text\": \"FEED\"},\n\t{\"bbox_2d\": [265, 802, 437, 842], \"text\": \"STEAM\"},\n\t{\"bbox_2d\": [205, 852, 505, 892], \"text\": \"GENERATOR\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 273,
+   "seconds": 10.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    46,
+    202,
+    175,
+    242
+   ],
+   "text": "MAIN"
+  },
+  {
+   "bbox_2d": [
+    46,
+    252,
+    175,
+    292
+   ],
+   "text": "FEED"
+  },
+  {
+   "bbox_2d": [
+    265,
+    292,
+    437,
+    332
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    205,
+    342,
+    505,
+    382
+   ],
+   "text": "GENERATOR"
+  },
+  {
+   "bbox_2d": [
+    46,
+    712,
+    175,
+    752
+   ],
+   "text": "MAIN"
+  },
+  {
+   "bbox_2d": [
+    46,
+    762,
+    175,
+    802
+   ],
+   "text": "FEED"
+  },
+  {
+   "bbox_2d": [
+    265,
+    802,
+    437,
+    842
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    205,
+    852,
+    505,
+    892
+   ],
+   "text": "GENERATOR"
+  }
+ ]
+}

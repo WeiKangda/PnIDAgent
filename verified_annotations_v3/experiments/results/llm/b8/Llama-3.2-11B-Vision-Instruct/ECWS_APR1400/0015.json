@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text, including labels, tags, and notes. The diagram is divided into two sections, with the top section showing a horizontal line with several vertical lines branching off from it. The bottom section shows a horizontal line with a vertical line branching off from it.\n\nHere are the coordinates and text for each line of text in the diagram:\n\n*   V1014A (V1014B): (100, 100, 200, 200)\n*   V1023A (V1023B): (300, 300, 400, 400)\n*   CH02A (CH02B): (500, 500, 600, 600)\n*   ESSENTIAL CHILLER: (700, 700, 800, 800)\n*   V1023A (V1023B): (900, 900, 1000, 1000)\n\nThe diagram also includes several symbols and arrows, which are used to represent different components and connections in the system. The symbols include:\n\n*   A triangle with an arrow pointing upwards, which represents a valve\n*   A circle with an arrow pointing downwards, which represents a pump\n*   A rectangle with an arrow pointing to the right, which represents a chiller\n*   A line with an arrow pointing to the left, which represents a pipe\n\nOverall, the diagram provides a detailed representation of the piping and instrumentation system, including the location of various components and connections. The use of symbols and arrows helps to clarify the function of each component and the flow of fluids through the system.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [100, 100, 200, 200], \"text\": \"V1014A (V1014B)\"}, {\"bbox_2d\": [300, 300, 400, 400], \"text\": \"V1023A (V1023B)\"}, {\"bbox_2d\": [500, 500, 600, 600], \"text\": \"CH02A (CH02B)\"}, {\"bbox_2d\": [700, 700, 800, 800], \"text\": \"ESSENTIAL CHILLER\"}, {\"bbox_2d\": [900, 900, 1000, 1000], \"text\": \"V1023A (V1023B)\"}]",
+   "tokens_in": 108,
+   "tokens_out": 503,
+   "seconds": 28.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "V1014A (V1014B)"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    400
+   ],
+   "text": "V1023A (V1023B)"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    600
+   ],
+   "text": "CH02A (CH02B)"
+  },
+  {
+   "bbox_2d": [
+    700,
+    700,
+    800,
+    800
+   ],
+   "text": "ESSENTIAL CHILLER"
+  },
+  {
+   "bbox_2d": [
+    900,
+    900,
+    1000,
+    1000
+   ],
+   "text": "V1023A (V1023B)"
+  }
+ ]
+}

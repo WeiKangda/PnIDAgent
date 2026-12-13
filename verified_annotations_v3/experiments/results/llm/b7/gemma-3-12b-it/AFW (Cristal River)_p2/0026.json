@@ -1,0 +1,55 @@
+{
+ "prompt": "Locate every straight segment of pipe line in this piping and instrumentation diagram (solid horizontal or vertical lines that carry the process fluid; not dashed signal lines, not the drawing border, not text), output the bbox coordinates of each segment in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [230, 230, 230, 480]},\n  {\"bbox\": [230, 480, 530, 480]},\n  {\"bbox\": [530, 480, 530, 530]},\n  {\"bbox\": [530, 480, 630, 480]},\n  {\"bbox\": [230, 230, 330, 230]}\n]\n```",
+   "tokens_in": 358,
+   "tokens_out": 134,
+   "seconds": 12.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    230,
+    230,
+    230,
+    480
+   ]
+  },
+  {
+   "bbox": [
+    230,
+    480,
+    530,
+    480
+   ]
+  },
+  {
+   "bbox": [
+    530,
+    480,
+    530,
+    530
+   ]
+  },
+  {
+   "bbox": [
+    530,
+    480,
+    630,
+    480
+   ]
+  },
+  {
+   "bbox": [
+    230,
+    230,
+    330,
+    230
+   ]
+  }
+ ]
+}

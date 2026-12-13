@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"symbol\": \"V\",\n        \"type\": \"Valve\",\n        \"coordinates\": [100, 100, 200, 300]\n    },\n    {\n        \"symbol\": \"M\",\n        \"type\": \"Valve\",\n        \"coordinates\": [200, 100, 300, 300]\n    },\n    {\n        \"symbol\": \"P\",\n        \"type\": \"Pump\",\n        \"coordinates\": [300, 100, 400, 300]\n    },\n    {\n        \"symbol\": \"T\",\n        \"type\": \"Tank\",\n        \"coordinates\": [400, 100, 500, 300]\n    },\n    {\n        \"symbol\": \"H\",\n        \"type\": \"Heat Exchanger\",\n        \"coordinates\": [500, 100, 600, 300]\n    },\n    {\n        \"symbol\": \"I\",\n        \"type\": \"Instrument\",\n        \"coordinates\": [600, 100, 700, 300]\n    },\n    {\n        \"symbol\": \"R\",\n        \"type\": \"Reducer\",\n        \"coordinates\": [700, 100, 800, 300]\n    },\n    {\n        \"symbol\": \"F\",\n        \"type\": \"Flange\",\n        \"coordinates\": [800, 100, 900, 300]\n    },\n    {\n        \"symbol\": \"C\",\n        \"type\": \"Check Valve\",\n        \"coordinates\": [900, 100, 1000, 300]\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 393,
+   "seconds": 13.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "V",
+   "type": "Valve",
+   "coordinates": [
+    100,
+    100,
+    200,
+    300
+   ]
+  },
+  {
+   "symbol": "M",
+   "type": "Valve",
+   "coordinates": [
+    200,
+    100,
+    300,
+    300
+   ]
+  },
+  {
+   "symbol": "P",
+   "type": "Pump",
+   "coordinates": [
+    300,
+    100,
+    400,
+    300
+   ]
+  },
+  {
+   "symbol": "T",
+   "type": "Tank",
+   "coordinates": [
+    400,
+    100,
+    500,
+    300
+   ]
+  },
+  {
+   "symbol": "H",
+   "type": "Heat Exchanger",
+   "coordinates": [
+    500,
+    100,
+    600,
+    300
+   ]
+  },
+  {
+   "symbol": "I",
+   "type": "Instrument",
+   "coordinates": [
+    600,
+    100,
+    700,
+    300
+   ]
+  },
+  {
+   "symbol": "R",
+   "type": "Reducer",
+   "coordinates": [
+    700,
+    100,
+    800,
+    300
+   ]
+  },
+  {
+   "symbol": "F",
+   "type": "Flange",
+   "coordinates": [
+    800,
+    100,
+    900,
+    300
+   ]
+  },
+  {
+   "symbol": "C",
+   "type": "Check Valve",
+   "coordinates": [
+    900,
+    100,
+    1000,
+    300
+   ]
+  }
+ ]
+}

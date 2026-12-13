@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text for each label in the provided piping and instrumentation diagram:\n\n```json\n[\n  {\"bbox_2d\": [11, 11, 136, 136], \"text\": \"STEAM GENERATOR A\"},\n  {\"bbox_2d\": [221, 11, 286, 136], \"text\": \"TD/SGB\"},\n  {\"bbox_2d\": [631, 11, 686, 136], \"text\": \"IM\"},\n  {\"bbox_2d\": [11, 236, 136, 261], \"text\": \"I1\"},\n  {\"bbox_2d\": [11, 361, 136, 386], \"text\": \"I2\"},\n  {\"bbox_2d\": [631, 236, 686, 261], \"text\": \"I3\"},\n  {\"bbox_2d\": [631, 361, 686, 386], \"text\": \"I4\"}\n]\n```\n\n**Explanation of the coordinates:**\n\n*   **x1, y1:** Top-left corner of the bounding box.\n*   **x2, y2:** Bottom-right corner of the bounding box.\n\n**Note:** The coordinates are based on the provided image and scaled to a 0-1000 range.",
+   "tokens_in": 371,
+   "tokens_out": 347,
+   "seconds": 32.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    11,
+    11,
+    136,
+    136
+   ],
+   "text": "STEAM GENERATOR A"
+  },
+  {
+   "bbox_2d": [
+    221,
+    11,
+    286,
+    136
+   ],
+   "text": "TD/SGB"
+  },
+  {
+   "bbox_2d": [
+    631,
+    11,
+    686,
+    136
+   ],
+   "text": "IM"
+  },
+  {
+   "bbox_2d": [
+    11,
+    236,
+    136,
+    261
+   ],
+   "text": "I1"
+  },
+  {
+   "bbox_2d": [
+    11,
+    361,
+    136,
+    386
+   ],
+   "text": "I2"
+  },
+  {
+   "bbox_2d": [
+    631,
+    236,
+    686,
+    261
+   ],
+   "text": "I3"
+  },
+  {
+   "bbox_2d": [
+    631,
+    361,
+    686,
+    386
+   ],
+   "text": "I4"
+  }
+ ]
+}

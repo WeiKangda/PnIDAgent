@@ -1,0 +1,159 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Generator\", \"bbox\": [150, 50, 250, 150]},\n  {\"symbol\": \"Circuit Breaker\", \"bbox\": [275, 75, 350, 125]},\n  {\"symbol\": \"Excitation Transformer\", \"bbox\": [375, 50, 450, 125]},\n  {\"symbol\": \"Excitation System\", \"bbox\": [375, 150, 450, 250]},\n  {\"symbol\": \"Non-Class 1E 13.8KV SWGR\", \"bbox\": [50, 250, 250, 350]},\n  {\"symbol\": \"Non-Class 1E 13.8KV SWGR\", \"bbox\": [500, 250, 700, 350]},\n  {\"symbol\": \"Pump\", \"bbox\": [20, 375, 100, 450]},\n  {\"symbol\": \"Pump\", \"bbox\": [650, 375, 750, 450]},\n  {\"symbol\": \"Valve\", \"bbox\": [100, 250, 150, 280]},\n  {\"symbol\": \"Valve\", \"bbox\": [100, 350, 150, 380]},\n  {\"symbol\": \"Valve\", \"bbox\": [300, 250, 350, 280]},\n  {\"symbol\": \"Valve\", \"bbox\": [300, 350, 350, 380]},\n  {\"symbol\": \"Valve\", \"bbox\": [500, 250, 550, 280]},\n  {\"symbol\": \"Valve\", \"bbox\": [500, 350, 550, 380]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 250, 650, 280]},\n  {\"symbol\": \"Valve\", \"bbox\": [600, 350, 650, 380]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 532,
+   "seconds": 51.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Generator",
+   "bbox": [
+    150,
+    50,
+    250,
+    150
+   ]
+  },
+  {
+   "symbol": "Circuit Breaker",
+   "bbox": [
+    275,
+    75,
+    350,
+    125
+   ]
+  },
+  {
+   "symbol": "Excitation Transformer",
+   "bbox": [
+    375,
+    50,
+    450,
+    125
+   ]
+  },
+  {
+   "symbol": "Excitation System",
+   "bbox": [
+    375,
+    150,
+    450,
+    250
+   ]
+  },
+  {
+   "symbol": "Non-Class 1E 13.8KV SWGR",
+   "bbox": [
+    50,
+    250,
+    250,
+    350
+   ]
+  },
+  {
+   "symbol": "Non-Class 1E 13.8KV SWGR",
+   "bbox": [
+    500,
+    250,
+    700,
+    350
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    20,
+    375,
+    100,
+    450
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    650,
+    375,
+    750,
+    450
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    100,
+    250,
+    150,
+    280
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    100,
+    350,
+    150,
+    380
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    300,
+    250,
+    350,
+    280
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    300,
+    350,
+    350,
+    380
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    500,
+    250,
+    550,
+    280
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    500,
+    350,
+    550,
+    380
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    250,
+    650,
+    280
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    600,
+    350,
+    650,
+    380
+   ]
+  }
+ ]
+}

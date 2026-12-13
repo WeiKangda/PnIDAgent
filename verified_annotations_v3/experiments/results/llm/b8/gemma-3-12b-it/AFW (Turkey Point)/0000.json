@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [11, 11, 76, 111], \"text\": \"SG-FEED\"},\n  {\"bbox_2d\": [11, 126, 76, 136], \"text\": \"1A\"},\n  {\"bbox_2d\": [11, 151, 76, 161], \"text\": \"2A\"},\n  {\"bbox_2d\": [11, 186, 76, 196], \"text\": \"1B\"},\n  {\"bbox_2d\": [11, 211, 76, 221], \"text\": \"1C\"},\n  {\"bbox_2d\": [11, 236, 76, 246], \"text\": \"2C\"},\n  {\"bbox_2d\": [11, 261, 76, 271], \"text\": \"1D\"},\n  {\"bbox_2d\": [11, 286, 76, 296], \"text\": \"2D\"},\n  {\"bbox_2d\": [11, 311, 76, 321], \"text\": \"SG3A\"},\n  {\"bbox_2d\": [811, 11, 976, 111], \"text\": \"SG3A\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are based on the provided image and scaled to a 0-1000 range.\n*   The text extraction is based on the visual appearance of the image.",
+   "tokens_in": 371,
+   "tokens_out": 410,
+   "seconds": 37.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    11,
+    11,
+    76,
+    111
+   ],
+   "text": "SG-FEED"
+  },
+  {
+   "bbox_2d": [
+    11,
+    126,
+    76,
+    136
+   ],
+   "text": "1A"
+  },
+  {
+   "bbox_2d": [
+    11,
+    151,
+    76,
+    161
+   ],
+   "text": "2A"
+  },
+  {
+   "bbox_2d": [
+    11,
+    186,
+    76,
+    196
+   ],
+   "text": "1B"
+  },
+  {
+   "bbox_2d": [
+    11,
+    211,
+    76,
+    221
+   ],
+   "text": "1C"
+  },
+  {
+   "bbox_2d": [
+    11,
+    236,
+    76,
+    246
+   ],
+   "text": "2C"
+  },
+  {
+   "bbox_2d": [
+    11,
+    261,
+    76,
+    271
+   ],
+   "text": "1D"
+  },
+  {
+   "bbox_2d": [
+    11,
+    286,
+    76,
+    296
+   ],
+   "text": "2D"
+  },
+  {
+   "bbox_2d": [
+    11,
+    311,
+    76,
+    321
+   ],
+   "text": "SG3A"
+  },
+  {
+   "bbox_2d": [
+    811,
+    11,
+    976,
+    111
+   ],
+   "text": "SG3A"
+  }
+ ]
+}

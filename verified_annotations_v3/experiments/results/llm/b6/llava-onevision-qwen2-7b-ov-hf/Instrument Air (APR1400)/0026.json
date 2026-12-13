@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"Valve\",\n        \"x\": 100,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Check Valve\",\n        \"x\": 200,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Pump\",\n        \"x\": 300,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Tank\",\n        \"x\": 400,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Heat Exchanger\",\n        \"x\": 500,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Instrument\",\n        \"x\": 600,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Reducer\",\n        \"x\": 700,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Flange\",\n        \"x\": 800,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Valve\",\n        \"x\": 900,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 419,
+   "seconds": 12.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "Valve",
+   "x": 100,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Check Valve",
+   "x": 200,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Pump",
+   "x": 300,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Tank",
+   "x": 400,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Heat Exchanger",
+   "x": 500,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Instrument",
+   "x": 600,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Reducer",
+   "x": 700,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Flange",
+   "x": 800,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Valve",
+   "x": 900,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  }
+ ]
+}

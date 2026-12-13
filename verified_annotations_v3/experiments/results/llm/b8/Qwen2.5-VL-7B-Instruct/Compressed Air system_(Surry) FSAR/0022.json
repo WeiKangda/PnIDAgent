@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [250, 134, 367, 158], \"text\": \"To Unit 2\"},\n\t{\"bbox_2d\": [250, 158, 367, 181], \"text\": \"Service Air\"},\n\t{\"bbox_2d\": [250, 181, 367, 204], \"text\": \"Loads\"},\n\t{\"bbox_2d\": [250, 444, 367, 469], \"text\": \"To Unit 2 Instrument Air\"},\n\t{\"bbox_2d\": [250, 469, 367, 492], \"text\": \"System (Dryer Inlet)\"},\n\t{\"bbox_2d\": [250, 550, 367, 574], \"text\": \"Unit 2 Instrument Air\"},\n\t{\"bbox_2d\": [464, 458, 500, 477], \"text\": \"Legend\"},\n\t{\"bbox_2d\": [464, 518, 474, 537], \"text\": \"M\"},\n\t{\"bbox_2d\": [474, 518, 500, 537], \"text\": \"Mud\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 323,
+   "seconds": 9.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    250,
+    134,
+    367,
+    158
+   ],
+   "text": "To Unit 2"
+  },
+  {
+   "bbox_2d": [
+    250,
+    158,
+    367,
+    181
+   ],
+   "text": "Service Air"
+  },
+  {
+   "bbox_2d": [
+    250,
+    181,
+    367,
+    204
+   ],
+   "text": "Loads"
+  },
+  {
+   "bbox_2d": [
+    250,
+    444,
+    367,
+    469
+   ],
+   "text": "To Unit 2 Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    250,
+    469,
+    367,
+    492
+   ],
+   "text": "System (Dryer Inlet)"
+  },
+  {
+   "bbox_2d": [
+    250,
+    550,
+    367,
+    574
+   ],
+   "text": "Unit 2 Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    464,
+    458,
+    500,
+    477
+   ],
+   "text": "Legend"
+  },
+  {
+   "bbox_2d": [
+    464,
+    518,
+    474,
+    537
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    474,
+    518,
+    500,
+    537
+   ],
+   "text": "Mud"
+  }
+ ]
+}

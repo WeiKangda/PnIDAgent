@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"valve\", \"bbox\": [121, 233, 166, 268]},\n  {\"symbol\": \"turbine\", \"bbox\": [253, 266, 421, 488]},\n  {\"symbol\": \"valve\", \"bbox\": [438, 293, 473, 328]},\n  {\"symbol\": \"valve\", \"bbox\": [536, 323, 571, 358]},\n  {\"symbol\": \"tank\", \"bbox\": [566, 421, 681, 581]},\n  {\"symbol\": \"valve\", \"bbox\": [121, 421, 166, 456]},\n  {\"symbol\": \"valve\", \"bbox\": [121, 561, 166, 596]},\n  {\"symbol\": \"instrument\", \"bbox\": [438, 421, 473, 456]},\n  {\"symbol\": \"valve\", \"bbox\": [696, 421, 731, 456]},\n  {\"symbol\": \"valve\", \"bbox\": [746, 421, 781, 456]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 319,
+   "seconds": 27.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "valve",
+   "bbox": [
+    121,
+    233,
+    166,
+    268
+   ]
+  },
+  {
+   "symbol": "turbine",
+   "bbox": [
+    253,
+    266,
+    421,
+    488
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    438,
+    293,
+    473,
+    328
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    536,
+    323,
+    571,
+    358
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    566,
+    421,
+    681,
+    581
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    121,
+    421,
+    166,
+    456
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    121,
+    561,
+    166,
+    596
+   ]
+  },
+  {
+   "symbol": "instrument",
+   "bbox": [
+    438,
+    421,
+    473,
+    456
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    696,
+    421,
+    731,
+    456
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    746,
+    421,
+    781,
+    456
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [221, 110, 266, 146, \"LEG LOOP 2\"]},\n  {\"bbox\": [181, 226, 236, 262, \"D LEG LOOP 1\"]},\n  {\"bbox\": [181, 332, 236, 368, \"D LEG LOOP 2\"]},\n  {\"bbox\": [181, 440, 236, 475, \"D LEG LOOP 3\"]},\n  {\"bbox\": [181, 550, 236, 585, \"LEG LOOP 1\"]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 167,
+   "seconds": 15.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    221,
+    110,
+    266,
+    146,
+    "LEG LOOP 2"
+   ]
+  },
+  {
+   "bbox": [
+    181,
+    226,
+    236,
+    262,
+    "D LEG LOOP 1"
+   ]
+  },
+  {
+   "bbox": [
+    181,
+    332,
+    236,
+    368,
+    "D LEG LOOP 2"
+   ]
+  },
+  {
+   "bbox": [
+    181,
+    440,
+    236,
+    475,
+    "D LEG LOOP 3"
+   ]
+  },
+  {
+   "bbox": [
+    181,
+    550,
+    236,
+    585,
+    "LEG LOOP 1"
+   ]
+  }
+ ]
+}

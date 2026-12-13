@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image:\n\n```json\n[\n  {\"bbox_2d\": [170, 200, 280, 240], \"text\": \"SOLAR THERMIC GENERATING PLANT\"},\n  {\"bbox_2d\": [170, 250, 280, 290], \"text\": \"UNIT 1 AND UNIT 2\"},\n  {\"bbox_2d\": [350, 150, 400, 190], \"text\": \"BNL F\"},\n  {\"bbox_2d\": [350, 200, 400, 240], \"text\": \"FSA\"},\n  {\"bbox_2d\": [10, 700, 50, 730], \"text\": \"155\"},\n  {\"bbox_2d\": [10, 600, 50, 630], \"text\": \"O46\"},\n  {\"bbox_2d\": [10, 500, 50, 530], \"text\": \"S139\"}\n]\n```\n\n**Explanation of the format:**\n\n*   `bbox_2d`:  An array of four numbers `[x1, y1, x2, y2]` representing the top-left and bottom-right coordinates of the bounding box around the text.\n*   `text`: The actual text string extracted from the image.\n\n**Important Notes:**\n\n*   The coordinates are scaled to the image dimensions (0-1000).\n*   The accuracy of the text recognition depends on the image quality.",
+   "tokens_in": 371,
+   "tokens_out": 391,
+   "seconds": 36.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [170, 200, 250, 230], \"text\": \"13.8KV\"},\n  {\"bbox_2d\": [170, 240, 250, 270], \"text\": \"4.16KV\"},\n  {\"bbox_2d\": [750, 900, 850, 950], \"text\": \"TO SWITCH\"},\n  {\"bbox_2d\": [10, 10, 100, 100], \"text\": \"I\"},\n  {\"bbox_2d\": [10, 150, 100, 200], \"text\": \"II\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 185,
+   "seconds": 17.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    200,
+    250,
+    230
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    170,
+    240,
+    250,
+    270
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    750,
+    900,
+    850,
+    950
+   ],
+   "text": "TO SWITCH"
+  },
+  {
+   "bbox_2d": [
+    10,
+    10,
+    100,
+    100
+   ],
+   "text": "I"
+  },
+  {
+   "bbox_2d": [
+    10,
+    150,
+    100,
+    200
+   ],
+   "text": "II"
+  }
+ ]
+}

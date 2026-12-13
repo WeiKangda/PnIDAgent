@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 24, 135, 60], \"text\": \"Legend\"},\n\t{\"bbox_2d\": [107, 118, 197, 137], \"text\": \"MOTOR\"},\n\t{\"bbox_2d\": [420, 228, 450, 260], \"text\": \"6\"},\n\t{\"bbox_2d\": [420, 260, 450, 292], \"text\": \"8\"},\n\t{\"bbox_2d\": [420, 292, 450, 324], \"text\": \"8\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 169,
+   "seconds": 5.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    24,
+    135,
+    60
+   ],
+   "text": "Legend"
+  },
+  {
+   "bbox_2d": [
+    107,
+    118,
+    197,
+    137
+   ],
+   "text": "MOTOR"
+  },
+  {
+   "bbox_2d": [
+    420,
+    228,
+    450,
+    260
+   ],
+   "text": "6"
+  },
+  {
+   "bbox_2d": [
+    420,
+    260,
+    450,
+    292
+   ],
+   "text": "8"
+  },
+  {
+   "bbox_2d": [
+    420,
+    292,
+    450,
+    324
+   ],
+   "text": "8"
+  }
+ ]
+}

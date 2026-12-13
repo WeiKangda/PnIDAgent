@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [330, 0, 666, 137], \"text\": \"Accumulator\"},\n\t{\"bbox_2d\": [320, 77, 700, 147], \"text\": \"No. 2 Discharge\"},\n\t{\"bbox_2d\": [40, 387, 200, 467], \"text\": \"Loop B\"},\n\t{\"bbox_2d\": [30, 467, 200, 537], \"text\": \"Cold Leg\"},\n\t{\"bbox_2d\": [40, 607, 200, 687], \"text\": \"Loop C\"},\n\t{\"bbox_2d\": [30, 687, 200, 757], \"text\": \"Cold Leg\"},\n\t{\"bbox_2d\": [870, 777, 960, 877], \"text\": \"RW\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 242,
+   "seconds": 9.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    330,
+    0,
+    666,
+    137
+   ],
+   "text": "Accumulator"
+  },
+  {
+   "bbox_2d": [
+    320,
+    77,
+    700,
+    147
+   ],
+   "text": "No. 2 Discharge"
+  },
+  {
+   "bbox_2d": [
+    40,
+    387,
+    200,
+    467
+   ],
+   "text": "Loop B"
+  },
+  {
+   "bbox_2d": [
+    30,
+    467,
+    200,
+    537
+   ],
+   "text": "Cold Leg"
+  },
+  {
+   "bbox_2d": [
+    40,
+    607,
+    200,
+    687
+   ],
+   "text": "Loop C"
+  },
+  {
+   "bbox_2d": [
+    30,
+    687,
+    200,
+    757
+   ],
+   "text": "Cold Leg"
+  },
+  {
+   "bbox_2d": [
+    870,
+    777,
+    960,
+    877
+   ],
+   "text": "RW"
+  }
+ ]
+}

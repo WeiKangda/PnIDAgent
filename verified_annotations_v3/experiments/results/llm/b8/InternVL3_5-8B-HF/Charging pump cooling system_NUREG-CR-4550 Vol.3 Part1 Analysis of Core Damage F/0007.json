@@ -1,0 +1,204 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"UNIT 1\"},\n    {\"bbox_2d\": [100, 150, 200, 200], \"text\": \"SER LINE\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"XV301\"},\n    {\"bbox_2d\": [250, 200, 300, 250], \"text\": \"STR1A\"},\n    {\"bbox_2d\": [350, 200, 400, 250], \"text\": \"XV302\"},\n    {\"bbox_2d\": [450, 200, 500, 250], \"text\": \"XV267\"},\n    {\"bbox_2d\": [550, 200, 600, 250], \"text\": \"STR2A\"},\n    {\"bbox_2d\": [650, 200, 700, 250], \"text\": \"XV444\"},\n    {\"bbox_2d\": [750, 200, 800, 250], \"text\": \"TO UNIT\"},\n    {\"bbox_2d\": [850, 200, 900, 250], \"text\": \"CH. PPM\"},\n    {\"bbox_2d\": [950, 200, 1000, 250], \"text\": \"COOLING\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"UNIT 2\"},\n    {\"bbox_2d\": [100, 350, 200, 400], \"text\": \"SER LINE\"},\n    {\"bbox_2d\": [100, 400, 200, 450], \"text\": \"XV305\"},\n    {\"bbox_2d\": [250, 400, 300, 450], \"text\": \"STR1B\"},\n    {\"bbox_2d\": [350, 400, 400, 450], \"text\": \"XV306\"},\n    {\"bbox_2d\": [450, 400, 500, 450], \"text\": \"XV261\"},\n    {\"bbox_2d\": [550, 400, 600, 450], \"text\": \"STR2B\"},\n    {\"bbox_2d\": [650, 400, 700, 450], \"text\": \"XV441\"},\n    {\"bbox_2d\": [750, 400, 800, 450], \"text\": \"TO\"},\n    {\"bbox_2d\": [850, 400, 900, 450], \"text\": \"CH. PPM\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise image analysis.",
+   "tokens_in": 370,
+   "tokens_out": 805,
+   "seconds": 31.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "UNIT 1"
+  },
+  {
+   "bbox_2d": [
+    100,
+    150,
+    200,
+    200
+   ],
+   "text": "SER LINE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "XV301"
+  },
+  {
+   "bbox_2d": [
+    250,
+    200,
+    300,
+    250
+   ],
+   "text": "STR1A"
+  },
+  {
+   "bbox_2d": [
+    350,
+    200,
+    400,
+    250
+   ],
+   "text": "XV302"
+  },
+  {
+   "bbox_2d": [
+    450,
+    200,
+    500,
+    250
+   ],
+   "text": "XV267"
+  },
+  {
+   "bbox_2d": [
+    550,
+    200,
+    600,
+    250
+   ],
+   "text": "STR2A"
+  },
+  {
+   "bbox_2d": [
+    650,
+    200,
+    700,
+    250
+   ],
+   "text": "XV444"
+  },
+  {
+   "bbox_2d": [
+    750,
+    200,
+    800,
+    250
+   ],
+   "text": "TO UNIT"
+  },
+  {
+   "bbox_2d": [
+    850,
+    200,
+    900,
+    250
+   ],
+   "text": "CH. PPM"
+  },
+  {
+   "bbox_2d": [
+    950,
+    200,
+    1000,
+    250
+   ],
+   "text": "COOLING"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    100,
+    350,
+    200,
+    400
+   ],
+   "text": "SER LINE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    450
+   ],
+   "text": "XV305"
+  },
+  {
+   "bbox_2d": [
+    250,
+    400,
+    300,
+    450
+   ],
+   "text": "STR1B"
+  },
+  {
+   "bbox_2d": [
+    350,
+    400,
+    400,
+    450
+   ],
+   "text": "XV306"
+  },
+  {
+   "bbox_2d": [
+    450,
+    400,
+    500,
+    450
+   ],
+   "text": "XV261"
+  },
+  {
+   "bbox_2d": [
+    550,
+    400,
+    600,
+    450
+   ],
+   "text": "STR2B"
+  },
+  {
+   "bbox_2d": [
+    650,
+    400,
+    700,
+    450
+   ],
+   "text": "XV441"
+  },
+  {
+   "bbox_2d": [
+    750,
+    400,
+    800,
+    450
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    850,
+    400,
+    900,
+    450
+   ],
+   "text": "CH. PPM"
+  }
+ ]
+}

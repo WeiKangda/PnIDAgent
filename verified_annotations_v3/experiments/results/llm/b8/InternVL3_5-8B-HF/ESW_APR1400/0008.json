@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"CCWS HX\"},\n    {\"bbox_2d\": [500, 150, 650, 200], \"text\": \"HE01A\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"TO\"},\n    {\"bbox_2d\": [800, 100, 900, 150], \"text\": \"ULT\"},\n    {\"bbox_2d\": [900, 100, 1000, 150], \"text\": \"HE\"},\n    {\"bbox_2d\": [1000, 100, 1100, 150], \"text\": \"SIN\"},\n    {\"bbox_2d\": [100, 400, 200, 450], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [300, 400, 400, 450], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [500, 400, 600, 450], \"text\": \"CCWS HX\"},\n    {\"bbox_2d\": [500, 450, 650, 500], \"text\": \"HE02A\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 485,
+   "seconds": 19.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "CCWS HX"
+  },
+  {
+   "bbox_2d": [
+    500,
+    150,
+    650,
+    200
+   ],
+   "text": "HE01A"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    800,
+    100,
+    900,
+    150
+   ],
+   "text": "ULT"
+  },
+  {
+   "bbox_2d": [
+    900,
+    100,
+    1000,
+    150
+   ],
+   "text": "HE"
+  },
+  {
+   "bbox_2d": [
+    1000,
+    100,
+    1100,
+    150
+   ],
+   "text": "SIN"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    450
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    400,
+    450
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    400,
+    600,
+    450
+   ],
+   "text": "CCWS HX"
+  },
+  {
+   "bbox_2d": [
+    500,
+    450,
+    650,
+    500
+   ],
+   "text": "HE02A"
+  }
+ ]
+}

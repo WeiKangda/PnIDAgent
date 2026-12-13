@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [150, 100, 250, 150], \"text\": \"Plant\"},\n  {\"bbox_2d\": [350, 100, 450, 150], \"text\": \"AFW\"},\n  {\"bbox_2d\": [150, 175, 250, 225], \"text\": \"Arkansas 2\"},\n  {\"bbox_2d\": [150, 250, 250, 300], \"text\": \"Braidwood 1\"},\n  {\"bbox_2d\": [350, 250, 450, 300], \"text\": \"1\"},\n  {\"bbox_2d\": [150, 325, 250, 375], \"text\": \"Braidwood 2\"},\n  {\"bbox_2d\": [350, 325, 450, 375], \"text\": \"1\"},\n  {\"bbox_2d\": [150, 400, 250, 450], \"text\": \"Byron 1\"},\n  {\"bbox_2d\": [350, 400, 450, 450], \"text\": \"1\"},\n  {\"bbox_2d\": [150, 475, 250, 525], \"text\": \"Byron 2\"},\n  {\"bbox_2d\": [350, 475, 450, 525], \"text\": \"1\"},\n  {\"bbox_2d\": [100, 50, 500, 950], \"text\": \"Simplified generic AFW system di\\nListing of the AFW design classes.\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 448,
+   "seconds": 41.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    100,
+    250,
+    150
+   ],
+   "text": "Plant"
+  },
+  {
+   "bbox_2d": [
+    350,
+    100,
+    450,
+    150
+   ],
+   "text": "AFW"
+  },
+  {
+   "bbox_2d": [
+    150,
+    175,
+    250,
+    225
+   ],
+   "text": "Arkansas 2"
+  },
+  {
+   "bbox_2d": [
+    150,
+    250,
+    250,
+    300
+   ],
+   "text": "Braidwood 1"
+  },
+  {
+   "bbox_2d": [
+    350,
+    250,
+    450,
+    300
+   ],
+   "text": "1"
+  },
+  {
+   "bbox_2d": [
+    150,
+    325,
+    250,
+    375
+   ],
+   "text": "Braidwood 2"
+  },
+  {
+   "bbox_2d": [
+    350,
+    325,
+    450,
+    375
+   ],
+   "text": "1"
+  },
+  {
+   "bbox_2d": [
+    150,
+    400,
+    250,
+    450
+   ],
+   "text": "Byron 1"
+  },
+  {
+   "bbox_2d": [
+    350,
+    400,
+    450,
+    450
+   ],
+   "text": "1"
+  },
+  {
+   "bbox_2d": [
+    150,
+    475,
+    250,
+    525
+   ],
+   "text": "Byron 2"
+  },
+  {
+   "bbox_2d": [
+    350,
+    475,
+    450,
+    525
+   ],
+   "text": "1"
+  },
+  {
+   "bbox_2d": [
+    100,
+    50,
+    500,
+    950
+   ],
+   "text": "Simplified generic AFW system di\nListing of the AFW design classes."
+  }
+ ]
+}

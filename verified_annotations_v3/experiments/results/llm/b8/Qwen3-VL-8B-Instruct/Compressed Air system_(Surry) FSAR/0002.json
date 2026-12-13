@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [352, 562, 998, 642], \"text\": \"COMPRESSED AIR\"},\n\t{\"bbox_2d\": [656, 477, 998, 552], \"text\": \"Figure 9.8-\"},\n\t{\"bbox_2d\": [452, 752, 542, 792], \"text\": \"Unit 1\"},\n\t{\"bbox_2d\": [352, 792, 642, 832], \"text\": \"Instrument Air\"},\n\t{\"bbox_2d\": [392, 832, 592, 872], \"text\": \"Compressor\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 183,
+   "seconds": 7.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    352,
+    562,
+    998,
+    642
+   ],
+   "text": "COMPRESSED AIR"
+  },
+  {
+   "bbox_2d": [
+    656,
+    477,
+    998,
+    552
+   ],
+   "text": "Figure 9.8-"
+  },
+  {
+   "bbox_2d": [
+    452,
+    752,
+    542,
+    792
+   ],
+   "text": "Unit 1"
+  },
+  {
+   "bbox_2d": [
+    352,
+    792,
+    642,
+    832
+   ],
+   "text": "Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    392,
+    832,
+    592,
+    872
+   ],
+   "text": "Compressor"
+  }
+ ]
+}

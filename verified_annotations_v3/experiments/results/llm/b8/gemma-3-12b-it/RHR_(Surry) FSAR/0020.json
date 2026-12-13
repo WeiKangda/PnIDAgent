@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [170, 200, 260, 230], \"text\": \"RWST\"},\n  {\"bbox_2d\": [280, 150, 420, 250], \"text\": \"(Motor Removed)\"},\n  {\"bbox_2d\": [450, 200, 500, 230], \"text\": \"CVCS\"},\n  {\"bbox_2d\": [100, 400, 150, 430], \"text\": \"H\"},\n  {\"bbox_2d\": [450, 400, 500, 430], \"text\": \"H\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 183,
+   "seconds": 16.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    200,
+    260,
+    230
+   ],
+   "text": "RWST"
+  },
+  {
+   "bbox_2d": [
+    280,
+    150,
+    420,
+    250
+   ],
+   "text": "(Motor Removed)"
+  },
+  {
+   "bbox_2d": [
+    450,
+    200,
+    500,
+    230
+   ],
+   "text": "CVCS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    150,
+    430
+   ],
+   "text": "H"
+  },
+  {
+   "bbox_2d": [
+    450,
+    400,
+    500,
+    430
+   ],
+   "text": "H"
+  }
+ ]
+}

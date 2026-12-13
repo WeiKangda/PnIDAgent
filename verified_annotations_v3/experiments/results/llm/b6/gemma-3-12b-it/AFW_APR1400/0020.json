@@ -1,0 +1,465 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [178, 150, 216, 183]},\n  {\"symbol\": \"Valve\", \"bbox\": [178, 333, 216, 366]},\n  {\"symbol\": \"Valve\", \"bbox\": [178, 516, 216, 549]},\n  {\"symbol\": \"Valve\", \"bbox\": [673, 150, 711, 183]},\n  {\"symbol\": \"Valve\", \"bbox\": [673, 333, 711, 366]},\n  {\"symbol\": \"Valve\", \"bbox\": [673, 516, 711, 549]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [131, 127, 158, 150]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [131, 210, 158, 233]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [131, 293, 158, 316]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [131, 376, 158, 399]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [131, 459, 158, 482]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [131, 542, 158, 565]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [606, 127, 633, 150]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [606, 210, 633, 233]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [606, 293, 633, 316]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [606, 376, 633, 399]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [606, 459, 633, 482]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [606, 542, 633, 565]},\n  {\"symbol\": \"Pump\", \"bbox\": [253, 150, 436, 366]},\n  {\"symbol\": \"Pump\", \"bbox\": [253, 333, 436, 549]},\n  {\"symbol\": \"Tank\", \"bbox\": [753, 150, 866, 366]},\n  {\"symbol\": \"Valve\", \"bbox\": [523, 150, 551, 183]},\n  {\"symbol\": \"Valve\", \"bbox\": [523, 333, 551, 366]},\n  {\"symbol\": \"Valve\", \"bbox\": [523, 516, 551, 549]},\n  {\"symbol\": \"Valve\", \"bbox\": [883, 150, 911, 183]},\n  {\"symbol\": \"Valve\", \"bbox\": [883, 333, 911, 366]},\n  {\"symbol\": \"Valve\", \"bbox\": [883, 516, 911, 549]},\n  {\"symbol\": \"Valve\", \"bbox\": [178, 610, 216, 643]},\n  {\"symbol\": \"Valve\", \"bbox\": [178, 783, 216, 816]},\n  {\"symbol\": \"Valve\", \"bbox\": [673, 610, 711, 643]},\n  {\"symbol\": \"Valve\", \"bbox\": [673, 783, 711, 816]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [131, 610, 158, 633]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [131, 783, 158, 806]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [606, 610, 633, 633]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [606, 783, 633, 806]},\n  {\"symbol\": \"Valve\", \"bbox\": [523, 610, 551, 643]},\n  {\"symbol\": \"Valve\", \"bbox\": [523, 783, 551, 816]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [131, 876, 158, 899]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [606, 876, 633, 899]},\n  {\"symbol\": \"Valve\", \"bbox\": [178, 950, 216, 983]},\n  {\"symbol\": \"Valve\", \"bbox\": [673, 950, 711, 983]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [131, 950, 158, 973]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [606, 950, 633, 973]},\n  {\"symbol\": \"Valve\", \"bbox\": [523, 950, 551, 983]},\n  {\"symbol\": \"Valve\", \"bbox\": [883, 610, 911, 643]},\n  {\"symbol\": \"Valve\", \"bbox\": [883, 783, 911, 816]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [856, 610, 883, 633]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [856, 783, 883, 806]},\n  {\"symbol\": \"Valve\", \"bbox\": [883, 876, 911, 899]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [856, 876, 883, 899]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1582,
+   "seconds": 151.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    178,
+    150,
+    216,
+    183
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    178,
+    333,
+    216,
+    366
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    178,
+    516,
+    216,
+    549
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    673,
+    150,
+    711,
+    183
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    673,
+    333,
+    711,
+    366
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    673,
+    516,
+    711,
+    549
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    131,
+    127,
+    158,
+    150
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    131,
+    210,
+    158,
+    233
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    131,
+    293,
+    158,
+    316
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    131,
+    376,
+    158,
+    399
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    131,
+    459,
+    158,
+    482
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    131,
+    542,
+    158,
+    565
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    606,
+    127,
+    633,
+    150
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    606,
+    210,
+    633,
+    233
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    606,
+    293,
+    633,
+    316
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    606,
+    376,
+    633,
+    399
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    606,
+    459,
+    633,
+    482
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    606,
+    542,
+    633,
+    565
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    253,
+    150,
+    436,
+    366
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    253,
+    333,
+    436,
+    549
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    753,
+    150,
+    866,
+    366
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    523,
+    150,
+    551,
+    183
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    523,
+    333,
+    551,
+    366
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    523,
+    516,
+    551,
+    549
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    883,
+    150,
+    911,
+    183
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    883,
+    333,
+    911,
+    366
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    883,
+    516,
+    911,
+    549
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    178,
+    610,
+    216,
+    643
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    178,
+    783,
+    216,
+    816
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    673,
+    610,
+    711,
+    643
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    673,
+    783,
+    711,
+    816
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    131,
+    610,
+    158,
+    633
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    131,
+    783,
+    158,
+    806
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    606,
+    610,
+    633,
+    633
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    606,
+    783,
+    633,
+    806
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    523,
+    610,
+    551,
+    643
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    523,
+    783,
+    551,
+    816
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    131,
+    876,
+    158,
+    899
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    606,
+    876,
+    633,
+    899
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    178,
+    950,
+    216,
+    983
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    673,
+    950,
+    711,
+    983
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    131,
+    950,
+    158,
+    973
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    606,
+    950,
+    633,
+    973
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    523,
+    950,
+    551,
+    983
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    883,
+    610,
+    911,
+    643
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    883,
+    783,
+    911,
+    816
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    856,
+    610,
+    883,
+    633
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    856,
+    783,
+    883,
+    806
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    883,
+    876,
+    911,
+    899
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    856,
+    876,
+    883,
+    899
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [53, 284, 160, 317], \"text\": \"Unit 2\"},\n\t{\"bbox_2d\": [219, 284, 300, 317], \"text\": \"Condenser\"},\n\t{\"bbox_2d\": [588, 328, 672, 354], \"text\": \"(ABANDO\"),\n\t{\"bbox_2d\": [588, 354, 672, 380], \"text\": \"IN PLACE)\"},\n\t{\"bbox_2d\": [588, 421, 672, 447], \"text\": \"TB SW\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 178,
+   "seconds": 5.3,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [57, 280, 149, 316], \"text\": \"Unit 2\"},\n\t{\"bbox_2d\": [196, 280, 275, 316], \"text\": \"Condenser\"},\n\t{\"bbox_2d\": [588, 329, 664, 361], \"text\": \"(ABANDON)\"},\n\t{\"bbox_2d\": [588, 361, 664, 386], \"text\": \"IN PLACE\"},\n\t{\"bbox_2d\": [588, 449, 664, 475], \"text\": \"TB SW\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 178,
+   "seconds": 5.4,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [53, 284, 109, 307], \"text\": \"Unit\"},\n\t{\"bbox_2d\": [114, 286, 127, 307], \"text\": \"2\"},\n\t{\"bbox_2d\": [201, 307, 267, 330], \"text\": \"Condenser\"},\n\t{\"bbox_2d\": [556, 330, 628, 354], \"text\": \"(ABANDO\"),\n\t{\"bbox_2d\": [556, 354, 628, 378], \"text\": \"IN PLACE)\"},\n\t{\"bbox_2d\": [556, 432, 628, 456], \"text\": \"TB SW\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 209,
+   "seconds": 6.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

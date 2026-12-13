@@ -1,0 +1,159 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [110, 110, 220, 150], \"text\": \"UNIT 1\\nUSER LINE\"},\n  {\"bbox_2d\": [30, 180, 120, 210], \"text\": \"XV301\"},\n  {\"bbox_2d\": [160, 180, 250, 210], \"text\": \"STR1A\"},\n  {\"bbox_2d\": [300, 180, 390, 210], \"text\": \"XV302\"},\n  {\"bbox_2d\": [440, 180, 530, 210], \"text\": \"XV267\"},\n  {\"bbox_2d\": [580, 180, 720, 210], \"text\": \"TO UNIT\\nCH. PM\\nCOOLING\"},\n  {\"bbox_2d\": [600, 150, 750, 180], \"text\": \"STR2A\"},\n  {\"bbox_2d\": [110, 350, 220, 390], \"text\": \"UNIT 2\\nUSER LINE\"},\n  {\"bbox_2d\": [30, 420, 120, 450], \"text\": \"XV305\"},\n  {\"bbox_2d\": [160, 420, 250, 450], \"text\": \"STR1B\"},\n  {\"bbox_2d\": [300, 420, 390, 450], \"text\": \"XV306\"},\n  {\"bbox_2d\": [440, 420, 530, 450], \"text\": \"XV261\"},\n  {\"bbox_2d\": [580, 420, 720, 450], \"text\": \"TO\\nCH. PM\"},\n  {\"bbox_2d\": [600, 390, 750, 420], \"text\": \"STR2B\"},\n  {\"bbox_2d\": [440, 550, 530, 580], \"text\": \"XV444\"},\n  {\"bbox_2d\": [440, 680, 530, 710], \"text\": \"XV441\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 610,
+   "seconds": 55.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    110,
+    110,
+    220,
+    150
+   ],
+   "text": "UNIT 1\nUSER LINE"
+  },
+  {
+   "bbox_2d": [
+    30,
+    180,
+    120,
+    210
+   ],
+   "text": "XV301"
+  },
+  {
+   "bbox_2d": [
+    160,
+    180,
+    250,
+    210
+   ],
+   "text": "STR1A"
+  },
+  {
+   "bbox_2d": [
+    300,
+    180,
+    390,
+    210
+   ],
+   "text": "XV302"
+  },
+  {
+   "bbox_2d": [
+    440,
+    180,
+    530,
+    210
+   ],
+   "text": "XV267"
+  },
+  {
+   "bbox_2d": [
+    580,
+    180,
+    720,
+    210
+   ],
+   "text": "TO UNIT\nCH. PM\nCOOLING"
+  },
+  {
+   "bbox_2d": [
+    600,
+    150,
+    750,
+    180
+   ],
+   "text": "STR2A"
+  },
+  {
+   "bbox_2d": [
+    110,
+    350,
+    220,
+    390
+   ],
+   "text": "UNIT 2\nUSER LINE"
+  },
+  {
+   "bbox_2d": [
+    30,
+    420,
+    120,
+    450
+   ],
+   "text": "XV305"
+  },
+  {
+   "bbox_2d": [
+    160,
+    420,
+    250,
+    450
+   ],
+   "text": "STR1B"
+  },
+  {
+   "bbox_2d": [
+    300,
+    420,
+    390,
+    450
+   ],
+   "text": "XV306"
+  },
+  {
+   "bbox_2d": [
+    440,
+    420,
+    530,
+    450
+   ],
+   "text": "XV261"
+  },
+  {
+   "bbox_2d": [
+    580,
+    420,
+    720,
+    450
+   ],
+   "text": "TO\nCH. PM"
+  },
+  {
+   "bbox_2d": [
+    600,
+    390,
+    750,
+    420
+   ],
+   "text": "STR2B"
+  },
+  {
+   "bbox_2d": [
+    440,
+    550,
+    530,
+    580
+   ],
+   "text": "XV444"
+  },
+  {
+   "bbox_2d": [
+    440,
+    680,
+    530,
+    710
+   ],
+   "text": "XV441"
+  }
+ ]
+}

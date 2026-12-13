@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [120, 250, 160, 290]},\n  {\"symbol\": \"Valve\", \"bbox\": [220, 250, 260, 290]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 250, 420, 290]},\n  {\"symbol\": \"Valve\", \"bbox\": [500, 250, 540, 290]},\n  {\"symbol\": \"Stub\", \"bbox\": [100, 400, 140, 480]},\n  {\"symbol\": \"Stub\", \"bbox\": [320, 400, 360, 480]},\n  {\"symbol\": \"DG\", \"bbox\": [420, 380, 460, 420]},\n  {\"symbol\": \"Flange\", \"bbox\": [600, 250, 620, 270]},\n  {\"symbol\": \"Reducer\", \"bbox\": [100, 100, 140, 180]},\n  {\"symbol\": \"Reducer\", \"bbox\": [320, 100, 360, 180]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 320,
+   "seconds": 30.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    120,
+    250,
+    160,
+    290
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    220,
+    250,
+    260,
+    290
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    250,
+    420,
+    290
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    500,
+    250,
+    540,
+    290
+   ]
+  },
+  {
+   "symbol": "Stub",
+   "bbox": [
+    100,
+    400,
+    140,
+    480
+   ]
+  },
+  {
+   "symbol": "Stub",
+   "bbox": [
+    320,
+    400,
+    360,
+    480
+   ]
+  },
+  {
+   "symbol": "DG",
+   "bbox": [
+    420,
+    380,
+    460,
+    420
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    600,
+    250,
+    620,
+    270
+   ]
+  },
+  {
+   "symbol": "Reducer",
+   "bbox": [
+    100,
+    100,
+    140,
+    180
+   ]
+  },
+  {
+   "symbol": "Reducer",
+   "bbox": [
+    320,
+    100,
+    360,
+    180
+   ]
+  }
+ ]
+}

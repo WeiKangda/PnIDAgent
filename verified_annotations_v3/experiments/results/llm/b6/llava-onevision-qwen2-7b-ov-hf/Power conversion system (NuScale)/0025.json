@@ -1,0 +1,162 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"pump\",\n        \"x\": 173,\n        \"y\": 173,\n        \"width\": 154,\n        \"height\": 154\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 100,\n        \"y\": 100,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 800,\n        \"y\": 800,\n        \"width\": 80,\n        \"height\": 80\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 200,\n        \"y\": 200,\n        \"width\": 200,\n        \"height\": 200\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 600,\n        \"y\": 600,\n        \"width\": 60,\n        \"height\": 60\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 400,\n        \"y\": 400,\n        \"width\": 40,\n        \"height\": 40\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 80,\n        \"y\": 80,\n        \"width\": 80,\n        \"height\": 80\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 700,\n        \"y\": 700,\n        \"width\": 70,\n        \"height\": 70\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 300,\n        \"y\": 300,\n        \"width\": 30,\n        \"height\": 30\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 500,\n        \"y\": 500,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 900,\n        \"y\": 900,\n        \"width\": 90,\n        \"height\": 90\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 100,\n        \"y\": 100,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 800,\n        \"y\": 800,\n        \"width\": 80,\n        \"height\": 80\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 200,\n        \"y\": 200,\n        \"width\": 200,\n        \"height\": 200\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 600,\n        \"y\": 600,\n        \"width\": 60,\n        \"height\": 60\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 400,\n        \"y\": 400,\n        \"width\": 40,\n        \"height\": 40\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 80,\n        \"y\": 80,\n        \"width\": 80,\n        \"height\": 80\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 700,\n        \"y\": 700,\n        \"width\": 70,\n        \"height\": 70\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 300,\n        \"y\": 300,\n        \"width\": 30,\n        \"height\": 30\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 500,\n        \"y\": 500,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"valve\",\n        \"x\": 900,\n        \"y\": 900,\n        \"width\": 90,\n        \"height\": 90\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 979,
+   "seconds": 29.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "pump",
+   "x": 173,
+   "y": 173,
+   "width": 154,
+   "height": 154
+  },
+  {
+   "type": "valve",
+   "x": 100,
+   "y": 100,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "valve",
+   "x": 800,
+   "y": 800,
+   "width": 80,
+   "height": 80
+  },
+  {
+   "type": "valve",
+   "x": 200,
+   "y": 200,
+   "width": 200,
+   "height": 200
+  },
+  {
+   "type": "valve",
+   "x": 600,
+   "y": 600,
+   "width": 60,
+   "height": 60
+  },
+  {
+   "type": "valve",
+   "x": 400,
+   "y": 400,
+   "width": 40,
+   "height": 40
+  },
+  {
+   "type": "valve",
+   "x": 80,
+   "y": 80,
+   "width": 80,
+   "height": 80
+  },
+  {
+   "type": "valve",
+   "x": 700,
+   "y": 700,
+   "width": 70,
+   "height": 70
+  },
+  {
+   "type": "valve",
+   "x": 300,
+   "y": 300,
+   "width": 30,
+   "height": 30
+  },
+  {
+   "type": "valve",
+   "x": 500,
+   "y": 500,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "valve",
+   "x": 900,
+   "y": 900,
+   "width": 90,
+   "height": 90
+  },
+  {
+   "type": "valve",
+   "x": 100,
+   "y": 100,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "valve",
+   "x": 800,
+   "y": 800,
+   "width": 80,
+   "height": 80
+  },
+  {
+   "type": "valve",
+   "x": 200,
+   "y": 200,
+   "width": 200,
+   "height": 200
+  },
+  {
+   "type": "valve",
+   "x": 600,
+   "y": 600,
+   "width": 60,
+   "height": 60
+  },
+  {
+   "type": "valve",
+   "x": 400,
+   "y": 400,
+   "width": 40,
+   "height": 40
+  },
+  {
+   "type": "valve",
+   "x": 80,
+   "y": 80,
+   "width": 80,
+   "height": 80
+  },
+  {
+   "type": "valve",
+   "x": 700,
+   "y": 700,
+   "width": 70,
+   "height": 70
+  },
+  {
+   "type": "valve",
+   "x": 300,
+   "y": 300,
+   "width": 30,
+   "height": 30
+  },
+  {
+   "type": "valve",
+   "x": 500,
+   "y": 500,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "valve",
+   "x": 900,
+   "y": 900,
+   "width": 90,
+   "height": 90
+  }
+ ]
+}

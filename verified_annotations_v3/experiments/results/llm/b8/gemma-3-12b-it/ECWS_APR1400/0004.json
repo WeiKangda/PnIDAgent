@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [150, 650, 350, 680], \"text\": \"NOTE :\"},\n  {\"bbox_2d\": [150, 700, 350, 750], \"text\": \"1. ECWS CONSISTS OF TWO MECHANICAL DIVIS\"},\n  {\"bbox_2d\": [150, 760, 350, 800], \"text\": \"ONLY ONE OF TWO DIVISIONS IS SHOWN.\"},\n  {\"bbox_2d\": [150, 820, 350, 860], \"text\": \"2. THE PARENTHESES INDICATE THE OTHER \"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 175,
+   "seconds": 16.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    650,
+    350,
+    680
+   ],
+   "text": "NOTE :"
+  },
+  {
+   "bbox_2d": [
+    150,
+    700,
+    350,
+    750
+   ],
+   "text": "1. ECWS CONSISTS OF TWO MECHANICAL DIVIS"
+  },
+  {
+   "bbox_2d": [
+    150,
+    760,
+    350,
+    800
+   ],
+   "text": "ONLY ONE OF TWO DIVISIONS IS SHOWN."
+  },
+  {
+   "bbox_2d": [
+    150,
+    820,
+    350,
+    860
+   ],
+   "text": "2. THE PARENTHESES INDICATE THE OTHER "
+  }
+ ]
+}

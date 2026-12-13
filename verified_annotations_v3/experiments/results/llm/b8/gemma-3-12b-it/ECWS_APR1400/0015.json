@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [135, 110, 175, 140], \"text\": \"V1014A\"},\n  {\"bbox_2d\": [135, 145, 175, 175], \"text\": \"(V1014B)\"},\n  {\"bbox_2d\": [265, 110, 295, 140], \"text\": \"V1023A\"},\n  {\"bbox_2d\": [265, 145, 295, 175], \"text\": \"(V1023B)\"},\n  {\"bbox_2d\": [425, 110, 485, 175], \"text\": \"ESSENTIAL CHILLER\"},\n  {\"bbox_2d\": [425, 185, 485, 225], \"text\": \"CH02A\"},\n  {\"bbox_2d\": [425, 230, 485, 270], \"text\": \"(CH02B)\"},\n  {\"bbox_2d\": [100, 20, 130, 50], \"text\": \"V102\"},\n  {\"bbox_2d\": [100, 75, 130, 105], \"text\": \"(V10)\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 351,
+   "seconds": 32.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    135,
+    110,
+    175,
+    140
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    135,
+    145,
+    175,
+    175
+   ],
+   "text": "(V1014B)"
+  },
+  {
+   "bbox_2d": [
+    265,
+    110,
+    295,
+    140
+   ],
+   "text": "V1023A"
+  },
+  {
+   "bbox_2d": [
+    265,
+    145,
+    295,
+    175
+   ],
+   "text": "(V1023B)"
+  },
+  {
+   "bbox_2d": [
+    425,
+    110,
+    485,
+    175
+   ],
+   "text": "ESSENTIAL CHILLER"
+  },
+  {
+   "bbox_2d": [
+    425,
+    185,
+    485,
+    225
+   ],
+   "text": "CH02A"
+  },
+  {
+   "bbox_2d": [
+    425,
+    230,
+    485,
+    270
+   ],
+   "text": "(CH02B)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    20,
+    130,
+    50
+   ],
+   "text": "V102"
+  },
+  {
+   "bbox_2d": [
+    100,
+    75,
+    130,
+    105
+   ],
+   "text": "(V10)"
+  }
+ ]
+}

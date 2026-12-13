@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [288, 0, 420, 977], \"text\": \"CALVERT CLIFF\"},\n\t{\"bbox_2d\": [420, 0, 562, 877], \"text\": \"(Design Class 2)\"},\n\t{\"bbox_2d\": [562, 0, 670, 135], \"text\": \"GEN\"},\n\t{\"bbox_2d\": [670, 0, 788, 100], \"text\": \"Ti\"},\n\t{\"bbox_2d\": [788, 0, 896, 100], \"text\": \"Ti\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 168,
+   "seconds": 6.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    288,
+    0,
+    420,
+    977
+   ],
+   "text": "CALVERT CLIFF"
+  },
+  {
+   "bbox_2d": [
+    420,
+    0,
+    562,
+    877
+   ],
+   "text": "(Design Class 2)"
+  },
+  {
+   "bbox_2d": [
+    562,
+    0,
+    670,
+    135
+   ],
+   "text": "GEN"
+  },
+  {
+   "bbox_2d": [
+    670,
+    0,
+    788,
+    100
+   ],
+   "text": "Ti"
+  },
+  {
+   "bbox_2d": [
+    788,
+    0,
+    896,
+    100
+   ],
+   "text": "Ti"
+  }
+ ]
+}

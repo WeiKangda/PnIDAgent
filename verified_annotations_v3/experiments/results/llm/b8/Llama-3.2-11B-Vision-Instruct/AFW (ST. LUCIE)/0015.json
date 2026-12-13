@@ -1,0 +1,33 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n*   \"ST. LUCIE\" is located at the top left corner of the image, with a vertical orientation.\n*   \"MAIN STEAM\" is located at the bottom right corner of the image, with a horizontal orientation.\n\nTo determine the bounding box coordinates for each piece of text, we need to measure the width and height of each line of text. Based on the image, we can estimate the following coordinates:\n\n*   \"ST. LUCIE\": (0, 0) - (200, 100)\n*   \"MAIN STEAM\": (800, 900) - (1000, 950)\n\nHere is the JSON output with the bounding box coordinates and the corresponding text:\n\n[{\"bbox_2d\": [0, 0, 200, 100], \"text\": \"ST. LUCIE\"}, {\"bbox_2d\": [800, 900, 1000, 950], \"text\": \"MAIN STEAM\"}]",
+   "tokens_in": 108,
+   "tokens_out": 225,
+   "seconds": 13.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    200,
+    100
+   ],
+   "text": "ST. LUCIE"
+  },
+  {
+   "bbox_2d": [
+    800,
+    900,
+    1000,
+    950
+   ],
+   "text": "MAIN STEAM"
+  }
+ ]
+}

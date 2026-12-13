@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [350, 150, 450, 200], \"text\": \"W-868\"},\n    {\"bbox_2d\": [500, 300, 600, 350], \"text\": \"TO SIV RODIA COMPARTMENT\"},\n    {\"bbox_2d\": [150, 600, 250, 650], \"text\": \"096A\"},\n    {\"bbox_2d\": [350, 800, 450, 850], \"text\": \"W-386\"},\n    {\"bbox_2d\": [750, 600, 850, 650], \"text\": \"400\"},\n    {\"bbox_2d\": [150, 850, 250, 900], \"text\": \"FE 09\"},\n    {\"bbox_2d\": [500, 450, 600, 500], \"text\": \"TRIANGLE\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on visual inspection. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 319,
+   "seconds": 14.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    350,
+    150,
+    450,
+    200
+   ],
+   "text": "W-868"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    350
+   ],
+   "text": "TO SIV RODIA COMPARTMENT"
+  },
+  {
+   "bbox_2d": [
+    150,
+    600,
+    250,
+    650
+   ],
+   "text": "096A"
+  },
+  {
+   "bbox_2d": [
+    350,
+    800,
+    450,
+    850
+   ],
+   "text": "W-386"
+  },
+  {
+   "bbox_2d": [
+    750,
+    600,
+    850,
+    650
+   ],
+   "text": "400"
+  },
+  {
+   "bbox_2d": [
+    150,
+    850,
+    250,
+    900
+   ],
+   "text": "FE 09"
+  },
+  {
+   "bbox_2d": [
+    500,
+    450,
+    600,
+    500
+   ],
+   "text": "TRIANGLE"
+  }
+ ]
+}

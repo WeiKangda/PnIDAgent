@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [412, 1, 852, 31], \"text\": \"TO UNIT AUX. XFMR (DIV.II)\"},\n\t{\"bbox_2d\": [0, 437, 278, 473], \"text\": \"O AAC SWGR (DIV.II)\"},\n\t{\"bbox_2d\": [452, 547, 500, 577], \"text\": \"NO\"},\n\t{\"bbox_2d\": [500, 547, 750, 577], \"text\": \"NON-CLASS 1E\"},\n\t{\"bbox_2d\": [500, 577, 750, 607], \"text\": \"4.16KV SWGR\"},\n\t{\"bbox_2d\": [852, 547, 900, 577], \"text\": \"NO\"},\n\t{\"bbox_2d\": [852, 577, 900, 607], \"text\": \"C\"},\n\t{\"bbox_2d\": [852, 607, 900, 637], \"text\": \"4\"},\n\t{\"bbox_2d\": [412, 827, 432, 857], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 326,
+   "seconds": 12.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    412,
+    1,
+    852,
+    31
+   ],
+   "text": "TO UNIT AUX. XFMR (DIV.II)"
+  },
+  {
+   "bbox_2d": [
+    0,
+    437,
+    278,
+    473
+   ],
+   "text": "O AAC SWGR (DIV.II)"
+  },
+  {
+   "bbox_2d": [
+    452,
+    547,
+    500,
+    577
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    500,
+    547,
+    750,
+    577
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    500,
+    577,
+    750,
+    607
+   ],
+   "text": "4.16KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    852,
+    547,
+    900,
+    577
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    852,
+    577,
+    900,
+    607
+   ],
+   "text": "C"
+  },
+  {
+   "bbox_2d": [
+    852,
+    607,
+    900,
+    637
+   ],
+   "text": "4"
+  },
+  {
+   "bbox_2d": [
+    412,
+    827,
+    432,
+    857
+   ],
+   "text": "M"
+  }
+ ]
+}

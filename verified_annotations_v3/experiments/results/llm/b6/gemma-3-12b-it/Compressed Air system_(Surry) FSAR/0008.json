@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"compressor\", \"bbox\": [160, 100, 340, 340]},\n  {\"symbol\": \"motor\", \"bbox\": [210, 110, 280, 180]},\n  {\"symbol\": \"valve\", \"bbox\": [360, 220, 420, 280]},\n  {\"symbol\": \"tank\", \"bbox\": [450, 200, 650, 380]},\n  {\"symbol\": \"valve\", \"bbox\": [670, 230, 730, 290]},\n  {\"symbol\": \"valve\", \"bbox\": [750, 240, 810, 290]},\n  {\"symbol\": \"check valve\", \"bbox\": [160, 400, 220, 460]},\n  {\"symbol\": \"valve\", \"bbox\": [230, 410, 290, 470]},\n  {\"symbol\": \"valve\", \"bbox\": [300, 420, 360, 480]},\n  {\"symbol\": \"flange\", \"bbox\": [100, 100, 160, 160]},\n  {\"symbol\": \"flange\", \"bbox\": [340, 340, 380, 400]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 354,
+   "seconds": 35.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "compressor",
+   "bbox": [
+    160,
+    100,
+    340,
+    340
+   ]
+  },
+  {
+   "symbol": "motor",
+   "bbox": [
+    210,
+    110,
+    280,
+    180
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    360,
+    220,
+    420,
+    280
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    450,
+    200,
+    650,
+    380
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    670,
+    230,
+    730,
+    290
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    750,
+    240,
+    810,
+    290
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    160,
+    400,
+    220,
+    460
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    230,
+    410,
+    290,
+    470
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    300,
+    420,
+    360,
+    480
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    100,
+    100,
+    160,
+    160
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    340,
+    340,
+    380,
+    400
+   ]
+  }
+ ]
+}

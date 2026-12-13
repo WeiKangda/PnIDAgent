@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [142, 467, 380, 505], \"text\": \"BATTERY 1B\"},\n\t{\"bbox_2d\": [142, 212, 380, 245], \"text\": \"DC BUS B.\"},\n\t{\"bbox_2d\": [175, 112, 225, 150], \"text\": \"24\"},\n\t{\"bbox_2d\": [525, 112, 575, 150], \"text\": \"23\"},\n\t{\"bbox_2d\": [800, 625, 880, 662], \"text\": \"1-IV\"},\n\t{\"bbox_2d\": [530, 805, 650, 842], \"text\": \"VITAL\"},\n\t{\"bbox_2d\": [530, 842, 650, 875], \"text\": \"120 AC\"},\n\t{\"bbox_2d\": [530, 875, 650, 908], \"text\": \"1-IV\"},\n\t{\"bbox_2d\": [0, 788, 100, 825], \"text\": \"TAL\"},\n\t{\"bbox_2d\": [0, 825, 100, 862], \"text\": \"AC\"},\n\t{\"bbox_2d\": [0, 862, 100, 899], \"text\": \"-II\"},\n\t{\"bbox_2d\": [0, 625, 60, 662], \"text\": \"1-II\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 412,
+   "seconds": 16.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    142,
+    467,
+    380,
+    505
+   ],
+   "text": "BATTERY 1B"
+  },
+  {
+   "bbox_2d": [
+    142,
+    212,
+    380,
+    245
+   ],
+   "text": "DC BUS B."
+  },
+  {
+   "bbox_2d": [
+    175,
+    112,
+    225,
+    150
+   ],
+   "text": "24"
+  },
+  {
+   "bbox_2d": [
+    525,
+    112,
+    575,
+    150
+   ],
+   "text": "23"
+  },
+  {
+   "bbox_2d": [
+    800,
+    625,
+    880,
+    662
+   ],
+   "text": "1-IV"
+  },
+  {
+   "bbox_2d": [
+    530,
+    805,
+    650,
+    842
+   ],
+   "text": "VITAL"
+  },
+  {
+   "bbox_2d": [
+    530,
+    842,
+    650,
+    875
+   ],
+   "text": "120 AC"
+  },
+  {
+   "bbox_2d": [
+    530,
+    875,
+    650,
+    908
+   ],
+   "text": "1-IV"
+  },
+  {
+   "bbox_2d": [
+    0,
+    788,
+    100,
+    825
+   ],
+   "text": "TAL"
+  },
+  {
+   "bbox_2d": [
+    0,
+    825,
+    100,
+    862
+   ],
+   "text": "AC"
+  },
+  {
+   "bbox_2d": [
+    0,
+    862,
+    100,
+    899
+   ],
+   "text": "-II"
+  },
+  {
+   "bbox_2d": [
+    0,
+    625,
+    60,
+    662
+   ],
+   "text": "1-II"
+  }
+ ]
+}

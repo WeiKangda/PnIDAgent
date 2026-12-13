@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image is a black and white diagram of a piping and instrumentation system, with various components labeled. The diagram is divided into sections, each representing a different part of the system.\n\n**Components and Labels:**\n\n*   **BNL F**: This label is located at the top left of the diagram and appears to be a valve or a flow control device.\n*   **FSA**: This label is situated at the top right of the diagram and seems to be a sensor or a flow sensor.\n*   **ELECTRIC GENERATING PLANT 1 AND UNIT 2**: This label is positioned vertically along the right side of the diagram and indicates the location of the electric generating plant.\n*   **LE**: This label is located at the bottom left of the diagram and appears to be a label or a marker.\n\n**BBox Coordinates:**\n\n*   **BNL F**: [0, 0, 100, 100]\n*   **FSA**: [0, 0, 100, 100]\n*   **ELECTRIC GENERATING PLANT 1 AND UNIT 2**: [0, 0, 100, 100]\n*   **LE**: [0, 0, 100, 100]\n\n**JSON Output:**\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"BNL F\"}, {\"bbox_2d\": [0, 0, 100, 100], \"text\": \"FSA\"}, {\"bbox_2d\": [0, 0, 100, 100], \"text\": \"ELECTRIC GENERATING PLANT 1 AND UNIT 2\"}, {\"bbox_2d\": [0, 0, 100, 100], \"text\": \"LE\"}]",
+   "tokens_in": 108,
+   "tokens_out": 373,
+   "seconds": 20.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,24 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided P&ID image:\n\n```json\n[\n    {\n        \"bbox_2d\": [350, 420, 650, 440],\n        \"text\": \"AUX. BUILDING CLEAN AREA CUBICLE COOLERS\"\n    }\n]\n```\n\nThis output identifies the text \"AUX. BUILDING CLEAN AREA CUBICLE COOLERS\" with its approximate bounding box coordinates on the image. If there are more texts or labels in the image that need to be identified, please provide additional details or a clearer image.",
+   "tokens_in": 370,
+   "tokens_out": 138,
+   "seconds": 7.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    350,
+    420,
+    650,
+    440
+   ],
+   "text": "AUX. BUILDING CLEAN AREA CUBICLE COOLERS"
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 150, 50], \"text\": \"CONVSTLAS\"},\n    {\"bbox_2d\": [160, 10, 210, 50], \"text\": \"CONVSTLAS\"},\n    {\"bbox_2d\": [220, 10, 270, 50], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [280, 10, 330, 50], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [340, 10, 390, 50], \"text\": \"V398\"},\n    {\"bbox_2d\": [340, 60, 390, 100], \"text\": \"M\"},\n    {\"bbox_2d\": [340, 110, 390, 150], \"text\": \"M\"},\n    {\"bbox_2d\": [340, 160, 390, 200], \"text\": \"V352\"},\n    {\"bbox_2d\": [400, 10, 500, 50], \"text\": \"SC MFHX\"},\n    {\"bbox_2d\": [400, 60, 500, 100], \"text\": \"SC HX\"},\n    {\"bbox_2d\": [100, 360, 150, 400], \"text\": \"CONVSTLAS\"},\n    {\"bbox_2d\": [160, 360, 210, 400], \"text\": \"CONVSTLAS\"},\n    {\"bbox_2d\": [220, 360, 270, 400], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [280, 360, 330, 400], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [340, 360, 390, 400], \"text\": \"V144\"},\n    {\"bbox_2d\": [340, 410, 390, 450], \"text\": \"M\"},\n    {\"bbox_2d\": [340, 460, 390, 500], \"text\": \"M\"},\n    {\"bbox_2d\": [400, 360, 500, 400], \"text\": \"CS HX\"},\n    {\"bbox_2d\": [400, 410, 500, 450], \"text\": \"CS MFHX\"},\n    {\"bbox_2d\": [100, 660, 150, 700], \"text\": \"CONVSTLAS\"},\n    {\"bbox_2d\": [160, 660, 210, 700], \"text\": \"CONVSTLAS\"},\n    {\"bbox_2d\": [220, 660, 270, 700], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [280, 660, 330, 700], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [340, 660, 390, 700], \"text\": \"V098\"},\n    {\"bbox_2d\": [340, 710, 390, 750], \"text\": \"M\"},\n    {\"bbox_2d\": [340, 760, 390, 800], \"text\": \"M\"},\n    {\"bbox_2d\": [400, 660, 500, 700], \"text\": \"ESSENTIAL CHILL\"},\n    {\"bbox_2d\": [400, 710, 500, 750], \"text\": \"EDG-D\"},\n    {\"bbox_2d\": [100, 960, 150, 1000], \"text\": \"CONVSTLAS\"},\n    {\"bbox_2d\": [160, 960, 210, 1000], \"text\": \"CONVSTLAS\"},\n    {\"bbox_2d\": [220, 960, 270, 1000], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [280, 960, 330, 1000], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [340, 960, 390, 1000], \"text\": \"V182\"},\n    {\"bbox_2d\": [340, 1010, 390, 1050], \"text\": \"M\"},\n    {\"bbox_2d\": [340, 1060, 390, 1100], \"text\": \"M\"},\n    {\"bbox_2d\": [400, 960, 500, 1000], \"text\": \"EDG-START\"}\n]\n```\n\nThis JSON output includes the bounding box coordinates and the text for each label, tag, and note in the diagram. The coordinates are based on a 0-1000 scale where (0,0) is the top-left corner of the image and (1000,1000) is the bottom-right corner.",
+   "tokens_in": 370,
+   "tokens_out": 1356,
+   "seconds": 53.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    150,
+    50
+   ],
+   "text": "CONVSTLAS"
+  },
+  {
+   "bbox_2d": [
+    160,
+    10,
+    210,
+    50
+   ],
+   "text": "CONVSTLAS"
+  },
+  {
+   "bbox_2d": [
+    220,
+    10,
+    270,
+    50
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    280,
+    10,
+    330,
+    50
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    340,
+    10,
+    390,
+    50
+   ],
+   "text": "V398"
+  },
+  {
+   "bbox_2d": [
+    340,
+    60,
+    390,
+    100
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    340,
+    110,
+    390,
+    150
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    340,
+    160,
+    390,
+    200
+   ],
+   "text": "V352"
+  },
+  {
+   "bbox_2d": [
+    400,
+    10,
+    500,
+    50
+   ],
+   "text": "SC MFHX"
+  },
+  {
+   "bbox_2d": [
+    400,
+    60,
+    500,
+    100
+   ],
+   "text": "SC HX"
+  },
+  {
+   "bbox_2d": [
+    100,
+    360,
+    150,
+    400
+   ],
+   "text": "CONVSTLAS"
+  },
+  {
+   "bbox_2d": [
+    160,
+    360,
+    210,
+    400
+   ],
+   "text": "CONVSTLAS"
+  },
+  {
+   "bbox_2d": [
+    220,
+    360,
+    270,
+    400
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    280,
+    360,
+    330,
+    400
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    340,
+    360,
+    390,
+    400
+   ],
+   "text": "V144"
+  },
+  {
+   "bbox_2d": [
+    340,
+    410,
+    390,
+    450
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    340,
+    460,
+    390,
+    500
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    400,
+    360,
+    500,
+    400
+   ],
+   "text": "CS HX"
+  },
+  {
+   "bbox_2d": [
+    400,
+    410,
+    500,
+    450
+   ],
+   "text": "CS MFHX"
+  },
+  {
+   "bbox_2d": [
+    100,
+    660,
+    150,
+    700
+   ],
+   "text": "CONVSTLAS"
+  },
+  {
+   "bbox_2d": [
+    160,
+    660,
+    210,
+    700
+   ],
+   "text": "CONVSTLAS"
+  },
+  {
+   "bbox_2d": [
+    220,
+    660,
+    270,
+    700
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    280,
+    660,
+    330,
+    700
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    340,
+    660,
+    390,
+    700
+   ],
+   "text": "V098"
+  },
+  {
+   "bbox_2d": [
+    340,
+    710,
+    390,
+    750
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    340,
+    760,
+    390,
+    800
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    400,
+    660,
+    500,
+    700
+   ],
+   "text": "ESSENTIAL CHILL"
+  },
+  {
+   "bbox_2d": [
+    400,
+    710,
+    500,
+    750
+   ],
+   "text": "EDG-D"
+  },
+  {
+   "bbox_2d": [
+    100,
+    960,
+    150,
+    1000
+   ],
+   "text": "CONVSTLAS"
+  },
+  {
+   "bbox_2d": [
+    160,
+    960,
+    210,
+    1000
+   ],
+   "text": "CONVSTLAS"
+  },
+  {
+   "bbox_2d": [
+    220,
+    960,
+    270,
+    1000
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    280,
+    960,
+    330,
+    1000
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    340,
+    960,
+    390,
+    1000
+   ],
+   "text": "V182"
+  },
+  {
+   "bbox_2d": [
+    340,
+    1010,
+    390,
+    1050
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    340,
+    1060,
+    390,
+    1100
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    400,
+    960,
+    500,
+    1000
+   ],
+   "text": "EDG-START"
+  }
+ ]
+}

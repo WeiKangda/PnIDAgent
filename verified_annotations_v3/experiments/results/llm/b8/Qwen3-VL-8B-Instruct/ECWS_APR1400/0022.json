@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [532, 200, 640, 237], \"text\": \"V0917A\"},\n\t{\"bbox_2d\": [532, 237, 640, 274], \"text\": \"(V0917B)\"},\n\t{\"bbox_2d\": [677, 377, 937, 414], \"text\": \"EDG RM NORMAL\"},\n\t{\"bbox_2d\": [677, 414, 937, 451], \"text\": \"SUPPLY AIR HANDLING\"},\n\t{\"bbox_2d\": [532, 687, 640, 724], \"text\": \"V0906A\"},\n\t{\"bbox_2d\": [532, 724, 640, 761], \"text\": \"(V0906B)\"},\n\t{\"bbox_2d\": [0, 451, 200, 488], \"text\": \"LECT. AND I&C\"},\n\t{\"bbox_2d\": [0, 488, 200, 525], \"text\": \"QUIP. AREA\"},\n\t{\"bbox_2d\": [0, 525, 200, 562], \"text\": \"UBICLE COOLERS\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 336,
+   "seconds": 13.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    532,
+    200,
+    640,
+    237
+   ],
+   "text": "V0917A"
+  },
+  {
+   "bbox_2d": [
+    532,
+    237,
+    640,
+    274
+   ],
+   "text": "(V0917B)"
+  },
+  {
+   "bbox_2d": [
+    677,
+    377,
+    937,
+    414
+   ],
+   "text": "EDG RM NORMAL"
+  },
+  {
+   "bbox_2d": [
+    677,
+    414,
+    937,
+    451
+   ],
+   "text": "SUPPLY AIR HANDLING"
+  },
+  {
+   "bbox_2d": [
+    532,
+    687,
+    640,
+    724
+   ],
+   "text": "V0906A"
+  },
+  {
+   "bbox_2d": [
+    532,
+    724,
+    640,
+    761
+   ],
+   "text": "(V0906B)"
+  },
+  {
+   "bbox_2d": [
+    0,
+    451,
+    200,
+    488
+   ],
+   "text": "LECT. AND I&C"
+  },
+  {
+   "bbox_2d": [
+    0,
+    488,
+    200,
+    525
+   ],
+   "text": "QUIP. AREA"
+  },
+  {
+   "bbox_2d": [
+    0,
+    525,
+    200,
+    562
+   ],
+   "text": "UBICLE COOLERS"
+  }
+ ]
+}

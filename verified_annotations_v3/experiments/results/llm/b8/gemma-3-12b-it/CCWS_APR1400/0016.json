@@ -1,0 +1,159 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [170, 100, 250, 180], \"text\": \"CONTAINMENT\"},\n  {\"bbox_2d\": [300, 100, 450, 180], \"text\": \"INSIDE\"},\n  {\"bbox_2d\": [500, 100, 650, 180], \"text\": \"OUTSIDE\"},\n  {\"bbox_2d\": [170, 250, 250, 280], \"text\": \"N\"},\n  {\"bbox_2d\": [170, 250, 250, 300], \"text\": \"2\"},\n  {\"bbox_2d\": [170, 350, 250, 380], \"text\": \"N\"},\n  {\"bbox_2d\": [170, 350, 250, 400], \"text\": \"2\"},\n  {\"bbox_2d\": [300, 350, 450, 380], \"text\": \"V249\"},\n  {\"bbox_2d\": [500, 350, 650, 380], \"text\": \"V250\"},\n  {\"bbox_2d\": [500, 350, 650, 400], \"text\": \"2\"},\n  {\"bbox_2d\": [500, 350, 650, 420], \"text\": \"3\"},\n  {\"bbox_2d\": [300, 250, 350, 280], \"text\": \"V1100\"},\n  {\"bbox_2d\": [300, 400, 350, 430], \"text\": \"CCWSTLLAS\"},\n  {\"bbox_2d\": [500, 400, 550, 430], \"text\": \"CCWSTLLAS\"},\n  {\"bbox_2d\": [250, 250, 300, 280], \"text\": \"M\"},\n  {\"bbox_2d\": [250, 400, 300, 430], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 574,
+   "seconds": 52.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    100,
+    250,
+    180
+   ],
+   "text": "CONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    450,
+    180
+   ],
+   "text": "INSIDE"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    650,
+    180
+   ],
+   "text": "OUTSIDE"
+  },
+  {
+   "bbox_2d": [
+    170,
+    250,
+    250,
+    280
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    170,
+    250,
+    250,
+    300
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    170,
+    350,
+    250,
+    380
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    170,
+    350,
+    250,
+    400
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    300,
+    350,
+    450,
+    380
+   ],
+   "text": "V249"
+  },
+  {
+   "bbox_2d": [
+    500,
+    350,
+    650,
+    380
+   ],
+   "text": "V250"
+  },
+  {
+   "bbox_2d": [
+    500,
+    350,
+    650,
+    400
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    500,
+    350,
+    650,
+    420
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    300,
+    250,
+    350,
+    280
+   ],
+   "text": "V1100"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    350,
+    430
+   ],
+   "text": "CCWSTLLAS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    400,
+    550,
+    430
+   ],
+   "text": "CCWSTLLAS"
+  },
+  {
+   "bbox_2d": [
+    250,
+    250,
+    300,
+    280
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    250,
+    400,
+    300,
+    430
+   ],
+   "text": "M"
+  }
+ ]
+}

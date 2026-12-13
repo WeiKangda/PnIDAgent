@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided P&ID image:\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"A/E\"},\n    {\"bbox_2d\": [250, 100, 350, 150], \"text\": \"SC\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"GAS\"},\n    {\"bbox_2d\": [550, 100, 650, 150], \"text\": \"GAS\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"A/E\"},\n    {\"bbox_2d\": [100, 200, 400, 250], \"text\": \"CONDENSATE POLISHERS\"},\n    {\"bbox_2d\": [500, 200, 800, 250], \"text\": \"CONDENSATE FILTERS\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"A/E\"},\n    {\"bbox_2d\": [250, 300, 350, 350], \"text\": \"SC\"},\n    {\"bbox_2d\": [400, 300, 500, 350], \"text\": \"GAS\"},\n    {\"bbox_2d\": [550, 300, 650, 350], \"text\": \"GAS\"},\n    {\"bbox_2d\": [700, 300, 800, 350], \"text\": \"A/E\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise image analysis.",
+   "tokens_in": 370,
+   "tokens_out": 466,
+   "seconds": 18.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "A/E"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    350,
+    150
+   ],
+   "text": "SC"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "GAS"
+  },
+  {
+   "bbox_2d": [
+    550,
+    100,
+    650,
+    150
+   ],
+   "text": "GAS"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "A/E"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    400,
+    250
+   ],
+   "text": "CONDENSATE POLISHERS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    800,
+    250
+   ],
+   "text": "CONDENSATE FILTERS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "A/E"
+  },
+  {
+   "bbox_2d": [
+    250,
+    300,
+    350,
+    350
+   ],
+   "text": "SC"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    500,
+    350
+   ],
+   "text": "GAS"
+  },
+  {
+   "bbox_2d": [
+    550,
+    300,
+    650,
+    350
+   ],
+   "text": "GAS"
+  },
+  {
+   "bbox_2d": [
+    700,
+    300,
+    800,
+    350
+   ],
+   "text": "A/E"
+  }
+ ]
+}

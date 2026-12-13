@@ -1,0 +1,222 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 200, 30], \"text\": \"INSTRUMENT\"},\n    {\"bbox_2d\": [200, 10, 300, 30], \"text\": \"DRYER/AIR DRYER/ADDB\"},\n    {\"bbox_2d\": [300, 10, 400, 30], \"text\": \"V4401\"},\n    {\"bbox_2d\": [100, 40, 200, 60], \"text\": \"AIR\"},\n    {\"bbox_2d\": [200, 40, 300, 60], \"text\": \"PREHEATER\"},\n    {\"bbox_2d\": [300, 40, 400, 60], \"text\": \"FT03A\"},\n    {\"bbox_2d\": [400, 40, 500, 60], \"text\": \"V4412\"},\n    {\"bbox_2d\": [100, 70, 200, 90], \"text\": \"AIR\"},\n    {\"bbox_2d\": [200, 70, 300, 90], \"text\": \"PREHEATER\"},\n    {\"bbox_2d\": [300, 70, 400, 90], \"text\": \"FT03A\"},\n    {\"bbox_2d\": [400, 70, 500, 90], \"text\": \"V4410\"},\n    {\"bbox_2d\": [100, 100, 200, 120], \"text\": \"A\"},\n    {\"bbox_2d\": [200, 100, 300, 120], \"text\": \"S\"},\n    {\"bbox_2d\": [300, 100, 400, 120], \"text\": \"F\"},\n    {\"bbox_2d\": [400, 100, 500, 120], \"text\": \"C\"},\n    {\"bbox_2d\": [100, 130, 200, 150], \"text\": \"095\"},\n    {\"bbox_2d\": [200, 130, 300, 150], \"text\": \"8101A\"},\n    {\"bbox_2d\": [300, 130, 400, 150], \"text\": \"8101B\"},\n    {\"bbox_2d\": [400, 130, 500, 150], \"text\": \"8101A\"},\n    {\"bbox_2d\": [500, 130, 600, 150], \"text\": \"8101B\"},\n    {\"bbox_2d\": [600, 130, 700, 150], \"text\": \"SERVICE AIR SUPPLY\"},\n    {\"bbox_2d\": [700, 130, 800, 150], \"text\": \"8101A\"},\n    {\"bbox_2d\": [800, 130, 900, 150], \"text\": \"8101B\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 856,
+   "seconds": 33.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    200,
+    30
+   ],
+   "text": "INSTRUMENT"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    300,
+    30
+   ],
+   "text": "DRYER/AIR DRYER/ADDB"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    400,
+    30
+   ],
+   "text": "V4401"
+  },
+  {
+   "bbox_2d": [
+    100,
+    40,
+    200,
+    60
+   ],
+   "text": "AIR"
+  },
+  {
+   "bbox_2d": [
+    200,
+    40,
+    300,
+    60
+   ],
+   "text": "PREHEATER"
+  },
+  {
+   "bbox_2d": [
+    300,
+    40,
+    400,
+    60
+   ],
+   "text": "FT03A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    40,
+    500,
+    60
+   ],
+   "text": "V4412"
+  },
+  {
+   "bbox_2d": [
+    100,
+    70,
+    200,
+    90
+   ],
+   "text": "AIR"
+  },
+  {
+   "bbox_2d": [
+    200,
+    70,
+    300,
+    90
+   ],
+   "text": "PREHEATER"
+  },
+  {
+   "bbox_2d": [
+    300,
+    70,
+    400,
+    90
+   ],
+   "text": "FT03A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    70,
+    500,
+    90
+   ],
+   "text": "V4410"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    120
+   ],
+   "text": "A"
+  },
+  {
+   "bbox_2d": [
+    200,
+    100,
+    300,
+    120
+   ],
+   "text": "S"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    120
+   ],
+   "text": "F"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    120
+   ],
+   "text": "C"
+  },
+  {
+   "bbox_2d": [
+    100,
+    130,
+    200,
+    150
+   ],
+   "text": "095"
+  },
+  {
+   "bbox_2d": [
+    200,
+    130,
+    300,
+    150
+   ],
+   "text": "8101A"
+  },
+  {
+   "bbox_2d": [
+    300,
+    130,
+    400,
+    150
+   ],
+   "text": "8101B"
+  },
+  {
+   "bbox_2d": [
+    400,
+    130,
+    500,
+    150
+   ],
+   "text": "8101A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    130,
+    600,
+    150
+   ],
+   "text": "8101B"
+  },
+  {
+   "bbox_2d": [
+    600,
+    130,
+    700,
+    150
+   ],
+   "text": "SERVICE AIR SUPPLY"
+  },
+  {
+   "bbox_2d": [
+    700,
+    130,
+    800,
+    150
+   ],
+   "text": "8101A"
+  },
+  {
+   "bbox_2d": [
+    800,
+    130,
+    900,
+    150
+   ],
+   "text": "8101B"
+  }
+ ]
+}

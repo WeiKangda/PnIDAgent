@@ -1,0 +1,249 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 300, 30], \"text\": \"ASME CODE SECTION III CLASS\"},\n    {\"bbox_2d\": [200, 40, 250, 60], \"text\": \"N 3\"},\n    {\"bbox_2d\": [400, 10, 500, 30], \"text\": \"3 N\"},\n    {\"bbox_2d\": [550, 10, 650, 30], \"text\": \"V1001A\"},\n    {\"bbox_2d\": [550, 40, 650, 60], \"text\": \"(V1001B)\"},\n    {\"bbox_2d\": [350, 100, 450, 30], \"text\": \"ECW COMPRESSION TANK TK01A\"},\n    {\"bbox_2d\": [350, 40, 450, 60], \"text\": \"(TK01B)\"},\n    {\"bbox_2d\": [100, 100, 200, 30], \"text\": \"HYDROGEN\"},\n    {\"bbox_2d\": [100, 130, 200, 150], \"text\": \"REGULATED\"},\n    {\"bbox_2d\": [400, 100, 450, 120], \"text\": \"N 3\"},\n    {\"bbox_2d\": [550, 100, 650, 120], \"text\": \"V1031A\"},\n    {\"bbox_2d\": [550, 130, 650, 150], \"text\": \"(V1031B)\"},\n    {\"bbox_2d\": [100, 160, 200, 180], \"text\": \"V907A\"},\n    {\"bbox_2d\": [100, 190, 200, 210], \"text\": \"(V907B)\"},\n    {\"bbox_2d\": [350, 160, 450, 180], \"text\": \"ECW MAKE UP PUMP PP03A\"},\n    {\"bbox_2d\": [550, 160, 650, 180], \"text\": \"V1032A\"},\n    {\"bbox_2d\": [550, 190, 650, 210], \"text\": \"(V1032B)\"},\n    {\"bbox_2d\": [550, 220, 650, 240], \"text\": \"V1003A\"},\n    {\"bbox_2d\": [550, 250, 650, 270], \"text\": \"(V1003B)\"},\n    {\"bbox_2d\": [400, 220, 450, 240], \"text\": \"V1011A\"},\n    {\"bbox_2d\": [400, 250, 450, 270], \"text\": \"(V1011B)\"},\n    {\"bbox_2d\": [400, 280, 450, 300], \"text\": \"V1022A\"},\n    {\"bbox_2d\": [400, 310, 450, 330], \"text\": \"(V1022B)\"},\n    {\"bbox_2d\": [100, 220, 200, 240], \"text\": \"PRIMARY FEEDWATER STORAGE TANK\"},\n    {\"bbox_2d\": [100, 250, 200, 270], \"text\": \"ECW AIR SEPARATOR\"},\n    {\"bbox_2d\": [100, 280, 200, 300], \"text\": \"ECW MAKE UP PUMP PP03A\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 1037,
+   "seconds": 40.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    300,
+    30
+   ],
+   "text": "ASME CODE SECTION III CLASS"
+  },
+  {
+   "bbox_2d": [
+    200,
+    40,
+    250,
+    60
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    400,
+    10,
+    500,
+    30
+   ],
+   "text": "3 N"
+  },
+  {
+   "bbox_2d": [
+    550,
+    10,
+    650,
+    30
+   ],
+   "text": "V1001A"
+  },
+  {
+   "bbox_2d": [
+    550,
+    40,
+    650,
+    60
+   ],
+   "text": "(V1001B)"
+  },
+  {
+   "bbox_2d": [
+    350,
+    100,
+    450,
+    30
+   ],
+   "text": "ECW COMPRESSION TANK TK01A"
+  },
+  {
+   "bbox_2d": [
+    350,
+    40,
+    450,
+    60
+   ],
+   "text": "(TK01B)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    30
+   ],
+   "text": "HYDROGEN"
+  },
+  {
+   "bbox_2d": [
+    100,
+    130,
+    200,
+    150
+   ],
+   "text": "REGULATED"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    450,
+    120
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    550,
+    100,
+    650,
+    120
+   ],
+   "text": "V1031A"
+  },
+  {
+   "bbox_2d": [
+    550,
+    130,
+    650,
+    150
+   ],
+   "text": "(V1031B)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    160,
+    200,
+    180
+   ],
+   "text": "V907A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    190,
+    200,
+    210
+   ],
+   "text": "(V907B)"
+  },
+  {
+   "bbox_2d": [
+    350,
+    160,
+    450,
+    180
+   ],
+   "text": "ECW MAKE UP PUMP PP03A"
+  },
+  {
+   "bbox_2d": [
+    550,
+    160,
+    650,
+    180
+   ],
+   "text": "V1032A"
+  },
+  {
+   "bbox_2d": [
+    550,
+    190,
+    650,
+    210
+   ],
+   "text": "(V1032B)"
+  },
+  {
+   "bbox_2d": [
+    550,
+    220,
+    650,
+    240
+   ],
+   "text": "V1003A"
+  },
+  {
+   "bbox_2d": [
+    550,
+    250,
+    650,
+    270
+   ],
+   "text": "(V1003B)"
+  },
+  {
+   "bbox_2d": [
+    400,
+    220,
+    450,
+    240
+   ],
+   "text": "V1011A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    250,
+    450,
+    270
+   ],
+   "text": "(V1011B)"
+  },
+  {
+   "bbox_2d": [
+    400,
+    280,
+    450,
+    300
+   ],
+   "text": "V1022A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    310,
+    450,
+    330
+   ],
+   "text": "(V1022B)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    220,
+    200,
+    240
+   ],
+   "text": "PRIMARY FEEDWATER STORAGE TANK"
+  },
+  {
+   "bbox_2d": [
+    100,
+    250,
+    200,
+    270
+   ],
+   "text": "ECW AIR SEPARATOR"
+  },
+  {
+   "bbox_2d": [
+    100,
+    280,
+    200,
+    300
+   ],
+   "text": "ECW MAKE UP PUMP PP03A"
+  }
+ ]
+}

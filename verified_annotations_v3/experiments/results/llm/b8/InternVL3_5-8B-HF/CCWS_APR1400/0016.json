@@ -1,0 +1,222 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [350, 200, 450, 220], \"text\": \"CONTAINMENT\"},\n    {\"bbox_2d\": [300, 300, 400, 320], \"text\": \"INSIDE\"},\n    {\"bbox_2d\": [500, 300, 600, 320], \"text\": \"OUTSIDE\"},\n    {\"bbox_2d\": [300, 400, 350, 420], \"text\": \"N\"},\n    {\"bbox_2d\": [360, 400, 390, 420], \"text\": \"2\"},\n    {\"bbox_2d\": [300, 500, 350, 520], \"text\": \"Y\"},\n    {\"bbox_2d\": [360, 500, 390, 520], \"text\": \"1100\"},\n    {\"bbox_2d\": [360, 520, 390, 540], \"text\": \"M\"},\n    {\"bbox_2d\": [400, 520, 430, 540], \"text\": \"CCWSTLLAS\"},\n    {\"bbox_2d\": [300, 600, 350, 620], \"text\": \"N\"},\n    {\"bbox_2d\": [360, 600, 390, 620], \"text\": \"2\"},\n    {\"bbox_2d\": [300, 700, 350, 720], \"text\": \"Y\"},\n    {\"bbox_2d\": [360, 700, 390, 720], \"text\": \"249\"},\n    {\"bbox_2d\": [400, 700, 430, 720], \"text\": \"M\"},\n    {\"bbox_2d\": [400, 720, 430, 740], \"text\": \"CCWSTLLAS\"},\n    {\"bbox_2d\": [500, 600, 550, 620], \"text\": \"M\"},\n    {\"bbox_2d\": [560, 600, 590, 620], \"text\": \"CCWSTLLAS\"},\n    {\"bbox_2d\": [500, 700, 550, 720], \"text\": \"V\"},\n    {\"bbox_2d\": [560, 700, 590, 720], \"text\": \"250\"},\n    {\"bbox_2d\": [600, 700, 630, 720], \"text\": \"2\"},\n    {\"bbox_2d\": [640, 700, 670, 720], \"text\": \"3\"},\n    {\"bbox_2d\": [300, 850, 350, 870], \"text\": \"N\"},\n    {\"bbox_2d\": [360, 850, 390, 870], \"text\": \"2\"}\n]\n```\n\nThese coordinates and texts are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 846,
+   "seconds": 33.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    350,
+    200,
+    450,
+    220
+   ],
+   "text": "CONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    320
+   ],
+   "text": "INSIDE"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    320
+   ],
+   "text": "OUTSIDE"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    350,
+    420
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    360,
+    400,
+    390,
+    420
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    300,
+    500,
+    350,
+    520
+   ],
+   "text": "Y"
+  },
+  {
+   "bbox_2d": [
+    360,
+    500,
+    390,
+    520
+   ],
+   "text": "1100"
+  },
+  {
+   "bbox_2d": [
+    360,
+    520,
+    390,
+    540
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    400,
+    520,
+    430,
+    540
+   ],
+   "text": "CCWSTLLAS"
+  },
+  {
+   "bbox_2d": [
+    300,
+    600,
+    350,
+    620
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    360,
+    600,
+    390,
+    620
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    300,
+    700,
+    350,
+    720
+   ],
+   "text": "Y"
+  },
+  {
+   "bbox_2d": [
+    360,
+    700,
+    390,
+    720
+   ],
+   "text": "249"
+  },
+  {
+   "bbox_2d": [
+    400,
+    700,
+    430,
+    720
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    400,
+    720,
+    430,
+    740
+   ],
+   "text": "CCWSTLLAS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    550,
+    620
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    560,
+    600,
+    590,
+    620
+   ],
+   "text": "CCWSTLLAS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    700,
+    550,
+    720
+   ],
+   "text": "V"
+  },
+  {
+   "bbox_2d": [
+    560,
+    700,
+    590,
+    720
+   ],
+   "text": "250"
+  },
+  {
+   "bbox_2d": [
+    600,
+    700,
+    630,
+    720
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    640,
+    700,
+    670,
+    720
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    300,
+    850,
+    350,
+    870
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    360,
+    850,
+    390,
+    870
+   ],
+   "text": "2"
+  }
+ ]
+}

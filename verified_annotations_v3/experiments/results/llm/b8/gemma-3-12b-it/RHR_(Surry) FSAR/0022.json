@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [250, 100, 550, 200], \"text\": \"RHR\"},\n  {\"bbox_2d\": [280, 210, 520, 310], \"text\": \"Heat\"},\n  {\"bbox_2d\": [280, 320, 520, 420], \"text\": \"Exchangers\"},\n  {\"bbox_2d\": [100, 700, 250, 780], \"text\": \"VOLUME CONTROL SYSTEM\"},\n  {\"bbox_2d\": [100, 790, 250, 870], \"text\": \"OL VALVE\"},\n  {\"bbox_2d\": [100, 880, 250, 960], \"text\": \"OL VALVE\"},\n  {\"bbox_2d\": [100, 970, 250, 1050], \"text\": \"AT REMOVAL\"},\n  {\"bbox_2d\": [100, 1060, 250, 1140], \"text\": \"ATER STORAGE TANK\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 321,
+   "seconds": 29.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    250,
+    100,
+    550,
+    200
+   ],
+   "text": "RHR"
+  },
+  {
+   "bbox_2d": [
+    280,
+    210,
+    520,
+    310
+   ],
+   "text": "Heat"
+  },
+  {
+   "bbox_2d": [
+    280,
+    320,
+    520,
+    420
+   ],
+   "text": "Exchangers"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    250,
+    780
+   ],
+   "text": "VOLUME CONTROL SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    100,
+    790,
+    250,
+    870
+   ],
+   "text": "OL VALVE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    880,
+    250,
+    960
+   ],
+   "text": "OL VALVE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    970,
+    250,
+    1050
+   ],
+   "text": "AT REMOVAL"
+  },
+  {
+   "bbox_2d": [
+    100,
+    1060,
+    250,
+    1140
+   ],
+   "text": "ATER STORAGE TANK"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [236, 130, 263, 156], \"text\": \"PC\"},\n  {\"bbox_2d\": [433, 130, 460, 156], \"text\": \"V1007A\"},\n  {\"bbox_2d\": [236, 180, 263, 206], \"text\": \"INSIDE\"},\n  {\"bbox_2d\": [433, 180, 460, 206], \"text\": \"CONTAINMENT\"},\n  {\"bbox_2d\": [236, 230, 263, 256], \"text\": \"PC\"},\n  {\"bbox_2d\": [433, 230, 460, 256], \"text\": \"CONTAINMENT\"},\n  {\"bbox_2d\": [150, 350, 220, 376], \"text\": \"STEAM\"},\n  {\"bbox_2d\": [150, 450, 220, 476], \"text\": \"MFW\"},\n  {\"bbox_2d\": [236, 530, 263, 556], \"text\": \"PC\"},\n  {\"bbox_2d\": [433, 530, 460, 556], \"text\": \"PC\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 358,
+   "seconds": 32.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    236,
+    130,
+    263,
+    156
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    433,
+    130,
+    460,
+    156
+   ],
+   "text": "V1007A"
+  },
+  {
+   "bbox_2d": [
+    236,
+    180,
+    263,
+    206
+   ],
+   "text": "INSIDE"
+  },
+  {
+   "bbox_2d": [
+    433,
+    180,
+    460,
+    206
+   ],
+   "text": "CONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    236,
+    230,
+    263,
+    256
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    433,
+    230,
+    460,
+    256
+   ],
+   "text": "CONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    150,
+    350,
+    220,
+    376
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    150,
+    450,
+    220,
+    476
+   ],
+   "text": "MFW"
+  },
+  {
+   "bbox_2d": [
+    236,
+    530,
+    263,
+    556
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    433,
+    530,
+    460,
+    556
+   ],
+   "text": "PC"
+  }
+ ]
+}

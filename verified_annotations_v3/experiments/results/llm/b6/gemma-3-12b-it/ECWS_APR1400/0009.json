@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"valve\", \"bbox\": [112, 122, 148, 160]},\n  {\"symbol\": \"valve\", \"bbox\": [112, 282, 148, 320]},\n  {\"symbol\": \"valve\", \"bbox\": [112, 442, 148, 480]},\n  {\"symbol\": \"valve\", \"bbox\": [112, 602, 148, 640]},\n  {\"symbol\": \"valve\", \"bbox\": [368, 122, 404, 160]},\n  {\"symbol\": \"valve\", \"bbox\": [368, 282, 404, 320]},\n  {\"symbol\": \"valve\", \"bbox\": [368, 442, 404, 480]},\n  {\"symbol\": \"valve\", \"bbox\": [368, 602, 404, 640]},\n  {\"symbol\": \"valve\", \"bbox\": [112, 328, 148, 366]},\n  {\"symbol\": \"valve\", \"bbox\": [368, 328, 404, 366]},\n  {\"symbol\": \"valve\", \"bbox\": [112, 488, 148, 526]},\n  {\"symbol\": \"valve\", \"bbox\": [368, 488, 404, 526]},\n  {\"symbol\": \"equipment\", \"bbox\": [532, 100, 832, 350]},\n  {\"symbol\": \"equipment\", \"bbox\": [532, 380, 832, 630]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 443,
+   "seconds": 41.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "valve",
+   "bbox": [
+    112,
+    122,
+    148,
+    160
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    112,
+    282,
+    148,
+    320
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    112,
+    442,
+    148,
+    480
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    112,
+    602,
+    148,
+    640
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    368,
+    122,
+    404,
+    160
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    368,
+    282,
+    404,
+    320
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    368,
+    442,
+    404,
+    480
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    368,
+    602,
+    404,
+    640
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    112,
+    328,
+    148,
+    366
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    368,
+    328,
+    404,
+    366
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    112,
+    488,
+    148,
+    526
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    368,
+    488,
+    404,
+    526
+   ]
+  },
+  {
+   "symbol": "equipment",
+   "bbox": [
+    532,
+    100,
+    832,
+    350
+   ]
+  },
+  {
+   "symbol": "equipment",
+   "bbox": [
+    532,
+    380,
+    832,
+    630
+   ]
+  }
+ ]
+}

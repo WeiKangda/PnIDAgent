@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 0, 337, 22], \"text\": \"NICAL DIVISIONS AND\"},\n\t{\"bbox_2d\": [0, 27, 121, 56], \"text\": \"SHOWN.\"},\n\t{\"bbox_2d\": [0, 86, 308, 117], \"text\": \"HE OTHER DIVISION.\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 104,
+   "seconds": 4.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    337,
+    22
+   ],
+   "text": "NICAL DIVISIONS AND"
+  },
+  {
+   "bbox_2d": [
+    0,
+    27,
+    121,
+    56
+   ],
+   "text": "SHOWN."
+  },
+  {
+   "bbox_2d": [
+    0,
+    86,
+    308,
+    117
+   ],
+   "text": "HE OTHER DIVISION."
+  }
+ ]
+}

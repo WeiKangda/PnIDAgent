@@ -1,0 +1,186 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [180, 20, 320, 80], \"text\": \"CLASS 1E\\nEMERGENCY\\nDIESEL GEN. 1B\"},\n  {\"bbox_2d\": [650, 20, 790, 80], \"text\": \"CLASS 1E\\nEMERGENCY\\nDIESEL\"},\n  {\"bbox_2d\": [180, 130, 320, 190], \"text\": \"CLASS 1E\\n4.16KV SWGR 1B\"},\n  {\"bbox_2d\": [650, 130, 790, 190], \"text\": \"CLASS 4.16KV\"},\n  {\"bbox_2d\": [20, 250, 150, 310], \"text\": \"SC PUMP 2\\nSI PUMP 2\"},\n  {\"bbox_2d\": [20, 360, 150, 420], \"text\": \"ESW PUMP 1B\"},\n  {\"bbox_2d\": [380, 20, 520, 100], \"text\": \"CONNECTION\\nBOX FOR\\nMOBILE\\nGENERATOR\"},\n  {\"bbox_2d\": [180, 480, 320, 540], \"text\": \"NO\"},\n  {\"bbox_2d\": [380, 480, 520, 540], \"text\": \"NO\"},\n  {\"bbox_2d\": [650, 480, 790, 540], \"text\": \"NO\"},\n  {\"bbox_2d\": [180, 630, 320, 690], \"text\": \"NO\"},\n  {\"bbox_2d\": [380, 630, 520, 690], \"text\": \"NO\"},\n  {\"bbox_2d\": [650, 630, 790, 690], \"text\": \"NO\"},\n  {\"bbox_2d\": [180, 780, 320, 840], \"text\": \"NO\"},\n  {\"bbox_2d\": [380, 780, 520, 840], \"text\": \"NO\"},\n  {\"bbox_2d\": [650, 780, 790, 840], \"text\": \"NO\"},\n  {\"bbox_2d\": [10, 880, 100, 940], \"text\": \"TO SWITCHY\"},\n  {\"bbox_2d\": [180, 880, 250, 940], \"text\": \"13.8KV\"},\n  {\"bbox_2d\": [380, 880, 450, 940], \"text\": \"4.16KV\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 735,
+   "seconds": 66.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    180,
+    20,
+    320,
+    80
+   ],
+   "text": "CLASS 1E\nEMERGENCY\nDIESEL GEN. 1B"
+  },
+  {
+   "bbox_2d": [
+    650,
+    20,
+    790,
+    80
+   ],
+   "text": "CLASS 1E\nEMERGENCY\nDIESEL"
+  },
+  {
+   "bbox_2d": [
+    180,
+    130,
+    320,
+    190
+   ],
+   "text": "CLASS 1E\n4.16KV SWGR 1B"
+  },
+  {
+   "bbox_2d": [
+    650,
+    130,
+    790,
+    190
+   ],
+   "text": "CLASS 4.16KV"
+  },
+  {
+   "bbox_2d": [
+    20,
+    250,
+    150,
+    310
+   ],
+   "text": "SC PUMP 2\nSI PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    20,
+    360,
+    150,
+    420
+   ],
+   "text": "ESW PUMP 1B"
+  },
+  {
+   "bbox_2d": [
+    380,
+    20,
+    520,
+    100
+   ],
+   "text": "CONNECTION\nBOX FOR\nMOBILE\nGENERATOR"
+  },
+  {
+   "bbox_2d": [
+    180,
+    480,
+    320,
+    540
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    380,
+    480,
+    520,
+    540
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    650,
+    480,
+    790,
+    540
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    180,
+    630,
+    320,
+    690
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    380,
+    630,
+    520,
+    690
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    650,
+    630,
+    790,
+    690
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    180,
+    780,
+    320,
+    840
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    380,
+    780,
+    520,
+    840
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    650,
+    780,
+    790,
+    840
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    10,
+    880,
+    100,
+    940
+   ],
+   "text": "TO SWITCHY"
+  },
+  {
+   "bbox_2d": [
+    180,
+    880,
+    250,
+    940
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    380,
+    880,
+    450,
+    940
+   ],
+   "text": "4.16KV"
+  }
+ ]
+}

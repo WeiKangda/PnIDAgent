@@ -1,0 +1,222 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"GEN.\"},\n    {\"bbox_2d\": [250, 100, 350, 150], \"text\": \"CIRCUIT BRK.\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"EXCITATION\"},\n    {\"bbox_2d\": [550, 100, 650, 150], \"text\": \"XFR\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"EXCITATION\"},\n    {\"bbox_2d\": [850, 100, 950, 150], \"text\": \"SYSTEM\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"NON-CLASS 1E\"},\n    {\"bbox_2d\": [250, 200, 350, 250], \"text\": \"13.8KV SWGR\"},\n    {\"bbox_2d\": [400, 200, 500, 250], \"text\": \"NON-CLASS 1E\"},\n    {\"bbox_2d\": [550, 200, 650, 250], \"text\": \"13.8KV SWGR\"},\n    {\"bbox_2d\": [700, 200, 800, 250], \"text\": \"NON-CLASS 1E\"},\n    {\"bbox_2d\": [850, 200, 950, 250], \"text\": \"13.8KV SWGR\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"RC PUMP 1A, 2A\"},\n    {\"bbox_2d\": [250, 300, 350, 350], \"text\": \"M\"},\n    {\"bbox_2d\": [400, 300, 500, 350], \"text\": \"NO\"},\n    {\"bbox_2d\": [550, 300, 650, 350], \"text\": \"NO\"},\n    {\"bbox_2d\": [700, 300, 800, 350], \"text\": \"CONDENSER\"},\n    {\"bbox_2d\": [850, 300, 950, 350], \"text\": \"EW BOOST\"},\n    {\"bbox_2d\": [100, 400, 200, 450], \"text\": \"GEN.\"},\n    {\"bbox_2d\": [250, 400, 350, 450], \"text\": \"NO\"},\n    {\"bbox_2d\": [400, 400, 500, 450], \"text\": \"NO\"},\n    {\"bbox_2d\": [550, 400, 650, 450], \"text\": \"NO\"},\n    {\"bbox_2d\": [700, 400, 800, 450], \"text\": \"M\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise image analysis.",
+   "tokens_in": 370,
+   "tokens_out": 874,
+   "seconds": 34.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "GEN."
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    350,
+    150
+   ],
+   "text": "CIRCUIT BRK."
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "EXCITATION"
+  },
+  {
+   "bbox_2d": [
+    550,
+    100,
+    650,
+    150
+   ],
+   "text": "XFR"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "EXCITATION"
+  },
+  {
+   "bbox_2d": [
+    850,
+    100,
+    950,
+    150
+   ],
+   "text": "SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    250,
+    200,
+    350,
+    250
+   ],
+   "text": "13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    250
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    550,
+    200,
+    650,
+    250
+   ],
+   "text": "13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    700,
+    200,
+    800,
+    250
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    850,
+    200,
+    950,
+    250
+   ],
+   "text": "13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "RC PUMP 1A, 2A"
+  },
+  {
+   "bbox_2d": [
+    250,
+    300,
+    350,
+    350
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    500,
+    350
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    550,
+    300,
+    650,
+    350
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    700,
+    300,
+    800,
+    350
+   ],
+   "text": "CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    850,
+    300,
+    950,
+    350
+   ],
+   "text": "EW BOOST"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    450
+   ],
+   "text": "GEN."
+  },
+  {
+   "bbox_2d": [
+    250,
+    400,
+    350,
+    450
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    500,
+    450
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    550,
+    400,
+    650,
+    450
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    700,
+    400,
+    800,
+    450
+   ],
+   "text": "M"
+  }
+ ]
+}

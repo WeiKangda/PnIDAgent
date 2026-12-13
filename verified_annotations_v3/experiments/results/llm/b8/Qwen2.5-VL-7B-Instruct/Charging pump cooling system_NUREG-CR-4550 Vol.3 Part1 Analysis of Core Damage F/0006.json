@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [415, 173, 586, 196], \"text\": \"FROM UNIT 1\"},\n\t{\"bbox_2d\": [384, 199, 586, 222], \"text\": \"CONDENSER LINE\"},\n\t{\"bbox_2d\": [415, 409, 586, 432], \"text\": \"FROM UNIT 2\"},\n\t{\"bbox_2d\": [384, 435, 586, 458], \"text\": \"CONDENSER LINE\"},\n\t{\"bbox_2d\": [177, 430, 240, 616], \"text\": \"CPC System\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 186,
+   "seconds": 5.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    415,
+    173,
+    586,
+    196
+   ],
+   "text": "FROM UNIT 1"
+  },
+  {
+   "bbox_2d": [
+    384,
+    199,
+    586,
+    222
+   ],
+   "text": "CONDENSER LINE"
+  },
+  {
+   "bbox_2d": [
+    415,
+    409,
+    586,
+    432
+   ],
+   "text": "FROM UNIT 2"
+  },
+  {
+   "bbox_2d": [
+    384,
+    435,
+    586,
+    458
+   ],
+   "text": "CONDENSER LINE"
+  },
+  {
+   "bbox_2d": [
+    177,
+    430,
+    240,
+    616
+   ],
+   "text": "CPC System"
+  }
+ ]
+}

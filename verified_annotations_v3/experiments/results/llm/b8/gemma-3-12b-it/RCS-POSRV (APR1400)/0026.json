@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [130, 20, 160, 60], \"text\": \"V310\"},\n  {\"bbox_2d\": [130, 180, 160, 220], \"text\": \"V311\"},\n  {\"bbox_2d\": [200, 20, 230, 60], \"text\": \"LO\"},\n  {\"bbox_2d\": [200, 180, 230, 220], \"text\": \"LO\"},\n  {\"bbox_2d\": [260, 20, 290, 60], \"text\": \"IPs\"},\n  {\"bbox_2d\": [260, 180, 290, 220], \"text\": \"IPs\"},\n  {\"bbox_2d\": [340, 20, 370, 60], \"text\": \"LO.FL\"},\n  {\"bbox_2d\": [340, 180, 370, 220], \"text\": \"LO.FL\"},\n  {\"bbox_2d\": [410, 20, 440, 60], \"text\": \"300\"},\n  {\"bbox_2d\": [410, 180, 440, 220], \"text\": \"301\"},\n  {\"bbox_2d\": [480, 20, 510, 60], \"text\": \"120\"},\n  {\"bbox_2d\": [480, 180, 510, 220], \"text\": \"121\"},\n  {\"bbox_2d\": [600, 20, 680, 100], \"text\": \"RG SYSTEM\"},\n  {\"bbox_2d\": [10, 20, 100, 100], \"text\": \"Sdl\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 492,
+   "seconds": 45.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    130,
+    20,
+    160,
+    60
+   ],
+   "text": "V310"
+  },
+  {
+   "bbox_2d": [
+    130,
+    180,
+    160,
+    220
+   ],
+   "text": "V311"
+  },
+  {
+   "bbox_2d": [
+    200,
+    20,
+    230,
+    60
+   ],
+   "text": "LO"
+  },
+  {
+   "bbox_2d": [
+    200,
+    180,
+    230,
+    220
+   ],
+   "text": "LO"
+  },
+  {
+   "bbox_2d": [
+    260,
+    20,
+    290,
+    60
+   ],
+   "text": "IPs"
+  },
+  {
+   "bbox_2d": [
+    260,
+    180,
+    290,
+    220
+   ],
+   "text": "IPs"
+  },
+  {
+   "bbox_2d": [
+    340,
+    20,
+    370,
+    60
+   ],
+   "text": "LO.FL"
+  },
+  {
+   "bbox_2d": [
+    340,
+    180,
+    370,
+    220
+   ],
+   "text": "LO.FL"
+  },
+  {
+   "bbox_2d": [
+    410,
+    20,
+    440,
+    60
+   ],
+   "text": "300"
+  },
+  {
+   "bbox_2d": [
+    410,
+    180,
+    440,
+    220
+   ],
+   "text": "301"
+  },
+  {
+   "bbox_2d": [
+    480,
+    20,
+    510,
+    60
+   ],
+   "text": "120"
+  },
+  {
+   "bbox_2d": [
+    480,
+    180,
+    510,
+    220
+   ],
+   "text": "121"
+  },
+  {
+   "bbox_2d": [
+    600,
+    20,
+    680,
+    100
+   ],
+   "text": "RG SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    10,
+    20,
+    100,
+    100
+   ],
+   "text": "Sdl"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n*   \"AAC GTG\" is located at the top left corner of the image, with a circle containing three lines inside it.\n*   \"NO\" is located below the circle, with an arrow pointing downwards.\n*   \"ON-CLASS 1E 16KV AAC SWGR 3N\" is located below the \"NO\" label, with a horizontal line underneath it.\n*   \"NO\" is located below the horizontal line, with an arrow pointing downwards.\n\nTo find the bounding box coordinates for each piece of text, we can use the following steps:\n\n1.  Identify the top-left and bottom-right corners of each piece of text.\n2.  Calculate the x and y coordinates of each corner using the 0-1000 scale.\n3.  Use the coordinates to calculate the width and height of each piece of text.\n\nHere are the bounding box coordinates for each piece of text:\n\n*   \"AAC GTG\":\n    *   Top-left corner: (100, 100)\n    *   Bottom-right corner: (200, 150)\n    *   Width: 100\n    *   Height: 50\n*   \"NO\":\n    *   Top-left corner: (200, 150)\n    *   Bottom-right corner: (250, 200)\n    *   Width: 50\n    *   Height: 50\n*   \"ON-CLASS 1E 16KV AAC SWGR 3N\":\n    *   Top-left corner: (250, 200)\n    *   Bottom-right corner: (400, 300)\n    *   Width: 150\n    *   Height: 100\n*   \"NO\":\n    *   Top-left corner: (400, 300)\n    *   Bottom-right corner: (450, 350)\n    *   Width: 50\n    *   Height: 50\n\nHere is the JSON output with the bounding box coordinates and text:\n\n[{\"bbox_2d\": [100, 100, 200, 150], \"text\": \"AAC GTG\"}, {\"bbox_2d\": [200, 150, 250, 200], \"text\": \"NO\"}, {\"bbox_2d\": [250, 200, 400, 300], \"text\": \"ON-CLASS 1E 16KV AAC SWGR 3N\"}, {\"bbox_2d\": [400, 300, 450, 350], \"text\": \"NO\"}]",
+   "tokens_in": 108,
+   "tokens_out": 539,
+   "seconds": 30.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "AAC GTG"
+  },
+  {
+   "bbox_2d": [
+    200,
+    150,
+    250,
+    200
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    250,
+    200,
+    400,
+    300
+   ],
+   "text": "ON-CLASS 1E 16KV AAC SWGR 3N"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    450,
+    350
+   ],
+   "text": "NO"
+  }
+ ]
+}

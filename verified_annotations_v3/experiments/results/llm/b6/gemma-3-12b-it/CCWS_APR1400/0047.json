@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Pump\", \"bbox\": [266, 266, 366, 436]},\n  {\"symbol\": \"Pump\", \"bbox\": [633, 266, 733, 436]},\n  {\"symbol\": \"Valve\", \"bbox\": [186, 186, 236, 236]},\n  {\"symbol\": \"Valve\", \"bbox\": [786, 186, 836, 236]},\n  {\"symbol\": \"Resistor\", \"bbox\": [386, 316, 686, 566]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 165,
+   "seconds": 13.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Pump",
+   "bbox": [
+    266,
+    266,
+    366,
+    436
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    633,
+    266,
+    733,
+    436
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    186,
+    186,
+    236,
+    236
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    786,
+    186,
+    836,
+    236
+   ]
+  },
+  {
+   "symbol": "Resistor",
+   "bbox": [
+    386,
+    316,
+    686,
+    566
+   ]
+  }
+ ]
+}

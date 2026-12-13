@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 666, 263, 713], \"text\": \"INSTRUMENT\"},\n  {\"bbox_2d\": [116, 716, 263, 763], \"text\": \"AIR\"},\n  {\"bbox_2d\": [116, 766, 263, 813], \"text\": \"DRYER A\"},\n  {\"bbox_2d\": [116, 816, 263, 863], \"text\": \"AD01A/AD01B\"},\n  {\"bbox_2d\": [353, 286, 383, 316], \"text\": \"V4403\"},\n  {\"bbox_2d\": [353, 416, 383, 446], \"text\": \"V4414\"},\n  {\"bbox_2d\": [353, 546, 383, 576], \"text\": \"V4416\"},\n  {\"bbox_2d\": [353, 676, 383, 706], \"text\": \"V1028\"},\n  {\"bbox_2d\": [353, 806, 383, 836], \"text\": \"V1030\"},\n  {\"bbox_2d\": [116, 876, 263, 913], \"text\": \"FT04A\"},\n  {\"bbox_2d\": [353, 876, 383, 913], \"text\": \"F\"},\n  {\"bbox_2d\": [466, 716, 496, 746], \"text\": \"1027\"},\n  {\"bbox_2d\": [666, 836, 696, 866], \"text\": \"V1\"},\n  {\"bbox_2d\": [116, 266, 263, 313], \"text\": \"AIR\"},\n  {\"bbox_2d\": [116, 316, 263, 363], \"text\": \"AFTERFILTER\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 558,
+   "seconds": 50.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    666,
+    263,
+    713
+   ],
+   "text": "INSTRUMENT"
+  },
+  {
+   "bbox_2d": [
+    116,
+    716,
+    263,
+    763
+   ],
+   "text": "AIR"
+  },
+  {
+   "bbox_2d": [
+    116,
+    766,
+    263,
+    813
+   ],
+   "text": "DRYER A"
+  },
+  {
+   "bbox_2d": [
+    116,
+    816,
+    263,
+    863
+   ],
+   "text": "AD01A/AD01B"
+  },
+  {
+   "bbox_2d": [
+    353,
+    286,
+    383,
+    316
+   ],
+   "text": "V4403"
+  },
+  {
+   "bbox_2d": [
+    353,
+    416,
+    383,
+    446
+   ],
+   "text": "V4414"
+  },
+  {
+   "bbox_2d": [
+    353,
+    546,
+    383,
+    576
+   ],
+   "text": "V4416"
+  },
+  {
+   "bbox_2d": [
+    353,
+    676,
+    383,
+    706
+   ],
+   "text": "V1028"
+  },
+  {
+   "bbox_2d": [
+    353,
+    806,
+    383,
+    836
+   ],
+   "text": "V1030"
+  },
+  {
+   "bbox_2d": [
+    116,
+    876,
+    263,
+    913
+   ],
+   "text": "FT04A"
+  },
+  {
+   "bbox_2d": [
+    353,
+    876,
+    383,
+    913
+   ],
+   "text": "F"
+  },
+  {
+   "bbox_2d": [
+    466,
+    716,
+    496,
+    746
+   ],
+   "text": "1027"
+  },
+  {
+   "bbox_2d": [
+    666,
+    836,
+    696,
+    866
+   ],
+   "text": "V1"
+  },
+  {
+   "bbox_2d": [
+    116,
+    266,
+    263,
+    313
+   ],
+   "text": "AIR"
+  },
+  {
+   "bbox_2d": [
+    116,
+    316,
+    263,
+    363
+   ],
+   "text": "AFTERFILTER"
+  }
+ ]
+}

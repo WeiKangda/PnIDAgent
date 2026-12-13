@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"HCV\", \"bbox\": [130, 400, 180, 480]},\n  {\"symbol\": \"HCV\", \"bbox\": [130, 600, 180, 680]},\n  {\"symbol\": \"Heat Exchanger\", \"bbox\": [350, 100, 650, 700]},\n  {\"symbol\": \"CVCS\", \"bbox\": [100, 100, 150, 180]},\n  {\"symbol\": \"FCV\", \"bbox\": [100, 180, 150, 250]},\n  {\"symbol\": \"HCV\", \"bbox\": [100, 250, 150, 320]},\n  {\"symbol\": \"RHR\", \"bbox\": [100, 320, 150, 400]},\n  {\"symbol\": \"PWST\", \"bbox\": [100, 400, 150, 480]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 266,
+   "seconds": 24.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "HCV",
+   "bbox": [
+    130,
+    400,
+    180,
+    480
+   ]
+  },
+  {
+   "symbol": "HCV",
+   "bbox": [
+    130,
+    600,
+    180,
+    680
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    350,
+    100,
+    650,
+    700
+   ]
+  },
+  {
+   "symbol": "CVCS",
+   "bbox": [
+    100,
+    100,
+    150,
+    180
+   ]
+  },
+  {
+   "symbol": "FCV",
+   "bbox": [
+    100,
+    180,
+    150,
+    250
+   ]
+  },
+  {
+   "symbol": "HCV",
+   "bbox": [
+    100,
+    250,
+    150,
+    320
+   ]
+  },
+  {
+   "symbol": "RHR",
+   "bbox": [
+    100,
+    320,
+    150,
+    400
+   ]
+  },
+  {
+   "symbol": "PWST",
+   "bbox": [
+    100,
+    400,
+    150,
+    480
+   ]
+  }
+ ]
+}

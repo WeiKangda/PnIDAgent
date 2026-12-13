@@ -1,0 +1,465 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [10, 10, 989, 20], \"text\": \"Piping and Instrumentation Diagram\"},\n  {\"bbox_2d\": [12, 220, 989, 239], \"text\": \"Process Flow Diagram\"},\n  {\"bbox_2d\": [12, 420, 989, 439], \"text\": \"Equipment Layout\"},\n  {\"bbox_2d\": [12, 620, 989, 639], \"text\": \"Electrical Single Line Diagram\"},\n  {\"bbox_2d\": [12, 820, 989, 839], \"text\": \"Instrumentation Hookup\"},\n  {\"bbox_2d\": [12, 1020, 989, 1039], \"text\": \"Control System\"},\n  {\"bbox_2d\": [12, 1220, 989, 1239], \"text\": \"Safety System\"},\n  {\"bbox_2d\": [12, 1420, 989, 1439], \"text\": \"Utility System\"},\n  {\"bbox_2d\": [12, 1620, 989, 1639], \"text\": \"Hazardous Area Classification\"},\n  {\"bbox_2d\": [12, 1820, 989, 1839], \"text\": \"Noise and Vibration\"},\n  {\"bbox_2d\": [12, 2020, 989, 2039], \"text\": \"Fire and Explosion Protection\"},\n  {\"bbox_2d\": [12, 2220, 989, 2239], \"text\": \"Environmental Protection\"},\n  {\"bbox_2d\": [12, 2420, 989, 2439], \"text\": \"Ergonomics\"},\n  {\"bbox_2d\": [12, 2620, 989, 2639], \"text\": \"Civil and Structural\"},\n  {\"bbox_2d\": [12, 2820, 989, 2839], \"text\": \"Piping Supports\"},\n  {\"bbox_2d\": [12, 3020, 989, 3039], \"text\": \"Insulation\"},\n  {\"bbox_2d\": [12, 3220, 989, 3239], \"text\": \"Painting\"},\n  {\"bbox_2d\": [12, 3420, 989, 3439], \"text\": \"Welding\"},\n  {\"bbox_2d\": [12, 3620, 989, 3639], \"text\": \"Testing and Commissioning\"},\n  {\"bbox_2d\": [12, 3820, 989, 3839], \"text\": \"Operation and Maintenance\"},\n  {\"bbox_2d\": [12, 4020, 989, 4039], \"text\": \"Shutdown and Emergency\"},\n  {\"bbox_2d\": [12, 4220, 989, 4239], \"text\": \"Decommissioning\"},\n  {\"bbox_2d\": [12, 4420, 989, 4439], \"text\": \"Safety Instrumented Systems\"},\n  {\"bbox_2d\": [12, 4620, 989, 4639], \"text\": \"Functional Safety\"},\n  {\"bbox_2d\": [12, 4820, 989, 4839], \"text\": \"Process Hazard Analysis\"},\n  {\"bbox_2d\": [12, 5020, 989, 5039], \"text\": \"Layer of Protection Analysis\"},\n  {\"bbox_2d\": [12, 5220, 989, 5239], \"text\": \"Risk Assessment\"},\n  {\"bbox_2d\": [12, 5420, 989, 5439], \"text\": \"Management of Change\"},\n  {\"bbox_2d\": [12, 5620, 989, 5639], \"text\": \"Incident Investigation\"},\n  {\"bbox_2d\": [12, 5820, 989, 5839], \"text\": \"Auditing\"},\n  {\"bbox_2d\": [12, 6020, 989, 6039], \"text\": \"Training\"},\n  {\"bbox_2d\": [12, 6220, 989, 6239], \"text\": \"Competency Assessment\"},\n  {\"bbox_2d\": [12, 6420, 989, 6439], \"text\": \"Performance Monitoring\"},\n  {\"bbox_2d\": [12, 6620, 989, 6639], \"text\": \"Continuous Improvement\"},\n  {\"bbox_2d\": [12, 6820, 989, 6839], \"text\": \"Documentation Control\"},\n  {\"bbox_2d\": [12, 7020, 989, 7039], \"text\": \"Record Keeping\"},\n  {\"bbox_2d\": [12, 7220, 989, 7239], \"text\": \"Data Analysis\"},\n  {\"bbox_2d\": [12, 7420, 989, 7439], \"text\": \"Reporting\"},\n  {\"bbox_2d\": [12, 7620, 989, 7639], \"text\": \"Communication\"},\n  {\"bbox_2d\": [12, 7820, 989, 7839], \"text\": \"Consultation\"},\n  {\"bbox_2d\": [12, 8020, 989, 8039], \"text\": \"Stakeholder Engagement\"},\n  {\"bbox_2d\": [12, 8220, 989, 8239], \"text\": \"Emergency Response Planning\"},\n  {\"bbox_2d\": [12, 8420, 989, 8439], \"text\": \"Business Continuity Planning\"},\n  {\"bbox_2d\": [12, 8620, 989, 8639], \"text\": \"Security Management\"},\n  {\"bbox_2d\": [12, 8820, 989, 8839], \"text\": \"Asset Integrity Management\"},\n  {\"bbox_2d\": [12, 9020, 989, 9039], \"text\": \"Reliability Engineering\"},\n  {\"bbox_2d\": [12, 9220, 989, 9239], \"text\": \"Maintenance Engineering\"},\n  {\"bbox_2d\": [12, 9420, 989, 9439], \"text\": \"Project Management\"},\n  {\"bbox_2d\": [12, 9620, 989, 9639], \"text\": \"Quality Management\"},\n  {\"bbox_2d\": [12, 9820, 989, 9839], \"text\": \"Environmental Management\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 1848,
+   "seconds": 179.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    989,
+    20
+   ],
+   "text": "Piping and Instrumentation Diagram"
+  },
+  {
+   "bbox_2d": [
+    12,
+    220,
+    989,
+    239
+   ],
+   "text": "Process Flow Diagram"
+  },
+  {
+   "bbox_2d": [
+    12,
+    420,
+    989,
+    439
+   ],
+   "text": "Equipment Layout"
+  },
+  {
+   "bbox_2d": [
+    12,
+    620,
+    989,
+    639
+   ],
+   "text": "Electrical Single Line Diagram"
+  },
+  {
+   "bbox_2d": [
+    12,
+    820,
+    989,
+    839
+   ],
+   "text": "Instrumentation Hookup"
+  },
+  {
+   "bbox_2d": [
+    12,
+    1020,
+    989,
+    1039
+   ],
+   "text": "Control System"
+  },
+  {
+   "bbox_2d": [
+    12,
+    1220,
+    989,
+    1239
+   ],
+   "text": "Safety System"
+  },
+  {
+   "bbox_2d": [
+    12,
+    1420,
+    989,
+    1439
+   ],
+   "text": "Utility System"
+  },
+  {
+   "bbox_2d": [
+    12,
+    1620,
+    989,
+    1639
+   ],
+   "text": "Hazardous Area Classification"
+  },
+  {
+   "bbox_2d": [
+    12,
+    1820,
+    989,
+    1839
+   ],
+   "text": "Noise and Vibration"
+  },
+  {
+   "bbox_2d": [
+    12,
+    2020,
+    989,
+    2039
+   ],
+   "text": "Fire and Explosion Protection"
+  },
+  {
+   "bbox_2d": [
+    12,
+    2220,
+    989,
+    2239
+   ],
+   "text": "Environmental Protection"
+  },
+  {
+   "bbox_2d": [
+    12,
+    2420,
+    989,
+    2439
+   ],
+   "text": "Ergonomics"
+  },
+  {
+   "bbox_2d": [
+    12,
+    2620,
+    989,
+    2639
+   ],
+   "text": "Civil and Structural"
+  },
+  {
+   "bbox_2d": [
+    12,
+    2820,
+    989,
+    2839
+   ],
+   "text": "Piping Supports"
+  },
+  {
+   "bbox_2d": [
+    12,
+    3020,
+    989,
+    3039
+   ],
+   "text": "Insulation"
+  },
+  {
+   "bbox_2d": [
+    12,
+    3220,
+    989,
+    3239
+   ],
+   "text": "Painting"
+  },
+  {
+   "bbox_2d": [
+    12,
+    3420,
+    989,
+    3439
+   ],
+   "text": "Welding"
+  },
+  {
+   "bbox_2d": [
+    12,
+    3620,
+    989,
+    3639
+   ],
+   "text": "Testing and Commissioning"
+  },
+  {
+   "bbox_2d": [
+    12,
+    3820,
+    989,
+    3839
+   ],
+   "text": "Operation and Maintenance"
+  },
+  {
+   "bbox_2d": [
+    12,
+    4020,
+    989,
+    4039
+   ],
+   "text": "Shutdown and Emergency"
+  },
+  {
+   "bbox_2d": [
+    12,
+    4220,
+    989,
+    4239
+   ],
+   "text": "Decommissioning"
+  },
+  {
+   "bbox_2d": [
+    12,
+    4420,
+    989,
+    4439
+   ],
+   "text": "Safety Instrumented Systems"
+  },
+  {
+   "bbox_2d": [
+    12,
+    4620,
+    989,
+    4639
+   ],
+   "text": "Functional Safety"
+  },
+  {
+   "bbox_2d": [
+    12,
+    4820,
+    989,
+    4839
+   ],
+   "text": "Process Hazard Analysis"
+  },
+  {
+   "bbox_2d": [
+    12,
+    5020,
+    989,
+    5039
+   ],
+   "text": "Layer of Protection Analysis"
+  },
+  {
+   "bbox_2d": [
+    12,
+    5220,
+    989,
+    5239
+   ],
+   "text": "Risk Assessment"
+  },
+  {
+   "bbox_2d": [
+    12,
+    5420,
+    989,
+    5439
+   ],
+   "text": "Management of Change"
+  },
+  {
+   "bbox_2d": [
+    12,
+    5620,
+    989,
+    5639
+   ],
+   "text": "Incident Investigation"
+  },
+  {
+   "bbox_2d": [
+    12,
+    5820,
+    989,
+    5839
+   ],
+   "text": "Auditing"
+  },
+  {
+   "bbox_2d": [
+    12,
+    6020,
+    989,
+    6039
+   ],
+   "text": "Training"
+  },
+  {
+   "bbox_2d": [
+    12,
+    6220,
+    989,
+    6239
+   ],
+   "text": "Competency Assessment"
+  },
+  {
+   "bbox_2d": [
+    12,
+    6420,
+    989,
+    6439
+   ],
+   "text": "Performance Monitoring"
+  },
+  {
+   "bbox_2d": [
+    12,
+    6620,
+    989,
+    6639
+   ],
+   "text": "Continuous Improvement"
+  },
+  {
+   "bbox_2d": [
+    12,
+    6820,
+    989,
+    6839
+   ],
+   "text": "Documentation Control"
+  },
+  {
+   "bbox_2d": [
+    12,
+    7020,
+    989,
+    7039
+   ],
+   "text": "Record Keeping"
+  },
+  {
+   "bbox_2d": [
+    12,
+    7220,
+    989,
+    7239
+   ],
+   "text": "Data Analysis"
+  },
+  {
+   "bbox_2d": [
+    12,
+    7420,
+    989,
+    7439
+   ],
+   "text": "Reporting"
+  },
+  {
+   "bbox_2d": [
+    12,
+    7620,
+    989,
+    7639
+   ],
+   "text": "Communication"
+  },
+  {
+   "bbox_2d": [
+    12,
+    7820,
+    989,
+    7839
+   ],
+   "text": "Consultation"
+  },
+  {
+   "bbox_2d": [
+    12,
+    8020,
+    989,
+    8039
+   ],
+   "text": "Stakeholder Engagement"
+  },
+  {
+   "bbox_2d": [
+    12,
+    8220,
+    989,
+    8239
+   ],
+   "text": "Emergency Response Planning"
+  },
+  {
+   "bbox_2d": [
+    12,
+    8420,
+    989,
+    8439
+   ],
+   "text": "Business Continuity Planning"
+  },
+  {
+   "bbox_2d": [
+    12,
+    8620,
+    989,
+    8639
+   ],
+   "text": "Security Management"
+  },
+  {
+   "bbox_2d": [
+    12,
+    8820,
+    989,
+    8839
+   ],
+   "text": "Asset Integrity Management"
+  },
+  {
+   "bbox_2d": [
+    12,
+    9020,
+    989,
+    9039
+   ],
+   "text": "Reliability Engineering"
+  },
+  {
+   "bbox_2d": [
+    12,
+    9220,
+    989,
+    9239
+   ],
+   "text": "Maintenance Engineering"
+  },
+  {
+   "bbox_2d": [
+    12,
+    9420,
+    989,
+    9439
+   ],
+   "text": "Project Management"
+  },
+  {
+   "bbox_2d": [
+    12,
+    9620,
+    989,
+    9639
+   ],
+   "text": "Quality Management"
+  },
+  {
+   "bbox_2d": [
+    12,
+    9820,
+    989,
+    9839
+   ],
+   "text": "Environmental Management"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram (P&ID) with various symbols representing different components. The diagram is divided into two sections, with the left side showing a more detailed view of the components and the right side showing a larger view of the overall system.\n\nHere are the symbols and their corresponding bbox coordinates:\n\n*   **CIV**: 0, 0, 100, 100\n*   **GEN**: 0, 100, 100, 200\n*   **2H**: 0, 200, 100, 300\n*   **2H**: 0, 300, 100, 400\n*   **2H**: 0, 400, 100, 500\n*   **2H**: 0, 500, 100, 600\n*   **2H**: 0, 600, 100, 700\n*   **2H**: 0, 700, 100, 800\n*   **2H**: 0, 800, 100, 900\n*   **2H**: 0, 900, 100, 1000\n\nThe bbox coordinates are in the format (x, y, width, height), where (x, y) is the top-left corner of the symbol and width and height are the dimensions of the symbol. The coordinates are on a 0-1000 scale, with 0,0 being the top-left corner of the image and 1000,1000 being the bottom-right corner.\n\nThe symbols are:\n\n*   **CIV**: A valve symbol\n*   **GEN**: A generator symbol\n*   **2H**: A heat exchanger symbol\n\nThe diagram shows a system with multiple heat exchangers (2H) and a generator (GEN). The system also includes a valve (CIV) that controls the flow of fluid through the system. The heat exchangers are connected to each other and to the generator, which is connected to the valve. The system appears to be a complex network of pipes and equipment that is used to generate heat or power.",
+   "tokens_in": 96,
+   "tokens_out": 442,
+   "seconds": 24.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

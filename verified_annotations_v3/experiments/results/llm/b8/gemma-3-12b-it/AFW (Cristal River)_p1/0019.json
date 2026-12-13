@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 200, 280, 230], \"text\": \"MD1\"},\n  {\"bbox_2d\": [500, 200, 550, 230], \"text\": \"MD1/S\"},\n  {\"bbox_2d\": [100, 700, 200, 750], \"text\": \"R\"},\n  {\"bbox_2d\": [200, 700, 300, 750], \"text\": \"matics\"},\n  {\"bbox_2d\": [300, 700, 400, 750], \"text\": \"of\"},\n  {\"bbox_2d\": [400, 700, 500, 750], \"text\": \"the\"},\n  {\"bbox_2d\": [500, 700, 600, 750], \"text\": \"reference\"},\n  {\"bbox_2d\": [600, 700, 700, 750], \"text\": \"plants\"},\n  {\"bbox_2d\": [700, 700, 800, 750], \"text\": \"represent\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 319,
+   "seconds": 29.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    200,
+    280,
+    230
+   ],
+   "text": "MD1"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    550,
+    230
+   ],
+   "text": "MD1/S"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    200,
+    750
+   ],
+   "text": "R"
+  },
+  {
+   "bbox_2d": [
+    200,
+    700,
+    300,
+    750
+   ],
+   "text": "matics"
+  },
+  {
+   "bbox_2d": [
+    300,
+    700,
+    400,
+    750
+   ],
+   "text": "of"
+  },
+  {
+   "bbox_2d": [
+    400,
+    700,
+    500,
+    750
+   ],
+   "text": "the"
+  },
+  {
+   "bbox_2d": [
+    500,
+    700,
+    600,
+    750
+   ],
+   "text": "reference"
+  },
+  {
+   "bbox_2d": [
+    600,
+    700,
+    700,
+    750
+   ],
+   "text": "plants"
+  },
+  {
+   "bbox_2d": [
+    700,
+    700,
+    800,
+    750
+   ],
+   "text": "represent"
+  }
+ ]
+}

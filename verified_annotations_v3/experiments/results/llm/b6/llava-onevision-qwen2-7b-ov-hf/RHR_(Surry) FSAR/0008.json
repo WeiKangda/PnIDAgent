@@ -1,0 +1,162 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"Valve\",\n        \"x\": 100,\n        \"y\": 200,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Valve\",\n        \"x\": 250,\n        \"y\": 200,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Valve\",\n        \"x\": 400,\n        \"y\": 200,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Valve\",\n        \"x\": 550,\n        \"y\": 200,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Valve\",\n        \"x\": 700,\n        \"y\": 200,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Valve\",\n        \"x\": 850,\n        \"y\": 200,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Valve\",\n        \"x\": 1000,\n        \"y\": 200,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Check Valve\",\n        \"x\": 100,\n        \"y\": 300,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Check Valve\",\n        \"x\": 250,\n        \"y\": 300,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Check Valve\",\n        \"x\": 400,\n        \"y\": 300,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Check Valve\",\n        \"x\": 550,\n        \"y\": 300,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Check Valve\",\n        \"x\": 700,\n        \"y\": 300,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Check Valve\",\n        \"x\": 850,\n        \"y\": 300,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Check Valve\",\n        \"x\": 1000,\n        \"y\": 300,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Y-Valve\",\n        \"x\": 100,\n        \"y\": 400,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Y-Valve\",\n        \"x\": 250,\n        \"y\": 400,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Y-Valve\",\n        \"x\": 400,\n        \"y\": 400,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Y-Valve\",\n        \"x\": 550,\n        \"y\": 400,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Y-Valve\",\n        \"x\": 700,\n        \"y\": 400,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Y-Valve\",\n        \"x\": 850,\n        \"y\": 400,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"Y-Valve\",\n        \"x\": 1000,\n        \"y\": 400,\n        \"width\": 50,\n        \"height\": 50\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 990,
+   "seconds": 29.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "Valve",
+   "x": 100,
+   "y": 200,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Valve",
+   "x": 250,
+   "y": 200,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Valve",
+   "x": 400,
+   "y": 200,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Valve",
+   "x": 550,
+   "y": 200,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Valve",
+   "x": 700,
+   "y": 200,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Valve",
+   "x": 850,
+   "y": 200,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Valve",
+   "x": 1000,
+   "y": 200,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Check Valve",
+   "x": 100,
+   "y": 300,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Check Valve",
+   "x": 250,
+   "y": 300,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Check Valve",
+   "x": 400,
+   "y": 300,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Check Valve",
+   "x": 550,
+   "y": 300,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Check Valve",
+   "x": 700,
+   "y": 300,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Check Valve",
+   "x": 850,
+   "y": 300,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Check Valve",
+   "x": 1000,
+   "y": 300,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Y-Valve",
+   "x": 100,
+   "y": 400,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Y-Valve",
+   "x": 250,
+   "y": 400,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Y-Valve",
+   "x": 400,
+   "y": 400,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Y-Valve",
+   "x": 550,
+   "y": 400,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Y-Valve",
+   "x": 700,
+   "y": 400,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Y-Valve",
+   "x": 850,
+   "y": 400,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "Y-Valve",
+   "x": 1000,
+   "y": 400,
+   "width": 50,
+   "height": 50
+  }
+ ]
+}

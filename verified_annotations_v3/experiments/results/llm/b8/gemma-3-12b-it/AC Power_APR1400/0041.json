@@ -1,0 +1,222 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [10, 10, 150, 120], \"text\": \"4.16KV SWGR 1B\"},\n  {\"bbox_2d\": [180, 10, 250, 110], \"text\": \"SC PUMP 2\"},\n  {\"bbox_2d\": [180, 40, 250, 130], \"text\": \"SI PUMP 2\"},\n  {\"bbox_2d\": [180, 70, 250, 150], \"text\": \"ESW PUMP 1B\"},\n  {\"bbox_2d\": [180, 100, 250, 170], \"text\": \"AF PUMP B\"},\n  {\"bbox_2d\": [180, 130, 250, 190], \"text\": \"CCW PUMP 1B\"},\n  {\"bbox_2d\": [180, 160, 250, 210], \"text\": \"ESS CHILLER 01B\"},\n  {\"bbox_2d\": [180, 190, 250, 230], \"text\": \"CHARGING PUMP 2\"},\n  {\"bbox_2d\": [180, 220, 250, 260], \"text\": \"COOLING TOWER FAN 1B\"},\n  {\"bbox_2d\": [300, 10, 450, 120], \"text\": \"4.16K\"},\n  {\"bbox_2d\": [300, 10, 450, 120], \"text\": \"4.16K\"},\n  {\"bbox_2d\": [470, 10, 620, 110], \"text\": \"4160-480V TR\"},\n  {\"bbox_2d\": [470, 10, 620, 110], \"text\": \"4160-480V TR\"},\n  {\"bbox_2d\": [650, 10, 720, 110], \"text\": \"3\"},\n  {\"bbox_2d\": [650, 10, 720, 110], \"text\": \"TO 480V LC (DIV.I)\"},\n  {\"bbox_2d\": [10, 150, 150, 250], \"text\": \"480V LC 1B\"},\n  {\"bbox_2d\": [10, 270, 150, 370], \"text\": \"MCC 1B, 2B, 3B, 4B, 5B\"},\n  {\"bbox_2d\": [10, 390, 150, 490], \"text\": \"CONNECTION BOX FOR 480V MOBILE RTG\"},\n  {\"bbox_2d\": [750, 10, 900, 120], \"text\": \"4160-480V TR\"},\n  {\"bbox_2d\": [750, 10, 900, 120], \"text\": \"4160-480V TR\"},\n  {\"bbox_2d\": [750, 150, 900, 250], \"text\": \"PRESS HTRS BACK-UP GROUP B-2\"},\n  {\"bbox_2d\": [10, 510, 150, 550], \"text\": \"M\"},\n  {\"bbox_2d\": [10, 510, 150, 550], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 924,
+   "seconds": 87.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    120
+   ],
+   "text": "4.16KV SWGR 1B"
+  },
+  {
+   "bbox_2d": [
+    180,
+    10,
+    250,
+    110
+   ],
+   "text": "SC PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    180,
+    40,
+    250,
+    130
+   ],
+   "text": "SI PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    180,
+    70,
+    250,
+    150
+   ],
+   "text": "ESW PUMP 1B"
+  },
+  {
+   "bbox_2d": [
+    180,
+    100,
+    250,
+    170
+   ],
+   "text": "AF PUMP B"
+  },
+  {
+   "bbox_2d": [
+    180,
+    130,
+    250,
+    190
+   ],
+   "text": "CCW PUMP 1B"
+  },
+  {
+   "bbox_2d": [
+    180,
+    160,
+    250,
+    210
+   ],
+   "text": "ESS CHILLER 01B"
+  },
+  {
+   "bbox_2d": [
+    180,
+    190,
+    250,
+    230
+   ],
+   "text": "CHARGING PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    180,
+    220,
+    250,
+    260
+   ],
+   "text": "COOLING TOWER FAN 1B"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    450,
+    120
+   ],
+   "text": "4.16K"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    450,
+    120
+   ],
+   "text": "4.16K"
+  },
+  {
+   "bbox_2d": [
+    470,
+    10,
+    620,
+    110
+   ],
+   "text": "4160-480V TR"
+  },
+  {
+   "bbox_2d": [
+    470,
+    10,
+    620,
+    110
+   ],
+   "text": "4160-480V TR"
+  },
+  {
+   "bbox_2d": [
+    650,
+    10,
+    720,
+    110
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    650,
+    10,
+    720,
+    110
+   ],
+   "text": "TO 480V LC (DIV.I)"
+  },
+  {
+   "bbox_2d": [
+    10,
+    150,
+    150,
+    250
+   ],
+   "text": "480V LC 1B"
+  },
+  {
+   "bbox_2d": [
+    10,
+    270,
+    150,
+    370
+   ],
+   "text": "MCC 1B, 2B, 3B, 4B, 5B"
+  },
+  {
+   "bbox_2d": [
+    10,
+    390,
+    150,
+    490
+   ],
+   "text": "CONNECTION BOX FOR 480V MOBILE RTG"
+  },
+  {
+   "bbox_2d": [
+    750,
+    10,
+    900,
+    120
+   ],
+   "text": "4160-480V TR"
+  },
+  {
+   "bbox_2d": [
+    750,
+    10,
+    900,
+    120
+   ],
+   "text": "4160-480V TR"
+  },
+  {
+   "bbox_2d": [
+    750,
+    150,
+    900,
+    250
+   ],
+   "text": "PRESS HTRS BACK-UP GROUP B-2"
+  },
+  {
+   "bbox_2d": [
+    10,
+    510,
+    150,
+    550
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    10,
+    510,
+    150,
+    550
+   ],
+   "text": "M"
+  }
+ ]
+}

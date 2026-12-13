@@ -1,0 +1,103 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [168, 105, 394, 137], \"text\": \"CONDENSATE\"},\n\t{\"bbox_2d\": [168, 137, 394, 167], \"text\": \"POLISHERS\"},\n\t{\"bbox_2d\": [168, 170, 394, 199], \"text\": \"CONDENSATE\"},\n\t{\"bbox_2d\": [168, 199, 394, 229], \"text\": \"FILTERS\"},\n\t{\"bbox_2d\": [1, 148, 30, 170], \"text\": \"AE\"},\n\t{\"bbox_2d\": [1, 170, 30, 192], \"text\": \"SC\"},\n\t{\"bbox_2d\": [1, 192, 30, 214], \"text\": \"-GAS\"},\n\t{\"bbox_2d\": [1, 214, 30, 236], \"text\": \"-GAS\"},\n\t{\"bbox_2d\": [1, 236, 30, 258], \"text\": \"AE\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 299,
+   "seconds": 8.6,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [145, 108, 392, 141], \"text\": \"CONDENSATE\"},\n\t{\"bbox_2d\": [147, 140, 393, 168], \"text\": \"POLISHERS\"},\n\t{\"bbox_2d\": [1, 168, 36, 189], \"text\": \"AE\"},\n\t{\"bbox_2d\": [1, 204, 36, 225], \"text\": \"SC\"},\n\t{\"bbox_2d\": [1, 241, 43, 263], \"text\": \"-GAS\"},\n\t{\"bbox_2d\": [1, 278, 43, 299], \"text\": \"-GAS\"},\n\t{\"bbox_2d\": [1, 314, 36, 335], \"text\": \"AE\"},\n\t{\"bbox_2d\": [450, 204, 581, 225], \"text\": \"CONDENSATE\"},\n\t{\"bbox_2d\": [450, 224, 581, 246], \"text\": \"FILTERS\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 299,
+   "seconds": 8.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    145,
+    108,
+    392,
+    141
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    147,
+    140,
+    393,
+    168
+   ],
+   "text": "POLISHERS"
+  },
+  {
+   "bbox_2d": [
+    1,
+    168,
+    36,
+    189
+   ],
+   "text": "AE"
+  },
+  {
+   "bbox_2d": [
+    1,
+    204,
+    36,
+    225
+   ],
+   "text": "SC"
+  },
+  {
+   "bbox_2d": [
+    1,
+    241,
+    43,
+    263
+   ],
+   "text": "-GAS"
+  },
+  {
+   "bbox_2d": [
+    1,
+    278,
+    43,
+    299
+   ],
+   "text": "-GAS"
+  },
+  {
+   "bbox_2d": [
+    1,
+    314,
+    36,
+    335
+   ],
+   "text": "AE"
+  },
+  {
+   "bbox_2d": [
+    450,
+    204,
+    581,
+    225
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    450,
+    224,
+    581,
+    246
+   ],
+   "text": "FILTERS"
+  }
+ ]
+}

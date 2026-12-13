@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [258, 352, 330, 720], \"text\": \"AFW RECIRC\"},\n\t{\"bbox_2d\": [570, 400, 658, 780], \"text\": \"COM-SUCT\"},\n\t{\"bbox_2d\": [258, 870, 330, 999], \"text\": \"sale\"},\n\t{\"bbox_2d\": [330, 870, 400, 999], \"text\": \"C\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 144,
+   "seconds": 5.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    258,
+    352,
+    330,
+    720
+   ],
+   "text": "AFW RECIRC"
+  },
+  {
+   "bbox_2d": [
+    570,
+    400,
+    658,
+    780
+   ],
+   "text": "COM-SUCT"
+  },
+  {
+   "bbox_2d": [
+    258,
+    870,
+    330,
+    999
+   ],
+   "text": "sale"
+  },
+  {
+   "bbox_2d": [
+    330,
+    870,
+    400,
+    999
+   ],
+   "text": "C"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Check Valve\", \"bbox\": [110, 150, 140, 200]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [230, 150, 260, 200]},\n  {\"symbol\": \"Pump\", \"bbox\": [100, 250, 150, 350]},\n  {\"symbol\": \"Pump\", \"bbox\": [220, 250, 270, 350]},\n  {\"symbol\": \"MSS Valve\", \"bbox\": [400, 250, 450, 350]},\n  {\"symbol\": \"Tank\", \"bbox\": [600, 100, 700, 400]},\n  {\"symbol\": \"Seismic Anchor\", \"bbox\": [300, 50, 350, 100]},\n  {\"symbol\": \"Triangle\", \"bbox\": [750, 100, 800, 200]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 261,
+   "seconds": 23.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    110,
+    150,
+    140,
+    200
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    230,
+    150,
+    260,
+    200
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    100,
+    250,
+    150,
+    350
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    220,
+    250,
+    270,
+    350
+   ]
+  },
+  {
+   "symbol": "MSS Valve",
+   "bbox": [
+    400,
+    250,
+    450,
+    350
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    600,
+    100,
+    700,
+    400
+   ]
+  },
+  {
+   "symbol": "Seismic Anchor",
+   "bbox": [
+    300,
+    50,
+    350,
+    100
+   ]
+  },
+  {
+   "symbol": "Triangle",
+   "bbox": [
+    750,
+    100,
+    800,
+    200
+   ]
+  }
+ ]
+}

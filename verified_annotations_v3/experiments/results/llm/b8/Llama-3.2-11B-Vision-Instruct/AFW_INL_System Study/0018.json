@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a table with two columns and three rows. The first column is labeled \"TDP\" and the second column is labeled \"AFW TDP\" and \"Other\". The first row has the number \"1\" in the first column, and the second and third rows are blank.\n\nHere is the list of text in the image, along with their bounding box coordinates:\n\n* TDP: [0, 0, 100, 20]\n* AFW TDP: [0, 20, 100, 40]\n* Other: [0, 40, 100, 60]\n* 1: [0, 60, 100, 80]\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 20], \"text\": \"TDP\"}, {\"bbox_2d\": [0, 20, 100, 40], \"text\": \"AFW TDP\"}, {\"bbox_2d\": [0, 40, 100, 60], \"text\": \"Other\"}, {\"bbox_2d\": [0, 60, 100, 80], \"text\": \"1\"}]",
+   "tokens_in": 108,
+   "tokens_out": 251,
+   "seconds": 14.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

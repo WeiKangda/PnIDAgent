@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [221, 216, 283, 253], \"text\": \"TE\\n390A01,\\n02.03\"},\n  {\"bbox_2d\": [363, 216, 425, 253], \"text\": \"TE\\n391B01,\\n02.03\"},\n  {\"bbox_2d\": [505, 216, 567, 253], \"text\": \"TE\\n392A01,\\n02.03\"},\n  {\"bbox_2d\": [313, 653, 687, 783], \"text\": \"Pipe Path to IRWST\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 195,
+   "seconds": 17.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    221,
+    216,
+    283,
+    253
+   ],
+   "text": "TE\n390A01,\n02.03"
+  },
+  {
+   "bbox_2d": [
+    363,
+    216,
+    425,
+    253
+   ],
+   "text": "TE\n391B01,\n02.03"
+  },
+  {
+   "bbox_2d": [
+    505,
+    216,
+    567,
+    253
+   ],
+   "text": "TE\n392A01,\n02.03"
+  },
+  {
+   "bbox_2d": [
+    313,
+    653,
+    687,
+    783
+   ],
+   "text": "Pipe Path to IRWST"
+  }
+ ]
+}

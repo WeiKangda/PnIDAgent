@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here\u2019s the JSON output containing the bounding box coordinates and the text for each label in the provided P&ID image:\n\n```json\n[\n  {\"bbox_2d\": [132, 112, 233, 148], \"text\": \"MOVCS101B\"},\n  {\"bbox_2d\": [288, 112, 313, 148], \"text\": \"PS53\"},\n  {\"bbox_2d\": [132, 216, 157, 242], \"text\": \"PS52\"},\n  {\"bbox_2d\": [388, 216, 413, 242], \"text\": \"PS56\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 182,
+   "seconds": 17.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    132,
+    112,
+    233,
+    148
+   ],
+   "text": "MOVCS101B"
+  },
+  {
+   "bbox_2d": [
+    288,
+    112,
+    313,
+    148
+   ],
+   "text": "PS53"
+  },
+  {
+   "bbox_2d": [
+    132,
+    216,
+    157,
+    242
+   ],
+   "text": "PS52"
+  },
+  {
+   "bbox_2d": [
+    388,
+    216,
+    413,
+    242
+   ],
+   "text": "PS56"
+  }
+ ]
+}

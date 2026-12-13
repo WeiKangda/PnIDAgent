@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located throughout the diagram, including labels, tags, and notes.\n\nHere are the coordinates and text for each line of text in the image:\n\n*   **V0048**: (0, 0.1, 0.1, 0.1)\n*   **M**: (0.1, 0.1, 0.2, 0.2)\n*   **PDIT**: (0.2, 0.2, 0.3, 0.3)\n*   **ESW DEBRIS FILTER FT02B**: (0.3, 0.3, 0.6, 0.6)\n*   **PDIT**: (0.6, 0.6, 0.7, 0.7)\n*   **ESW DEBRIS FILTER FT03B**: (0.7, 0.7, 0.9, 0.9)\n*   **CCWS**: (0.9, 0.9, 1, 1)\n*   **CCWS**: (0.9, 0.9, 1, 1)\n\nThe text is all in black and is written in a standard font. The diagram is drawn on a white background, making the text easy to read.\n\nHere is the JSON output for the text and coordinates:\n\n[{\"bbox_2d\": [0, 0.1, 0.1, 0.1], \"text\": \"V0048\"}, {\"bbox_2d\": [0.1, 0.1, 0.2, 0.2], \"text\": \"M\"}, {\"bbox_2d\": [0.2, 0.2, 0.3, 0.3], \"text\": \"PDIT\"}, {\"bbox_2d\": [0.3, 0.3, 0.6, 0.6], \"text\": \"ESW DEBRIS FILTER FT02B\"}, {\"bbox_2d\": [0.6, 0.6, 0.7, 0.7], \"text\": \"PDIT\"}, {\"bbox_2d\": [0.7, 0.7, 0.9, 0.9], \"text\": \"ESW DEBRIS FILTER FT03B\"}, {\"bbox_2d\": [0.9, 0.9, 1, 1], \"text\": \"CCWS\"}, {\"bbox_2d\": [0.9, 0.9, 1, 1], \"text\": \"CCWS\"}]",
+   "tokens_in": 108,
+   "tokens_out": 569,
+   "seconds": 31.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "text": "V0048"
+  },
+  {
+   "bbox_2d": [
+    0.1,
+    0.1,
+    0.2,
+    0.2
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    0.2,
+    0.2,
+    0.3,
+    0.3
+   ],
+   "text": "PDIT"
+  },
+  {
+   "bbox_2d": [
+    0.3,
+    0.3,
+    0.6,
+    0.6
+   ],
+   "text": "ESW DEBRIS FILTER FT02B"
+  },
+  {
+   "bbox_2d": [
+    0.6,
+    0.6,
+    0.7,
+    0.7
+   ],
+   "text": "PDIT"
+  },
+  {
+   "bbox_2d": [
+    0.7,
+    0.7,
+    0.9,
+    0.9
+   ],
+   "text": "ESW DEBRIS FILTER FT03B"
+  },
+  {
+   "bbox_2d": [
+    0.9,
+    0.9,
+    1,
+    1
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    0.9,
+    0.9,
+    1,
+    1
+   ],
+   "text": "CCWS"
+  }
+ ]
+}

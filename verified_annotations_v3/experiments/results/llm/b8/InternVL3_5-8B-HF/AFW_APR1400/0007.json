@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"N 3\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"N 3\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"N 3\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"N 3\"},\n    {\"bbox_2d\": [200, 200, 300, 250], \"text\": \"AUXILIARY FEEDWATER STORAGE TANK A\"},\n    {\"bbox_2d\": [300, 200, 400, 250], \"text\": \"TK101A\"},\n    {\"bbox_2d\": [500, 200, 600, 250], \"text\": \"N 3\"},\n    {\"bbox_2d\": [700, 200, 800, 250], \"text\": \"N 3\"},\n    {\"bbox_2d\": [900, 200, 1000, 250], \"text\": \"N 3\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools. The bounding boxes are estimated to encompass the text accurately within the image dimensions of 0-1000 scale.",
+   "tokens_in": 370,
+   "tokens_out": 407,
+   "seconds": 15.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    300,
+    250
+   ],
+   "text": "AUXILIARY FEEDWATER STORAGE TANK A"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    400,
+    250
+   ],
+   "text": "TK101A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    600,
+    250
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    700,
+    200,
+    800,
+    250
+   ],
+   "text": "N 3"
+  },
+  {
+   "bbox_2d": [
+    900,
+    200,
+    1000,
+    250
+   ],
+   "text": "N 3"
+  }
+ ]
+}

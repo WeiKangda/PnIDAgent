@@ -1,0 +1,240 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"valve\", \"bbox\": [150, 200, 180, 230]},\n  {\"symbol\": \"valve\", \"bbox\": [150, 300, 180, 330]},\n  {\"symbol\": \"valve\", \"bbox\": [150, 400, 180, 430]},\n  {\"symbol\": \"check valve\", \"bbox\": [150, 470, 180, 500]},\n  {\"symbol\": \"valve\", \"bbox\": [250, 200, 280, 230]},\n  {\"symbol\": \"valve\", \"bbox\": [250, 300, 280, 330]},\n  {\"symbol\": \"check valve\", \"bbox\": [250, 400, 280, 430]},\n  {\"symbol\": \"tank\", \"bbox\": [100, 100, 200, 200]},\n  {\"symbol\": \"tank\", \"bbox\": [100, 280, 200, 380]},\n  {\"symbol\": \"tank\", \"bbox\": [100, 380, 200, 480]},\n  {\"symbol\": \"pump\", \"bbox\": [350, 100, 450, 200]},\n  {\"symbol\": \"tank\", \"bbox\": [350, 280, 450, 380]},\n  {\"symbol\": \"pump\", \"bbox\": [350, 380, 450, 480]},\n  {\"symbol\": \"tank\", \"bbox\": [550, 100, 650, 200]},\n  {\"symbol\": \"tank\", \"bbox\": [550, 280, 650, 380]},\n  {\"symbol\": \"tank\", \"bbox\": [550, 380, 650, 480]},\n  {\"symbol\": \"valve\", \"bbox\": [750, 200, 780, 230]},\n  {\"symbol\": \"valve\", \"bbox\": [750, 300, 780, 330]},\n  {\"symbol\": \"check valve\", \"bbox\": [750, 400, 780, 430]},\n  {\"symbol\": \"check valve\", \"bbox\": [750, 470, 780, 500]},\n  {\"symbol\": \"reducer\", \"bbox\": [150, 550, 180, 600]},\n  {\"symbol\": \"reducer\", \"bbox\": [250, 550, 280, 600]},\n  {\"symbol\": \"reducer\", \"bbox\": [350, 550, 450, 600]},\n  {\"symbol\": \"reducer\", \"bbox\": [550, 550, 650, 600]},\n  {\"symbol\": \"reducer\", \"bbox\": [750, 550, 780, 600]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 788,
+   "seconds": 72.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "valve",
+   "bbox": [
+    150,
+    200,
+    180,
+    230
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    150,
+    300,
+    180,
+    330
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    150,
+    400,
+    180,
+    430
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    150,
+    470,
+    180,
+    500
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    250,
+    200,
+    280,
+    230
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    250,
+    300,
+    280,
+    330
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    250,
+    400,
+    280,
+    430
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    100,
+    100,
+    200,
+    200
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    100,
+    280,
+    200,
+    380
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    100,
+    380,
+    200,
+    480
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    350,
+    100,
+    450,
+    200
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    350,
+    280,
+    450,
+    380
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    350,
+    380,
+    450,
+    480
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    550,
+    100,
+    650,
+    200
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    550,
+    280,
+    650,
+    380
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    550,
+    380,
+    650,
+    480
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    750,
+    200,
+    780,
+    230
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    750,
+    300,
+    780,
+    330
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    750,
+    400,
+    780,
+    430
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    750,
+    470,
+    780,
+    500
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    150,
+    550,
+    180,
+    600
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    250,
+    550,
+    280,
+    600
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    350,
+    550,
+    450,
+    600
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    550,
+    550,
+    650,
+    600
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    750,
+    550,
+    780,
+    600
+   ]
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [340, 0, 456, 17], \"text\": \"CCW PUMP\"},\n\t{\"bbox_2d\": [340, 28, 456, 49], \"text\": \"PP02A\"},\n\t{\"bbox_2d\": [340, 49, 456, 69], \"text\": \"R\"},\n\t{\"bbox_2d\": [340, 69, 456, 90], \"text\": \"N\"},\n\t{\"bbox_2d\": [340, 90, 456, 111], \"text\": \"N\"},\n\t{\"bbox_2d\": [340, 111, 456, 132], \"text\": \"3\"},\n\t{\"bbox_2d\": [340, 132, 456, 153], \"text\": \"3\"},\n\t{\"bbox_2d\": [100, 228, 165, 259], \"text\": \"CCWSTILLAS\"},\n\t{\"bbox_2d\": [100, 259, 165, 280], \"text\": \"SIAS\"},\n\t{\"bbox_2d\": [100, 325, 165, 356], \"text\": \"V939\"},\n\t{\"bbox_2d\": [100, 356, 165, 387], \"text\": \"M\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 374,
+   "seconds": 10.7,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [317, 0, 468, 19], \"text\": \"CCW PUMP\"},\n\t{\"bbox_2d\": [315, 29, 468, 49], \"text\": \"PP02A\"},\n\t{\"bbox_2d\": [27, 259, 106, 297], \"text\": \"CCWSTILLAS\"},\n\t{\"bbox_2d\": [53, 333, 106, 362], \"text\": \"SIAS\"},\n\t{\"bbox_2d\": [67, 363, 106, 392], \"text\": \"V939\"},\n\t{\"bbox_2d\": [27, 392, 36, 421], \"text\": \"M\"},\n\t{\"bbox_2d\": [317, 418, 325, 446], \"text\": \"R\"},\n\t{\"bbox_2d\": [316, 484, 325, 513], \"text\": \"N\"},\n\t{\"bbox_2d\": [394, 484, 403, 513], \"text\": \"N\"},\n\t{\"bbox_2d\": [317, 514, 325, 543], \"text\": \"3\"},\n\t{\"bbox_2d\": [395, 514, 403, 543], \"text\": \"3\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 374,
+   "seconds": 10.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    317,
+    0,
+    468,
+    19
+   ],
+   "text": "CCW PUMP"
+  },
+  {
+   "bbox_2d": [
+    315,
+    29,
+    468,
+    49
+   ],
+   "text": "PP02A"
+  },
+  {
+   "bbox_2d": [
+    27,
+    259,
+    106,
+    297
+   ],
+   "text": "CCWSTILLAS"
+  },
+  {
+   "bbox_2d": [
+    53,
+    333,
+    106,
+    362
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    67,
+    363,
+    106,
+    392
+   ],
+   "text": "V939"
+  },
+  {
+   "bbox_2d": [
+    27,
+    392,
+    36,
+    421
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    317,
+    418,
+    325,
+    446
+   ],
+   "text": "R"
+  },
+  {
+   "bbox_2d": [
+    316,
+    484,
+    325,
+    513
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    394,
+    484,
+    403,
+    513
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    317,
+    514,
+    325,
+    543
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    395,
+    514,
+    403,
+    543
+   ],
+   "text": "3"
+  }
+ ]
+}

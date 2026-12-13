@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [62, 74, 262, 102], \"text\": \"TO MAIN\"},\n\t{\"bbox_2d\": [62, 102, 262, 130], \"text\": \"GENERATOR\"},\n\t{\"bbox_2d\": [62, 130, 262, 158], \"text\": \"(DIV.I)\"},\n\t{\"bbox_2d\": [32, 700, 72, 730], \"text\": \"NO\"},\n\t{\"bbox_2d\": [202, 750, 422, 778], \"text\": \"NON-CLASS 1E\"},\n\t{\"bbox_2d\": [202, 778, 422, 806], \"text\": \"13.8KV SWGR\"},\n\t{\"bbox_2d\": [452, 700, 502, 730], \"text\": \"NO\"},\n\t{\"bbox_2d\": [812, 700, 999, 730], \"text\": \"PREMANENT\"},\n\t{\"bbox_2d\": [812, 730, 999, 758], \"text\": \"NON-SAFET\"},\n\t{\"bbox_2d\": [812, 758, 999, 786], \"text\": \"4.16KV SWG\"},\n\t{\"bbox_2d\": [952, 300, 999, 330], \"text\": \"13.8KV\"},\n\t{\"bbox_2d\": [952, 330, 999, 360], \"text\": \"SWGR\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 427,
+   "seconds": 16.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    62,
+    74,
+    262,
+    102
+   ],
+   "text": "TO MAIN"
+  },
+  {
+   "bbox_2d": [
+    62,
+    102,
+    262,
+    130
+   ],
+   "text": "GENERATOR"
+  },
+  {
+   "bbox_2d": [
+    62,
+    130,
+    262,
+    158
+   ],
+   "text": "(DIV.I)"
+  },
+  {
+   "bbox_2d": [
+    32,
+    700,
+    72,
+    730
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    202,
+    750,
+    422,
+    778
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    202,
+    778,
+    422,
+    806
+   ],
+   "text": "13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    452,
+    700,
+    502,
+    730
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    812,
+    700,
+    999,
+    730
+   ],
+   "text": "PREMANENT"
+  },
+  {
+   "bbox_2d": [
+    812,
+    730,
+    999,
+    758
+   ],
+   "text": "NON-SAFET"
+  },
+  {
+   "bbox_2d": [
+    812,
+    758,
+    999,
+    786
+   ],
+   "text": "4.16KV SWG"
+  },
+  {
+   "bbox_2d": [
+    952,
+    300,
+    999,
+    330
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    952,
+    330,
+    999,
+    360
+   ],
+   "text": "SWGR"
+  }
+ ]
+}

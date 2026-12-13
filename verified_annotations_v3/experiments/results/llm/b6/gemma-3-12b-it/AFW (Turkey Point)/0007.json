@@ -1,0 +1,276 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [100, 100, 180, 250]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 100, 280, 180]},\n  {\"symbol\": \"gate valve\", \"bbox\": [320, 100, 380, 180]},\n  {\"symbol\": \"tank\", \"bbox\": [420, 100, 550, 250]},\n  {\"symbol\": \"pump\", \"bbox\": [600, 100, 680, 250]},\n  {\"symbol\": \"check valve\", \"bbox\": [720, 100, 780, 180]},\n  {\"symbol\": \"gate valve\", \"bbox\": [820, 100, 880, 180]},\n  {\"symbol\": \"tank\", \"bbox\": [920, 100, 1050, 250]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [100, 300, 250, 450]},\n  {\"symbol\": \"pump\", \"bbox\": [300, 300, 380, 450]},\n  {\"symbol\": \"check valve\", \"bbox\": [420, 300, 480, 380]},\n  {\"symbol\": \"gate valve\", \"bbox\": [520, 300, 580, 380]},\n  {\"symbol\": \"tank\", \"bbox\": [620, 300, 750, 450]},\n  {\"symbol\": \"pump\", \"bbox\": [800, 300, 880, 450]},\n  {\"symbol\": \"check valve\", \"bbox\": [920, 300, 980, 380]},\n  {\"symbol\": \"gate valve\", \"bbox\": [1020, 300, 1080, 380]},\n  {\"symbol\": \"tank\", \"bbox\": [1120, 300, 1250, 450]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [100, 500, 250, 650]},\n  {\"symbol\": \"pump\", \"bbox\": [300, 500, 380, 650]},\n  {\"symbol\": \"check valve\", \"bbox\": [420, 500, 480, 580]},\n  {\"symbol\": \"gate valve\", \"bbox\": [520, 500, 580, 580]},\n  {\"symbol\": \"tank\", \"bbox\": [620, 500, 750, 650]},\n  {\"symbol\": \"pump\", \"bbox\": [800, 500, 880, 650]},\n  {\"symbol\": \"check valve\", \"bbox\": [920, 500, 980, 580]},\n  {\"symbol\": \"gate valve\", \"bbox\": [1020, 500, 1080, 580]},\n  {\"symbol\": \"tank\", \"bbox\": [1120, 500, 1250, 650]},\n  {\"symbol\": \"gate valve\", \"bbox\": [100, 700, 180, 780]},\n  {\"symbol\": \"gate valve\", \"bbox\": [220, 700, 280, 780]},\n  {\"symbol\": \"gate valve\", \"bbox\": [320, 700, 380, 780]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 934,
+   "seconds": 92.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    100,
+    100,
+    180,
+    250
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    100,
+    280,
+    180
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    320,
+    100,
+    380,
+    180
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    420,
+    100,
+    550,
+    250
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    600,
+    100,
+    680,
+    250
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    720,
+    100,
+    780,
+    180
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    820,
+    100,
+    880,
+    180
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    920,
+    100,
+    1050,
+    250
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    100,
+    300,
+    250,
+    450
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    300,
+    300,
+    380,
+    450
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    420,
+    300,
+    480,
+    380
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    520,
+    300,
+    580,
+    380
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    620,
+    300,
+    750,
+    450
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    800,
+    300,
+    880,
+    450
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    920,
+    300,
+    980,
+    380
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    1020,
+    300,
+    1080,
+    380
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    1120,
+    300,
+    1250,
+    450
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    100,
+    500,
+    250,
+    650
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    300,
+    500,
+    380,
+    650
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    420,
+    500,
+    480,
+    580
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    520,
+    500,
+    580,
+    580
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    620,
+    500,
+    750,
+    650
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    800,
+    500,
+    880,
+    650
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    920,
+    500,
+    980,
+    580
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    1020,
+    500,
+    1080,
+    580
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    1120,
+    500,
+    1250,
+    650
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    100,
+    700,
+    180,
+    780
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    220,
+    700,
+    280,
+    780
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    320,
+    700,
+    380,
+    780
+   ]
+  }
+ ]
+}

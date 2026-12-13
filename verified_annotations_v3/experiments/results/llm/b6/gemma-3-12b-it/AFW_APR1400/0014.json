@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [133, 133, 186, 176]},\n  {\"symbol\": \"Valve\", \"bbox\": [333, 133, 386, 176]},\n  {\"symbol\": \"Valve\", \"bbox\": [533, 133, 586, 176]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [133, 263, 186, 306]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [333, 263, 386, 306]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [533, 263, 586, 306]},\n  {\"symbol\": \"Pump\", \"bbox\": [266, 133, 466, 306]},\n  {\"symbol\": \"Valve\", \"bbox\": [133, 423, 186, 466]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [133, 583, 186, 626]},\n  {\"symbol\": \"Tank\", \"bbox\": [533, 583, 686, 786]},\n  {\"symbol\": \"Valve\", \"bbox\": [533, 693, 586, 736]},\n  {\"symbol\": \"Flow Indicator\", \"bbox\": [533, 793, 686, 896]},\n  {\"symbol\": \"Valve\", \"bbox\": [133, 783, 186, 826]},\n  {\"symbol\": \"Pressure Indicator\", \"bbox\": [133, 503, 186, 583]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 449,
+   "seconds": 43.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    133,
+    133,
+    186,
+    176
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    333,
+    133,
+    386,
+    176
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    533,
+    133,
+    586,
+    176
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    133,
+    263,
+    186,
+    306
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    333,
+    263,
+    386,
+    306
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    533,
+    263,
+    586,
+    306
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    266,
+    133,
+    466,
+    306
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    133,
+    423,
+    186,
+    466
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    133,
+    583,
+    186,
+    626
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    533,
+    583,
+    686,
+    786
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    533,
+    693,
+    586,
+    736
+   ]
+  },
+  {
+   "symbol": "Flow Indicator",
+   "bbox": [
+    533,
+    793,
+    686,
+    896
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    133,
+    783,
+    186,
+    826
+   ]
+  },
+  {
+   "symbol": "Pressure Indicator",
+   "bbox": [
+    133,
+    503,
+    186,
+    583
+   ]
+  }
+ ]
+}

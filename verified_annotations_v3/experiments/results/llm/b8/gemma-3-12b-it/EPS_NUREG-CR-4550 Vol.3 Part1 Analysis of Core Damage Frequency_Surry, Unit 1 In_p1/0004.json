@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [221, 13, 288, 38], \"text\": \"RSS A\"},\n  {\"bbox_2d\": [17, 163, 114, 193], \"text\": \"101\"},\n  {\"bbox_2d\": [17, 236, 114, 266], \"text\": \"102\"},\n  {\"bbox_2d\": [17, 309, 114, 339], \"text\": \"103\"},\n  {\"bbox_2d\": [17, 382, 114, 412], \"text\": \"104\"},\n  {\"bbox_2d\": [17, 455, 114, 485], \"text\": \"105\"},\n  {\"bbox_2d\": [17, 528, 114, 558], \"text\": \"106\"},\n  {\"bbox_2d\": [17, 601, 114, 631], \"text\": \"107\"},\n  {\"bbox_2d\": [17, 674, 114, 704], \"text\": \"108\"},\n  {\"bbox_2d\": [17, 747, 114, 777], \"text\": \"109\"},\n  {\"bbox_2d\": [17, 820, 114, 850], \"text\": \"110\"},\n  {\"bbox_2d\": [17, 893, 114, 923], \"text\": \"111\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality and potential distortions.\n*   I've tried to be as accurate as possible in identifying and extracting the text.",
+   "tokens_in": 371,
+   "tokens_out": 491,
+   "seconds": 44.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    221,
+    13,
+    288,
+    38
+   ],
+   "text": "RSS A"
+  },
+  {
+   "bbox_2d": [
+    17,
+    163,
+    114,
+    193
+   ],
+   "text": "101"
+  },
+  {
+   "bbox_2d": [
+    17,
+    236,
+    114,
+    266
+   ],
+   "text": "102"
+  },
+  {
+   "bbox_2d": [
+    17,
+    309,
+    114,
+    339
+   ],
+   "text": "103"
+  },
+  {
+   "bbox_2d": [
+    17,
+    382,
+    114,
+    412
+   ],
+   "text": "104"
+  },
+  {
+   "bbox_2d": [
+    17,
+    455,
+    114,
+    485
+   ],
+   "text": "105"
+  },
+  {
+   "bbox_2d": [
+    17,
+    528,
+    114,
+    558
+   ],
+   "text": "106"
+  },
+  {
+   "bbox_2d": [
+    17,
+    601,
+    114,
+    631
+   ],
+   "text": "107"
+  },
+  {
+   "bbox_2d": [
+    17,
+    674,
+    114,
+    704
+   ],
+   "text": "108"
+  },
+  {
+   "bbox_2d": [
+    17,
+    747,
+    114,
+    777
+   ],
+   "text": "109"
+  },
+  {
+   "bbox_2d": [
+    17,
+    820,
+    114,
+    850
+   ],
+   "text": "110"
+  },
+  {
+   "bbox_2d": [
+    17,
+    893,
+    114,
+    923
+   ],
+   "text": "111"
+  }
+ ]
+}

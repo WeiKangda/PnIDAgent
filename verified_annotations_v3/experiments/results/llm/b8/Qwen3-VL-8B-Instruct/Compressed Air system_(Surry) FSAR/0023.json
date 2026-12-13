@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 767, 182, 817], \"text\": \"Legend\"},\n\t{\"bbox_2d\": [0, 907, 31, 957], \"text\": \"M\"},\n\t{\"bbox_2d\": [87, 907, 250, 957], \"text\": \"MOTOR\"},\n\t{\"bbox_2d\": [507, 25, 527, 410], \"text\": \"SUPERHEATER\"},\n\t{\"bbox_2d\": [507, 410, 527, 426], \"text\": \"SUPERHEATER\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 170,
+   "seconds": 6.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    767,
+    182,
+    817
+   ],
+   "text": "Legend"
+  },
+  {
+   "bbox_2d": [
+    0,
+    907,
+    31,
+    957
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    87,
+    907,
+    250,
+    957
+   ],
+   "text": "MOTOR"
+  },
+  {
+   "bbox_2d": [
+    507,
+    25,
+    527,
+    410
+   ],
+   "text": "SUPERHEATER"
+  },
+  {
+   "bbox_2d": [
+    507,
+    410,
+    527,
+    426
+   ],
+   "text": "SUPERHEATER"
+  }
+ ]
+}

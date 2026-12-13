@@ -1,0 +1,276 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"FROM AUX. STEAM\"},\n    {\"bbox_2d\": [250, 100, 350, 150], \"text\": \"V1022A\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"FO\"},\n    {\"bbox_2d\": [550, 100, 650, 150], \"text\": \"3\"},\n    {\"bbox_2d\": [600, 100, 700, 150], \"text\": \"2\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"TO CONDENSER\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"V1020A\"},\n    {\"bbox_2d\": [250, 200, 350, 250], \"text\": \"FO\"},\n    {\"bbox_2d\": [400, 200, 500, 250], \"text\": \"AT-V007\"},\n    {\"bbox_2d\": [550, 200, 650, 250], \"text\": \"3\"},\n    {\"bbox_2d\": [600, 200, 700, 250], \"text\": \"N\"},\n    {\"bbox_2d\": [700, 200, 800, 250], \"text\": \"S\"},\n    {\"bbox_2d\": [850, 200, 950, 250], \"text\": \"M\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"V1004A\"},\n    {\"bbox_2d\": [250, 300, 350, 350], \"text\": \"FO\"},\n    {\"bbox_2d\": [400, 300, 500, 350], \"text\": \"V037\"},\n    {\"bbox_2d\": [550, 300, 650, 350], \"text\": \"V045\"},\n    {\"bbox_2d\": [100, 400, 200, 450], \"text\": \"V1003A\"},\n    {\"bbox_2d\": [250, 400, 350, 450], \"text\": \"FO\"},\n    {\"bbox_2d\": [400, 400, 500, 450], \"text\": \"V035\"},\n    {\"bbox_2d\": [550, 400, 650, 450], \"text\": \"V043\"},\n    {\"bbox_2d\": [700, 400, 800, 450], \"text\": \"OUTSIDE\"},\n    {\"bbox_2d\": [100, 500, 200, 550], \"text\": \"V1009\"},\n    {\"bbox_2d\": [250, 500, 350, 550], \"text\": \"FO\"},\n    {\"bbox_2d\": [400, 500, 500, 550], \"text\": \"S\"},\n    {\"bbox_2d\": [550, 500, 650, 550], \"text\": \"M\"},\n    {\"bbox_2d\": [700, 500, 800, 550], \"text\": \"DC\"},\n    {\"bbox_2d\": [850, 500, 950, 550], \"text\": \"PC\"},\n    {\"bbox_2d\": [850, 600, 950, 650], \"text\": \"PC\"}\n]\n```\n\nNote: The bounding box coordinates are approximations and may need adjustment based on precise image analysis.",
+   "tokens_in": 370,
+   "tokens_out": 1064,
+   "seconds": 41.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "FROM AUX. STEAM"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    350,
+    150
+   ],
+   "text": "V1022A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    550,
+    100,
+    650,
+    150
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    700,
+    150
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "TO CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "V1020A"
+  },
+  {
+   "bbox_2d": [
+    250,
+    200,
+    350,
+    250
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    250
+   ],
+   "text": "AT-V007"
+  },
+  {
+   "bbox_2d": [
+    550,
+    200,
+    650,
+    250
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    600,
+    200,
+    700,
+    250
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    700,
+    200,
+    800,
+    250
+   ],
+   "text": "S"
+  },
+  {
+   "bbox_2d": [
+    850,
+    200,
+    950,
+    250
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "V1004A"
+  },
+  {
+   "bbox_2d": [
+    250,
+    300,
+    350,
+    350
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    500,
+    350
+   ],
+   "text": "V037"
+  },
+  {
+   "bbox_2d": [
+    550,
+    300,
+    650,
+    350
+   ],
+   "text": "V045"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    450
+   ],
+   "text": "V1003A"
+  },
+  {
+   "bbox_2d": [
+    250,
+    400,
+    350,
+    450
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    500,
+    450
+   ],
+   "text": "V035"
+  },
+  {
+   "bbox_2d": [
+    550,
+    400,
+    650,
+    450
+   ],
+   "text": "V043"
+  },
+  {
+   "bbox_2d": [
+    700,
+    400,
+    800,
+    450
+   ],
+   "text": "OUTSIDE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    200,
+    550
+   ],
+   "text": "V1009"
+  },
+  {
+   "bbox_2d": [
+    250,
+    500,
+    350,
+    550
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    400,
+    500,
+    500,
+    550
+   ],
+   "text": "S"
+  },
+  {
+   "bbox_2d": [
+    550,
+    500,
+    650,
+    550
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    700,
+    500,
+    800,
+    550
+   ],
+   "text": "DC"
+  },
+  {
+   "bbox_2d": [
+    850,
+    500,
+    950,
+    550
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    850,
+    600,
+    950,
+    650
+   ],
+   "text": "PC"
+  }
+ ]
+}

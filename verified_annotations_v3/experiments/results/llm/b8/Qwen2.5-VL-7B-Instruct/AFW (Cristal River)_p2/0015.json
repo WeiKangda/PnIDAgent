@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [178, 456, 239, 609], \"text\": \"IIFS\"},\n\t{\"bbox_2d\": [240, 388, 262, 456], \"text\": \"(2)\"},\n\t{\"bbox_2d\": [262, 388, 305, 456], \"text\": \"STEAM\"},\n\t{\"bbox_2d\": [305, 388, 382, 456], \"text\": \"GENERATOR 12\"},\n\t{\"bbox_2d\": [496, 388, 560, 456], \"text\": \"TD/SG-11\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 183,
+   "seconds": 6.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    178,
+    456,
+    239,
+    609
+   ],
+   "text": "IIFS"
+  },
+  {
+   "bbox_2d": [
+    240,
+    388,
+    262,
+    456
+   ],
+   "text": "(2)"
+  },
+  {
+   "bbox_2d": [
+    262,
+    388,
+    305,
+    456
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    305,
+    388,
+    382,
+    456
+   ],
+   "text": "GENERATOR 12"
+  },
+  {
+   "bbox_2d": [
+    496,
+    388,
+    560,
+    456
+   ],
+   "text": "TD/SG-11"
+  }
+ ]
+}

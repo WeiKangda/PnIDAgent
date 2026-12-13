@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"Discharge Can\"},\n    {\"bbox_2d\": [300, 300, 400, 350], \"text\": \"MER 3\"},\n    {\"bbox_2d\": [300, 350, 400, 400], \"text\": \"MER 4\"},\n    {\"bbox_2d\": [100, 500, 200, 550], \"text\": \"CC HXS (Common)\"},\n    {\"bbox_2d\": [100, 600, 200, 650], \"text\": \"(4)\"},\n    {\"bbox_2d\": [100, 700, 200, 750], \"text\": \"CCHX\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 278,
+   "seconds": 10.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "Discharge Can"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    350
+   ],
+   "text": "MER 3"
+  },
+  {
+   "bbox_2d": [
+    300,
+    350,
+    400,
+    400
+   ],
+   "text": "MER 4"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    200,
+    550
+   ],
+   "text": "CC HXS (Common)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    200,
+    650
+   ],
+   "text": "(4)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    200,
+    750
+   ],
+   "text": "CCHX"
+  }
+ ]
+}

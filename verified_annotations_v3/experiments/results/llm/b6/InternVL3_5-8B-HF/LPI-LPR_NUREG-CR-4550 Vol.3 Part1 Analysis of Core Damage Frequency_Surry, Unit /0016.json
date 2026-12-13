@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here are the bounding box coordinates for the symbols in the diagram:\n\n```json\n[\n    {\"type\": \"valves\", \"bbox\": [{\"x1\": 300, \"y1\": 200, \"x2\": 350, \"y2\": 250}]},\n    {\"type\": \"check_valves\", \"bbox\": [{\"x1\": 400, \"y1\": 200, \"x2\": 450, \"y2\": 250}]},\n    {\"type\": \"pumps\", \"bbox\": [{\"x1\": 200, \"y1\": 300, \"x2\": 250, \"y2\": 350}]},\n    {\"type\": \"tanks\", \"bbox\": [{\"x1\": 500, \"y1\": 400, \"x2\": 550, \"y2\": 450}]},\n    {\"type\": \"heat_exchangers\", \"bbox\": [{\"x1\": 600, \"y1\": 500, \"x2\": 650, \"y2\": 550}]},\n    {\"type\": \"instruments\", \"bbox\": [{\"x1\": 700, \"y1\": 600, \"x2\": 750, \"y2\": 650}]},\n    {\"type\": \"reducers\", \"bbox\": [{\"x1\": 800, \"y1\": 700, \"x2\": 850, \"y2\": 750}]},\n    {\"type\": \"flanges\", \"bbox\": [{\"x1\": 900, \"y1\": 800, \"x2\": 950, \"y2\": 850}]},\n    {\"type\": \"other_equipment\", \"bbox\": [{\"x1\": 100, \"y1\": 900, \"x2\": 150, \"y2\": 950}]}\n]\n```\n\nNote: The coordinates are approximations based on the visual layout of the diagram. Adjust as necessary for precision.",
+   "tokens_in": 358,
+   "tokens_out": 478,
+   "seconds": 18.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "valves",
+   "bbox": [
+    {
+     "x1": 300,
+     "y1": 200,
+     "x2": 350,
+     "y2": 250
+    }
+   ]
+  },
+  {
+   "type": "check_valves",
+   "bbox": [
+    {
+     "x1": 400,
+     "y1": 200,
+     "x2": 450,
+     "y2": 250
+    }
+   ]
+  },
+  {
+   "type": "pumps",
+   "bbox": [
+    {
+     "x1": 200,
+     "y1": 300,
+     "x2": 250,
+     "y2": 350
+    }
+   ]
+  },
+  {
+   "type": "tanks",
+   "bbox": [
+    {
+     "x1": 500,
+     "y1": 400,
+     "x2": 550,
+     "y2": 450
+    }
+   ]
+  },
+  {
+   "type": "heat_exchangers",
+   "bbox": [
+    {
+     "x1": 600,
+     "y1": 500,
+     "x2": 650,
+     "y2": 550
+    }
+   ]
+  },
+  {
+   "type": "instruments",
+   "bbox": [
+    {
+     "x1": 700,
+     "y1": 600,
+     "x2": 750,
+     "y2": 650
+    }
+   ]
+  },
+  {
+   "type": "reducers",
+   "bbox": [
+    {
+     "x1": 800,
+     "y1": 700,
+     "x2": 850,
+     "y2": 750
+    }
+   ]
+  },
+  {
+   "type": "flanges",
+   "bbox": [
+    {
+     "x1": 900,
+     "y1": 800,
+     "x2": 950,
+     "y2": 850
+    }
+   ]
+  },
+  {
+   "type": "other_equipment",
+   "bbox": [
+    {
+     "x1": 100,
+     "y1": 900,
+     "x2": 150,
+     "y2": 950
+    }
+   ]
+  }
+ ]
+}

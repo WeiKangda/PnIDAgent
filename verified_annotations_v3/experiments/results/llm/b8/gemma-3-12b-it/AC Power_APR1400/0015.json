@@ -1,0 +1,186 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [100, 100, 250, 180], \"text\": \"STAND-BY AUX. XFMR 2M\"},\n  {\"bbox_2d\": [250, 100, 350, 150], \"text\": \"13.8KV\"},\n  {\"bbox_2d\": [250, 170, 350, 220], \"text\": \"4.16KV\"},\n  {\"bbox_2d\": [400, 100, 450, 130], \"text\": \"1A\"},\n  {\"bbox_2d\": [400, 130, 450, 160], \"text\": \"TO AAC SWGR (DIV. II)\"},\n  {\"bbox_2d\": [100, 300, 250, 380], \"text\": \"CONNECTION\\nBOX FOR\\nMOBILE\\nGENERATOR\"},\n  {\"bbox_2d\": [100, 380, 150, 400], \"text\": \"NO\"},\n  {\"bbox_2d\": [100, 420, 150, 440], \"text\": \"NO\"},\n  {\"bbox_2d\": [300, 300, 450, 380], \"text\": \"CLASS 1E\\nEMERGENCY\\nDIESEL GEN. 1C\"},\n  {\"bbox_2d\": [300, 380, 350, 400], \"text\": \"NO\"},\n  {\"bbox_2d\": [300, 420, 350, 440], \"text\": \"NO\"},\n  {\"bbox_2d\": [100, 500, 250, 580], \"text\": \"CLASS 1E\\n4.16KV SWGR 1C\"},\n  {\"bbox_2d\": [500, 500, 600, 540], \"text\": \"CS PUMP 1\"},\n  {\"bbox_2d\": [500, 550, 600, 590], \"text\": \"SI PUMP 3\"},\n  {\"bbox_2d\": [500, 600, 600, 640], \"text\": \"ESW PUMP 2A\"},\n  {\"bbox_2d\": [500, 650, 600, 690], \"text\": \"CCW PUMP 2A\"},\n  {\"bbox_2d\": [500, 700, 600, 740], \"text\": \"ESS CHILLER 02A\"},\n  {\"bbox_2d\": [500, 750, 600, 790], \"text\": \"COOLING TOWER\"},\n  {\"bbox_2d\": [500, 800, 550, 830], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 755,
+   "seconds": 68.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    250,
+    180
+   ],
+   "text": "STAND-BY AUX. XFMR 2M"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    350,
+    150
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    250,
+    170,
+    350,
+    220
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    450,
+    130
+   ],
+   "text": "1A"
+  },
+  {
+   "bbox_2d": [
+    400,
+    130,
+    450,
+    160
+   ],
+   "text": "TO AAC SWGR (DIV. II)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    250,
+    380
+   ],
+   "text": "CONNECTION\nBOX FOR\nMOBILE\nGENERATOR"
+  },
+  {
+   "bbox_2d": [
+    100,
+    380,
+    150,
+    400
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    100,
+    420,
+    150,
+    440
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    450,
+    380
+   ],
+   "text": "CLASS 1E\nEMERGENCY\nDIESEL GEN. 1C"
+  },
+  {
+   "bbox_2d": [
+    300,
+    380,
+    350,
+    400
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    300,
+    420,
+    350,
+    440
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    250,
+    580
+   ],
+   "text": "CLASS 1E\n4.16KV SWGR 1C"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    540
+   ],
+   "text": "CS PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    500,
+    550,
+    600,
+    590
+   ],
+   "text": "SI PUMP 3"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    640
+   ],
+   "text": "ESW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    650,
+    600,
+    690
+   ],
+   "text": "CCW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    700,
+    600,
+    740
+   ],
+   "text": "ESS CHILLER 02A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    750,
+    600,
+    790
+   ],
+   "text": "COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    500,
+    800,
+    550,
+    830
+   ],
+   "text": "M"
+  }
+ ]
+}

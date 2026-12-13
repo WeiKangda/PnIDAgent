@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with a single component, an air compressor package. The diagram is drawn in black on a white background.\n\nHere are the coordinates and text of the lines of text in the image:\n\n*   **Air Compressor Package A CM01**\n    *   Bounding box coordinates: [0, 0.2, 0.4, 0.4]\n    *   Text: \"AIR COMPRESSOR PACKAGE A CM01\"\n*   **Arrow**\n    *   Bounding box coordinates: [0.4, 0.2, 0.6, 0.4]\n    *   Text: \"\u2192\"\n*   **Arrow**\n    *   Bounding box coordinates: [0.6, 0.2, 0.8, 0.4]\n    *   Text: \"\u2192\"\n\nThe diagram shows a single component, an air compressor package, with two arrows pointing to it. The text \"AIR COMPRESSOR PACKAGE A CM01\" is written vertically on the left side of the package. The arrows are pointing upwards and to the right.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0.2, 0.4, 0.4], \"text\": \"AIR COMPRESSOR PACKAGE A CM01\"}, {\"bbox_2d\": [0.4, 0.2, 0.6, 0.4], \"text\": \"\u2192\"}, {\"bbox_2d\": [0.6, 0.2, 0.8, 0.4], \"text\": \"\u2192\"}]",
+   "tokens_in": 108,
+   "tokens_out": 340,
+   "seconds": 20.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

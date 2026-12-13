@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n* \"FROM UNIT 1 CONDENSER LINE\" is located at (0, 0) to (1000, 100)\n* \"FROM UNIT 2 CONDENSER LINE\" is located at (0, 0) to (1000, 200)\n* \"CPC\" is located at (0, 0) to (1000, 300)\n* \"SYS\" is located at (0, 0) to (1000, 400)\n\nTo find the bounding box coordinates for each line of text, we can use the following formula:\n\n* x1 = minimum x-coordinate of the text\n* y1 = minimum y-coordinate of the text\n* x2 = maximum x-coordinate of the text\n* y2 = maximum y-coordinate of the text\n\nUsing this formula, we can calculate the bounding box coordinates for each line of text as follows:\n\n* \"FROM UNIT 1 CONDENSER LINE\": (0, 0) to (1000, 100)\n* \"FROM UNIT 2 CONDENSER LINE\": (0, 0) to (1000, 200)\n* \"CPC\": (0, 0) to (1000, 300)\n* \"SYS\": (0, 0) to (1000, 400)\n\nTherefore, the bounding box coordinates for each line of text are:\n\n* [{\"bbox_2d\": [0, 0, 1000, 100], \"text\": \"FROM UNIT 1 CONDENSER LINE\"}]\n* [{\"bbox_2d\": [0, 0, 1000, 200], \"text\": \"FROM UNIT 2 CONDENSER LINE\"}]\n* [{\"bbox_2d\": [0, 0, 1000, 300], \"text\": \"CPC\"}]\n* [{\"bbox_2d\": [0, 0, 1000, 400], \"text\": \"SYS\"}]\n\nNote that the coordinates are on a 0-1000 scale, where (0, 0) is the top left corner and (1000, 1000) is the bottom right corner.",
+   "tokens_in": 108,
+   "tokens_out": 475,
+   "seconds": 24.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

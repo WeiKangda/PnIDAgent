@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 680, 320, 730], \"text\": \"NON-CLASS 1E\"},\n  {\"bbox_2d\": [230, 730, 320, 780], \"text\": \"4.16KV SWGR\"},\n  {\"bbox_2d\": [650, 680, 740, 730], \"text\": \"CLASS 1E\"},\n  {\"bbox_2d\": [650, 730, 740, 780], \"text\": \"EMERGENCY\"},\n  {\"bbox_2d\": [650, 780, 740, 830], \"text\": \"DIESEL GEN\"},\n  {\"bbox_2d\": [650, 830, 740, 880], \"text\": \"CLASS\"},\n  {\"bbox_2d\": [650, 880, 740, 930], \"text\": \"4.16KV\"},\n  {\"bbox_2d\": [350, 450, 380, 480], \"text\": \"NO\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 304,
+   "seconds": 28.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    680,
+    320,
+    730
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    230,
+    730,
+    320,
+    780
+   ],
+   "text": "4.16KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    650,
+    680,
+    740,
+    730
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    650,
+    730,
+    740,
+    780
+   ],
+   "text": "EMERGENCY"
+  },
+  {
+   "bbox_2d": [
+    650,
+    780,
+    740,
+    830
+   ],
+   "text": "DIESEL GEN"
+  },
+  {
+   "bbox_2d": [
+    650,
+    830,
+    740,
+    880
+   ],
+   "text": "CLASS"
+  },
+  {
+   "bbox_2d": [
+    650,
+    880,
+    740,
+    930
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    350,
+    450,
+    380,
+    480
+   ],
+   "text": "NO"
+  }
+ ]
+}

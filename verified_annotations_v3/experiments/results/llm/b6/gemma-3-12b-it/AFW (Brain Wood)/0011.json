@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"check valve\", \"bbox\": [170, 230, 200, 260]},\n  {\"symbol\": \"pump\", \"bbox\": [170, 310, 230, 380]},\n  {\"symbol\": \"switch\", \"bbox\": [250, 280, 310, 340]},\n  {\"symbol\": \"OR gate\", \"bbox\": [330, 220, 380, 280]},\n  {\"symbol\": \"XOR gate\", \"bbox\": [330, 310, 380, 370]},\n  {\"symbol\": \"tank\", \"bbox\": [10, 600, 180, 850]},\n  {\"symbol\": \"tank\", \"bbox\": [650, 600, 820, 850]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 229,
+   "seconds": 20.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    230,
+    200,
+    260
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    170,
+    310,
+    230,
+    380
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    250,
+    280,
+    310,
+    340
+   ]
+  },
+  {
+   "symbol": "OR gate",
+   "bbox": [
+    330,
+    220,
+    380,
+    280
+   ]
+  },
+  {
+   "symbol": "XOR gate",
+   "bbox": [
+    330,
+    310,
+    380,
+    370
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    10,
+    600,
+    180,
+    850
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    650,
+    600,
+    820,
+    850
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [130, 475, 368, 490], \"text\": \"ASME CODE SECTION III CLASS\"},\n\t{\"bbox_2d\": [222, 488, 235, 502], \"text\": \"N\"},\n\t{\"bbox_2d\": [240, 488, 254, 502], \"text\": \"3\"},\n\t{\"bbox_2d\": [504, 510, 527, 524], \"text\": \"V1001A\"},\n\t{\"bbox_2d\": [504, 524, 527, 538], \"text\": \"(V1001B)\"},\n\t{\"bbox_2d\": [532, 538, 546, 552], \"text\": \"3\"},\n\t{\"bbox_2d\": [551, 538, 565, 552], \"text\": \"N\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 253,
+   "seconds": 8.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    130,
+    475,
+    368,
+    490
+   ],
+   "text": "ASME CODE SECTION III CLASS"
+  },
+  {
+   "bbox_2d": [
+    222,
+    488,
+    235,
+    502
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    240,
+    488,
+    254,
+    502
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    504,
+    510,
+    527,
+    524
+   ],
+   "text": "V1001A"
+  },
+  {
+   "bbox_2d": [
+    504,
+    524,
+    527,
+    538
+   ],
+   "text": "(V1001B)"
+  },
+  {
+   "bbox_2d": [
+    532,
+    538,
+    546,
+    552
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    551,
+    538,
+    565,
+    552
+   ],
+   "text": "N"
+  }
+ ]
+}

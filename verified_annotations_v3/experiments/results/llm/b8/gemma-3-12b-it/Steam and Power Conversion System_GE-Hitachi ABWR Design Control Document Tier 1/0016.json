@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [176, 831, 226, 863], \"text\": \"CONDENSER\"},\n  {\"bbox_2d\": [661, 831, 711, 863], \"text\": \"HP CONDENSER\"},\n  {\"bbox_2d\": [23, 151, 63, 183], \"text\": \"2T\"},\n  {\"bbox_2d\": [23, 333, 63, 365], \"text\": \"3H\"},\n  {\"bbox_2d\": [23, 515, 63, 547], \"text\": \"2H\"},\n  {\"bbox_2d\": [23, 697, 63, 729], \"text\": \"1H\"},\n  {\"bbox_2d\": [176, 151, 226, 183], \"text\": \"11\"},\n  {\"bbox_2d\": [176, 333, 226, 365], \"text\": \"4H\"},\n  {\"bbox_2d\": [176, 515, 226, 547], \"text\": \"1H\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 319,
+   "seconds": 28.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    176,
+    831,
+    226,
+    863
+   ],
+   "text": "CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    661,
+    831,
+    711,
+    863
+   ],
+   "text": "HP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    23,
+    151,
+    63,
+    183
+   ],
+   "text": "2T"
+  },
+  {
+   "bbox_2d": [
+    23,
+    333,
+    63,
+    365
+   ],
+   "text": "3H"
+  },
+  {
+   "bbox_2d": [
+    23,
+    515,
+    63,
+    547
+   ],
+   "text": "2H"
+  },
+  {
+   "bbox_2d": [
+    23,
+    697,
+    63,
+    729
+   ],
+   "text": "1H"
+  },
+  {
+   "bbox_2d": [
+    176,
+    151,
+    226,
+    183
+   ],
+   "text": "11"
+  },
+  {
+   "bbox_2d": [
+    176,
+    333,
+    226,
+    365
+   ],
+   "text": "4H"
+  },
+  {
+   "bbox_2d": [
+    176,
+    515,
+    226,
+    547
+   ],
+   "text": "1H"
+  }
+ ]
+}

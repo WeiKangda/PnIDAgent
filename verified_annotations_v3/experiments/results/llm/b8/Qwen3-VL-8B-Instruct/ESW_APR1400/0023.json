@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [212, 140, 427, 177], \"text\": \"CCWS HX\"},\n\t{\"bbox_2d\": [258, 194, 400, 231], \"text\": \"HE02B\"},\n\t{\"bbox_2d\": [212, 687, 427, 724], \"text\": \"CCWS HX\"},\n\t{\"bbox_2d\": [258, 741, 400, 778], \"text\": \"HE03B\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 151,
+   "seconds": 6.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    212,
+    140,
+    427,
+    177
+   ],
+   "text": "CCWS HX"
+  },
+  {
+   "bbox_2d": [
+    258,
+    194,
+    400,
+    231
+   ],
+   "text": "HE02B"
+  },
+  {
+   "bbox_2d": [
+    212,
+    687,
+    427,
+    724
+   ],
+   "text": "CCWS HX"
+  },
+  {
+   "bbox_2d": [
+    258,
+    741,
+    400,
+    778
+   ],
+   "text": "HE03B"
+  }
+ ]
+}

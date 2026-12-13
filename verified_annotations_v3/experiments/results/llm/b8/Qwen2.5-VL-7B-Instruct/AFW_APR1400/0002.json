@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [334, 185, 609, 217], \"text\": \"APR1400 DCI\"},\n\t{\"bbox_2d\": [163, 465, 200, 485], \"text\": \"ATM\"},\n\t{\"bbox_2d\": [418, 564, 450, 582], \"text\": \"FO\"},\n\t{\"bbox_2d\": [418, 582, 450, 597], \"text\": \"AT-V009\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 151,
+   "seconds": 4.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    334,
+    185,
+    609,
+    217
+   ],
+   "text": "APR1400 DCI"
+  },
+  {
+   "bbox_2d": [
+    163,
+    465,
+    200,
+    485
+   ],
+   "text": "ATM"
+  },
+  {
+   "bbox_2d": [
+    418,
+    564,
+    450,
+    582
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    418,
+    582,
+    450,
+    597
+   ],
+   "text": "AT-V009"
+  }
+ ]
+}

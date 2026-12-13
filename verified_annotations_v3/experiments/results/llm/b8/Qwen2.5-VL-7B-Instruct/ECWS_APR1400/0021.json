@@ -1,0 +1,130 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [140, 256, 273, 270], \"text\": \"AUX. BUILDING\"},\n\t{\"bbox_2d\": [140, 270, 273, 284], \"text\": \"CONTROLLED AREA\"},\n\t{\"bbox_2d\": [140, 284, 273, 298], \"text\": \"CUBICLE COOLERS\"},\n\t{\"bbox_2d\": [478, 246, 599, 260], \"text\": \"ELECT. AND I/A\"},\n\t{\"bbox_2d\": [478, 260, 599, 274], \"text\": \"EQUIP. AREA\"},\n\t{\"bbox_2d\": [478, 274, 599, 288], \"text\": \"CUBICLE COOLERS\"},\n\t{\"bbox_2d\": [448, 520, 510, 540], \"text\": \"V0906C\"},\n\t{\"bbox_2d\": [448, 536, 510, 556], \"text\": \"(V0906D)\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 306,
+   "seconds": 9.9,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [109, 258, 234, 272], \"text\": \"AUX. BUILDING\"},\n\t{\"bbox_2d\": [109, 267, 234, 282], \"text\": \"CONTROLLED AREA\"},\n\t{\"bbox_2d\": [109, 287, 234, 302], \"text\": \"CUBICLE COOLERS\"},\n\t{\"bbox_2d\": [466, 250, 596, 265], \"text\": \"ELECT. AND I&amp;C\"},\n\t{\"bbox_2d\": [466, 260, 596, 276], \"text\": \"EQUIP. AREA\"},\n\t{\"bbox_2d\": [466, 272, 596, 287], \"text\": \"CUBICLE COOLERS\"},\n\t{\"bbox_2d\": [450, 523, 501, 544], \"text\": \"V0906C\"},\n\t{\"bbox_2d\": [450, 540, 501, 560], \"text\": \"(V0906D)\"},\n\t{\"bbox_2d\": [507, 540, 562, 560], \"text\": \"V0906D\"},\n\t{\"bbox_2d\": [507, 560, 562, 580], \"text\": \"V0906D\"},\n\t{\"bbox_2d\": [562, 560, 596, 580], \"text\": \"V0906D\"},\n\t{\"bbox_2d\": [562, 580, 596, 600], \"text\": \"V0906D\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 460,
+   "seconds": 16.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    109,
+    258,
+    234,
+    272
+   ],
+   "text": "AUX. BUILDING"
+  },
+  {
+   "bbox_2d": [
+    109,
+    267,
+    234,
+    282
+   ],
+   "text": "CONTROLLED AREA"
+  },
+  {
+   "bbox_2d": [
+    109,
+    287,
+    234,
+    302
+   ],
+   "text": "CUBICLE COOLERS"
+  },
+  {
+   "bbox_2d": [
+    466,
+    250,
+    596,
+    265
+   ],
+   "text": "ELECT. AND I&amp;C"
+  },
+  {
+   "bbox_2d": [
+    466,
+    260,
+    596,
+    276
+   ],
+   "text": "EQUIP. AREA"
+  },
+  {
+   "bbox_2d": [
+    466,
+    272,
+    596,
+    287
+   ],
+   "text": "CUBICLE COOLERS"
+  },
+  {
+   "bbox_2d": [
+    450,
+    523,
+    501,
+    544
+   ],
+   "text": "V0906C"
+  },
+  {
+   "bbox_2d": [
+    450,
+    540,
+    501,
+    560
+   ],
+   "text": "(V0906D)"
+  },
+  {
+   "bbox_2d": [
+    507,
+    540,
+    562,
+    560
+   ],
+   "text": "V0906D"
+  },
+  {
+   "bbox_2d": [
+    507,
+    560,
+    562,
+    580
+   ],
+   "text": "V0906D"
+  },
+  {
+   "bbox_2d": [
+    562,
+    560,
+    596,
+    580
+   ],
+   "text": "V0906D"
+  },
+  {
+   "bbox_2d": [
+    562,
+    580,
+    596,
+    600
+   ],
+   "text": "V0906D"
+  }
+ ]
+}

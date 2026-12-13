@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [142, 370, 220, 520], \"text\": \"SG3A\"},\n\t{\"bbox_2d\": [612, 350, 680, 500], \"text\": \"SG3B\"},\n\t{\"bbox_2d\": [330, 0, 410, 150], \"text\": \"TD-S\"},\n\t{\"bbox_2d\": [800, 0, 880, 150], \"text\": \"TD-S\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 141,
+   "seconds": 5.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    142,
+    370,
+    220,
+    520
+   ],
+   "text": "SG3A"
+  },
+  {
+   "bbox_2d": [
+    612,
+    350,
+    680,
+    500
+   ],
+   "text": "SG3B"
+  },
+  {
+   "bbox_2d": [
+    330,
+    0,
+    410,
+    150
+   ],
+   "text": "TD-S"
+  },
+  {
+   "bbox_2d": [
+    800,
+    0,
+    880,
+    150
+   ],
+   "text": "TD-S"
+  }
+ ]
+}

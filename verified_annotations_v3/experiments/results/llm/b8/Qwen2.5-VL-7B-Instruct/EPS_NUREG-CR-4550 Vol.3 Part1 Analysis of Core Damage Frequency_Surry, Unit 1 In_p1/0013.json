@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [354, 6, 397, 30], \"text\": \"DG\"},\n\t{\"bbox_2d\": [398, 26, 414, 49], \"text\": \"3\"},\n\t{\"bbox_2d\": [420, 154, 488, 172], \"text\": \"4160 V\"},\n\t{\"bbox_2d\": [420, 172, 488, 190], \"text\": \"480 V\"},\n\t{\"bbox_2d\": [25, 30, 62, 48], \"text\": \"STUB\"},\n\t{\"bbox_2d\": [172, 30, 208, 48], \"text\": \"STUB\"},\n\t{\"bbox_2d\": [25, 280, 59, 308], \"text\": \"1J\"},\n\t{\"bbox_2d\": [25, 433, 59, 461], \"text\": \"1J-1\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 269,
+   "seconds": 8.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    354,
+    6,
+    397,
+    30
+   ],
+   "text": "DG"
+  },
+  {
+   "bbox_2d": [
+    398,
+    26,
+    414,
+    49
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    420,
+    154,
+    488,
+    172
+   ],
+   "text": "4160 V"
+  },
+  {
+   "bbox_2d": [
+    420,
+    172,
+    488,
+    190
+   ],
+   "text": "480 V"
+  },
+  {
+   "bbox_2d": [
+    25,
+    30,
+    62,
+    48
+   ],
+   "text": "STUB"
+  },
+  {
+   "bbox_2d": [
+    172,
+    30,
+    208,
+    48
+   ],
+   "text": "STUB"
+  },
+  {
+   "bbox_2d": [
+    25,
+    280,
+    59,
+    308
+   ],
+   "text": "1J"
+  },
+  {
+   "bbox_2d": [
+    25,
+    433,
+    59,
+    461
+   ],
+   "text": "1J-1"
+  }
+ ]
+}

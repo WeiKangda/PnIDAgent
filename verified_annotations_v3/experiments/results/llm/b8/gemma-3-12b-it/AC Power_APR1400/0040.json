@@ -1,0 +1,195 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 116, 186, 146], \"text\": \"4.16KV SWGR\"},\n  {\"bbox_2d\": [316, 116, 386, 146], \"text\": \"4.16KV\"},\n  {\"bbox_2d\": [216, 216, 286, 246], \"text\": \"TGB CCW\"},\n  {\"bbox_2d\": [216, 246, 286, 276], \"text\": \"PUMP 2\"},\n  {\"bbox_2d\": [216, 276, 286, 306], \"text\": \"M\"},\n  {\"bbox_2d\": [426, 216, 496, 246], \"text\": \"4.16KV\"},\n  {\"bbox_2d\": [426, 276, 496, 306], \"text\": \"TR\"},\n  {\"bbox_2d\": [346, 316, 416, 346], \"text\": \"4160-480V\"},\n  {\"bbox_2d\": [346, 346, 416, 376], \"text\": \"TR\"},\n  {\"bbox_2d\": [346, 376, 416, 406], \"text\": \"480V\"},\n  {\"bbox_2d\": [346, 436, 416, 466], \"text\": \"LC\"},\n  {\"bbox_2d\": [346, 466, 416, 496], \"text\": \"480V\"},\n  {\"bbox_2d\": [346, 526, 416, 556], \"text\": \"MCC\"},\n  {\"bbox_2d\": [346, 556, 416, 586], \"text\": \"H\"},\n  {\"bbox_2d\": [426, 436, 496, 466], \"text\": \"480V\"},\n  {\"bbox_2d\": [426, 466, 496, 496], \"text\": \"NO\"},\n  {\"bbox_2d\": [526, 496, 626, 536], \"text\": \"CONNECTION\"},\n  {\"bbox_2d\": [526, 536, 626, 576], \"text\": \"BOX FOR\"},\n  {\"bbox_2d\": [526, 576, 626, 616], \"text\": \"480V MOBILE\"},\n  {\"bbox_2d\": [526, 616, 626, 656], \"text\": \"GTG\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 731,
+   "seconds": 67.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    186,
+    146
+   ],
+   "text": "4.16KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    316,
+    116,
+    386,
+    146
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    216,
+    216,
+    286,
+    246
+   ],
+   "text": "TGB CCW"
+  },
+  {
+   "bbox_2d": [
+    216,
+    246,
+    286,
+    276
+   ],
+   "text": "PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    216,
+    276,
+    286,
+    306
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    426,
+    216,
+    496,
+    246
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    426,
+    276,
+    496,
+    306
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    346,
+    316,
+    416,
+    346
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    346,
+    346,
+    416,
+    376
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    346,
+    376,
+    416,
+    406
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    346,
+    436,
+    416,
+    466
+   ],
+   "text": "LC"
+  },
+  {
+   "bbox_2d": [
+    346,
+    466,
+    416,
+    496
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    346,
+    526,
+    416,
+    556
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    346,
+    556,
+    416,
+    586
+   ],
+   "text": "H"
+  },
+  {
+   "bbox_2d": [
+    426,
+    436,
+    496,
+    466
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    426,
+    466,
+    496,
+    496
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    526,
+    496,
+    626,
+    536
+   ],
+   "text": "CONNECTION"
+  },
+  {
+   "bbox_2d": [
+    526,
+    536,
+    626,
+    576
+   ],
+   "text": "BOX FOR"
+  },
+  {
+   "bbox_2d": [
+    526,
+    576,
+    626,
+    616
+   ],
+   "text": "480V MOBILE"
+  },
+  {
+   "bbox_2d": [
+    526,
+    616,
+    626,
+    656
+   ],
+   "text": "GTG"
+  }
+ ]
+}

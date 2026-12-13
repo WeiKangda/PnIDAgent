@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here\u2019s the JSON output containing the bounding box coordinates and text for each line of text in the provided P&ID image:\n\n```json\n[\n  {\"bbox_2d\": [176, 110, 323, 146], \"text\": \"PS33\"},\n  {\"bbox_2d\": [353, 106, 438, 132], \"text\": \"(1-SI-P-1B)\"},\n  {\"bbox_2d\": [353, 135, 438, 161], \"text\": \"MDPSI1B\"},\n  {\"bbox_2d\": [523, 110, 588, 136], \"text\": \"CV50\"},\n  {\"bbox_2d\": [683, 106, 823, 132], \"text\": \"TO CHARGING\"},\n  {\"bbox_2d\": [683, 135, 823, 161], \"text\": \"PUMP INLET HEADER\"},\n  {\"bbox_2d\": [176, 256, 251, 282], \"text\": \"PS40\"},\n  {\"bbox_2d\": [278, 256, 353, 282], \"text\": \"NC-FAI\"},\n  {\"bbox_2d\": [176, 336, 251, 362], \"text\": \"1863B\"},\n  {\"bbox_2d\": [683, 336, 758, 362], \"text\": \"NO FAI\"},\n  {\"bbox_2d\": [785, 336, 860, 362], \"text\": \"1864B\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality and potential slight variations in text placement.\n*   The bounding boxes are drawn tightly around the text.",
+   "tokens_in": 371,
+   "tokens_out": 482,
+   "seconds": 45.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    176,
+    110,
+    323,
+    146
+   ],
+   "text": "PS33"
+  },
+  {
+   "bbox_2d": [
+    353,
+    106,
+    438,
+    132
+   ],
+   "text": "(1-SI-P-1B)"
+  },
+  {
+   "bbox_2d": [
+    353,
+    135,
+    438,
+    161
+   ],
+   "text": "MDPSI1B"
+  },
+  {
+   "bbox_2d": [
+    523,
+    110,
+    588,
+    136
+   ],
+   "text": "CV50"
+  },
+  {
+   "bbox_2d": [
+    683,
+    106,
+    823,
+    132
+   ],
+   "text": "TO CHARGING"
+  },
+  {
+   "bbox_2d": [
+    683,
+    135,
+    823,
+    161
+   ],
+   "text": "PUMP INLET HEADER"
+  },
+  {
+   "bbox_2d": [
+    176,
+    256,
+    251,
+    282
+   ],
+   "text": "PS40"
+  },
+  {
+   "bbox_2d": [
+    278,
+    256,
+    353,
+    282
+   ],
+   "text": "NC-FAI"
+  },
+  {
+   "bbox_2d": [
+    176,
+    336,
+    251,
+    362
+   ],
+   "text": "1863B"
+  },
+  {
+   "bbox_2d": [
+    683,
+    336,
+    758,
+    362
+   ],
+   "text": "NO FAI"
+  },
+  {
+   "bbox_2d": [
+    785,
+    336,
+    860,
+    362
+   ],
+   "text": "1864B"
+  }
+ ]
+}

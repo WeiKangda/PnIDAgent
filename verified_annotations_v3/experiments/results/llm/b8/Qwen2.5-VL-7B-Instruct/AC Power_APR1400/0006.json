@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 396, 157, 418], \"text\": \"O SWITCHYARD\"},\n\t{\"bbox_2d\": [200, 526, 350, 544], \"text\": \"STAND-BY AUX. XFMR 2M\"},\n\t{\"bbox_2d\": [10, 544, 60, 560], \"text\": \"13.8KV\"},\n\t{\"bbox_2d\": [10, 560, 60, 576], \"text\": \"4.16KV\"},\n\t{\"bbox_2d\": [10, 576, 60, 592], \"text\": \"Y\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 185,
+   "seconds": 5.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    396,
+    157,
+    418
+   ],
+   "text": "O SWITCHYARD"
+  },
+  {
+   "bbox_2d": [
+    200,
+    526,
+    350,
+    544
+   ],
+   "text": "STAND-BY AUX. XFMR 2M"
+  },
+  {
+   "bbox_2d": [
+    10,
+    544,
+    60,
+    560
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    10,
+    560,
+    60,
+    576
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    10,
+    576,
+    60,
+    592
+   ],
+   "text": "Y"
+  }
+ ]
+}

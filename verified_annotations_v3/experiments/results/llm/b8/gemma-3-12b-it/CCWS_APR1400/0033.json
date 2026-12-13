@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [131, 131, 186, 166], \"text\": \"CCWSTLLAS\\nSIAS\"},\n  {\"bbox_2d\": [651, 131, 706, 166], \"text\": \"CCWSTLLAS\\nSIAS\"},\n  {\"bbox_2d\": [366, 131, 411, 166], \"text\": \"V147\"},\n  {\"bbox_2d\": [386, 156, 396, 176], \"text\": \"3\"},\n  {\"bbox_2d\": [366, 181, 411, 216], \"text\": \"N\"},\n  {\"bbox_2d\": [10, 766, 116, 801], \"text\": \"49\"},\n  {\"bbox_2d\": [623, 766, 696, 801], \"text\": \"CENTRAL CHILLER\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 270,
+   "seconds": 24.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    131,
+    131,
+    186,
+    166
+   ],
+   "text": "CCWSTLLAS\nSIAS"
+  },
+  {
+   "bbox_2d": [
+    651,
+    131,
+    706,
+    166
+   ],
+   "text": "CCWSTLLAS\nSIAS"
+  },
+  {
+   "bbox_2d": [
+    366,
+    131,
+    411,
+    166
+   ],
+   "text": "V147"
+  },
+  {
+   "bbox_2d": [
+    386,
+    156,
+    396,
+    176
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    366,
+    181,
+    411,
+    216
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    10,
+    766,
+    116,
+    801
+   ],
+   "text": "49"
+  },
+  {
+   "bbox_2d": [
+    623,
+    766,
+    696,
+    801
+   ],
+   "text": "CENTRAL CHILLER"
+  }
+ ]
+}

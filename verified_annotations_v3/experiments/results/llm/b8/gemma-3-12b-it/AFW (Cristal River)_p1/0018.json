@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here\u2019s the JSON output containing the bounding box coordinates and the text for each label in the provided piping and instrumentation diagram:\n\n```json\n[\n  {\"bbox_2d\": [171, 666, 253, 713], \"text\": \"From Hotwell\"},\n  {\"bbox_2d\": [353, 666, 383, 713], \"text\": \"MD1\"},\n  {\"bbox_2d\": [171, 353, 253, 398], \"text\": \"Valve\"},\n  {\"bbox_2d\": [353, 353, 383, 398], \"text\": \"Valve\"},\n  {\"bbox_2d\": [171, 153, 253, 198], \"text\": \"Valve\"},\n  {\"bbox_2d\": [353, 153, 383, 198], \"text\": \"Valve\"}\n]\n```\n\n**Explanation of the format:**\n\n*   `bbox_2d`:  An array of four numbers `[x1, y1, x2, y2]` representing the top-left and bottom-right coordinates of the bounding box around the text.\n*   `text`: The actual text content of the label.\n\n**Note:** The coordinates are based on the provided image and scaled to a 0-1000 range.",
+   "tokens_in": 371,
+   "tokens_out": 335,
+   "seconds": 30.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

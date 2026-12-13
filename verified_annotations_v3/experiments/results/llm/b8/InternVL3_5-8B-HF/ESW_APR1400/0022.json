@@ -1,0 +1,159 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 100, 30], \"text\": \"M\"},\n    {\"bbox_2d\": [10, 40, 100, 60], \"text\": \"V0048\"},\n    {\"bbox_2d\": [300, 10, 400, 30], \"text\": \"PDIT\"},\n    {\"bbox_2d\": [400, 10, 450, 30], \"text\": \"F\"},\n    {\"bbox_2d\": [500, 10, 550, 30], \"text\": \"ESW\"},\n    {\"bbox_2d\": [500, 40, 600, 60], \"text\": \"DEBRIS\"},\n    {\"bbox_2d\": [500, 70, 600, 90], \"text\": \"FILTER\"},\n    {\"bbox_2d\": [500, 100, 600, 120], \"text\": \"FT02B\"},\n    {\"bbox_2d\": [700, 10, 800, 30], \"text\": \"CCWS\"},\n    {\"bbox_2d\": [300, 570, 400, 70], \"text\": \"PDIT\"},\n    {\"bbox_2d\": [400, 570, 450, 70], \"text\": \"F\"},\n    {\"bbox_2d\": [500, 570, 550, 70], \"text\": \"ESW\"},\n    {\"bbox_2d\": [500, 600, 600, 80], \"text\": \"DEBRIS\"},\n    {\"bbox_2d\": [500, 630, 600, 80], \"text\": \"FILTER\"},\n    {\"bbox_2d\": [500, 660, 600, 80], \"text\": \"FT03B\"},\n    {\"bbox_2d\": [700, 570, 800, 70], \"text\": \"CCWS\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 585,
+   "seconds": 22.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    100,
+    30
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    10,
+    40,
+    100,
+    60
+   ],
+   "text": "V0048"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    400,
+    30
+   ],
+   "text": "PDIT"
+  },
+  {
+   "bbox_2d": [
+    400,
+    10,
+    450,
+    30
+   ],
+   "text": "F"
+  },
+  {
+   "bbox_2d": [
+    500,
+    10,
+    550,
+    30
+   ],
+   "text": "ESW"
+  },
+  {
+   "bbox_2d": [
+    500,
+    40,
+    600,
+    60
+   ],
+   "text": "DEBRIS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    70,
+    600,
+    90
+   ],
+   "text": "FILTER"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    120
+   ],
+   "text": "FT02B"
+  },
+  {
+   "bbox_2d": [
+    700,
+    10,
+    800,
+    30
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    300,
+    570,
+    400,
+    70
+   ],
+   "text": "PDIT"
+  },
+  {
+   "bbox_2d": [
+    400,
+    570,
+    450,
+    70
+   ],
+   "text": "F"
+  },
+  {
+   "bbox_2d": [
+    500,
+    570,
+    550,
+    70
+   ],
+   "text": "ESW"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    80
+   ],
+   "text": "DEBRIS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    630,
+    600,
+    80
+   ],
+   "text": "FILTER"
+  },
+  {
+   "bbox_2d": [
+    500,
+    660,
+    600,
+    80
+   ],
+   "text": "FT03B"
+  },
+  {
+   "bbox_2d": [
+    700,
+    570,
+    800,
+    70
+   ],
+   "text": "CCWS"
+  }
+ ]
+}

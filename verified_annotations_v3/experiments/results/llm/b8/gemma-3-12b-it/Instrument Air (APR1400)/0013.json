@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [138, 115, 236, 141], \"text\": \"CLCS CONTROL PANEL\"},\n  {\"bbox_2d\": [138, 145, 236, 171], \"text\": \"LP06\"},\n  {\"bbox_2d\": [463, 115, 561, 141], \"text\": \"CLOSED LOOP\"},\n  {\"bbox_2d\": [463, 145, 561, 171], \"text\": \"SURGE TANK\"},\n  {\"bbox_2d\": [463, 175, 561, 199], \"text\": \"TK03\"},\n  {\"bbox_2d\": [683, 115, 781, 141], \"text\": \"CLOSED LOOP\"},\n  {\"bbox_2d\": [683, 145, 781, 171], \"text\": \"CIRCULATING PUMP\"},\n  {\"bbox_2d\": [683, 175, 781, 199], \"text\": \"PP03\"},\n  {\"bbox_2d\": [138, 385, 236, 411], \"text\": \"V4901\"},\n  {\"bbox_2d\": [138, 415, 236, 441], \"text\": \"V4002\"},\n  {\"bbox_2d\": [138, 445, 236, 471], \"text\": \"V4003\"},\n  {\"bbox_2d\": [781, 385, 879, 411], \"text\": \"V2216\"},\n  {\"bbox_2d\": [781, 415, 879, 441], \"text\": \"ST\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 485,
+   "seconds": 43.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    138,
+    115,
+    236,
+    141
+   ],
+   "text": "CLCS CONTROL PANEL"
+  },
+  {
+   "bbox_2d": [
+    138,
+    145,
+    236,
+    171
+   ],
+   "text": "LP06"
+  },
+  {
+   "bbox_2d": [
+    463,
+    115,
+    561,
+    141
+   ],
+   "text": "CLOSED LOOP"
+  },
+  {
+   "bbox_2d": [
+    463,
+    145,
+    561,
+    171
+   ],
+   "text": "SURGE TANK"
+  },
+  {
+   "bbox_2d": [
+    463,
+    175,
+    561,
+    199
+   ],
+   "text": "TK03"
+  },
+  {
+   "bbox_2d": [
+    683,
+    115,
+    781,
+    141
+   ],
+   "text": "CLOSED LOOP"
+  },
+  {
+   "bbox_2d": [
+    683,
+    145,
+    781,
+    171
+   ],
+   "text": "CIRCULATING PUMP"
+  },
+  {
+   "bbox_2d": [
+    683,
+    175,
+    781,
+    199
+   ],
+   "text": "PP03"
+  },
+  {
+   "bbox_2d": [
+    138,
+    385,
+    236,
+    411
+   ],
+   "text": "V4901"
+  },
+  {
+   "bbox_2d": [
+    138,
+    415,
+    236,
+    441
+   ],
+   "text": "V4002"
+  },
+  {
+   "bbox_2d": [
+    138,
+    445,
+    236,
+    471
+   ],
+   "text": "V4003"
+  },
+  {
+   "bbox_2d": [
+    781,
+    385,
+    879,
+    411
+   ],
+   "text": "V2216"
+  },
+  {
+   "bbox_2d": [
+    781,
+    415,
+    879,
+    441
+   ],
+   "text": "ST"
+  }
+ ]
+}

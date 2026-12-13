@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here\u2019s the JSON output containing the bounding box coordinates and the text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [230, 20, 280, 60], \"text\": \"Feedwater Pumps\"},\n  {\"bbox_2d\": [600, 800, 650, 850], \"text\": \"Steam\"},\n  {\"bbox_2d\": [150, 750, 200, 800], \"text\": \"( )\"},\n  {\"bbox_2d\": [20, 150, 80, 200], \"text\": \"( )\"},\n  {\"bbox_2d\": [20, 250, 80, 300], \"text\": \"( )\"},\n  {\"bbox_2d\": [20, 350, 80, 400], \"text\": \"( )\"},\n  {\"bbox_2d\": [20, 450, 80, 500], \"text\": \"( )\"},\n  {\"bbox_2d\": [20, 550, 80, 600], \"text\": \"( )\"},\n  {\"bbox_2d\": [20, 650, 80, 700], \"text\": \"( )\"},\n  {\"bbox_2d\": [20, 750, 80, 800], \"text\": \"( )\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 360,
+   "seconds": 33.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    20,
+    280,
+    60
+   ],
+   "text": "Feedwater Pumps"
+  },
+  {
+   "bbox_2d": [
+    600,
+    800,
+    650,
+    850
+   ],
+   "text": "Steam"
+  },
+  {
+   "bbox_2d": [
+    150,
+    750,
+    200,
+    800
+   ],
+   "text": "( )"
+  },
+  {
+   "bbox_2d": [
+    20,
+    150,
+    80,
+    200
+   ],
+   "text": "( )"
+  },
+  {
+   "bbox_2d": [
+    20,
+    250,
+    80,
+    300
+   ],
+   "text": "( )"
+  },
+  {
+   "bbox_2d": [
+    20,
+    350,
+    80,
+    400
+   ],
+   "text": "( )"
+  },
+  {
+   "bbox_2d": [
+    20,
+    450,
+    80,
+    500
+   ],
+   "text": "( )"
+  },
+  {
+   "bbox_2d": [
+    20,
+    550,
+    80,
+    600
+   ],
+   "text": "( )"
+  },
+  {
+   "bbox_2d": [
+    20,
+    650,
+    80,
+    700
+   ],
+   "text": "( )"
+  },
+  {
+   "bbox_2d": [
+    20,
+    750,
+    80,
+    800
+   ],
+   "text": "( )"
+  }
+ ]
+}

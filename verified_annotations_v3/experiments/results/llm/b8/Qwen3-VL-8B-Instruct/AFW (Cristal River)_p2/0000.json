@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [488, 337, 620, 820], \"text\": \"GENERATOR II\"},\n\t{\"bbox_2d\": [420, 447, 500, 700], \"text\": \"STEAM\"},\n\t{\"bbox_2d\": [720, 400, 850, 700], \"text\": \"Storage\"},\n\t{\"bbox_2d\": [720, 350, 850, 450], \"text\": \"Condensate\"},\n\t{\"bbox_2d\": [850, 350, 930, 700], \"text\": \"Tank\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 177,
+   "seconds": 7.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    488,
+    337,
+    620,
+    820
+   ],
+   "text": "GENERATOR II"
+  },
+  {
+   "bbox_2d": [
+    420,
+    447,
+    500,
+    700
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    720,
+    400,
+    850,
+    700
+   ],
+   "text": "Storage"
+  },
+  {
+   "bbox_2d": [
+    720,
+    350,
+    850,
+    450
+   ],
+   "text": "Condensate"
+  },
+  {
+   "bbox_2d": [
+    850,
+    350,
+    930,
+    700
+   ],
+   "text": "Tank"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [176, 100, 323, 186], \"text\": \"DCD TIER 1\"},\n  {\"bbox_2d\": [681, 120, 733, 160], \"text\": \"FROM AUX. STEAM\"},\n  {\"bbox_2d\": [363, 250, 383, 270], \"text\": \"V1022A\"},\n  {\"bbox_2d\": [363, 360, 383, 380], \"text\": \"V1020A\"},\n  {\"bbox_2d\": [580, 250, 590, 270], \"text\": \"FO\"},\n  {\"bbox_2d\": [681, 250, 690, 270], \"text\": \"3\"},\n  {\"bbox_2d\": [681, 230, 690, 250], \"text\": \"2\"},\n  {\"bbox_2d\": [280, 230, 290, 250], \"text\": \"3\"},\n  {\"bbox_2d\": [280, 210, 290, 230], \"text\": \"N\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 333,
+   "seconds": 31.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    176,
+    100,
+    323,
+    186
+   ],
+   "text": "DCD TIER 1"
+  },
+  {
+   "bbox_2d": [
+    681,
+    120,
+    733,
+    160
+   ],
+   "text": "FROM AUX. STEAM"
+  },
+  {
+   "bbox_2d": [
+    363,
+    250,
+    383,
+    270
+   ],
+   "text": "V1022A"
+  },
+  {
+   "bbox_2d": [
+    363,
+    360,
+    383,
+    380
+   ],
+   "text": "V1020A"
+  },
+  {
+   "bbox_2d": [
+    580,
+    250,
+    590,
+    270
+   ],
+   "text": "FO"
+  },
+  {
+   "bbox_2d": [
+    681,
+    250,
+    690,
+    270
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    681,
+    230,
+    690,
+    250
+   ],
+   "text": "2"
+  },
+  {
+   "bbox_2d": [
+    280,
+    230,
+    290,
+    250
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    280,
+    210,
+    290,
+    230
+   ],
+   "text": "N"
+  }
+ ]
+}

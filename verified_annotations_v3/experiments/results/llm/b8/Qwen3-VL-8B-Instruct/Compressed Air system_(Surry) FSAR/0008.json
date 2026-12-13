@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [427, 12, 572, 52], \"text\": \"Unit 1\"},\n\t{\"bbox_2d\": [352, 72, 647, 122], \"text\": \"Instrument Air\"},\n\t{\"bbox_2d\": [427, 122, 647, 172], \"text\": \"Compressor\"},\n\t{\"bbox_2d\": [552, 222, 572, 262], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 140,
+   "seconds": 5.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    427,
+    12,
+    572,
+    52
+   ],
+   "text": "Unit 1"
+  },
+  {
+   "bbox_2d": [
+    352,
+    72,
+    647,
+    122
+   ],
+   "text": "Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    427,
+    122,
+    647,
+    172
+   ],
+   "text": "Compressor"
+  },
+  {
+   "bbox_2d": [
+    552,
+    222,
+    572,
+    262
+   ],
+   "text": "M"
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 120], \"text\": \"TO SURGE TANK\"},\n    {\"bbox_2d\": [300, 50, 400, 70], \"text\": \"XV783\"},\n    {\"bbox_2d\": [500, 50, 600, 70], \"text\": \"XV831\"},\n    {\"bbox_2d\": [700, 50, 800, 70], \"text\": \"XV769\"},\n    {\"bbox_2d\": [900, 50, 1000, 70], \"text\": \"XV785\"},\n    {\"bbox_2d\": [100, 150, 200, 170], \"text\": \"2A\"},\n    {\"bbox_2d\": [300, 150, 400, 170], \"text\": \"XV782\"},\n    {\"bbox_2d\": [500, 150, 600, 170], \"text\": \"XV786\"},\n    {\"bbox_2d\": [700, 150, 800, 170], \"text\": \"MDPC2A\"},\n    {\"bbox_2d\": [900, 150, 1000, 170], \"text\": \"PS118\"},\n    {\"bbox_2d\": [100, 200, 200, 220], \"text\": \"CV764\"},\n    {\"bbox_2d\": [300, 200, 400, 220], \"text\": \"XV785\"},\n    {\"bbox_2d\": [500, 200, 600, 220], \"text\": \"XV777\"},\n    {\"bbox_2d\": [700, 200, 800, 220], \"text\": \"XV769\"},\n    {\"bbox_2d\": [900, 200, 1000, 220], \"text\": \"\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools. The empty text entry at the end corresponds to the last part of the diagram which might not contain any text.",
+   "tokens_in": 370,
+   "tokens_out": 616,
+   "seconds": 31.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    120
+   ],
+   "text": "TO SURGE TANK"
+  },
+  {
+   "bbox_2d": [
+    300,
+    50,
+    400,
+    70
+   ],
+   "text": "XV783"
+  },
+  {
+   "bbox_2d": [
+    500,
+    50,
+    600,
+    70
+   ],
+   "text": "XV831"
+  },
+  {
+   "bbox_2d": [
+    700,
+    50,
+    800,
+    70
+   ],
+   "text": "XV769"
+  },
+  {
+   "bbox_2d": [
+    900,
+    50,
+    1000,
+    70
+   ],
+   "text": "XV785"
+  },
+  {
+   "bbox_2d": [
+    100,
+    150,
+    200,
+    170
+   ],
+   "text": "2A"
+  },
+  {
+   "bbox_2d": [
+    300,
+    150,
+    400,
+    170
+   ],
+   "text": "XV782"
+  },
+  {
+   "bbox_2d": [
+    500,
+    150,
+    600,
+    170
+   ],
+   "text": "XV786"
+  },
+  {
+   "bbox_2d": [
+    700,
+    150,
+    800,
+    170
+   ],
+   "text": "MDPC2A"
+  },
+  {
+   "bbox_2d": [
+    900,
+    150,
+    1000,
+    170
+   ],
+   "text": "PS118"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    220
+   ],
+   "text": "CV764"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    400,
+    220
+   ],
+   "text": "XV785"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    600,
+    220
+   ],
+   "text": "XV777"
+  },
+  {
+   "bbox_2d": [
+    700,
+    200,
+    800,
+    220
+   ],
+   "text": "XV769"
+  },
+  {
+   "bbox_2d": [
+    900,
+    200,
+    1000,
+    220
+   ],
+   "text": ""
+  }
+ ]
+}

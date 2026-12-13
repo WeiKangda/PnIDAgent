@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n*   \"TO\" is located at (0, 0.5)\n*   \"GE\" is located at (0.1, 0.5)\n*   \"(D)\" is located at (0.2, 0.5)\n*   \"NO\" is located at (0.8, 0.5)\n*   \"NON-CLASS 1E 13.8KV SWGR\" is located at (0.4, 0.7)\n\nThe text is written in a small font and is difficult to read. The diagram appears to be a technical drawing, possibly for a power plant or other industrial facility.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0.5, 0.1, 0.5], \"text\": \"TO\"}, {\"bbox_2d\": [0.1, 0.5, 0.2, 0.5], \"text\": \"GE\"}, {\"bbox_2d\": [0.2, 0.5, 0.2, 0.5], \"text\": \"(D)\"}, {\"bbox_2d\": [0.8, 0.5, 0.8, 0.5], \"text\": \"NO\"}, {\"bbox_2d\": [0.4, 0.7, 0.4, 0.7], \"text\": \"NON-CLASS 1E 13.8KV SWGR\"}]",
+   "tokens_in": 108,
+   "tokens_out": 336,
+   "seconds": 19.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0.5,
+    0.1,
+    0.5
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    0.1,
+    0.5,
+    0.2,
+    0.5
+   ],
+   "text": "GE"
+  },
+  {
+   "bbox_2d": [
+    0.2,
+    0.5,
+    0.2,
+    0.5
+   ],
+   "text": "(D)"
+  },
+  {
+   "bbox_2d": [
+    0.8,
+    0.5,
+    0.8,
+    0.5
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    0.4,
+    0.7,
+    0.4,
+    0.7
+   ],
+   "text": "NON-CLASS 1E 13.8KV SWGR"
+  }
+ ]
+}

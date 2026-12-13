@@ -1,0 +1,159 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"HCV\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"HCV\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"RH Heat Exchanger\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"Legend\"},\n    {\"bbox_2d\": [300, 300, 400, 350], \"text\": \"CVCS\"},\n    {\"bbox_2d\": [300, 350, 400, 400], \"text\": \"CHEMICAL AND VOLUME CONTROL SYSTEM\"},\n    {\"bbox_2d\": [500, 300, 600, 350], \"text\": \"FCV\"},\n    {\"bbox_2d\": [500, 350, 600, 400], \"text\": \"FLOW CONTROL VALVE\"},\n    {\"bbox_2d\": [700, 300, 800, 350], \"text\": \"HCV\"},\n    {\"bbox_2d\": [700, 350, 800, 400], \"text\": \"HAND CONTROL VALVE\"},\n    {\"bbox_2d\": [900, 300, 1000, 350], \"text\": \"PWR\"},\n    {\"bbox_2d\": [900, 350, 1000, 400], \"text\": \"POWER\"},\n    {\"bbox_2d\": [100, 400, 200, 450], \"text\": \"RHR\"},\n    {\"bbox_2d\": [100, 450, 200, 500], \"text\": \"RESIDUAL HEAT REMOVAL\"},\n    {\"bbox_2d\": [300, 400, 400, 450], \"text\": \"EXCHANGER\"},\n    {\"bbox_2d\": [500, 400, 600, 450], \"text\": \"DEFUELING WATER STORAGE\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 635,
+   "seconds": 24.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "HCV"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "HCV"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "RH Heat Exchanger"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "Legend"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    350
+   ],
+   "text": "CVCS"
+  },
+  {
+   "bbox_2d": [
+    300,
+    350,
+    400,
+    400
+   ],
+   "text": "CHEMICAL AND VOLUME CONTROL SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    350
+   ],
+   "text": "FCV"
+  },
+  {
+   "bbox_2d": [
+    500,
+    350,
+    600,
+    400
+   ],
+   "text": "FLOW CONTROL VALVE"
+  },
+  {
+   "bbox_2d": [
+    700,
+    300,
+    800,
+    350
+   ],
+   "text": "HCV"
+  },
+  {
+   "bbox_2d": [
+    700,
+    350,
+    800,
+    400
+   ],
+   "text": "HAND CONTROL VALVE"
+  },
+  {
+   "bbox_2d": [
+    900,
+    300,
+    1000,
+    350
+   ],
+   "text": "PWR"
+  },
+  {
+   "bbox_2d": [
+    900,
+    350,
+    1000,
+    400
+   ],
+   "text": "POWER"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    450
+   ],
+   "text": "RHR"
+  },
+  {
+   "bbox_2d": [
+    100,
+    450,
+    200,
+    500
+   ],
+   "text": "RESIDUAL HEAT REMOVAL"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    400,
+    450
+   ],
+   "text": "EXCHANGER"
+  },
+  {
+   "bbox_2d": [
+    500,
+    400,
+    600,
+    450
+   ],
+   "text": "DEFUELING WATER STORAGE"
+  }
+ ]
+}

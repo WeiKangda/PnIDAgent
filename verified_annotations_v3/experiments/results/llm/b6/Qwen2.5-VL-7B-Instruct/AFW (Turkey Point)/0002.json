@@ -1,0 +1,130 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [308, 456, 371, 519], \"label\": \"valve\"},\n\t{\"bbox_2d\": [308, 456, 371, 519], \"label\": \"valve\"},\n\t{\"bbox_2d\": [308, 456, 371, 519], \"label\": \"valve\"},\n\t{\"bbox_2d\": [308, 456, 371, 519], \"label\": \"valve\"},\n\t{\"bbox_2d\": [308, 456, 371, 519], \"label\": \"valve\"},\n\t{\"bbox_2d\": [308, 456, 371, 519], \"label\": \"valve\"},\n\t{\"bbox_2d\": [308, 456, 371, 519], \"label\": \"valve\"},\n\t{\"bbox_2d\": [308, 456, 371, 519], \"label\": \"valve\"},\n\t{\"bbox_2d\": [308,",
+   "tokens_in": 556,
+   "tokens_out": 288,
+   "seconds": 8.9,
+   "stopped_loop": true
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [309, 468, 371, 512], \"label\": \"valve\"},\n\t{\"bbox_2d\": [406, 470, 469, 512], \"label\": \"valve\"},\n\t{\"bbox_2d\": [499, 470, 561, 512], \"label\": \"valve\"},\n\t{\"bbox_2d\": [620, 470, 672, 512], \"label\": \"valve\"},\n\t{\"bbox_2d\": [309, 336, 371, 379], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [406, 336, 469, 379], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [499, 336, 561, 379], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [620, 336, 672, 379], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [309, 215, 371, 258], \"label\": \"pump\"},\n\t{\"bbox_2d\": [406, 215, 469, 258], \"label\": \"pump\"},\n\t{\"bbox_2d\": [499, 215, 561, 258], \"label\": \"pump\"},\n\t{\"bbox_2d\": [620, 215, 672, 258], \"label\": \"pump\"}\n]\n```",
+   "tokens_in": 556,
+   "tokens_out": 415,
+   "seconds": 12.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    309,
+    468,
+    371,
+    512
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox_2d": [
+    406,
+    470,
+    469,
+    512
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox_2d": [
+    499,
+    470,
+    561,
+    512
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox_2d": [
+    620,
+    470,
+    672,
+    512
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox_2d": [
+    309,
+    336,
+    371,
+    379
+   ],
+   "label": "check valve"
+  },
+  {
+   "bbox_2d": [
+    406,
+    336,
+    469,
+    379
+   ],
+   "label": "check valve"
+  },
+  {
+   "bbox_2d": [
+    499,
+    336,
+    561,
+    379
+   ],
+   "label": "check valve"
+  },
+  {
+   "bbox_2d": [
+    620,
+    336,
+    672,
+    379
+   ],
+   "label": "check valve"
+  },
+  {
+   "bbox_2d": [
+    309,
+    215,
+    371,
+    258
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox_2d": [
+    406,
+    215,
+    469,
+    258
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox_2d": [
+    499,
+    215,
+    561,
+    258
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox_2d": [
+    620,
+    215,
+    672,
+    258
+   ],
+   "label": "pump"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each label in the provided piping and instrumentation diagram:\n\n```json\n[\n  {\"bbox_2d\": [116, 116, 223, 163], \"text\": \"MO VCS 101 D\"},\n  {\"bbox_2d\": [116, 266, 223, 313], \"text\": \"MO VCS 101 C\"},\n  {\"bbox_2d\": [256, 116, 293, 163], \"text\": \"PS55\"},\n  {\"bbox_2d\": [256, 266, 293, 313], \"text\": \"PS54\"},\n  {\"bbox_2d\": [353, 116, 390, 163], \"text\": \"CV24\"},\n  {\"bbox_2d\": [353, 266, 390, 313], \"text\": \"CV 127\"},\n  {\"bbox_2d\": [443, 116, 480, 163], \"text\": \"PS57\"},\n  {\"bbox_2d\": [536, 116, 636, 163], \"text\": \"TO OSR\"},\n  {\"bbox_2d\": [116, 396, 223, 443], \"text\": \"MD PCS IB\"},\n  {\"bbox_2d\": [116, 443, 223, 536], \"text\": \"(1-CS-P-1B)\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate and based on the provided image.\n*   The bounding boxes are drawn around the visible text.",
+   "tokens_in": 371,
+   "tokens_out": 441,
+   "seconds": 40.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    223,
+    163
+   ],
+   "text": "MO VCS 101 D"
+  },
+  {
+   "bbox_2d": [
+    116,
+    266,
+    223,
+    313
+   ],
+   "text": "MO VCS 101 C"
+  },
+  {
+   "bbox_2d": [
+    256,
+    116,
+    293,
+    163
+   ],
+   "text": "PS55"
+  },
+  {
+   "bbox_2d": [
+    256,
+    266,
+    293,
+    313
+   ],
+   "text": "PS54"
+  },
+  {
+   "bbox_2d": [
+    353,
+    116,
+    390,
+    163
+   ],
+   "text": "CV24"
+  },
+  {
+   "bbox_2d": [
+    353,
+    266,
+    390,
+    313
+   ],
+   "text": "CV 127"
+  },
+  {
+   "bbox_2d": [
+    443,
+    116,
+    480,
+    163
+   ],
+   "text": "PS57"
+  },
+  {
+   "bbox_2d": [
+    536,
+    116,
+    636,
+    163
+   ],
+   "text": "TO OSR"
+  },
+  {
+   "bbox_2d": [
+    116,
+    396,
+    223,
+    443
+   ],
+   "text": "MD PCS IB"
+  },
+  {
+   "bbox_2d": [
+    116,
+    443,
+    223,
+    536
+   ],
+   "text": "(1-CS-P-1B)"
+  }
+ ]
+}

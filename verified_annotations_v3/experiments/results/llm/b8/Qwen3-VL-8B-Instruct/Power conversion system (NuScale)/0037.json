@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [442, 527, 999, 577], \"text\": \"Steam Generator\"},\n\t{\"bbox_2d\": [737, 583, 999, 633], \"text\": \"Containm\"},\n\t{\"bbox_2d\": [758, 641, 999, 691], \"text\": \"Main St\"},\n\t{\"bbox_2d\": [578, 701, 999, 751], \"text\": \"Turbine Gener\"},\n\t{\"bbox_2d\": [412, 761, 999, 811], \"text\": \"Condensate & Feedw\"},\n\t{\"bbox_2d\": [452, 821, 999, 871], \"text\": \"Condenser Air Rem\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 219,
+   "seconds": 8.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    442,
+    527,
+    999,
+    577
+   ],
+   "text": "Steam Generator"
+  },
+  {
+   "bbox_2d": [
+    737,
+    583,
+    999,
+    633
+   ],
+   "text": "Containm"
+  },
+  {
+   "bbox_2d": [
+    758,
+    641,
+    999,
+    691
+   ],
+   "text": "Main St"
+  },
+  {
+   "bbox_2d": [
+    578,
+    701,
+    999,
+    751
+   ],
+   "text": "Turbine Gener"
+  },
+  {
+   "bbox_2d": [
+    412,
+    761,
+    999,
+    811
+   ],
+   "text": "Condensate & Feedw"
+  },
+  {
+   "bbox_2d": [
+    452,
+    821,
+    999,
+    871
+   ],
+   "text": "Condenser Air Rem"
+  }
+ ]
+}

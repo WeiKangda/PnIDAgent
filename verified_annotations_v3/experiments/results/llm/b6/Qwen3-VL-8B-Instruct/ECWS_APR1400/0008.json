@@ -1,0 +1,139 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [100, 127, 140, 227], \"label\": \"valves\"},\n\t{\"bbox_2d\": [900, 527, 940, 627], \"label\": \"valves\"},\n\t{\"bbox_2d\": [900, 877, 940, 977], \"label\": \"valves\"},\n\t{\"bbox_2d\": [350, 527, 390, 627], \"label\": \"valves\"},\n\t{\"bbox_2d\": [350, 877, 390, 977], \"label\": \"valves\"},\n\t{\"bbox_2d\": [570, 527, 610, 627], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [570, 877, 610, 977], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [530, 527, 670, 727], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [530, 877, 670, 1077], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [0, 327, 180, 527], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [0, 727, 180, 927], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [100, 127, 140, 227], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [100, 127, 140, 227], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [100, 127, 140, 227], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [100, 127, 140, 227], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [100, 127, 140, 227], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [100, 127, 140, 227], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [100, 127, 140, 227], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [100, 127, 140, 227], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [1",
+   "tokens_in": 461,
+   "tokens_out": 656,
+   "seconds": 25.2,
+   "stopped_loop": true
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [100, 200, 150, 280], \"label\": \"valves\"},\n\t{\"bbox_2d\": [887, 530, 937, 610], \"label\": \"valves\"},\n\t{\"bbox_2d\": [887, 860, 937, 940], \"label\": \"valves\"},\n\t{\"bbox_2d\": [350, 570, 400, 650], \"label\": \"valves\"},\n\t{\"bbox_2d\": [350, 890, 400, 970], \"label\": \"valves\"},\n\t{\"bbox_2d\": [100, 200, 150, 280], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [540, 480, 690, 710], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [540, 810, 690, 1040], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [0, 300, 190, 530], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [0, 710, 190, 940], \"label\": \"tanks\"},\n\t{\"bbox_2d\": [100, 200, 150, 280], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [100, 200, 150, 280], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [100, 200, 150, 280], \"label\": \"flanges\"}\n]\n```",
+   "tokens_in": 461,
+   "tokens_out": 445,
+   "seconds": 17.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    200,
+    150,
+    280
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    887,
+    530,
+    937,
+    610
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    887,
+    860,
+    937,
+    940
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    350,
+    570,
+    400,
+    650
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    350,
+    890,
+    400,
+    970
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    150,
+    280
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    540,
+    480,
+    690,
+    710
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    540,
+    810,
+    690,
+    1040
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    0,
+    300,
+    190,
+    530
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    0,
+    710,
+    190,
+    940
+   ],
+   "label": "tanks"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    150,
+    280
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    150,
+    280
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    150,
+    280
+   ],
+   "label": "flanges"
+  }
+ ]
+}

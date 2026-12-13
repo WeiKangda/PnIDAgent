@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [145, 146, 307, 159], \"text\": \"FUEL HANDLING\"},\n\t{\"bbox_2d\": [145, 160, 307, 173], \"text\": \"AREA CUBICLE COOLERS\"},\n\t{\"bbox_2d\": [428, 64, 460, 76], \"text\": \"V0906C\"},\n\t{\"bbox_2d\": [428, 76, 460, 88], \"text\": \"(V0906D)\"},\n\t{\"bbox_2d\": [428, 146, 530, 159], \"text\": \"CONTROL\"},\n\t{\"bbox_2d\": [428, 160, 530, 173], \"text\": \"SUPPLY AIR\"},\n\t{\"bbox_2d\": [1, 210, 442, 266], \"text\": \"Chilled Water System\"},\n\t{\"bbox_2d\": [1, 326, 100, 340], \"text\": \"7-118\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 291,
+   "seconds": 9.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    145,
+    146,
+    307,
+    159
+   ],
+   "text": "FUEL HANDLING"
+  },
+  {
+   "bbox_2d": [
+    145,
+    160,
+    307,
+    173
+   ],
+   "text": "AREA CUBICLE COOLERS"
+  },
+  {
+   "bbox_2d": [
+    428,
+    64,
+    460,
+    76
+   ],
+   "text": "V0906C"
+  },
+  {
+   "bbox_2d": [
+    428,
+    76,
+    460,
+    88
+   ],
+   "text": "(V0906D)"
+  },
+  {
+   "bbox_2d": [
+    428,
+    146,
+    530,
+    159
+   ],
+   "text": "CONTROL"
+  },
+  {
+   "bbox_2d": [
+    428,
+    160,
+    530,
+    173
+   ],
+   "text": "SUPPLY AIR"
+  },
+  {
+   "bbox_2d": [
+    1,
+    210,
+    442,
+    266
+   ],
+   "text": "Chilled Water System"
+  },
+  {
+   "bbox_2d": [
+    1,
+    326,
+    100,
+    340
+   ],
+   "text": "7-118"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"FUEL HANDLING\"},\n    {\"bbox_2d\": [100, 150, 200, 200], \"text\": \"AREA CUBICLE COOLERS\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"CONTROL\"},\n    {\"bbox_2d\": [300, 150, 400, 200], \"text\": \"SUPPLY\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"V0906C\"},\n    {\"bbox_2d\": [500, 150, 600, 200], \"text\": \"(V0906D)\"},\n    {\"bbox_2d\": [100, 300, 300, 350], \"text\": \"ential Chilled Water System\"},\n    {\"bbox_2d\": [100, 400, 150, 450], \"text\": \"7-118\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 338,
+   "seconds": 13.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "FUEL HANDLING"
+  },
+  {
+   "bbox_2d": [
+    100,
+    150,
+    200,
+    200
+   ],
+   "text": "AREA CUBICLE COOLERS"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "CONTROL"
+  },
+  {
+   "bbox_2d": [
+    300,
+    150,
+    400,
+    200
+   ],
+   "text": "SUPPLY"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "V0906C"
+  },
+  {
+   "bbox_2d": [
+    500,
+    150,
+    600,
+    200
+   ],
+   "text": "(V0906D)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    300,
+    350
+   ],
+   "text": "ential Chilled Water System"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    150,
+    450
+   ],
+   "text": "7-118"
+  }
+ ]
+}

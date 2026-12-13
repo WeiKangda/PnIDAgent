@@ -1,0 +1,49 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [190, 84, 279, 103], \"text\": \"FROM\"},\n\t{\"bbox_2d\": [190, 106, 258, 126], \"text\": \"HPI\"},\n\t{\"bbox_2d\": [448, 0, 587, 15], \"text\": \"HOT LEG LO\"},\n\t{\"bbox_2d\": [258, 0, 279, 15], \"text\": \"N\"},\n\t{\"bbox_2d\": [279, 0, 299, 15], \"text\": \"H\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 166,
+   "seconds": 5.1,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [396, 0, 588, 17], \"text\": \"HOT LEG LO\"},\n\t{\"bbox_2d\": [191, 84, 281, 104], \"text\": \"FROM\"},\n\t{\"bbox_2d\": [191, 110, 257, 131], \"text\": \"HPI\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 106,
+   "seconds": 3.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    396,
+    0,
+    588,
+    17
+   ],
+   "text": "HOT LEG LO"
+  },
+  {
+   "bbox_2d": [
+    191,
+    84,
+    281,
+    104
+   ],
+   "text": "FROM"
+  },
+  {
+   "bbox_2d": [
+    191,
+    110,
+    257,
+    131
+   ],
+   "text": "HPI"
+  }
+ ]
+}

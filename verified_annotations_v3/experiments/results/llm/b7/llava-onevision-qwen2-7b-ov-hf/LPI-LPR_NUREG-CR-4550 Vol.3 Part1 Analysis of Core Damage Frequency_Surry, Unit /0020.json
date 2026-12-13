@@ -1,0 +1,75 @@
+{
+ "prompt": "Locate every straight segment of pipe line in this piping and instrumentation diagram (solid horizontal or vertical lines that carry the process fluid; not dashed signal lines, not the drawing border, not text), output the bbox coordinates of each segment in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"x1\": 170,\n        \"y1\": 100,\n        \"x2\": 170,\n        \"y2\": 300\n    },\n    {\n        \"x1\": 170,\n        \"y1\": 300,\n        \"x2\": 370,\n        \"y2\": 300\n    },\n    {\n        \"x1\": 370,\n        \"y1\": 300,\n        \"x2\": 370,\n        \"y2\": 400\n    },\n    {\n        \"x1\": 370,\n        \"y1\": 400,\n        \"x2\": 570,\n        \"y2\": 400\n    },\n    {\n        \"x1\": 570,\n        \"y1\": 400,\n        \"x2\": 570,\n        \"y2\": 500\n    },\n    {\n        \"x1\": 570,\n        \"y1\": 500,\n        \"x2\": 770,\n        \"y2\": 500\n    },\n    {\n        \"x1\": 770,\n        \"y1\": 500,\n        \"x2\": 770,\n        \"y2\": 600\n    },\n    {\n        \"x1\": 770,\n        \"y1\": 600,\n        \"x2\": 970,\n        \"y2\": 600\n    },\n    {\n        \"x1\": 970,\n        \"y1\": 600,\n        \"x2\": 970,\n        \"y2\": 700\n    },\n    {\n        \"x1\": 970,\n        \"y1\": 700,\n        \"x2\": 1000,\n        \"y2\": 700\n    }\n]\n```",
+   "tokens_in": 3797,
+   "tokens_out": 448,
+   "seconds": 13.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "x1": 170,
+   "y1": 100,
+   "x2": 170,
+   "y2": 300
+  },
+  {
+   "x1": 170,
+   "y1": 300,
+   "x2": 370,
+   "y2": 300
+  },
+  {
+   "x1": 370,
+   "y1": 300,
+   "x2": 370,
+   "y2": 400
+  },
+  {
+   "x1": 370,
+   "y1": 400,
+   "x2": 570,
+   "y2": 400
+  },
+  {
+   "x1": 570,
+   "y1": 400,
+   "x2": 570,
+   "y2": 500
+  },
+  {
+   "x1": 570,
+   "y1": 500,
+   "x2": 770,
+   "y2": 500
+  },
+  {
+   "x1": 770,
+   "y1": 500,
+   "x2": 770,
+   "y2": 600
+  },
+  {
+   "x1": 770,
+   "y1": 600,
+   "x2": 970,
+   "y2": 600
+  },
+  {
+   "x1": 970,
+   "y1": 600,
+   "x2": 970,
+   "y2": 700
+  },
+  {
+   "x1": 970,
+   "y1": 700,
+   "x2": 1000,
+   "y2": 700
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [403, 506, 427, 588], \"text\": \"CHECK\"},\n\t{\"bbox_2d\": [429, 414, 474, 520], \"text\": \"VALVE\"},\n\t{\"bbox_2d\": [429, 408, 474, 519], \"text\": \"FLAPPER HAS\"},\n\t{\"bbox_2d\": [429, 385, 499, 498], \"text\": \"BEEN REMOVED\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 146,
+   "seconds": 4.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    403,
+    506,
+    427,
+    588
+   ],
+   "text": "CHECK"
+  },
+  {
+   "bbox_2d": [
+    429,
+    414,
+    474,
+    520
+   ],
+   "text": "VALVE"
+  },
+  {
+   "bbox_2d": [
+    429,
+    408,
+    474,
+    519
+   ],
+   "text": "FLAPPER HAS"
+  },
+  {
+   "bbox_2d": [
+    429,
+    385,
+    499,
+    498
+   ],
+   "text": "BEEN REMOVED"
+  }
+ ]
+}

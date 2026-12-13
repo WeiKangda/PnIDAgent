@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [842, 202, 962, 262], \"text\": \"XV8\"},\n\t{\"bbox_2d\": [842, 402, 982, 462], \"text\": \"XV15\"},\n\t{\"bbox_2d\": [902, 722, 982, 772], \"text\": \"MC\"},\n\t{\"bbox_2d\": [882, 782, 982, 832], \"text\": \"(1-C\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 145,
+   "seconds": 7.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    842,
+    202,
+    962,
+    262
+   ],
+   "text": "XV8"
+  },
+  {
+   "bbox_2d": [
+    842,
+    402,
+    982,
+    462
+   ],
+   "text": "XV15"
+  },
+  {
+   "bbox_2d": [
+    902,
+    722,
+    982,
+    772
+   ],
+   "text": "MC"
+  },
+  {
+   "bbox_2d": [
+    882,
+    782,
+    982,
+    832
+   ],
+   "text": "(1-C"
+  }
+ ]
+}

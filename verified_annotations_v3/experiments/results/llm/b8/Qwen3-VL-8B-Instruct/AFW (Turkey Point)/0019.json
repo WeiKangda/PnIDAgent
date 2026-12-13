@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [330, 500, 420, 840], \"text\": \"COMSUCT\"},\n\t{\"bbox_2d\": [0, 380, 100, 700], \"text\": \"TD-P3\"},\n\t{\"bbox_2d\": [420, 320, 520, 420], \"text\": \"Sample\"},\n\t{\"bbox_2d\": [420, 380, 520, 480], \"text\": \"Tank\"},\n\t{\"bbox_2d\": [420, 440, 520, 540], \"text\": \"Unit\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 174,
+   "seconds": 7.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    330,
+    500,
+    420,
+    840
+   ],
+   "text": "COMSUCT"
+  },
+  {
+   "bbox_2d": [
+    0,
+    380,
+    100,
+    700
+   ],
+   "text": "TD-P3"
+  },
+  {
+   "bbox_2d": [
+    420,
+    320,
+    520,
+    420
+   ],
+   "text": "Sample"
+  },
+  {
+   "bbox_2d": [
+    420,
+    380,
+    520,
+    480
+   ],
+   "text": "Tank"
+  },
+  {
+   "bbox_2d": [
+    420,
+    440,
+    520,
+    540
+   ],
+   "text": "Unit"
+  }
+ ]
+}

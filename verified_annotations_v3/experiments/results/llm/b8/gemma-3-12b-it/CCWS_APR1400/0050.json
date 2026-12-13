@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [235, 120, 263, 145], \"text\": \"V906\"},\n  {\"bbox_2d\": [323, 120, 351, 145], \"text\": \"V132\"},\n  {\"bbox_2d\": [680, 120, 708, 145], \"text\": \"V150\"},\n  {\"bbox_2d\": [735, 120, 763, 145], \"text\": \"CCWST\"},\n  {\"bbox_2d\": [735, 145, 763, 170], \"text\": \"SIAS\"},\n  {\"bbox_2d\": [20, 350, 200, 450], \"text\": \"Cooling Water System\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 227,
+   "seconds": 20.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    235,
+    120,
+    263,
+    145
+   ],
+   "text": "V906"
+  },
+  {
+   "bbox_2d": [
+    323,
+    120,
+    351,
+    145
+   ],
+   "text": "V132"
+  },
+  {
+   "bbox_2d": [
+    680,
+    120,
+    708,
+    145
+   ],
+   "text": "V150"
+  },
+  {
+   "bbox_2d": [
+    735,
+    120,
+    763,
+    145
+   ],
+   "text": "CCWST"
+  },
+  {
+   "bbox_2d": [
+    735,
+    145,
+    763,
+    170
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    20,
+    350,
+    200,
+    450
+   ],
+   "text": "Cooling Water System"
+  }
+ ]
+}

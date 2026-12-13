@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various labels and tags. The diagram is divided into two sections, each with its own set of labels and tags.\n\n**Section 1:**\n\n*   **V0045:** Located at the top-left corner of the diagram, this label is positioned at (0, 0) on the 0-1000 scale.\n*   **M:** Situated below V0045, this label is at (0, 100) on the 0-1000 scale.\n*   **V0047:** Positioned below M, this label is at (0, 200) on the 0-1000 scale.\n*   **ESW DEBRIS FILTER FT01A:** Located in the center of the diagram, this label is at (500, 300) on the 0-1000 scale.\n*   **PDIT:** Situated below ESW DEBRIS FILTER FT01A, this label is at (500, 400) on the 0-1000 scale.\n*   **CCWS:** Positioned at the top-right corner of the diagram, this label is at (1000, 0) on the 0-1000 scale.\n\n**Section 2:**\n\n*   **ESW DEBRIS FILTER FT02A:** Located in the center of the diagram, this label is at (500, 600) on the 0-1000 scale.\n*   **PDIT:** Situated below ESW DEBRIS FILTER FT02A, this label is at (500, 700) on the 0-1000 scale.\n*   **CCWS:** Positioned at the top-right corner of the diagram, this label is at (1000, 0) on the 0-1000 scale.\n\n**JSON Output:**\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"V0045\"}, {\"bbox_2d\": [0, 100, 100, 200], \"text\": \"M\"}, {\"bbox_2d\": [0, 200, 100, 300], \"text\": \"V0047\"}, {\"bbox_2d\": [500, 300, 600, 400], \"text\": \"ESW DEBRIS FILTER FT01A\"}, {\"bbox_2d\": [500, 400, 600, 500], \"text\": \"PDIT\"}, {\"bbox_2d\": [1000, 0, 1000, 100], \"text\": \"CCWS\"}, {\"bbox_2d\": [500, 600, 600, 700], \"text\": \"ESW DEBRIS FILTER FT02A\"}, {\"bbox_2d\": [500, 700, 600, 800], \"text\": \"PDIT\"}, {\"bbox_2d\": [1000, 0, 1000, 100], \"text\": \"CCWS\"}]",
+   "tokens_in": 108,
+   "tokens_out": 622,
+   "seconds": 35.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "text": "V0045"
+  },
+  {
+   "bbox_2d": [
+    0,
+    100,
+    100,
+    200
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    0,
+    200,
+    100,
+    300
+   ],
+   "text": "V0047"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    400
+   ],
+   "text": "ESW DEBRIS FILTER FT01A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    400,
+    600,
+    500
+   ],
+   "text": "PDIT"
+  },
+  {
+   "bbox_2d": [
+    1000,
+    0,
+    1000,
+    100
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    700
+   ],
+   "text": "ESW DEBRIS FILTER FT02A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    700,
+    600,
+    800
+   ],
+   "text": "PDIT"
+  },
+  {
+   "bbox_2d": [
+    1000,
+    0,
+    1000,
+    100
+   ],
+   "text": "CCWS"
+  }
+ ]
+}

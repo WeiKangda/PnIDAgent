@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [138, 254, 260, 279], \"text\": \"Loop A\"},\n\t{\"bbox_2d\": [138, 287, 260, 312], \"text\": \"Hot Leg\"},\n\t{\"bbox_2d\": [195, 466, 390, 506], \"text\": \"Accumulator\"},\n\t{\"bbox_2d\": [195, 506, 390, 536], \"text\": \"No. 2 Discharge\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 148,
+   "seconds": 4.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    138,
+    254,
+    260,
+    279
+   ],
+   "text": "Loop A"
+  },
+  {
+   "bbox_2d": [
+    138,
+    287,
+    260,
+    312
+   ],
+   "text": "Hot Leg"
+  },
+  {
+   "bbox_2d": [
+    195,
+    466,
+    390,
+    506
+   ],
+   "text": "Accumulator"
+  },
+  {
+   "bbox_2d": [
+    195,
+    506,
+    390,
+    536
+   ],
+   "text": "No. 2 Discharge"
+  }
+ ]
+}

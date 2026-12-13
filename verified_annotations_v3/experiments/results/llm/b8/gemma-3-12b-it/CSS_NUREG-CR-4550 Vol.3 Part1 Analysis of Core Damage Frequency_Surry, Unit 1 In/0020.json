@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here\u2019s the JSON output containing the bounding box coordinates and the text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n  {\"bbox_2d\": [132, 118, 263, 186], \"text\": \"MDPC SIA\\n(1-CS-P-1A)\"},\n  {\"bbox_2d\": [132, 653, 263, 721], \"text\": \"MDP\\n(1-C)\"},\n  {\"bbox_2d\": [323, 223, 388, 288], \"text\": \"1-CS-FL-1A\"},\n  {\"bbox_2d\": [323, 708, 388, 773], \"text\": \"1-CS-FL-1B\"},\n  {\"bbox_2d\": [438, 165, 468, 228], \"text\": \"PS50\"},\n  {\"bbox_2d\": [438, 745, 468, 808], \"text\": \"PS51\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 284,
+   "seconds": 26.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    132,
+    118,
+    263,
+    186
+   ],
+   "text": "MDPC SIA\n(1-CS-P-1A)"
+  },
+  {
+   "bbox_2d": [
+    132,
+    653,
+    263,
+    721
+   ],
+   "text": "MDP\n(1-C)"
+  },
+  {
+   "bbox_2d": [
+    323,
+    223,
+    388,
+    288
+   ],
+   "text": "1-CS-FL-1A"
+  },
+  {
+   "bbox_2d": [
+    323,
+    708,
+    388,
+    773
+   ],
+   "text": "1-CS-FL-1B"
+  },
+  {
+   "bbox_2d": [
+    438,
+    165,
+    468,
+    228
+   ],
+   "text": "PS50"
+  },
+  {
+   "bbox_2d": [
+    438,
+    745,
+    468,
+    808
+   ],
+   "text": "PS51"
+  }
+ ]
+}

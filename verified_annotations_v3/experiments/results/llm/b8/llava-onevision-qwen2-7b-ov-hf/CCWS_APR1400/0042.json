@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\"bbox_2d\": [100, 100, 290, 290], \"text\": \"CENTRAL CHILLER\"},\n    {\"bbox_2d\": [100, 200, 290, 290], \"text\": \"BORIC ACID\"},\n    {\"bbox_2d\": [100, 300, 290, 300], \"text\": \"CONCENTRATOR\"},\n    {\"bbox_2d\": [100, 400, 290, 400], \"text\": \"C/R TANK WENT CONDENSER\"},\n    {\"bbox_2d\": [100, 500, 290, 500], \"text\": \"SAMPLING SYSTEM\"},\n    {\"bbox_2d\": [100, 600, 290, 600], \"text\": \"LRS SEAL WATER HX\"},\n    {\"bbox_2d\": [100, 700, 290, 700], \"text\": \"COMPOUND BLDG WATER CHILLER\"}\n]\n```",
+   "tokens_in": 3810,
+   "tokens_out": 273,
+   "seconds": 8.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    290,
+    290
+   ],
+   "text": "CENTRAL CHILLER"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    290,
+    290
+   ],
+   "text": "BORIC ACID"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    290,
+    300
+   ],
+   "text": "CONCENTRATOR"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    290,
+    400
+   ],
+   "text": "C/R TANK WENT CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    290,
+    500
+   ],
+   "text": "SAMPLING SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    290,
+    600
+   ],
+   "text": "LRS SEAL WATER HX"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    290,
+    700
+   ],
+   "text": "COMPOUND BLDG WATER CHILLER"
+  }
+ ]
+}

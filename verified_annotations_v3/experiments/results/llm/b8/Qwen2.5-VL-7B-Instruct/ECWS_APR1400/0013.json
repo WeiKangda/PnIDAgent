@@ -1,0 +1,28 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 0, 154, 16], \"text\": \"ILIARY FEEDWATER\"},\n\t{\"bbox_2d\": [0, 16, 137, 32], \"text\": \"AGE TANK\"},\n\t{\"bbox_2d\": [189, 10, 220, 20], \"text\": \"V1011A\"},\n\t{\"bbox_2d\": [267, 10, 308, 20], \"text\": \"V1022A\"},\n\t{\"bbox_2d\": [267, 26, 308, 36], \"text\": \"(V1011B)\"},\n\t{\"bbox_2d\": [267, 36, 308, 46], \"text\": \"(V1022B)\"},\n\t{\"bbox_2d\": [169, 88, 250, 104], \"text\": \"ECW MAKE\"},\n\t{\"bbox_2d\": [169, 104, 250, 119], \"text\": \"UP\"},\n\t{\"bbox_2d\": [169, 119, 250, 135], \"text\": \"PUMP\"},\n\t{\"bbox_2d\": [169, 135, 220, 149], \"text\": \"PP03A\"},\n\t{\"bbox_2d\": [169, 149, 220, 164], \"text\": \"(PP03B)\"},\n\t{\"bbox_2d\": [365, 110, 470, 126], \"text\": \"ECW AIR\"},\n\t{\"bbox_2d\": [365, 126, 470, 142], \"text\": \"SEPARATOR\"},\n\t{\"bbox_2d\": [365, 142, 426, 157], \"text\": \"TK02A\"},\n\t{\"bbox_2d\": [365, 157, 426, 172], \"text\": \"(TK02B)\"},\n\t{\"bbox_2d\": [169, 172, 250, 188], \"text\": \"PP03B)\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 565,
+   "seconds": 17.6,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 0, 158, 39], \"text\": \"ILIARY FEEDWATER\"},\n\t{\"bbox_2d\": [0, 36, 144, 68], \"text\": \"AGE TANK\"},\n\t{\"bbox_2d\": [276, 28, 311, 45], \"text\": \"V1011A\"},\n\t{\"bbox_2d\": [329, 27, 375, 44], \"text\": \"V1022A\"},\n\t{\"bbox_2d\": [276, 45, 311, 62], \"text\": \"(V1011B)\"},\n\t{\"bbox_2d\": [329, 46, 375, 64], \"text\": \"(V1022B)\"},\n\t{\"bbox_2d\": [173, 86, 272, 104], \"text\": \"ECW MAKE UP\"},\n\t{\"bbox_2d\": [173, 104, 272, 123], \"text\": \"PUMP\"},\n\t{\"bbox_2d\": [173, 123, 229, 141], \"text\": \"PP03A\"},\n\t{\"bbox_2d\": [173, 141, 229, 159], \"text\": \"(PP03B)\"},\n\t{\"bbox_2d\": [388, 110, 508, 129], \"text\": \"ECW AIR\"},\n\t{\"bbox_2d\": [388, 129, 508, 147], \"text\": \"SEPARATOR\"},\n\t{\"bbox_2d\": [388, 147, 451, 165], \"text\": \"TK02A\"},\n\t{\"bbox_2d\": [388, 165, 451, 183], \"text\": \"(TK02B)\"},\n\t{\"bbox_2d\": [25, 189, 187, 202], \"text\": \"IARY FEEDWATER\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 534,
+   "seconds": 18.8,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 4, 198, 35], \"text\": \"ILIARY FEEDWATER\"},\n\t{\"bbox_2d\": [0, 37, 188, 61], \"text\": \"AGE TANK\"},\n\t{\"bbox_2d\": [202, 94, 293, 105], \"text\": \"ECW MAKE UP\"},\n\t{\"bbox_2d\": [200, 106, 302, 119], \"text\": \"PUMP\"},\n\t{\"bbox_2d\": [200, 120, 270, 132], \"text\": \"PP03A\"},\n\t{\"bbox_2d\": [200, 133, 270, 145], \"text\": \"(PP03B)\"},\n\t{\"bbox_2d\": [339, 35, 397, 47], \"text\": \"V1011A\"},\n\t{\"bbox_2d\": [410, 35, 467, 47], \"text\": \"V1022A\"},\n\t{\"bbox_2d\": [340, 54, 468, 67], \"text\": \"(V1011B) (V1022B)\"},\n\t{\"bbox_2d\": [338, 110, 488, 124], \"text\": \"ECW AIR\"},\n\t{\"bbox_2d\": [339, 126, 522, 138], \"text\": \"SEPARATOR\"},\n\t{\"bbox_2d\": [339, 140, 442, 153], \"text\": \"TK02A\"},\n\t{\"bbox_2d\": [339, 154, 442, 166], \"text\": \"(TK02B)\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 469,
+   "seconds": 15.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

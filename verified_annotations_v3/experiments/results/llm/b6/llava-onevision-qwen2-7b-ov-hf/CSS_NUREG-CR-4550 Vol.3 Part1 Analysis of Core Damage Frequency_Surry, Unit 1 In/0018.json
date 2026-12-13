@@ -1,0 +1,64 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"check valve\",\n        \"x\": 190,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"pump\",\n        \"x\": 340,\n        \"y\": 100,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"tank\",\n        \"x\": 500,\n        \"y\": 100,\n        \"width\": 150,\n        \"height\": 150\n    },\n    {\n        \"type\": \"heat exchanger\",\n        \"x\": 650,\n        \"y\": 100,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"instrument\",\n        \"x\": 800,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"reducer\",\n        \"x\": 950,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    },\n    {\n        \"type\": \"flange\",\n        \"x\": 1000,\n        \"y\": 100,\n        \"width\": 50,\n        \"height\": 50\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 335,
+   "seconds": 10.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "check valve",
+   "x": 190,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "pump",
+   "x": 340,
+   "y": 100,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "tank",
+   "x": 500,
+   "y": 100,
+   "width": 150,
+   "height": 150
+  },
+  {
+   "type": "heat exchanger",
+   "x": 650,
+   "y": 100,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "instrument",
+   "x": 800,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "reducer",
+   "x": 950,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  },
+  {
+   "type": "flange",
+   "x": 1000,
+   "y": 100,
+   "width": 50,
+   "height": 50
+  }
+ ]
+}

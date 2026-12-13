@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [703, 54, 768, 79], \"text\": \"From C\"},\n\t{\"bbox_2d\": [140, 160, 222, 182], \"text\": \"Condenser\"},\n\t{\"bbox_2d\": [280, 160, 330, 178], \"text\": \"CFWS\"},\n\t{\"bbox_2d\": [330, 160, 360, 178], \"text\": \"CWS\"},\n\t{\"bbox_2d\": [140, 236, 222, 258], \"text\": \"CFWS\"},\n\t{\"bbox_2d\": [140, 306, 222, 328], \"text\": \"CARS\"},\n\t{\"bbox_2d\": [300, 386, 385, 410], \"text\": \"To Atm\"},\n\t{\"bbox_2d\": [256, 456, 290, 486], \"text\": \"RT\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 277,
+   "seconds": 10.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    703,
+    54,
+    768,
+    79
+   ],
+   "text": "From C"
+  },
+  {
+   "bbox_2d": [
+    140,
+    160,
+    222,
+    182
+   ],
+   "text": "Condenser"
+  },
+  {
+   "bbox_2d": [
+    280,
+    160,
+    330,
+    178
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    330,
+    160,
+    360,
+    178
+   ],
+   "text": "CWS"
+  },
+  {
+   "bbox_2d": [
+    140,
+    236,
+    222,
+    258
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    140,
+    306,
+    222,
+    328
+   ],
+   "text": "CARS"
+  },
+  {
+   "bbox_2d": [
+    300,
+    386,
+    385,
+    410
+   ],
+   "text": "To Atm"
+  },
+  {
+   "bbox_2d": [
+    256,
+    456,
+    290,
+    486
+   ],
+   "text": "RT"
+  }
+ ]
+}

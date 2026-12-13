@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [236, 110, 283, 143], \"text\": \"CC HXS (Common)\"},\n  {\"bbox_2d\": [236, 166, 283, 190], \"text\": \"(4)\"},\n  {\"bbox_2d\": [533, 223, 586, 316], \"text\": \"CCHX Brominator\"},\n  {\"bbox_2d\": [110, 286, 167, 319], \"text\": \"Condenser\"},\n  {\"bbox_2d\": [110, 423, 167, 456], \"text\": \"Condenser\"},\n  {\"bbox_2d\": [110, 560, 167, 593], \"text\": \"Condenser\"},\n  {\"bbox_2d\": [110, 700, 167, 733], \"text\": \"Condenser\"},\n  {\"bbox_2d\": [110, 837, 167, 870], \"text\": \"Condenser\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 295,
+   "seconds": 27.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    236,
+    110,
+    283,
+    143
+   ],
+   "text": "CC HXS (Common)"
+  },
+  {
+   "bbox_2d": [
+    236,
+    166,
+    283,
+    190
+   ],
+   "text": "(4)"
+  },
+  {
+   "bbox_2d": [
+    533,
+    223,
+    586,
+    316
+   ],
+   "text": "CCHX Brominator"
+  },
+  {
+   "bbox_2d": [
+    110,
+    286,
+    167,
+    319
+   ],
+   "text": "Condenser"
+  },
+  {
+   "bbox_2d": [
+    110,
+    423,
+    167,
+    456
+   ],
+   "text": "Condenser"
+  },
+  {
+   "bbox_2d": [
+    110,
+    560,
+    167,
+    593
+   ],
+   "text": "Condenser"
+  },
+  {
+   "bbox_2d": [
+    110,
+    700,
+    167,
+    733
+   ],
+   "text": "Condenser"
+  },
+  {
+   "bbox_2d": [
+    110,
+    837,
+    167,
+    870
+   ],
+   "text": "Condenser"
+  }
+ ]
+}

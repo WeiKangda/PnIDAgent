@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image contains the following text:\n\n* \"Piping and Instrumentation Diagram\" (top left)\n* \"Updated Online 09/30/21\" (vertical text on the right side)\n* \"53\" (vertical text on the right side)\n* \"le m\" (top left, partially cut off)\n\nHere are the bounding box coordinates and text for each line of text:\n\n* \"Piping and Instrumentation Diagram\"\n\t+ Bounding box: [0, 0, 1000, 100]\n\t+ Text: \"Piping and Instrumentation Diagram\"\n* \"Updated Online 09/30/21\"\n\t+ Bounding box: [0, 0, 1000, 1000]\n\t+ Text: \"Updated Online 09/30/21\"\n* \"53\"\n\t+ Bounding box: [0, 0, 1000, 1000]\n\t+ Text: \"53\"\n* \"le m\"\n\t+ Bounding box: [0, 0, 1000, 100]\n\t+ Text: \"le m\"\n\nNote that the bounding box coordinates are on a 0-1000 scale, where (0,0) is the top left corner and (1000,1000) is the bottom right corner.",
+   "tokens_in": 108,
+   "tokens_out": 268,
+   "seconds": 15.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

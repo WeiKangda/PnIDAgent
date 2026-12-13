@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\n        \"bbox_2d\": [100, 100, 300, 150],\n        \"text\": \"FROM\"\n    },\n    {\n        \"bbox_2d\": [100, 150, 300, 200],\n        \"text\": \"ULTIMATE\"\n    },\n    {\n        \"bbox_2d\": [100, 200, 300, 250],\n        \"text\": \"HEAT\"\n    },\n    {\n        \"bbox_2d\": [100, 250, 300, 300],\n        \"text\": \"SINK\"\n    },\n    {\n        \"bbox_2d\": [100, 400, 300, 450],\n        \"text\": \"FROM\"\n    },\n    {\n        \"bbox_2d\": [100, 450, 300, 500],\n        \"text\": \"ULTIMATE\"\n    },\n    {\n        \"bbox_2d\": [100, 500, 300, 550],\n        \"text\": \"HEAT\"\n    },\n    {\n        \"bbox_2d\": [100, 550, 300, 600],\n        \"text\": \"SINK\"\n    }\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 356,
+   "seconds": 13.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    300,
+    150
+   ],
+   "text": "FROM"
+  },
+  {
+   "bbox_2d": [
+    100,
+    150,
+    300,
+    200
+   ],
+   "text": "ULTIMATE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    300,
+    250
+   ],
+   "text": "HEAT"
+  },
+  {
+   "bbox_2d": [
+    100,
+    250,
+    300,
+    300
+   ],
+   "text": "SINK"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    300,
+    450
+   ],
+   "text": "FROM"
+  },
+  {
+   "bbox_2d": [
+    100,
+    450,
+    300,
+    500
+   ],
+   "text": "ULTIMATE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    300,
+    550
+   ],
+   "text": "HEAT"
+  },
+  {
+   "bbox_2d": [
+    100,
+    550,
+    300,
+    600
+   ],
+   "text": "SINK"
+  }
+ ]
+}

@@ -1,0 +1,411 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [712, 630, 820, 770], \"label\": \"valves\"},\n\t{\"bbox_2d\": [680, 630, 712, 770], \"label\": \"valves\"},\n\t{\"bbox_2d\": [712, 630, 820, 770], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [680, 630, 712, 770], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 0, 200, 100], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 100, 200, 200], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 200, 200, 300], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 300, 200, 400], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 400, 200, 500], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 500, 200, 600], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 600, 200, 700], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 700, 200, 800], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 800, 200, 900], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 900, 200, 1000], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [170, 100, 200, 200], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 200, 200, 300], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 300, 200, 400], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 400, 200, 500], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 500, 200, 600], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 600, 200, 700], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 700, 200, 800], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 800, 200, 900], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 900, 200, 1000], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 0, 200, 100], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [170, 0, 200, 100], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [170, 100, 200, 200], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [170, 200, 200, 300], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [170, 300, 200, 400], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [170, 400, 200, 500], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [170, 500, 200, 600], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [170, 600, 200, 700], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [170, 700, 200, 800], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [170, 800, 200, 900], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [170, 900, 200, 1000], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [170, 0, 200, 100], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [170, 100, 200, 200], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [170, 200, 200, 300], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [170, 300, 200, 400], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [170, 400, 200, 500], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [170, 500, 200, 600], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [170, 600, 200, 700], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [170, 700, 200, 800], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [170, 800, 200, 900], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [170, 900, 200, 1000], \"label\": \"flanges\"}\n]\n```",
+   "tokens_in": 461,
+   "tokens_out": 1489,
+   "seconds": 60.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    712,
+    630,
+    820,
+    770
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    680,
+    630,
+    712,
+    770
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    712,
+    630,
+    820,
+    770
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    680,
+    630,
+    712,
+    770
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    0,
+    200,
+    100
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    100,
+    200,
+    200
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    200,
+    200,
+    300
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    300,
+    200,
+    400
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    400,
+    200,
+    500
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    500,
+    200,
+    600
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    600,
+    200,
+    700
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    700,
+    200,
+    800
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    800,
+    200,
+    900
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    900,
+    200,
+    1000
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    170,
+    100,
+    200,
+    200
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    170,
+    200,
+    200,
+    300
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    170,
+    300,
+    200,
+    400
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    170,
+    400,
+    200,
+    500
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    170,
+    500,
+    200,
+    600
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    170,
+    600,
+    200,
+    700
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    170,
+    700,
+    200,
+    800
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    170,
+    800,
+    200,
+    900
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    170,
+    900,
+    200,
+    1000
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    170,
+    0,
+    200,
+    100
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    170,
+    0,
+    200,
+    100
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    170,
+    100,
+    200,
+    200
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    170,
+    200,
+    200,
+    300
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    170,
+    300,
+    200,
+    400
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    170,
+    400,
+    200,
+    500
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    170,
+    500,
+    200,
+    600
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    170,
+    600,
+    200,
+    700
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    170,
+    700,
+    200,
+    800
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    170,
+    800,
+    200,
+    900
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    170,
+    900,
+    200,
+    1000
+   ],
+   "label": "reducers"
+  },
+  {
+   "bbox_2d": [
+    170,
+    0,
+    200,
+    100
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    170,
+    100,
+    200,
+    200
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    170,
+    200,
+    200,
+    300
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    170,
+    300,
+    200,
+    400
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    170,
+    400,
+    200,
+    500
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    170,
+    500,
+    200,
+    600
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    170,
+    600,
+    200,
+    700
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    170,
+    700,
+    200,
+    800
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    170,
+    800,
+    200,
+    900
+   ],
+   "label": "flanges"
+  },
+  {
+   "bbox_2d": [
+    170,
+    900,
+    200,
+    1000
+   ],
+   "label": "flanges"
+  }
+ ]
+}

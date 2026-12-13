@@ -1,0 +1,447 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"valve\", \"bbox\": [170, 110, 200, 140]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 110, 250, 140]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 180, 200, 210]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 180, 250, 210]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 250, 200, 280]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 250, 250, 280]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 320, 200, 350]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 320, 250, 350]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 390, 200, 420]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 390, 250, 420]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 460, 200, 490]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 460, 250, 490]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 530, 200, 560]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 530, 250, 560]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 600, 200, 630]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 600, 250, 630]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 670, 200, 700]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 670, 250, 700]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 740, 200, 770]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 740, 250, 770]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 810, 200, 840]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 810, 250, 840]},\n  {\"symbol\": \"valve\", \"bbox\": [170, 880, 200, 910]},\n  {\"symbol\": \"valve\", \"bbox\": [220, 880, 250, 910]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 140, 200, 170]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 140, 250, 170]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 210, 200, 240]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 210, 250, 240]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 280, 200, 310]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 280, 250, 310]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 350, 200, 380]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 350, 250, 380]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 420, 200, 450]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 420, 250, 450]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 490, 200, 520]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 490, 250, 520]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 560, 200, 590]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 560, 250, 590]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 630, 200, 660]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 630, 250, 660]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 700, 200, 730]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 700, 250, 730]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 770, 200, 800]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 770, 250, 800]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 840, 200, 870]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 840, 250, 870]},\n  {\"symbol\": \"check valve\", \"bbox\": [170, 910, 200, 940]},\n  {\"symbol\": \"check valve\", \"bbox\": [220, 910, 250, 940]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1521,
+   "seconds": 149.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    110,
+    200,
+    140
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    110,
+    250,
+    140
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    180,
+    200,
+    210
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    180,
+    250,
+    210
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    250,
+    200,
+    280
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    250,
+    250,
+    280
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    320,
+    200,
+    350
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    320,
+    250,
+    350
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    390,
+    200,
+    420
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    390,
+    250,
+    420
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    460,
+    200,
+    490
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    460,
+    250,
+    490
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    530,
+    200,
+    560
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    530,
+    250,
+    560
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    600,
+    200,
+    630
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    600,
+    250,
+    630
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    670,
+    200,
+    700
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    670,
+    250,
+    700
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    740,
+    200,
+    770
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    740,
+    250,
+    770
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    810,
+    200,
+    840
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    810,
+    250,
+    840
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    170,
+    880,
+    200,
+    910
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    220,
+    880,
+    250,
+    910
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    140,
+    200,
+    170
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    140,
+    250,
+    170
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    210,
+    200,
+    240
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    210,
+    250,
+    240
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    280,
+    200,
+    310
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    280,
+    250,
+    310
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    350,
+    200,
+    380
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    350,
+    250,
+    380
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    420,
+    200,
+    450
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    420,
+    250,
+    450
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    490,
+    200,
+    520
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    490,
+    250,
+    520
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    560,
+    200,
+    590
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    560,
+    250,
+    590
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    630,
+    200,
+    660
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    630,
+    250,
+    660
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    700,
+    200,
+    730
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    700,
+    250,
+    730
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    770,
+    200,
+    800
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    770,
+    250,
+    800
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    840,
+    200,
+    870
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    840,
+    250,
+    870
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    170,
+    910,
+    200,
+    940
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    220,
+    910,
+    250,
+    940
+   ]
+  }
+ ]
+}

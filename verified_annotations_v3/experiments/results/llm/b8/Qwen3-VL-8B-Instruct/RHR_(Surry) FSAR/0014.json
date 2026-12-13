@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [68, 784, 178, 840], \"text\": \"RWST\"},\n\t{\"bbox_2d\": [278, 840, 500, 888], \"text\": \"(Motor\"},\n\t{\"bbox_2d\": [278, 888, 500, 936], \"text\": \"Removed)\"},\n\t{\"bbox_2d\": [900, 278, 950, 336], \"text\": \"F\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 139,
+   "seconds": 5.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    68,
+    784,
+    178,
+    840
+   ],
+   "text": "RWST"
+  },
+  {
+   "bbox_2d": [
+    278,
+    840,
+    500,
+    888
+   ],
+   "text": "(Motor"
+  },
+  {
+   "bbox_2d": [
+    278,
+    888,
+    500,
+    936
+   ],
+   "text": "Removed)"
+  },
+  {
+   "bbox_2d": [
+    900,
+    278,
+    950,
+    336
+   ],
+   "text": "F"
+  }
+ ]
+}

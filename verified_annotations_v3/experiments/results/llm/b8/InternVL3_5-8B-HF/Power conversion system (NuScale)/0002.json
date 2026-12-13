@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided image:\n\n```json\n[\n    {\n        \"bbox_2d\": [230, 710, 310, 740],\n        \"text\": \"Removable\"\n    },\n    {\n        \"bbox_2d\": [230, 750, 310, 780],\n        \"text\": \"Spool Pieces\"\n    },\n    {\n        \"bbox_2d\": [180, 950, 220, 980],\n        \"text\": \"Safety\"\n    },\n    {\n        \"bbox_2d\": [480, 950, 520, 980],\n        \"text\": \"Valve\"\n    }\n]\n```\n\nThese coordinates are approximations based on the visible text in the image.",
+   "tokens_in": 370,
+   "tokens_out": 200,
+   "seconds": 7.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    710,
+    310,
+    740
+   ],
+   "text": "Removable"
+  },
+  {
+   "bbox_2d": [
+    230,
+    750,
+    310,
+    780
+   ],
+   "text": "Spool Pieces"
+  },
+  {
+   "bbox_2d": [
+    180,
+    950,
+    220,
+    980
+   ],
+   "text": "Safety"
+  },
+  {
+   "bbox_2d": [
+    480,
+    950,
+    520,
+    980
+   ],
+   "text": "Valve"
+  }
+ ]
+}

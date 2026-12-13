@@ -1,0 +1,195 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 150, 30], \"text\": \"STEAM\"},\n    {\"bbox_2d\": [10, 150, 150, 30], \"text\": \"ER\"},\n    {\"bbox_2d\": [10, 310, 150, 30], \"text\": \"MFW\"},\n    {\"bbox_2d\": [10, 470, 150, 30], \"text\": \"PC\"},\n    {\"bbox_2d\": [10, 630, 150, 30], \"text\": \"PC\"},\n    {\"bbox_2d\": [10, 790, 150, 30], \"text\": \"PC\"},\n    {\"bbox_2d\": [10, 950, 150, 30], \"text\": \"PC\"},\n    {\"bbox_2d\": [150, 10, 290, 30], \"text\": \"V1006A\"},\n    {\"bbox_2d\": [150, 150, 290, 30], \"text\": \"V1007A\"},\n    {\"bbox_2d\": [150, 310, 290, 30], \"text\": \"INSIDE\"},\n    {\"bbox_2d\": [150, 470, 290, 30], \"text\": \"INSIDE\"},\n    {\"bbox_2d\": [150, 630, 290, 30], \"text\": \"SIDE\"},\n    {\"bbox_2d\": [150, 790, 290, 30], \"text\": \"SIDE\"},\n    {\"bbox_2d\": [150, 950, 290, 30], \"text\": \"SIDE\"},\n    {\"bbox_2d\": [300, 10, 440, 30], \"text\": \"PC\"},\n    {\"bbox_2d\": [450, 10, 590, 30], \"text\": \"PC\"},\n    {\"bbox_2d\": [600, 10, 740, 30], \"text\": \"SG1\"},\n    {\"bbox_2d\": [750, 10, 890, 30], \"text\": \"CAVITATING VENTURI\"},\n    {\"bbox_2d\": [450, 310, 590, 30], \"text\": \"CAVITATING VENTURI\"},\n    {\"bbox_2d\": [450, 470, 590, 30], \"text\": \"CAVITATING VENTURI\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 722,
+   "seconds": 28.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    30
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    10,
+    150,
+    150,
+    30
+   ],
+   "text": "ER"
+  },
+  {
+   "bbox_2d": [
+    10,
+    310,
+    150,
+    30
+   ],
+   "text": "MFW"
+  },
+  {
+   "bbox_2d": [
+    10,
+    470,
+    150,
+    30
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    10,
+    630,
+    150,
+    30
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    10,
+    790,
+    150,
+    30
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    10,
+    950,
+    150,
+    30
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    150,
+    10,
+    290,
+    30
+   ],
+   "text": "V1006A"
+  },
+  {
+   "bbox_2d": [
+    150,
+    150,
+    290,
+    30
+   ],
+   "text": "V1007A"
+  },
+  {
+   "bbox_2d": [
+    150,
+    310,
+    290,
+    30
+   ],
+   "text": "INSIDE"
+  },
+  {
+   "bbox_2d": [
+    150,
+    470,
+    290,
+    30
+   ],
+   "text": "INSIDE"
+  },
+  {
+   "bbox_2d": [
+    150,
+    630,
+    290,
+    30
+   ],
+   "text": "SIDE"
+  },
+  {
+   "bbox_2d": [
+    150,
+    790,
+    290,
+    30
+   ],
+   "text": "SIDE"
+  },
+  {
+   "bbox_2d": [
+    150,
+    950,
+    290,
+    30
+   ],
+   "text": "SIDE"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    440,
+    30
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    450,
+    10,
+    590,
+    30
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    600,
+    10,
+    740,
+    30
+   ],
+   "text": "SG1"
+  },
+  {
+   "bbox_2d": [
+    750,
+    10,
+    890,
+    30
+   ],
+   "text": "CAVITATING VENTURI"
+  },
+  {
+   "bbox_2d": [
+    450,
+    310,
+    590,
+    30
+   ],
+   "text": "CAVITATING VENTURI"
+  },
+  {
+   "bbox_2d": [
+    450,
+    470,
+    590,
+    30
+   ],
+   "text": "CAVITATING VENTURI"
+  }
+ ]
+}

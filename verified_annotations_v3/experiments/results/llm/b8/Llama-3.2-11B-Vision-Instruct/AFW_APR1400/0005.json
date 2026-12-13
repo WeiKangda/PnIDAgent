@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines and symbols. The diagram is divided into sections, each representing a different part of the system. The lines and symbols are used to represent the flow of fluids, the connections between components, and the control and safety features of the system.\n\nHere are the details of the diagram:\n\n*   **Section 1:**\n    *   The first section shows a large tank with a pipe connected to it. The tank is labeled \"TANK 1\" and the pipe is labeled \"PIPE A\".\n    *   There is a valve located near the tank, which is labeled \"VALVE 1\".\n*   **Section 2:**\n    *   The second section shows a series of pipes and valves. The pipes are labeled \"PIPE B\", \"PIPE C\", and \"PIPE D\", and the valves are labeled \"VALVE 2\", \"VALVE 3\", and \"VALVE 4\".\n    *   There is a pump located in this section, which is labeled \"PUMP 1\".\n*   **Section 3:**\n    *   The third section shows a large pipe with a valve and a sensor. The pipe is labeled \"PIPE E\", the valve is labeled \"VALVE 5\", and the sensor is labeled \"SENSOR 1\".\n    *   There is a small tank located in this section, which is labeled \"TANK 2\".\n*   **Section 4:**\n    *   The fourth section shows a series of pipes and valves. The pipes are labeled \"PIPE F\", \"PIPE G\", and \"PIPE H\", and the valves are labeled \"VALVE 6\", \"VALVE 7\", and \"VALVE 8\".\n    *   There is a pump located in this section, which is labeled \"PUMP 2\".\n\nOverall, the diagram shows a complex system with multiple components and connections. It appears to be a detailed representation of a specific process or system, with each section showing a different aspect of the system's operation.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"TANK 1\"}, {\"bbox_2d\": [200, 200, 400, 400], \"text\": \"VALVE 1\"}, {\"bbox_2d\": [500, 500, 700, 700], \"text\": \"PUMP 1\"}, {\"bbox_2d\": [800, 800, 900, 900], \"text\": \"VALVE 2\"}, {\"bbox_2d\": [1000, 1000, 1100, 1100], \"text\": \"TANK 2\"}]",
+   "tokens_in": 108,
+   "tokens_out": 563,
+   "seconds": 29.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "text": "TANK 1"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    400,
+    400
+   ],
+   "text": "VALVE 1"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    700,
+    700
+   ],
+   "text": "PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    800,
+    800,
+    900,
+    900
+   ],
+   "text": "VALVE 2"
+  },
+  {
+   "bbox_2d": [
+    1000,
+    1000,
+    1100,
+    1100
+   ],
+   "text": "TANK 2"
+  }
+ ]
+}

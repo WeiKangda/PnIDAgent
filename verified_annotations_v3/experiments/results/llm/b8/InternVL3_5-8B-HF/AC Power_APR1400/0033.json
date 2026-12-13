@@ -1,0 +1,168 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 10, 200, 30], \"text\": \"SWITCHYARD\"},\n    {\"bbox_2d\": [100, 40, 200, 60], \"text\": \"10KV\"},\n    {\"bbox_2d\": [200, 10, 250, 30], \"text\": \"4.16KV\"},\n    {\"bbox_2d\": [200, 40, 250, 60], \"text\": \"1B TO AAC SWGR\"},\n    {\"bbox_2d\": [300, 10, 400, 30], \"text\": \"STAND-BY AUX. XFMR 2N\"},\n    {\"bbox_2d\": [100, 150, 300, 170], \"text\": \"CLASS 1E\"},\n    {\"bbox_2d\": [100, 170, 200, 190], \"text\": \"EMERGENCY\"},\n    {\"bbox_2d\": [100, 190, 200, 210], \"text\": \"DIESEL GEN. 1D\"},\n    {\"bbox_2d\": [100, 210, 200, 230], \"text\": \"NO\"},\n    {\"bbox_2d\": [300, 150, 400, 170], \"text\": \"CLASS 1E\"},\n    {\"bbox_2d\": [300, 170, 400, 190], \"text\": \"4.16KV SWGR 1D\"},\n    {\"bbox_2d\": [300, 190, 400, 210], \"text\": \"CS PUMP 2\"},\n    {\"bbox_2d\": [500, 150, 600, 170], \"text\": \"AAC\"},\n    {\"bbox_2d\": [500, 170, 600, 190], \"text\": \"GTF\"},\n    {\"bbox_2d\": [500, 190, 600, 210], \"text\": \"NON-CLASS\"},\n    {\"bbox_2d\": [500, 210, 600, 230], \"text\": \"4.16KV AAC\"},\n    {\"bbox_2d\": [500, 230, 600, 250], \"text\": \"NO\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 673,
+   "seconds": 26.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    10,
+    200,
+    30
+   ],
+   "text": "SWITCHYARD"
+  },
+  {
+   "bbox_2d": [
+    100,
+    40,
+    200,
+    60
+   ],
+   "text": "10KV"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    250,
+    30
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    200,
+    40,
+    250,
+    60
+   ],
+   "text": "1B TO AAC SWGR"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    400,
+    30
+   ],
+   "text": "STAND-BY AUX. XFMR 2N"
+  },
+  {
+   "bbox_2d": [
+    100,
+    150,
+    300,
+    170
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    100,
+    170,
+    200,
+    190
+   ],
+   "text": "EMERGENCY"
+  },
+  {
+   "bbox_2d": [
+    100,
+    190,
+    200,
+    210
+   ],
+   "text": "DIESEL GEN. 1D"
+  },
+  {
+   "bbox_2d": [
+    100,
+    210,
+    200,
+    230
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    300,
+    150,
+    400,
+    170
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    300,
+    170,
+    400,
+    190
+   ],
+   "text": "4.16KV SWGR 1D"
+  },
+  {
+   "bbox_2d": [
+    300,
+    190,
+    400,
+    210
+   ],
+   "text": "CS PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    500,
+    150,
+    600,
+    170
+   ],
+   "text": "AAC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    170,
+    600,
+    190
+   ],
+   "text": "GTF"
+  },
+  {
+   "bbox_2d": [
+    500,
+    190,
+    600,
+    210
+   ],
+   "text": "NON-CLASS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    210,
+    600,
+    230
+   ],
+   "text": "4.16KV AAC"
+  },
+  {
+   "bbox_2d": [
+    500,
+    230,
+    600,
+    250
+   ],
+   "text": "NO"
+  }
+ ]
+}

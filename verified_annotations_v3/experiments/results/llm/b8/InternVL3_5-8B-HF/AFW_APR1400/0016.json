@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"PC\"},\n    {\"bbox_2d\": [200, 100, 300, 150], \"text\": \"V1007A\"},\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"INSIDE\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"INSIDE\"},\n    {\"bbox_2d\": [500, 100, 600, 150], \"text\": \"CONTAINMENT\"},\n    {\"bbox_2d\": [100, 600, 200, 650], \"text\": \"STEAM\"},\n    {\"bbox_2d\": [200, 700, 300, 750], \"text\": \"MFW\"},\n    {\"bbox_2d\": [400, 800, 500, 850], \"text\": \"PC\"},\n    {\"bbox_2d\": [600, 800, 700, 850], \"text\": \"PC\"},\n    {\"bbox_2d\": [100, 900, 200, 950], \"text\": \"ER\"},\n    {\"bbox_2d\": [200, 900, 300, 950], \"text\": \"PC\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 443,
+   "seconds": 17.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    200,
+    100,
+    300,
+    150
+   ],
+   "text": "V1007A"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "INSIDE"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "INSIDE"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    150
+   ],
+   "text": "CONTAINMENT"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    200,
+    650
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    200,
+    700,
+    300,
+    750
+   ],
+   "text": "MFW"
+  },
+  {
+   "bbox_2d": [
+    400,
+    800,
+    500,
+    850
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    600,
+    800,
+    700,
+    850
+   ],
+   "text": "PC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    900,
+    200,
+    950
+   ],
+   "text": "ER"
+  },
+  {
+   "bbox_2d": [
+    200,
+    900,
+    300,
+    950
+   ],
+   "text": "PC"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various symbols and lines. The diagram is drawn in black on a white background.\n\nThe diagram has several lines of text, including:\n\n* \"M\" at the top of the diagram, located at (0, 0)\n* \"D\" at the top of the diagram, located at (0, 0)\n* \"X\" at the bottom of the diagram, located at (0, 1000)\n* \"X\" at the bottom of the diagram, located at (0, 1000)\n\nTo find the bounding box coordinates for each line of text, we need to determine the x and y coordinates of the top-left and bottom-right corners of each text element.\n\nFor the \"M\" at the top of the diagram, the bounding box coordinates are:\n\n* Top-left corner: (0, 0)\n* Bottom-right corner: (100, 50)\n\nFor the \"D\" at the top of the diagram, the bounding box coordinates are:\n\n* Top-left corner: (0, 0)\n* Bottom-right corner: (100, 50)\n\nFor the \"X\" at the bottom of the diagram, the bounding box coordinates are:\n\n* Top-left corner: (0, 950)\n* Bottom-right corner: (100, 1000)\n\nFor the second \"X\" at the bottom of the diagram, the bounding box coordinates are:\n\n* Top-left corner: (0, 950)\n* Bottom-right corner: (100, 1000)\n\nHere is the JSON output with the bounding box coordinates and text for each line of text:\n\n[{\"bbox_2d\": [0, 0, 100, 50], \"text\": \"M\"}, {\"bbox_2d\": [0, 0, 100, 50], \"text\": \"D\"}, {\"bbox_2d\": [0, 950, 100, 1000], \"text\": \"X\"}, {\"bbox_2d\": [0, 950, 100, 1000], \"text\": \"X\"}]",
+   "tokens_in": 108,
+   "tokens_out": 429,
+   "seconds": 23.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    50
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    50
+   ],
+   "text": "D"
+  },
+  {
+   "bbox_2d": [
+    0,
+    950,
+    100,
+    1000
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    0,
+    950,
+    100,
+    1000
+   ],
+   "text": "X"
+  }
+ ]
+}

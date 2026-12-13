@@ -1,0 +1,83 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 136, 348, 179], \"text\": \"DCD TIER 1\"},\n\t{\"bbox_2d\": [350, 413, 365, 428], \"text\": \"3\"},\n\t{\"bbox_2d\": [378, 413, 393, 428], \"text\": \"N\"},\n\t{\"bbox_2d\": [406, 460, 530, 477], \"text\": \"FROM AUX. STEAM\"},\n\t{\"bbox_2d\": [350, 470, 365, 485], \"text\": \"3\"},\n\t{\"bbox_2d\": [378, 470, 393, 485], \"text\": \"2\"},\n\t{\"bbox_2d\": [406, 488, 432, 503], \"text\": \"FO\"},\n\t{\"bbox_2d\": [0, 558, 10, 573], \"text\": \"O\"},\n\t{\"bbox_2d\": [1, 573, 10, 588], \"text\": \"009\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 307,
+   "seconds": 8.8,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 146, 397, 185], \"text\": \"DCD TIER 1\"},\n\t{\"bbox_2d\": [331, 413, 340, 428], \"text\": \"3\"},\n\t{\"bbox_2d\": [356, 413, 366, 428], \"text\": \"N\"},\n\t{\"bbox_2d\": [449, 462, 562, 477], \"text\": \"FROM AUX. STEAM\"},\n\t{\"bbox_2d\": [331, 475, 340, 490], \"text\": \"3\"},\n\t{\"bbox_2d\": [356, 475, 366, 490], \"text\": \"2\"},\n\t{\"bbox_2d\": [442, 504, 490, 519], \"text\": \"FO\"},\n\t{\"bbox_2d\": [1, 567, 66, 589], \"text\": \"2009\"},\n\t{\"bbox_2d\": [254, 567, 311, 589], \"text\": \"V1020A\"},\n\t{\"bbox_2d\": [155, 567, 231, 589], \"text\": \"V1022A\"},\n\t{\"bbox_2d\": [0, 547, 15, 569], \"text\": \"2\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 384,
+   "seconds": 11.1,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [490, 460, 587, 483], \"text\": \"FROM AUX. STEAM\"},\n\t{\"bbox_2d\": [324, 410, 356, 429], \"text\": \"3 N\"},\n\t{\"bbox_2d\": [324, 472, 356, 491], \"text\": \"3 2\"},\n\t{\"bbox_2d\": [219, 495, 274, 514], \"text\": \"V1022A\"},\n\t{\"bbox_2d\": [219, 545, 274, 564], \"text\": \"V1020A\"},\n\t{\"bbox_2d\": [0, 136, 224, 189], \"text\": \"DCD TIER 1\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 225,
+   "seconds": 6.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    490,
+    460,
+    587,
+    483
+   ],
+   "text": "FROM AUX. STEAM"
+  },
+  {
+   "bbox_2d": [
+    324,
+    410,
+    356,
+    429
+   ],
+   "text": "3 N"
+  },
+  {
+   "bbox_2d": [
+    324,
+    472,
+    356,
+    491
+   ],
+   "text": "3 2"
+  },
+  {
+   "bbox_2d": [
+    219,
+    495,
+    274,
+    514
+   ],
+   "text": "V1022A"
+  },
+  {
+   "bbox_2d": [
+    219,
+    545,
+    274,
+    564
+   ],
+   "text": "V1020A"
+  },
+  {
+   "bbox_2d": [
+    0,
+    136,
+    224,
+    189
+   ],
+   "text": "DCD TIER 1"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [362, 0, 638, 31], \"text\": \"Generator\"},\n\t{\"bbox_2d\": [30, 83, 108, 117], \"text\": \"TGS\"},\n\t{\"bbox_2d\": [30, 260, 108, 294], \"text\": \"MSS\"},\n\t{\"bbox_2d\": [718, 893, 818, 927], \"text\": \"MSS\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 136,
+   "seconds": 5.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    362,
+    0,
+    638,
+    31
+   ],
+   "text": "Generator"
+  },
+  {
+   "bbox_2d": [
+    30,
+    83,
+    108,
+    117
+   ],
+   "text": "TGS"
+  },
+  {
+   "bbox_2d": [
+    30,
+    260,
+    108,
+    294
+   ],
+   "text": "MSS"
+  },
+  {
+   "bbox_2d": [
+    718,
+    893,
+    818,
+    927
+   ],
+   "text": "MSS"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [150, 50, 350, 150], \"text\": \"CCW MAKEUP\\nPUMP PP03A\"},\n  {\"bbox_2d\": [450, 50, 500, 100], \"text\": \"V1107\"},\n  {\"bbox_2d\": [550, 50, 650, 150], \"text\": \"SURGE\\nTANK\\nTK01A\"},\n  {\"bbox_2d\": [150, 250, 350, 350], \"text\": \"V\"},\n  {\"bbox_2d\": [550, 250, 650, 350], \"text\": \"N\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 200,
+   "seconds": 18.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    50,
+    350,
+    150
+   ],
+   "text": "CCW MAKEUP\nPUMP PP03A"
+  },
+  {
+   "bbox_2d": [
+    450,
+    50,
+    500,
+    100
+   ],
+   "text": "V1107"
+  },
+  {
+   "bbox_2d": [
+    550,
+    50,
+    650,
+    150
+   ],
+   "text": "SURGE\nTANK\nTK01A"
+  },
+  {
+   "bbox_2d": [
+    150,
+    250,
+    350,
+    350
+   ],
+   "text": "V"
+  },
+  {
+   "bbox_2d": [
+    550,
+    250,
+    650,
+    350
+   ],
+   "text": "N"
+  }
+ ]
+}

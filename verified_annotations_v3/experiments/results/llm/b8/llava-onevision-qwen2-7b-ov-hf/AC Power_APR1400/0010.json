@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\"bbox_2d\": [100, 100, 200, 200], \"text\": \"MAIN GEN.\"},\n    {\"bbox_2d\": [100, 200, 200, 300], \"text\": \"NOM\"},\n    {\"bbox_2d\": [100, 300, 200, 400], \"text\": \"13.8K\"},\n    {\"bbox_2d\": [100, 400, 200, 500], \"text\": \"13.8K\"},\n    {\"bbox_2d\": [100, 500, 200, 600], \"text\": \"13.8K\"},\n    {\"bbox_2d\": [100, 600, 200, 700], \"text\": \"13.8K\"},\n    {\"bbox_2d\": [100, 700, 200, 800], \"text\": \"13.8K\"},\n    {\"bbox_2d\": [100, 800, 200, 900], \"text\": \"13.8K\"},\n    {\"bbox_2d\": [100, 900, 200, 1000], \"text\": \"13.8K\"}\n]\n```",
+   "tokens_in": 3810,
+   "tokens_out": 335,
+   "seconds": 10.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "MAIN GEN."
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    300
+   ],
+   "text": "NOM"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    400
+   ],
+   "text": "13.8K"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    200,
+    500
+   ],
+   "text": "13.8K"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    200,
+    600
+   ],
+   "text": "13.8K"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    200,
+    700
+   ],
+   "text": "13.8K"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    200,
+    800
+   ],
+   "text": "13.8K"
+  },
+  {
+   "bbox_2d": [
+    100,
+    800,
+    200,
+    900
+   ],
+   "text": "13.8K"
+  },
+  {
+   "bbox_2d": [
+    100,
+    900,
+    200,
+    1000
+   ],
+   "text": "13.8K"
+  }
+ ]
+}

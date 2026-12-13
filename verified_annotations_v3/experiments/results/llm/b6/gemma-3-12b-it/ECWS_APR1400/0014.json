@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"ECW AIR SEPARATOR\", \"bbox\": [150, 50, 350, 200]},\n  {\"symbol\": \"PUMP\", \"bbox\": [400, 150, 650, 350]},\n  {\"symbol\": \"PUMP\", \"bbox\": [400, 300, 650, 500]},\n  {\"symbol\": \"VALVE\", \"bbox\": [300, 100, 350, 150]},\n  {\"symbol\": \"VALVE\", \"bbox\": [300, 250, 350, 300]},\n  {\"symbol\": \"VALVE\", \"bbox\": [650, 100, 700, 150]},\n  {\"symbol\": \"VALVE\", \"bbox\": [650, 250, 700, 300]},\n  {\"symbol\": \"CHECK VALVE\", \"bbox\": [100, 800, 150, 850]},\n  {\"symbol\": \"CHECK VALVE\", \"bbox\": [850, 800, 900, 850]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 299,
+   "seconds": 28.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "ECW AIR SEPARATOR",
+   "bbox": [
+    150,
+    50,
+    350,
+    200
+   ]
+  },
+  {
+   "symbol": "PUMP",
+   "bbox": [
+    400,
+    150,
+    650,
+    350
+   ]
+  },
+  {
+   "symbol": "PUMP",
+   "bbox": [
+    400,
+    300,
+    650,
+    500
+   ]
+  },
+  {
+   "symbol": "VALVE",
+   "bbox": [
+    300,
+    100,
+    350,
+    150
+   ]
+  },
+  {
+   "symbol": "VALVE",
+   "bbox": [
+    300,
+    250,
+    350,
+    300
+   ]
+  },
+  {
+   "symbol": "VALVE",
+   "bbox": [
+    650,
+    100,
+    700,
+    150
+   ]
+  },
+  {
+   "symbol": "VALVE",
+   "bbox": [
+    650,
+    250,
+    700,
+    300
+   ]
+  },
+  {
+   "symbol": "CHECK VALVE",
+   "bbox": [
+    100,
+    800,
+    150,
+    850
+   ]
+  },
+  {
+   "symbol": "CHECK VALVE",
+   "bbox": [
+    850,
+    800,
+    900,
+    850
+   ]
+  }
+ ]
+}

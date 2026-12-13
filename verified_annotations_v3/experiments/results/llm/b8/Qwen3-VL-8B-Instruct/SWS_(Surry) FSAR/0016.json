@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [46, 452, 192, 497], \"text\": \"Unit 2\"},\n\t{\"bbox_2d\": [317, 452, 522, 497], \"text\": \"Condenser\"},\n\t{\"bbox_2d\": [820, 512, 999, 547], \"text\": \"(ABANDO\"},\n\t{\"bbox_2d\": [820, 547, 999, 582], \"text\": \"IN PLACE\"},\n\t{\"bbox_2d\": [820, 772, 999, 807], \"text\": \"TB SW\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 178,
+   "seconds": 7.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    46,
+    452,
+    192,
+    497
+   ],
+   "text": "Unit 2"
+  },
+  {
+   "bbox_2d": [
+    317,
+    452,
+    522,
+    497
+   ],
+   "text": "Condenser"
+  },
+  {
+   "bbox_2d": [
+    820,
+    512,
+    999,
+    547
+   ],
+   "text": "(ABANDO"
+  },
+  {
+   "bbox_2d": [
+    820,
+    547,
+    999,
+    582
+   ],
+   "text": "IN PLACE"
+  },
+  {
+   "bbox_2d": [
+    820,
+    772,
+    999,
+    807
+   ],
+   "text": "TB SW"
+  }
+ ]
+}

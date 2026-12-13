@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [364, 350, 578, 490], \"text\": \"CONTAINMENT REFUELING\"},\n\t{\"bbox_2d\": [364, 490, 578, 628], \"text\": \"WATER STORAGE TANK (IRWST)\"},\n\t{\"bbox_2d\": [250, 308, 290, 323], \"text\": \"SZ02\"},\n\t{\"bbox_2d\": [250, 384, 290, 399], \"text\": \"SZ03\"},\n\t{\"bbox_2d\": [250, 455, 290, 470], \"text\": \"SZ02\"},\n\t{\"bbox_2d\": [250, 516, 290, 531], \"text\": \"SZ02\"},\n\t{\"bbox_2d\": [336, 308, 376, 323], \"text\": \"SZ02\"},\n\t{\"bbox_2d\": [336, 384, 376, 399], \"text\": \"SZ05\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 296,
+   "seconds": 9.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    364,
+    350,
+    578,
+    490
+   ],
+   "text": "CONTAINMENT REFUELING"
+  },
+  {
+   "bbox_2d": [
+    364,
+    490,
+    578,
+    628
+   ],
+   "text": "WATER STORAGE TANK (IRWST)"
+  },
+  {
+   "bbox_2d": [
+    250,
+    308,
+    290,
+    323
+   ],
+   "text": "SZ02"
+  },
+  {
+   "bbox_2d": [
+    250,
+    384,
+    290,
+    399
+   ],
+   "text": "SZ03"
+  },
+  {
+   "bbox_2d": [
+    250,
+    455,
+    290,
+    470
+   ],
+   "text": "SZ02"
+  },
+  {
+   "bbox_2d": [
+    250,
+    516,
+    290,
+    531
+   ],
+   "text": "SZ02"
+  },
+  {
+   "bbox_2d": [
+    336,
+    308,
+    376,
+    323
+   ],
+   "text": "SZ02"
+  },
+  {
+   "bbox_2d": [
+    336,
+    384,
+    376,
+    399
+   ],
+   "text": "SZ05"
+  }
+ ]
+}

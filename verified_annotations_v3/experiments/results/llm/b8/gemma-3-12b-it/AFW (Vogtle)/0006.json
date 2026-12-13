@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [231, 660, 283, 685], \"text\": \"FROM STEAM GENERATOR 2\"},\n  {\"bbox_2d\": [530, 100, 578, 125], \"text\": \"TO STEAM GENERATOR 4 INTAKE\"},\n  {\"bbox_2d\": [330, 100, 378, 125], \"text\": \"TO STEAM GENERATOR 1 INTAKE\"},\n  {\"bbox_2d\": [130, 100, 178, 125], \"text\": \"TO STEAM GENERATOR 2 INTAKE\"},\n  {\"bbox_2d\": [200, 720, 230, 745], \"text\": \"LO 017\"},\n  {\"bbox_2d\": [300, 720, 330, 745], \"text\": \"LO 020\"},\n  {\"bbox_2d\": [400, 720, 430, 745], \"text\": \"LO 023\"},\n  {\"bbox_2d\": [200, 760, 230, 785], \"text\": \"5120\"},\n  {\"bbox_2d\": [300, 760, 330, 785], \"text\": \"5122\"},\n  {\"bbox_2d\": [400, 760, 430, 785], \"text\": \"5125\"},\n  {\"bbox_2d\": [230, 620, 280, 640], \"text\": \"4\\\"\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 434,
+   "seconds": 39.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    231,
+    660,
+    283,
+    685
+   ],
+   "text": "FROM STEAM GENERATOR 2"
+  },
+  {
+   "bbox_2d": [
+    530,
+    100,
+    578,
+    125
+   ],
+   "text": "TO STEAM GENERATOR 4 INTAKE"
+  },
+  {
+   "bbox_2d": [
+    330,
+    100,
+    378,
+    125
+   ],
+   "text": "TO STEAM GENERATOR 1 INTAKE"
+  },
+  {
+   "bbox_2d": [
+    130,
+    100,
+    178,
+    125
+   ],
+   "text": "TO STEAM GENERATOR 2 INTAKE"
+  },
+  {
+   "bbox_2d": [
+    200,
+    720,
+    230,
+    745
+   ],
+   "text": "LO 017"
+  },
+  {
+   "bbox_2d": [
+    300,
+    720,
+    330,
+    745
+   ],
+   "text": "LO 020"
+  },
+  {
+   "bbox_2d": [
+    400,
+    720,
+    430,
+    745
+   ],
+   "text": "LO 023"
+  },
+  {
+   "bbox_2d": [
+    200,
+    760,
+    230,
+    785
+   ],
+   "text": "5120"
+  },
+  {
+   "bbox_2d": [
+    300,
+    760,
+    330,
+    785
+   ],
+   "text": "5122"
+  },
+  {
+   "bbox_2d": [
+    400,
+    760,
+    430,
+    785
+   ],
+   "text": "5125"
+  },
+  {
+   "bbox_2d": [
+    230,
+    620,
+    280,
+    640
+   ],
+   "text": "4\""
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [390, 0, 546, 17], \"text\": \"CONDENSER LINE\"},\n\t{\"bbox_2d\": [180, 164, 330, 206], \"text\": \"Figure 4.6-4\"},\n\t{\"bbox_2d\": [180, 206, 330, 247], \"text\": \"CPC System Simplified Sketch\"},\n\t{\"bbox_2d\": [180, 247, 330, 288], \"text\": \"4.6-28\"},\n\t{\"bbox_2d\": [478, 314, 520, 332], \"text\": \"XV778\"},\n\t{\"bbox_2d\": [478, 332, 520, 350], \"text\": \"XV723\"},\n\t{\"bbox_2d\": [478, 350, 520, 368], \"text\": \"XV773\"},\n\t{\"bbox_2d\": [478, 368, 520, 386], \"text\": \"XV773\"},\n\t{\"bbox_2d\": [478, 386, 520, 404], \"text\": \"XV69\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 339,
+   "seconds": 9.8,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [420, 316, 497, 335], \"text\": \"XV778\"},\n\t{\"bbox_2d\": [556, 316, 621, 334], \"text\": \"XV723\"},\n\t{\"bbox_2d\": [419, 355, 497, 374], \"text\": \"XV773\"},\n\t{\"bbox_2d\": [556, 355, 621, 374], \"text\": \"XV723\"},\n\t{\"bbox_2d\": [419, 394, 497, 413], \"text\": \"XV773\"},\n\t{\"bbox_2d\": [556, 394, 621, 413], \"text\": \"XV69\"},\n\t{\"bbox_2d\": [394, 0, 509, 12], \"text\": \"CONDENSER\"},\n\t{\"bbox_2d\": [517, 0, 596, 12], \"text\": \"LINE\"},\n\t{\"bbox_2d\": [178, 192, 327, 238], \"text\": \"Figure\"},\n\t{\"bbox_2d\": [337, 192, 414, 238], \"text\": \"4.6-4\"},\n\t{\"bbox_2d\": [178, 257, 327, 302], \"text\": \"CPC System Simplified Sketch\"},\n\t{\"bbox_2d\": [178, 323, 282, 369], \"text\": \"4.6-28\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 436,
+   "seconds": 12.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    420,
+    316,
+    497,
+    335
+   ],
+   "text": "XV778"
+  },
+  {
+   "bbox_2d": [
+    556,
+    316,
+    621,
+    334
+   ],
+   "text": "XV723"
+  },
+  {
+   "bbox_2d": [
+    419,
+    355,
+    497,
+    374
+   ],
+   "text": "XV773"
+  },
+  {
+   "bbox_2d": [
+    556,
+    355,
+    621,
+    374
+   ],
+   "text": "XV723"
+  },
+  {
+   "bbox_2d": [
+    419,
+    394,
+    497,
+    413
+   ],
+   "text": "XV773"
+  },
+  {
+   "bbox_2d": [
+    556,
+    394,
+    621,
+    413
+   ],
+   "text": "XV69"
+  },
+  {
+   "bbox_2d": [
+    394,
+    0,
+    509,
+    12
+   ],
+   "text": "CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    517,
+    0,
+    596,
+    12
+   ],
+   "text": "LINE"
+  },
+  {
+   "bbox_2d": [
+    178,
+    192,
+    327,
+    238
+   ],
+   "text": "Figure"
+  },
+  {
+   "bbox_2d": [
+    337,
+    192,
+    414,
+    238
+   ],
+   "text": "4.6-4"
+  },
+  {
+   "bbox_2d": [
+    178,
+    257,
+    327,
+    302
+   ],
+   "text": "CPC System Simplified Sketch"
+  },
+  {
+   "bbox_2d": [
+    178,
+    323,
+    282,
+    369
+   ],
+   "text": "4.6-28"
+  }
+ ]
+}

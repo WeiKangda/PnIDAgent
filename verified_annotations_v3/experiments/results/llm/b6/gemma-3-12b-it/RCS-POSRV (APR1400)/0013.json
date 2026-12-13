@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Pump\", \"bbox\": [210, 200, 280, 350]},\n  {\"symbol\": \"Tank\", \"bbox\": [20, 200, 160, 350]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [500, 200, 550, 250]},\n  {\"symbol\": \"LT\", \"bbox\": [500, 350, 550, 400]},\n  {\"symbol\": \"LT\", \"bbox\": [500, 450, 550, 500]},\n  {\"symbol\": \"PT\", \"bbox\": [500, 550, 550, 600]},\n  {\"symbol\": \"PT\", \"bbox\": [500, 650, 550, 700]},\n  {\"symbol\": \"Heat Exchanger\", \"bbox\": [50, 500, 160, 650]},\n  {\"symbol\": \"SZ08\", \"bbox\": [600, 20, 700, 150]},\n  {\"symbol\": \"SZ07\", \"bbox\": [600, 170, 700, 220]},\n  {\"symbol\": \"PT\", \"bbox\": [10, 650, 60, 700]},\n  {\"symbol\": \"PT\", \"bbox\": [10, 750, 60, 800]},\n  {\"symbol\": \"Reducer\", \"bbox\": [20, 750, 160, 850]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 411,
+   "seconds": 38.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Pump",
+   "bbox": [
+    210,
+    200,
+    280,
+    350
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    20,
+    200,
+    160,
+    350
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    500,
+    200,
+    550,
+    250
+   ]
+  },
+  {
+   "symbol": "LT",
+   "bbox": [
+    500,
+    350,
+    550,
+    400
+   ]
+  },
+  {
+   "symbol": "LT",
+   "bbox": [
+    500,
+    450,
+    550,
+    500
+   ]
+  },
+  {
+   "symbol": "PT",
+   "bbox": [
+    500,
+    550,
+    550,
+    600
+   ]
+  },
+  {
+   "symbol": "PT",
+   "bbox": [
+    500,
+    650,
+    550,
+    700
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    50,
+    500,
+    160,
+    650
+   ]
+  },
+  {
+   "symbol": "SZ08",
+   "bbox": [
+    600,
+    20,
+    700,
+    150
+   ]
+  },
+  {
+   "symbol": "SZ07",
+   "bbox": [
+    600,
+    170,
+    700,
+    220
+   ]
+  },
+  {
+   "symbol": "PT",
+   "bbox": [
+    10,
+    650,
+    60,
+    700
+   ]
+  },
+  {
+   "symbol": "PT",
+   "bbox": [
+    10,
+    750,
+    60,
+    800
+   ]
+  },
+  {
+   "symbol": "Reducer",
+   "bbox": [
+    20,
+    750,
+    160,
+    850
+   ]
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 73, 145, 96], \"text\": \"TER DRAIN\"},\n\t{\"bbox_2d\": [0, 96, 145, 118], \"text\": \"TANK\"},\n\t{\"bbox_2d\": [252, 161, 400, 182], \"text\": \"HEATER DRAIN\"},\n\t{\"bbox_2d\": [252, 182, 400, 204], \"text\": \"PUMP\"},\n\t{\"bbox_2d\": [0, 388, 100, 410], \"text\": \"NUP\"},\n\t{\"bbox_2d\": [0, 410, 100, 432], \"text\": \"6E\"},\n\t{\"bbox_2d\": [252, 252, 270, 273], \"text\": \"X\"},\n\t{\"bbox_2d\": [252, 273, 270, 294], \"text\": \"Y\"},\n\t{\"bbox_2d\": [252, 476, 400, 498], \"text\": \"CONDENSATE\"},\n\t{\"bbox_2d\": [252, 498, 400, 520], \"text\": \"POLISHERS\"},\n\t{\"bbox_2d\": [252, 520, 400, 542], \"text\": \"M\"},\n\t{\"bbox_2d\": [252, 542, 400, 564], \"text\": \"M\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 406,
+   "seconds": 11.6,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 68, 134, 96], \"text\": \"TER DRAIN\"},\n\t{\"bbox_2d\": [0, 95, 131, 123], \"text\": \"TANK\"},\n\t{\"bbox_2d\": [0, 167, 131, 195], \"text\": \"HEATER DRAIN\"},\n\t{\"bbox_2d\": [0, 194, 131, 222], \"text\": \"PUMP\"},\n\t{\"bbox_2d\": [0, 374, 131, 402], \"text\": \"NUP\"},\n\t{\"bbox_2d\": [0, 529, 131, 557], \"text\": \"POLISHERS\"},\n\t{\"bbox_2d\": [0, 400, 131, 428], \"text\": \"6E\"},\n\t{\"bbox_2d\": [278, 256, 303, 283], \"text\": \"X\"},\n\t{\"bbox_2d\": [200, 255, 224, 283], \"text\": \"Y\"},\n\t{\"bbox_2d\": [198, 310, 224, 337], \"text\": \"5B\"},\n\t{\"bbox_2d\": [197, 371, 223, 398], \"text\": \"AE\"},\n\t{\"bbox_2d\": [278, 527, 388, 555], \"text\": \"CONDENSATE\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 401,
+   "seconds": 11.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    68,
+    134,
+    96
+   ],
+   "text": "TER DRAIN"
+  },
+  {
+   "bbox_2d": [
+    0,
+    95,
+    131,
+    123
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    0,
+    167,
+    131,
+    195
+   ],
+   "text": "HEATER DRAIN"
+  },
+  {
+   "bbox_2d": [
+    0,
+    194,
+    131,
+    222
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    0,
+    374,
+    131,
+    402
+   ],
+   "text": "NUP"
+  },
+  {
+   "bbox_2d": [
+    0,
+    529,
+    131,
+    557
+   ],
+   "text": "POLISHERS"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    131,
+    428
+   ],
+   "text": "6E"
+  },
+  {
+   "bbox_2d": [
+    278,
+    256,
+    303,
+    283
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    200,
+    255,
+    224,
+    283
+   ],
+   "text": "Y"
+  },
+  {
+   "bbox_2d": [
+    198,
+    310,
+    224,
+    337
+   ],
+   "text": "5B"
+  },
+  {
+   "bbox_2d": [
+    197,
+    371,
+    223,
+    398
+   ],
+   "text": "AE"
+  },
+  {
+   "bbox_2d": [
+    278,
+    527,
+    388,
+    555
+   ],
+   "text": "CONDENSATE"
+  }
+ ]
+}

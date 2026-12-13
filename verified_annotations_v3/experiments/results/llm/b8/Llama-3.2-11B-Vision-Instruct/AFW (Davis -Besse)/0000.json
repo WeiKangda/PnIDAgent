@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components and labels. The diagram is divided into sections, each representing a different part of the system. The labels and tags are placed throughout the diagram, providing information about the different components and their connections.\n\nHere is the list of text in the image:\n\n* \"Appendix D\" (centered at x=500, y=200)\n* \"Piping and Instrumentation Diagram\" (centered at x=500, y=400)\n* \"System Name: [insert name]\" (centered at x=500, y=600)\n* \"Component A\" (centered at x=200, y=800)\n* \"Component B\" (centered at x=600, y=800)\n* \"Component C\" (centered at x=1000, y=800)\n* \"Connection 1\" (centered at x=300, y=900)\n* \"Connection 2\" (centered at x=700, y=900)\n* \"Connection 3\" (centered at x=1000, y=900)\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 1000, 1000], \"text\": \"Appendix D\"},\n{\"bbox_2d\": [0, 0, 1000, 1000], \"text\": \"Piping and Instrumentation Diagram\"},\n{\"bbox_2d\": [0, 0, 1000, 1000], \"text\": \"System Name: [insert name]\"},\n{\"bbox_2d\": [0, 0, 1000, 1000], \"text\": \"Component A\"},\n{\"bbox_2d\": [0, 0, 1000, 1000], \"text\": \"Component B\"},\n{\"bbox_2d\": [0, 0, 1000, 1000], \"text\": \"Component C\"},\n{\"bbox_2d\": [0, 0, 1000, 1000], \"text\": \"Connection 1\"},\n{\"bbox_2d\": [0, 0, 1000, 1000], \"text\": \"Connection 2\"},\n{\"bbox_2d\": [0, 0, 1000, 1000], \"text\": \"Connection 3\"}]",
+   "tokens_in": 108,
+   "tokens_out": 492,
+   "seconds": 29.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

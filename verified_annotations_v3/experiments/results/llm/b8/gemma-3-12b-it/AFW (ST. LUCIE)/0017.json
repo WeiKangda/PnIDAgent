@@ -1,0 +1,168 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text for each label in the provided piping and instrumentation diagram:\n\n```json\n[\n  {\"bbox_2d\": [170, 880, 220, 920], \"text\": \"TD\"},\n  {\"bbox_2d\": [380, 880, 430, 920], \"text\": \"RC\"},\n  {\"bbox_2d\": [10, 10, 150, 150], \"text\": \"M\"},\n  {\"bbox_2d\": [200, 200, 300, 250], \"text\": \"Z\"},\n  {\"bbox_2d\": [200, 350, 300, 400], \"text\": \"Z\"},\n  {\"bbox_2d\": [200, 500, 300, 550], \"text\": \"Z\"},\n  {\"bbox_2d\": [200, 650, 300, 700], \"text\": \"Z\"},\n  {\"bbox_2d\": [200, 800, 300, 850], \"text\": \"Z\"},\n  {\"bbox_2d\": [200, 220, 250, 240], \"text\": \"X\"},\n  {\"bbox_2d\": [200, 370, 250, 390], \"text\": \"X\"},\n  {\"bbox_2d\": [200, 520, 250, 540], \"text\": \"X\"},\n  {\"bbox_2d\": [200, 670, 250, 690], \"text\": \"X\"},\n  {\"bbox_2d\": [200, 820, 250, 840], \"text\": \"X\"},\n  {\"bbox_2d\": [400, 200, 500, 250], \"text\": \"Z\"},\n  {\"bbox_2d\": [400, 350, 500, 400], \"text\": \"Z\"},\n  {\"bbox_2d\": [400, 220, 450, 240], \"text\": \"X\"},\n  {\"bbox_2d\": [400, 370, 450, 390], \"text\": \"X\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality and potential distortions.\n*   The bounding boxes are drawn around the text labels as closely as possible.",
+   "tokens_in": 371,
+   "tokens_out": 648,
+   "seconds": 58.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    880,
+    220,
+    920
+   ],
+   "text": "TD"
+  },
+  {
+   "bbox_2d": [
+    380,
+    880,
+    430,
+    920
+   ],
+   "text": "RC"
+  },
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    150
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    300,
+    250
+   ],
+   "text": "Z"
+  },
+  {
+   "bbox_2d": [
+    200,
+    350,
+    300,
+    400
+   ],
+   "text": "Z"
+  },
+  {
+   "bbox_2d": [
+    200,
+    500,
+    300,
+    550
+   ],
+   "text": "Z"
+  },
+  {
+   "bbox_2d": [
+    200,
+    650,
+    300,
+    700
+   ],
+   "text": "Z"
+  },
+  {
+   "bbox_2d": [
+    200,
+    800,
+    300,
+    850
+   ],
+   "text": "Z"
+  },
+  {
+   "bbox_2d": [
+    200,
+    220,
+    250,
+    240
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    200,
+    370,
+    250,
+    390
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    200,
+    520,
+    250,
+    540
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    200,
+    670,
+    250,
+    690
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    200,
+    820,
+    250,
+    840
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    250
+   ],
+   "text": "Z"
+  },
+  {
+   "bbox_2d": [
+    400,
+    350,
+    500,
+    400
+   ],
+   "text": "Z"
+  },
+  {
+   "bbox_2d": [
+    400,
+    220,
+    450,
+    240
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    400,
+    370,
+    450,
+    390
+   ],
+   "text": "X"
+  }
+ ]
+}

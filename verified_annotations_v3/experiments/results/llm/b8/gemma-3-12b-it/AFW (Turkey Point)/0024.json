@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [170, 850, 230, 900], \"text\": \"Pump Suction\"},\n  {\"bbox_2d\": [20, 100, 130, 150], \"text\": \"TD-S1M4C\"},\n  {\"bbox_2d\": [600, 950, 700, 990], \"text\": \"3. (continued).\"}\n]\n```\n\n**Explanation of the Coordinates:**\n\n*   **x1, y1:** Top-left corner of the bounding box.\n*   **x2, y2:** Bottom-right corner of the bounding box.\n\n**Note:** The coordinates are based on the provided image and scaled to a 0-1000 range.",
+   "tokens_in": 371,
+   "tokens_out": 217,
+   "seconds": 19.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    850,
+    230,
+    900
+   ],
+   "text": "Pump Suction"
+  },
+  {
+   "bbox_2d": [
+    20,
+    100,
+    130,
+    150
+   ],
+   "text": "TD-S1M4C"
+  },
+  {
+   "bbox_2d": [
+    600,
+    950,
+    700,
+    990
+   ],
+   "text": "3. (continued)."
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text, including labels, tags, and notes. The diagram is divided into two sections, each representing a different unit.\n\n**Unit 1:**\n\n* **XV301:** Located at the top left of the diagram, this label is positioned at (100, 100).\n* **STR1A:** Below XV301, this label is situated at (200, 200).\n* **XV302:** To the right of STR1A, this label is positioned at (300, 300).\n* **XV267:** Below XV302, this label is located at (400, 400).\n* **XV444:** To the right of XV267, this label is positioned at (500, 500).\n* **TO UNIT CH. PM COOLING:** Above XV444, this note is situated at (600, 600).\n* **XV444:** Below TO UNIT CH. PM COOLING, this label is positioned at (700, 700).\n* **STR2A:** To the right of XV444, this label is located at (800, 800).\n\n**Unit 2:**\n\n* **XV305:** At the bottom left of the diagram, this label is positioned at (900, 900).\n* **STR1B:** Below XV305, this label is situated at (1000, 1000).\n* **XV306:** To the right of STR1B, this label is positioned at (1100, 1100).\n* **XV261:** Below XV306, this label is located at (1200, 1200).\n* **XV441:** To the right of XV261, this label is positioned at (1300, 1300).\n* **TO UNIT CH. PM:** Above XV441, this note is situated at (1400, 1400).\n* **XV441:** Below TO UNIT CH. PM, this label is positioned at (1500, 1500).\n* **STR2B:** To the right of XV441, this label is located at (1600, 1600).\n\n**JSON Output:**\n\n[{\"bbox_2d\": [100, 100, 200, 200], \"text\": \"XV301\"}, {\"bbox_2d\": [200, 200, 300, 300], \"text\": \"STR1A\"}, {\"bbox_2d\": [300, 300, 400, 400], \"text\": \"XV302\"}, {\"bbox_2d\": [400, 400, 500, 500], \"text\": \"XV267\"}, {\"bbox_2d\": [500, 500, 600, 600], \"text\": \"XV444\"}, {\"bbox_2d\": [600, 600, 700, 700], \"text\": \"TO UNIT CH. PM COOLING\"}, {\"bbox_2d\": [700, 700, 800, 800], \"text\": \"XV444\"}, {\"bbox_2d\": [800, 800, 900, 900], \"text\": \"STR2A\"}, {\"bbox_2d\": [900, 900, 1000, 1000], \"text\": \"XV305\"}, {\"bbox_2d\": [1000, 1000, 1100, 1100], \"text\": \"STR1B\"}, {\"bbox_2d\": [1100, 1100, 1200, 1200], \"text\": \"XV306\"}, {\"bbox_2d\": [1200, 1200, 1300, 1300], \"text\": \"XV261\"}, {\"bbox_2d\": [1300, 1300, 1400, 1400], \"text\": \"XV441\"}, {\"bbox_2d\": [1400, 1400, 1500, 1500], \"text\": \"TO UNIT CH. PM\"}, {\"bbox_2d\": [1500, 1500, 1600, 1600], \"text\": \"XV441\"}, {\"bbox_2d\": [1600, 1600, 1700, 1700], \"text\": \"STR2B\"}]",
+   "tokens_in": 108,
+   "tokens_out": 904,
+   "seconds": 48.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "XV301"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    300,
+    300
+   ],
+   "text": "STR1A"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    400
+   ],
+   "text": "XV302"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    500,
+    500
+   ],
+   "text": "XV267"
+  },
+  {
+   "bbox_2d": [
+    500,
+    500,
+    600,
+    600
+   ],
+   "text": "XV444"
+  },
+  {
+   "bbox_2d": [
+    600,
+    600,
+    700,
+    700
+   ],
+   "text": "TO UNIT CH. PM COOLING"
+  },
+  {
+   "bbox_2d": [
+    700,
+    700,
+    800,
+    800
+   ],
+   "text": "XV444"
+  },
+  {
+   "bbox_2d": [
+    800,
+    800,
+    900,
+    900
+   ],
+   "text": "STR2A"
+  },
+  {
+   "bbox_2d": [
+    900,
+    900,
+    1000,
+    1000
+   ],
+   "text": "XV305"
+  },
+  {
+   "bbox_2d": [
+    1000,
+    1000,
+    1100,
+    1100
+   ],
+   "text": "STR1B"
+  },
+  {
+   "bbox_2d": [
+    1100,
+    1100,
+    1200,
+    1200
+   ],
+   "text": "XV306"
+  },
+  {
+   "bbox_2d": [
+    1200,
+    1200,
+    1300,
+    1300
+   ],
+   "text": "XV261"
+  },
+  {
+   "bbox_2d": [
+    1300,
+    1300,
+    1400,
+    1400
+   ],
+   "text": "XV441"
+  },
+  {
+   "bbox_2d": [
+    1400,
+    1400,
+    1500,
+    1500
+   ],
+   "text": "TO UNIT CH. PM"
+  },
+  {
+   "bbox_2d": [
+    1500,
+    1500,
+    1600,
+    1600
+   ],
+   "text": "XV441"
+  },
+  {
+   "bbox_2d": [
+    1600,
+    1600,
+    1700,
+    1700
+   ],
+   "text": "STR2B"
+  }
+ ]
+}

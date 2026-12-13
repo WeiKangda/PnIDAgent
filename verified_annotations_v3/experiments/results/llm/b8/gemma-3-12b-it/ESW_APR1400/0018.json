@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [131, 118, 223, 142], \"text\": \"CCWS\"},\n  {\"bbox_2d\": [381, 118, 473, 142], \"text\": \"CCWS\"},\n  {\"bbox_2d\": [131, 333, 223, 357], \"text\": \"CCWS\"},\n  {\"bbox_2d\": [381, 333, 473, 357], \"text\": \"CCWS\"},\n  {\"bbox_2d\": [212, 212, 328, 238], \"text\": \"CCWS HX\\nHE01B\"},\n  {\"bbox_2d\": [553, 118, 653, 223], \"text\": \"TO\\nULT\\nHEA\\nSIN\"},\n  {\"bbox_2d\": [131, 553, 223, 577], \"text\": \"CCWS\"},\n  {\"bbox_2d\": [381, 553, 473, 577], \"text\": \"CCWS\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 304,
+   "seconds": 28.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    131,
+    118,
+    223,
+    142
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    381,
+    118,
+    473,
+    142
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    131,
+    333,
+    223,
+    357
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    381,
+    333,
+    473,
+    357
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    212,
+    212,
+    328,
+    238
+   ],
+   "text": "CCWS HX\nHE01B"
+  },
+  {
+   "bbox_2d": [
+    553,
+    118,
+    653,
+    223
+   ],
+   "text": "TO\nULT\nHEA\nSIN"
+  },
+  {
+   "bbox_2d": [
+    131,
+    553,
+    223,
+    577
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    381,
+    553,
+    473,
+    577
+   ],
+   "text": "CCWS"
+  }
+ ]
+}

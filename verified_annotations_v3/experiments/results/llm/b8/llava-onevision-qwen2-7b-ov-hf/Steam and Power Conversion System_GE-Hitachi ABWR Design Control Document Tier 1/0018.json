@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\"bbox_2d\": [100, 100, 190, 200], \"text\": \"TO HOTWELL\"},\n    {\"bbox_2d\": [100, 200, 190, 300], \"text\": \"SJAEE\"},\n    {\"bbox_2d\": [100, 300, 190, 400], \"text\": \"GSC\"},\n    {\"bbox_2d\": [100, 400, 190, 500], \"text\": \"OFF-GAS\"},\n    {\"bbox_2d\": [100, 500, 190, 600], \"text\": \"OFF-GAS\"},\n    {\"bbox_2d\": [100, 600, 190, 700], \"text\": \"SJAEE\"},\n    {\"bbox_2d\": [100, 700, 190, 800], \"text\": \"SJAEE\"},\n    {\"bbox_2d\": [100, 800, 190, 900], \"text\": \"SJAEE\"},\n    {\"bbox_2d\": [100, 900, 190, 1000], \"text\": \"SJAEE\"}\n]\n```",
+   "tokens_in": 3810,
+   "tokens_out": 323,
+   "seconds": 10.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    190,
+    200
+   ],
+   "text": "TO HOTWELL"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    190,
+    300
+   ],
+   "text": "SJAEE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    190,
+    400
+   ],
+   "text": "GSC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    400,
+    190,
+    500
+   ],
+   "text": "OFF-GAS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    190,
+    600
+   ],
+   "text": "OFF-GAS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    190,
+    700
+   ],
+   "text": "SJAEE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    190,
+    800
+   ],
+   "text": "SJAEE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    800,
+    190,
+    900
+   ],
+   "text": "SJAEE"
+  },
+  {
+   "bbox_2d": [
+    100,
+    900,
+    190,
+    1000
+   ],
+   "text": "SJAEE"
+  }
+ ]
+}

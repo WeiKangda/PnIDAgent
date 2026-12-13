@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [643, 155, 812, 187], \"text\": \"13800-480V\"},\n\t{\"bbox_2d\": [643, 190, 684, 213], \"text\": \"TR\"},\n\t{\"bbox_2d\": [866, 370, 999, 394], \"text\": \"480V L\"},\n\t{\"bbox_2d\": [866, 580, 956, 604], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [930, 894, 999, 918], \"text\": \"TO\"},\n\t{\"bbox_2d\": [930, 918, 999, 942], \"text\": \"GEI\"},\n\t{\"bbox_2d\": [930, 942, 999, 966], \"text\": \"(DIV\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 253,
+   "seconds": 9.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    643,
+    155,
+    812,
+    187
+   ],
+   "text": "13800-480V"
+  },
+  {
+   "bbox_2d": [
+    643,
+    190,
+    684,
+    213
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    866,
+    370,
+    999,
+    394
+   ],
+   "text": "480V L"
+  },
+  {
+   "bbox_2d": [
+    866,
+    580,
+    956,
+    604
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    930,
+    894,
+    999,
+    918
+   ],
+   "text": "TO"
+  },
+  {
+   "bbox_2d": [
+    930,
+    918,
+    999,
+    942
+   ],
+   "text": "GEI"
+  },
+  {
+   "bbox_2d": [
+    930,
+    942,
+    999,
+    966
+   ],
+   "text": "(DIV"
+  }
+ ]
+}

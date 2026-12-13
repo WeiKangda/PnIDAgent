@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [170, 184, 203, 225], \"text\": \"L\"},\n\t{\"bbox_2d\": [216, 19, 285, 184], \"text\": \"Denotes segment boundary\"},\n\t{\"bbox_2d\": [395, 14, 450, 244], \"text\": \"Figure D-3.\"},\n\t{\"bbox_2d\": [0, 420, 172, 468], \"text\": \"CR-5500,\"},\n\t{\"bbox_2d\": [175, 420, 285, 468], \"text\": \"Vol. 1\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 183,
+   "seconds": 6.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    170,
+    184,
+    203,
+    225
+   ],
+   "text": "L"
+  },
+  {
+   "bbox_2d": [
+    216,
+    19,
+    285,
+    184
+   ],
+   "text": "Denotes segment boundary"
+  },
+  {
+   "bbox_2d": [
+    395,
+    14,
+    450,
+    244
+   ],
+   "text": "Figure D-3."
+  },
+  {
+   "bbox_2d": [
+    0,
+    420,
+    172,
+    468
+   ],
+   "text": "CR-5500,"
+  },
+  {
+   "bbox_2d": [
+    175,
+    420,
+    285,
+    468
+   ],
+   "text": "Vol. 1"
+  }
+ ]
+}

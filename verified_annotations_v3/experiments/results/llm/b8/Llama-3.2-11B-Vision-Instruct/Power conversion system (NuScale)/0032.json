@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located throughout the diagram, including labels, tags, and notes.\n\nHere are the coordinates and text for each line of text in the diagram:\n\n*   **MSS**: The text \"MSS\" is located at the top right of the diagram, near the center. The coordinates are (500, 200, 600, 300).\n*   **CFWS**: The text \"CFWS\" is located below the \"MSS\" text, also near the center. The coordinates are (500, 300, 600, 400).\n*   **From HP Heater**: The text \"From HP Heater\" is located above the \"IP Heater\" label, near the center. The coordinates are (400, 100, 600, 200).\n*   **IP Heater**: The text \"IP Heater\" is located below the \"From HP Heater\" text, near the center. The coordinates are (400, 200, 600, 300).\n*   **LP Heater**: The text \"LP Heater\" is located below the \"IP Heater\" label, near the center. The coordinates are (400, 300, 600, 400).\n*   **CFWS**: The text \"CFWS\" is located at the bottom right of the diagram, near the center. The coordinates are (500, 400, 600, 500).\n\nHere is the JSON output for the coordinates and text:\n\n[{\"bbox_2d\": [400, 100, 600, 200], \"text\": \"From HP Heater\"}, {\"bbox_2d\": [400, 200, 600, 300], \"text\": \"IP Heater\"}, {\"bbox_2d\": [400, 300, 600, 400], \"text\": \"LP Heater\"}, {\"bbox_2d\": [500, 200, 600, 300], \"text\": \"CFWS\"}, {\"bbox_2d\": [500, 400, 600, 500], \"text\": \"CFWS\"}, {\"bbox_2d\": [500, 200, 600, 300], \"text\": \"MSS\"}]\n\nNote that the coordinates are on a 0-1000 scale, with 0,0 being the top left corner and 1000,1000 being the bottom right corner.",
+   "tokens_in": 108,
+   "tokens_out": 497,
+   "seconds": 26.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    400,
+    100,
+    600,
+    200
+   ],
+   "text": "From HP Heater"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    600,
+    300
+   ],
+   "text": "IP Heater"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    600,
+    400
+   ],
+   "text": "LP Heater"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    600,
+    300
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    400,
+    600,
+    500
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    200,
+    600,
+    300
+   ],
+   "text": "MSS"
+  }
+ ]
+}

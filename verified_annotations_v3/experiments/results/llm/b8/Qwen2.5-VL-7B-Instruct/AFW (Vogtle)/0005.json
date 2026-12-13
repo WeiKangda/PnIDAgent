@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [304, 356, 387, 409], \"text\": \"FROM STEAM\"},\n\t{\"bbox_2d\": [304, 409, 387, 462], \"text\": \"GENERATOR 1\"},\n\t{\"bbox_2d\": [480, 356, 563, 409], \"text\": \"FROM STEAM\"},\n\t{\"bbox_2d\": [480, 409, 563, 462], \"text\": \"GENERATOR 2\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 149,
+   "seconds": 4.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    304,
+    356,
+    387,
+    409
+   ],
+   "text": "FROM STEAM"
+  },
+  {
+   "bbox_2d": [
+    304,
+    409,
+    387,
+    462
+   ],
+   "text": "GENERATOR 1"
+  },
+  {
+   "bbox_2d": [
+    480,
+    356,
+    563,
+    409
+   ],
+   "text": "FROM STEAM"
+  },
+  {
+   "bbox_2d": [
+    480,
+    409,
+    563,
+    462
+   ],
+   "text": "GENERATOR 2"
+  }
+ ]
+}

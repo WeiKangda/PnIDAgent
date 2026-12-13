@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [230, 100, 300, 200], \"label\": \"Central Chiller\"},\n  {\"bbox\": [230, 220, 300, 320], \"label\": \"Boric Acid Concentrator\"},\n  {\"bbox\": [230, 340, 300, 440], \"label\": \"C/R Tank Went Condenser\"},\n  {\"bbox\": [230, 460, 300, 560], \"label\": \"Sampling System\"},\n  {\"bbox\": [230, 580, 300, 680], \"label\": \"LRS Seal Water HX\"},\n  {\"bbox\": [230, 700, 300, 800], \"label\": \"Compound Bldg Water Chiller\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 216,
+   "seconds": 17.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    230,
+    100,
+    300,
+    200
+   ],
+   "label": "Central Chiller"
+  },
+  {
+   "bbox": [
+    230,
+    220,
+    300,
+    320
+   ],
+   "label": "Boric Acid Concentrator"
+  },
+  {
+   "bbox": [
+    230,
+    340,
+    300,
+    440
+   ],
+   "label": "C/R Tank Went Condenser"
+  },
+  {
+   "bbox": [
+    230,
+    460,
+    300,
+    560
+   ],
+   "label": "Sampling System"
+  },
+  {
+   "bbox": [
+    230,
+    580,
+    300,
+    680
+   ],
+   "label": "LRS Seal Water HX"
+  },
+  {
+   "bbox": [
+    230,
+    700,
+    300,
+    800
+   ],
+   "label": "Compound Bldg Water Chiller"
+  }
+ ]
+}

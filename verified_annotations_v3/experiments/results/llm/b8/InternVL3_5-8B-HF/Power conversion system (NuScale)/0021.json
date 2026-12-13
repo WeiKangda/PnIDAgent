@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 150, 30], \"text\": \"Mary Main\"},\n    {\"bbox_2d\": [10, 40, 150, 60], \"text\": \"Isolation\"},\n    {\"bbox_2d\": [10, 70, 150, 90], \"text\": \"Valves\"},\n    {\"bbox_2d\": [10, 100, 150, 120], \"text\": \"Steam Header\"},\n    {\"bbox_2d\": [10, 130, 150, 150], \"text\": \"Seismic Anchor\"},\n    {\"bbox_2d\": [10, 160, 150, 180], \"text\": \"Located at\"},\n    {\"bbox_2d\": [10, 190, 150, 210], \"text\": \"Entrance to\"},\n    {\"bbox_2d\": [10, 220, 150, 240], \"text\": \"RXB\"},\n    {\"bbox_2d\": [300, 10, 450, 30], \"text\": \"From Other Units\"},\n    {\"bbox_2d\": [550, 10, 650, 30], \"text\": \"ABS\"},\n    {\"bbox_2d\": [700, 10, 750, 30], \"text\": \"Steam Header\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 408,
+   "seconds": 15.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    30
+   ],
+   "text": "Mary Main"
+  },
+  {
+   "bbox_2d": [
+    10,
+    40,
+    150,
+    60
+   ],
+   "text": "Isolation"
+  },
+  {
+   "bbox_2d": [
+    10,
+    70,
+    150,
+    90
+   ],
+   "text": "Valves"
+  },
+  {
+   "bbox_2d": [
+    10,
+    100,
+    150,
+    120
+   ],
+   "text": "Steam Header"
+  },
+  {
+   "bbox_2d": [
+    10,
+    130,
+    150,
+    150
+   ],
+   "text": "Seismic Anchor"
+  },
+  {
+   "bbox_2d": [
+    10,
+    160,
+    150,
+    180
+   ],
+   "text": "Located at"
+  },
+  {
+   "bbox_2d": [
+    10,
+    190,
+    150,
+    210
+   ],
+   "text": "Entrance to"
+  },
+  {
+   "bbox_2d": [
+    10,
+    220,
+    150,
+    240
+   ],
+   "text": "RXB"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    450,
+    30
+   ],
+   "text": "From Other Units"
+  },
+  {
+   "bbox_2d": [
+    550,
+    10,
+    650,
+    30
+   ],
+   "text": "ABS"
+  },
+  {
+   "bbox_2d": [
+    700,
+    10,
+    750,
+    30
+   ],
+   "text": "Steam Header"
+  }
+ ]
+}

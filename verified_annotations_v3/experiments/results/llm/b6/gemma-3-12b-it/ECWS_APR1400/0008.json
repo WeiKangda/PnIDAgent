@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [150, 150, 180, 180]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 280, 180, 310]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 410, 180, 440]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 540, 180, 570]},\n  {\"symbol\": \"Pump\", \"bbox\": [250, 200, 400, 400]},\n  {\"symbol\": \"Tank\", \"bbox\": [100, 500, 250, 750]},\n  {\"symbol\": \"Valve\", \"bbox\": [420, 200, 450, 230]},\n  {\"symbol\": \"Valve\", \"bbox\": [420, 380, 450, 410]},\n  {\"symbol\": \"Electrical Symbol\", \"bbox\": [100, 100, 150, 200]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 289,
+   "seconds": 29.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    150,
+    180,
+    180
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    280,
+    180,
+    310
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    410,
+    180,
+    440
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    540,
+    180,
+    570
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    250,
+    200,
+    400,
+    400
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    100,
+    500,
+    250,
+    750
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    420,
+    200,
+    450,
+    230
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    420,
+    380,
+    450,
+    410
+   ]
+  },
+  {
+   "symbol": "Electrical Symbol",
+   "bbox": [
+    100,
+    100,
+    150,
+    200
+   ]
+  }
+ ]
+}

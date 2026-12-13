@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various symbols and lines. The diagram is drawn in black on a white background.\n\nHere are the coordinates and text of the labels, tags, and notes in the image:\n\n*   **Top-left corner:** The text \"P&ID\" is located at the top-left corner of the image. The bounding box coordinates for this text are [0, 0, 100, 100].\n*   **Bottom-left corner:** The text \"1\" is located at the bottom-left corner of the image. The bounding box coordinates for this text are [0, 900, 100, 1000].\n*   **Middle-left side:** The text \"2\" is located on the middle-left side of the image. The bounding box coordinates for this text are [200, 400, 300, 500].\n*   **Middle-right side:** The text \"3\" is located on the middle-right side of the image. The bounding box coordinates for this text are [600, 400, 700, 500].\n*   **Bottom-right corner:** The text \"4\" is located at the bottom-right corner of the image. The bounding box coordinates for this text are [800, 900, 900, 1000].\n\nThe image does not contain any vertical text. The text is all located on the horizontal axis of the image.\n\nHere is the JSON output for the coordinates and text of the labels, tags, and notes in the image:\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"P&ID\"}, {\"bbox_2d\": [0, 900, 100, 1000], \"text\": \"1\"}, {\"bbox_2d\": [200, 400, 300, 500], \"text\": \"2\"}, {\"bbox_2d\": [600, 400, 700, 500], \"text\": \"3\"}, {\"bbox_2d\": [800, 900, 900, 1000], \"text\": \"4\"}]",
+   "tokens_in": 108,
+   "tokens_out": 433,
+   "seconds": 24.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

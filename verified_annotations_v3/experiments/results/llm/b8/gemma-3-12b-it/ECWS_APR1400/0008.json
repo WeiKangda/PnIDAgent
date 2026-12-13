@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [131, 110, 183, 146], \"text\": \"V101A (V1001B)\"},\n  {\"bbox_2d\": [131, 152, 183, 188], \"text\": \"DRAIN\"},\n  {\"bbox_2d\": [131, 223, 183, 260], \"text\": \"ECW AIR SEPARATOR\"},\n  {\"bbox_2d\": [131, 295, 183, 332], \"text\": \"V1003A (V1003B)\"},\n  {\"bbox_2d\": [353, 110, 397, 146], \"text\": \"V1009A (V1009B)\"},\n  {\"bbox_2d\": [353, 223, 397, 260], \"text\": \"ECW PUMP PP01A (PP01B)\"},\n  {\"bbox_2d\": [353, 338, 397, 374], \"text\": \"V1013A\"},\n  {\"bbox_2d\": [576, 110, 610, 146], \"text\": \"V1010A (V1010B)\"},\n  {\"bbox_2d\": [576, 223, 610, 260], \"text\": \"V1014A (V1014B)\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 402,
+   "seconds": 36.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    131,
+    110,
+    183,
+    146
+   ],
+   "text": "V101A (V1001B)"
+  },
+  {
+   "bbox_2d": [
+    131,
+    152,
+    183,
+    188
+   ],
+   "text": "DRAIN"
+  },
+  {
+   "bbox_2d": [
+    131,
+    223,
+    183,
+    260
+   ],
+   "text": "ECW AIR SEPARATOR"
+  },
+  {
+   "bbox_2d": [
+    131,
+    295,
+    183,
+    332
+   ],
+   "text": "V1003A (V1003B)"
+  },
+  {
+   "bbox_2d": [
+    353,
+    110,
+    397,
+    146
+   ],
+   "text": "V1009A (V1009B)"
+  },
+  {
+   "bbox_2d": [
+    353,
+    223,
+    397,
+    260
+   ],
+   "text": "ECW PUMP PP01A (PP01B)"
+  },
+  {
+   "bbox_2d": [
+    353,
+    338,
+    397,
+    374
+   ],
+   "text": "V1013A"
+  },
+  {
+   "bbox_2d": [
+    576,
+    110,
+    610,
+    146
+   ],
+   "text": "V1010A (V1010B)"
+  },
+  {
+   "bbox_2d": [
+    576,
+    223,
+    610,
+    260
+   ],
+   "text": "V1014A (V1014B)"
+  }
+ ]
+}

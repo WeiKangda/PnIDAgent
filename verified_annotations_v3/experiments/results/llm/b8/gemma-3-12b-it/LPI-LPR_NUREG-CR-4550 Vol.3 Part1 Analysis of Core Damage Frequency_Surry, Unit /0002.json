@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [10, 10, 989, 50], \"text\": \"Piping and Instrumentation Diagram\"},\n  {\"bbox_2d\": [10, 550, 989, 600], \"text\": \"Equipment List\"},\n  {\"bbox_2d\": [10, 900, 989, 950], \"text\": \"Revision: 1\"},\n  {\"bbox_2d\": [10, 750, 989, 800], \"text\": \"Date: 2023-10-27\"}\n]\n```\n\n**Explanation of the coordinates:**\n\n*   `x1`: The x-coordinate of the top-left corner of the bounding box.\n*   `y1`: The y-coordinate of the top-left corner of the bounding box.\n*   `x2`: The x-coordinate of the bottom-right corner of the bounding box.\n*   `y2`: The y-coordinate of the bottom-right corner of the bounding box.\n\n**Note:** The coordinates are based on the provided image and scaled to a 0-1000 range.",
+   "tokens_in": 371,
+   "tokens_out": 304,
+   "seconds": 28.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    989,
+    50
+   ],
+   "text": "Piping and Instrumentation Diagram"
+  },
+  {
+   "bbox_2d": [
+    10,
+    550,
+    989,
+    600
+   ],
+   "text": "Equipment List"
+  },
+  {
+   "bbox_2d": [
+    10,
+    900,
+    989,
+    950
+   ],
+   "text": "Revision: 1"
+  },
+  {
+   "bbox_2d": [
+    10,
+    750,
+    989,
+    800
+   ],
+   "text": "Date: 2023-10-27"
+  }
+ ]
+}

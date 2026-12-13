@@ -1,0 +1,121 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 0, 34, 25], \"text\": \"5KV\"},\n\t{\"bbox_2d\": [37, 0, 86, 25], \"text\": \"SWGR\"},\n\t{\"bbox_2d\": [90, 0, 110, 25], \"text\": \"1N\"},\n\t{\"bbox_2d\": [0, 216, 20, 235], \"text\": \"MP\"},\n\t{\"bbox_2d\": [16, 240, 34, 259], \"text\": \"TR\"},\n\t{\"bbox_2d\": [42, 240, 108, 259], \"text\": \"4160-480V\"},\n\t{\"bbox_2d\": [112, 240, 130, 259], \"text\": \"TR\"},\n\t{\"bbox_2d\": [134, 240, 152, 259], \"text\": \"480V\"},\n\t{\"bbox_2d\": [156, 240, 174, 259], \"text\": \"LC\"},\n\t{\"bbox_2d\": [178, 240, 200, 259], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [280, 162, 322, 180], \"text\": \"M\"},\n\t{\"bbox_2d\": [326, 162, 440, 180], \"text\": \"CENTRAL CHILLER 03, 04\"},\n\t{\"bbox_2d\": [326, 184, 440, 202], \"text\": \"CENTRAL CHILLER WATER\"},\n\t{\"bbox_2d\": [326, 206, 410, 224], \"text\": \"PUMP 2\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 482,
+   "seconds": 17.7,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 4, 37, 29], \"text\": \"5KV\"},\n\t{\"bbox_2d\": [40, 4, 68, 29], \"text\": \"SWGR\"},\n\t{\"bbox_2d\": [71, 4, 88, 29], \"text\": \"1N\"},\n\t{\"bbox_2d\": [0, 217, 23, 242], \"text\": \"MP\"},\n\t{\"bbox_2d\": [133, 228, 196, 242], \"text\": \"4160-480V\"},\n\t{\"bbox_2d\": [199, 228, 225, 242], \"text\": \"TR\"},\n\t{\"bbox_2d\": [322, 165, 454, 184], \"text\": \"CENTRAL CHILLER 03, 04\"},\n\t{\"bbox_2d\": [322, 184, 454, 203], \"text\": \"CENTRAL CHILLER WATER\"},\n\t{\"bbox_2d\": [322, 203, 421, 221], \"text\": \"PUMP 2\"},\n\t{\"bbox_2d\": [133, 377, 161, 402], \"text\": \"MCC\"},\n\t{\"bbox_2d\": [133, 402, 191, 428], \"text\": \"480V LC\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 386,
+   "seconds": 14.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    4,
+    37,
+    29
+   ],
+   "text": "5KV"
+  },
+  {
+   "bbox_2d": [
+    40,
+    4,
+    68,
+    29
+   ],
+   "text": "SWGR"
+  },
+  {
+   "bbox_2d": [
+    71,
+    4,
+    88,
+    29
+   ],
+   "text": "1N"
+  },
+  {
+   "bbox_2d": [
+    0,
+    217,
+    23,
+    242
+   ],
+   "text": "MP"
+  },
+  {
+   "bbox_2d": [
+    133,
+    228,
+    196,
+    242
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    199,
+    228,
+    225,
+    242
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    322,
+    165,
+    454,
+    184
+   ],
+   "text": "CENTRAL CHILLER 03, 04"
+  },
+  {
+   "bbox_2d": [
+    322,
+    184,
+    454,
+    203
+   ],
+   "text": "CENTRAL CHILLER WATER"
+  },
+  {
+   "bbox_2d": [
+    322,
+    203,
+    421,
+    221
+   ],
+   "text": "PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    133,
+    377,
+    161,
+    402
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    133,
+    402,
+    191,
+    428
+   ],
+   "text": "480V LC"
+  }
+ ]
+}

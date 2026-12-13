@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 150, 280, 210], \"text\": \"NITROGEN\"},\n  {\"bbox_2d\": [230, 300, 280, 360], \"text\": \"DEMINERALIZED\"},\n  {\"bbox_2d\": [230, 450, 280, 510], \"text\": \"WATER\"},\n  {\"bbox_2d\": [230, 600, 360, 660], \"text\": \"AUXILIARY FEED\"},\n  {\"bbox_2d\": [230, 660, 360, 720], \"text\": \"STORAGE TANK\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 189,
+   "seconds": 16.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    150,
+    280,
+    210
+   ],
+   "text": "NITROGEN"
+  },
+  {
+   "bbox_2d": [
+    230,
+    300,
+    280,
+    360
+   ],
+   "text": "DEMINERALIZED"
+  },
+  {
+   "bbox_2d": [
+    230,
+    450,
+    280,
+    510
+   ],
+   "text": "WATER"
+  },
+  {
+   "bbox_2d": [
+    230,
+    600,
+    360,
+    660
+   ],
+   "text": "AUXILIARY FEED"
+  },
+  {
+   "bbox_2d": [
+    230,
+    660,
+    360,
+    720
+   ],
+   "text": "STORAGE TANK"
+  }
+ ]
+}

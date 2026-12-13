@@ -1,0 +1,33 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image is a black and white diagram of a piping and instrumentation system. The diagram is divided into two sections, with the left section showing a steam generator and the right section showing a distillation column. The diagram is labeled with various components, including \"STEAM GENERATOR 1-1\" and \"DI-STM-SUP\". \n\nTo find the coordinates of the text in the image, we can use the following steps:\n\n1. Identify the text: The text in the image is \"STEAM GENERATOR 1-1\" and \"DI-STM-SUP\".\n2. Determine the position of the text: The text is located in the middle of the diagram, with \"STEAM GENERATOR 1-1\" on the left side and \"DI-STM-SUP\" on the right side.\n3. Measure the coordinates: Using a ruler or measuring tool, we can measure the coordinates of the text in the image. The x-coordinate of the text is approximately 400-500, and the y-coordinate is approximately 200-300.\n\nBased on these measurements, we can create a JSON object that represents the text and its coordinates:\n\n```json\n[\n  {\n    \"bbox_2d\": [400, 200, 500, 300],\n    \"text\": \"STEAM GENERATOR 1-1\"\n  },\n  {\n    \"bbox_2d\": [600, 200, 800, 300],\n    \"text\": \"DI-STM-SUP\"\n  }\n]\n```\n\nThis JSON object represents the text and its coordinates in the image. The `bbox_2d` field represents the bounding box of the text, with the x-coordinate representing the leftmost point and the y-coordinate representing the topmost point. The `text` field represents the actual text that is being represented.",
+   "tokens_in": 108,
+   "tokens_out": 374,
+   "seconds": 20.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    300
+   ],
+   "text": "STEAM GENERATOR 1-1"
+  },
+  {
+   "bbox_2d": [
+    600,
+    200,
+    800,
+    300
+   ],
+   "text": "DI-STM-SUP"
+  }
+ ]
+}

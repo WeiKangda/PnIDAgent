@@ -1,0 +1,470 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [305, 60, 362, 130], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [402, 40, 458, 130], \"label\": \"valves\"},\n\t{\"bbox_2d\": [732, 110, 825, 180], \"label\": \"valves\"},\n\t{\"bbox_2d\": [732, 110, 825, 180], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [958, 275, 1000, 355], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [958, 485, 1000, 565], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [500, 600, 550, 680], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [500, 600, 550, 680], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [500, 600, 550, 680], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [500, 600, 550, 680], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [500, 600, 550, 680], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [500, 600, 550, 680], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [500, 600, 550, 680], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [500, 600, 550, 680], \"label\": \"flanges\"},\n\t{\"bbox_2d\": [500, 600, 550, 680], \"label\": \"flanges",
+   "tokens_in": 461,
+   "tokens_out": 512,
+   "seconds": 20.2,
+   "stopped_loop": true
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [305, 60, 365, 135], \"label\": \"valves\"},\n\t{\"bbox_2d\": [401, 42, 455, 135], \"label\": \"valves\"},\n\t{\"bbox_2d\": [719, 118, 780, 192], \"label\": \"valves\"},\n\t{\"bbox_2d\": [788, 312, 999, 885], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [958, 497, 999, 613], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [958, 280, 999, 383], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [688, 627, 752, 700], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [788, 678, 852, 750], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [788, 770, 852, 842], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [788, 862, 852, 934], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [688, 538, 752, 610], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [688, 446, 752, 518], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [688, 354, 752, 426], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [688, 262, 752, 334], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [688, 170, 752, 242], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [688, 85, 752, 157], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [688, 0, 752, 72], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [596, 627, 660, 700], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [596, 538, 660, 610], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [596, 446, 660, 518], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [596, 354, 660, 426], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [596, 262, 660, 334], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [596, 170, 660, 242], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [596, 85, 660, 157], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [596, 0, 660, 72], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [494, 627, 558, 700], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [494, 538, 558, 610], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [494, 446, 558, 518], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [494, 354, 558, 426], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [494, 262, 558, 334], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [494, 170, 558, 242], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [494, 85, 558, 157], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [494, 0, 558, 72], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [392, 627, 456, 700], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [392, 538, 456, 610], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [392, 446, 456, 518], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [392, 354, 456, 426], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [392, 262, 456, 334], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [392, 170, 456, 242], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [392, 85, 456, 157], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [392, 0, 456, 72], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [290, 627, 354, 700], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [290, 538, 354, 610], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [290, 446, 354, 518], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [290, 354, 354, 426], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [290, 262, 354, 334], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [290, 170, 354, 242], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [290, 85, 354, 157], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [290, 0, 354, 72], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [188, 627, 252, 700], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [188, 538, 252, 610], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [188, 446, 252, 518], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [188, 354, 252, 426], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [188, 262, 252, 334], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [188, 170, 252, 242], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [188, 85, 252, 157], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [188, 0, 252, 72], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [90, 627, 154, 700], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [90, 538, 154, 610], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [90, 446, 154, 518], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [90, 354, 154, 426], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [90, 262, 154, 334], \"label\": \"reducers\"},\n\t{\"bbox_2d\": [90, 170, 154, 2",
+   "tokens_in": 461,
+   "tokens_out": 2048,
+   "seconds": 81.6,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [308, 61, 364, 130], \"label\": \"valves\"},\n\t{\"bbox_2d\": [400, 38, 453, 130], \"label\": \"check valves\"},\n\t{\"bbox_2d\": [958, 276, 1000, 359], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [958, 491, 1000, 574], \"label\": \"pumps\"},\n\t{\"bbox_2d\": [522, 612, 576, 703], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [576, 612, 630, 703], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [630, 612, 684, 703], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [684, 612, 738, 703], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [738, 612, 792, 703], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [792, 612, 846, 703], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [846, 612, 900, 703], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [900, 612, 954, 703], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [954, 612, 1008, 703], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [522, 703, 576, 794], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [576, 703, 630, 794], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [630, 703, 684, 794], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [684, 703, 738, 794], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [738, 703, 792, 794], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [792, 703, 846, 794], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [846, 703, 900, 794], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [900, 703, 954, 794], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [954, 703, 1008, 794], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [522, 794, 576, 885], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [576, 794, 630, 885], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [630, 794, 684, 885], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [684, 794, 738, 885], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [738, 794, 792, 885], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [792, 794, 846, 885], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [846, 794, 900, 885], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [900, 794, 954, 885], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [954, 794, 1008, 885], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [522, 885, 576, 976], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [576, 885, 630, 976], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [630, 885, 684, 976], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [684, 885, 738, 976], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [738, 885, 792, 976], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [792, 885, 846, 976], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [846, 885, 900, 976], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [900, 885, 954, 976], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [954, 885, 1008, 976], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [522, 976, 576, 1067], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [576, 976, 630, 1067], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [630, 976, 684, 1067], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [684, 976, 738, 1067], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [738, 976, 792, 1067], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [792, 976, 846, 1067], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [846, 976, 900, 1067], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [900, 976, 954, 1067], \"label\": \"instruments\"},\n\t{\"bbox_2d\": [954, 976, 1008, 1067], \"label\": \"instruments\"}\n]\n```",
+   "tokens_in": 461,
+   "tokens_out": 1687,
+   "seconds": 73.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    308,
+    61,
+    364,
+    130
+   ],
+   "label": "valves"
+  },
+  {
+   "bbox_2d": [
+    400,
+    38,
+    453,
+    130
+   ],
+   "label": "check valves"
+  },
+  {
+   "bbox_2d": [
+    958,
+    276,
+    1000,
+    359
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    958,
+    491,
+    1000,
+    574
+   ],
+   "label": "pumps"
+  },
+  {
+   "bbox_2d": [
+    522,
+    612,
+    576,
+    703
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    576,
+    612,
+    630,
+    703
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    630,
+    612,
+    684,
+    703
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    684,
+    612,
+    738,
+    703
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    738,
+    612,
+    792,
+    703
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    792,
+    612,
+    846,
+    703
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    846,
+    612,
+    900,
+    703
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    900,
+    612,
+    954,
+    703
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    954,
+    612,
+    1008,
+    703
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    522,
+    703,
+    576,
+    794
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    576,
+    703,
+    630,
+    794
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    630,
+    703,
+    684,
+    794
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    684,
+    703,
+    738,
+    794
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    738,
+    703,
+    792,
+    794
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    792,
+    703,
+    846,
+    794
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    846,
+    703,
+    900,
+    794
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    900,
+    703,
+    954,
+    794
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    954,
+    703,
+    1008,
+    794
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    522,
+    794,
+    576,
+    885
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    576,
+    794,
+    630,
+    885
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    630,
+    794,
+    684,
+    885
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    684,
+    794,
+    738,
+    885
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    738,
+    794,
+    792,
+    885
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    792,
+    794,
+    846,
+    885
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    846,
+    794,
+    900,
+    885
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    900,
+    794,
+    954,
+    885
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    954,
+    794,
+    1008,
+    885
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    522,
+    885,
+    576,
+    976
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    576,
+    885,
+    630,
+    976
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    630,
+    885,
+    684,
+    976
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    684,
+    885,
+    738,
+    976
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    738,
+    885,
+    792,
+    976
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    792,
+    885,
+    846,
+    976
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    846,
+    885,
+    900,
+    976
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    900,
+    885,
+    954,
+    976
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    954,
+    885,
+    1008,
+    976
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    522,
+    976,
+    576,
+    1067
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    576,
+    976,
+    630,
+    1067
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    630,
+    976,
+    684,
+    1067
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    684,
+    976,
+    738,
+    1067
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    738,
+    976,
+    792,
+    1067
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    792,
+    976,
+    846,
+    1067
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    846,
+    976,
+    900,
+    1067
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    900,
+    976,
+    954,
+    1067
+   ],
+   "label": "instruments"
+  },
+  {
+   "bbox_2d": [
+    954,
+    976,
+    1008,
+    1067
+   ],
+   "label": "instruments"
+  }
+ ]
+}

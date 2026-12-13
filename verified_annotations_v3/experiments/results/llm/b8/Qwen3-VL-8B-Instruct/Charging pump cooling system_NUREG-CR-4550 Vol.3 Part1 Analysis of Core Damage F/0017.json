@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [135, 230, 270, 272], \"text\": \"PS107\"},\n\t{\"bbox_2d\": [252, 302, 380, 340], \"text\": \"XV129\"},\n\t{\"bbox_2d\": [115, 388, 250, 430], \"text\": \"CV130\"},\n\t{\"bbox_2d\": [478, 192, 540, 538], \"text\": \"TO DISCHARGE CANAL\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 154,
+   "seconds": 6.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    135,
+    230,
+    270,
+    272
+   ],
+   "text": "PS107"
+  },
+  {
+   "bbox_2d": [
+    252,
+    302,
+    380,
+    340
+   ],
+   "text": "XV129"
+  },
+  {
+   "bbox_2d": [
+    115,
+    388,
+    250,
+    430
+   ],
+   "text": "CV130"
+  },
+  {
+   "bbox_2d": [
+    478,
+    192,
+    540,
+    538
+   ],
+   "text": "TO DISCHARGE CANAL"
+  }
+ ]
+}

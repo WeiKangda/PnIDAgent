@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"flange\", \"bbox\": [160, 100, 200, 140]},\n  {\"symbol\": \"flange\", \"bbox\": [280, 100, 320, 140]},\n  {\"symbol\": \"pump\", \"bbox\": [400, 100, 540, 220]},\n  {\"symbol\": \"tank\", \"bbox\": [600, 100, 780, 280]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [100, 300, 280, 450]},\n  {\"symbol\": \"flange\", \"bbox\": [120, 300, 160, 340]},\n  {\"symbol\": \"flange\", \"bbox\": [260, 300, 300, 340]},\n  {\"symbol\": \"flange\", \"bbox\": [120, 450, 160, 490]},\n  {\"symbol\": \"flange\", \"bbox\": [260, 450, 300, 490]},\n  {\"symbol\": \"valve\", \"bbox\": [100, 550, 180, 650]},\n  {\"symbol\": \"valve\", \"bbox\": [260, 550, 340, 650]},\n  {\"symbol\": \"flange\", \"bbox\": [100, 650, 160, 690]},\n  {\"symbol\": \"flange\", \"bbox\": [260, 650, 300, 690]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 421,
+   "seconds": 38.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "flange",
+   "bbox": [
+    160,
+    100,
+    200,
+    140
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    280,
+    100,
+    320,
+    140
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    400,
+    100,
+    540,
+    220
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    600,
+    100,
+    780,
+    280
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    100,
+    300,
+    280,
+    450
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    120,
+    300,
+    160,
+    340
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    260,
+    300,
+    300,
+    340
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    120,
+    450,
+    160,
+    490
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    260,
+    450,
+    300,
+    490
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    100,
+    550,
+    180,
+    650
+   ]
+  },
+  {
+   "symbol": "valve",
+   "bbox": [
+    260,
+    550,
+    340,
+    650
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    100,
+    650,
+    160,
+    690
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    260,
+    650,
+    300,
+    690
+   ]
+  }
+ ]
+}

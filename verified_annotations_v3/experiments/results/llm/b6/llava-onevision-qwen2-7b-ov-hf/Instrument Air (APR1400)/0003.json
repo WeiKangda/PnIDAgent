@@ -1,0 +1,43 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"dashed_line\",\n        \"x1\": 100,\n        \"y1\": 100,\n        \"x2\": 900,\n        \"y2\": 100\n    },\n    {\n        \"type\": \"dashed_line\",\n        \"x1\": 100,\n        \"y1\": 100,\n        \"x2\": 100,\n        \"y2\": 900\n    },\n    {\n        \"type\": \"dashed_line\",\n        \"x1\": 900,\n        \"y1\": 100,\n        \"x2\": 100,\n        \"y2\": 900\n    },\n    {\n        \"type\": \"dashed_line\",\n        \"x1\": 900,\n        \"y1\": 100,\n        \"x2\": 100,\n        \"y2\": 100\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 219,
+   "seconds": 7.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "dashed_line",
+   "x1": 100,
+   "y1": 100,
+   "x2": 900,
+   "y2": 100
+  },
+  {
+   "type": "dashed_line",
+   "x1": 100,
+   "y1": 100,
+   "x2": 100,
+   "y2": 900
+  },
+  {
+   "type": "dashed_line",
+   "x1": 900,
+   "y1": 100,
+   "x2": 100,
+   "y2": 900
+  },
+  {
+   "type": "dashed_line",
+   "x1": 900,
+   "y1": 100,
+   "x2": 100,
+   "y2": 100
+  }
+ ]
+}

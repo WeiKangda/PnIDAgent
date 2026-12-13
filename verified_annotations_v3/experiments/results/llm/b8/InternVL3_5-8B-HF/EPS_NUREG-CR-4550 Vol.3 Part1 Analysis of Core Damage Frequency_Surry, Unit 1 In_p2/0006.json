@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [100, 130, 200, 160], \"text\": \"FE9BE\"},\n    {\"bbox_2d\": [450, 270, 550, 300], \"text\": \"TRANSFORMER\"},\n    {\"bbox_2d\": [450, 290, 550, 320], \"text\": \"1B1-1\"},\n    {\"bbox_2d\": [450, 410, 550, 440], \"text\": \"RECTIFIER\"},\n    {\"bbox_2d\": [450, 430, 550, 460], \"text\": \"ASSEMBLY\"},\n    {\"bbox_2d\": [450, 270, 550, 300], \"text\": \"UPS 1B\"},\n    {\"bbox_2d\": [450, 250, 550, 280], \"text\": \"\"}\n]\n```\n\nNote: The coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 300,
+   "seconds": 11.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    130,
+    200,
+    160
+   ],
+   "text": "FE9BE"
+  },
+  {
+   "bbox_2d": [
+    450,
+    270,
+    550,
+    300
+   ],
+   "text": "TRANSFORMER"
+  },
+  {
+   "bbox_2d": [
+    450,
+    290,
+    550,
+    320
+   ],
+   "text": "1B1-1"
+  },
+  {
+   "bbox_2d": [
+    450,
+    410,
+    550,
+    440
+   ],
+   "text": "RECTIFIER"
+  },
+  {
+   "bbox_2d": [
+    450,
+    430,
+    550,
+    460
+   ],
+   "text": "ASSEMBLY"
+  },
+  {
+   "bbox_2d": [
+    450,
+    270,
+    550,
+    300
+   ],
+   "text": "UPS 1B"
+  },
+  {
+   "bbox_2d": [
+    450,
+    250,
+    550,
+    280
+   ],
+   "text": ""
+  }
+ ]
+}

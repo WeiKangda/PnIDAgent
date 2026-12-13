@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [271, 100, 729, 250], \"text\": \"APR1400 DCD TIER 1\"},\n  {\"bbox_2d\": [100, 750, 150, 800], \"text\": \"V0045\"},\n  {\"bbox_2d\": [850, 750, 900, 800], \"text\": \"CCWS\"},\n  {\"bbox_2d\": [350, 600, 400, 650], \"text\": \"PDIT\"},\n  {\"bbox_2d\": [350, 550, 400, 600], \"text\": \"F\"},\n  {\"bbox_2d\": [100, 700, 150, 750], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 229,
+   "seconds": 21.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    271,
+    100,
+    729,
+    250
+   ],
+   "text": "APR1400 DCD TIER 1"
+  },
+  {
+   "bbox_2d": [
+    100,
+    750,
+    150,
+    800
+   ],
+   "text": "V0045"
+  },
+  {
+   "bbox_2d": [
+    850,
+    750,
+    900,
+    800
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    350,
+    600,
+    400,
+    650
+   ],
+   "text": "PDIT"
+  },
+  {
+   "bbox_2d": [
+    350,
+    550,
+    400,
+    600
+   ],
+   "text": "F"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    150,
+    750
+   ],
+   "text": "M"
+  }
+ ]
+}

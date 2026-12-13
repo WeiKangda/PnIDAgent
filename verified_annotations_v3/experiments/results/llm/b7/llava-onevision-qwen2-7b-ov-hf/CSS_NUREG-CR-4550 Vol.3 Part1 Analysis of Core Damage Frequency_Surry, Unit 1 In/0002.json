@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every straight segment of pipe line in this piping and instrumentation diagram (solid horizontal or vertical lines that carry the process fluid; not dashed signal lines, not the drawing border, not text), output the bbox coordinates of each segment in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"x1\": 494,\n        \"x2\": 694,\n        \"y1\": 344,\n        \"y2\": 494\n    },\n    {\n        \"x1\": 694,\n        \"x2\": 894,\n        \"y1\": 344,\n        \"y2\": 494\n    },\n    {\n        \"x1\": 894,\n        \"x2\": 1000,\n        \"y1\": 344,\n        \"y2\": 494\n    },\n    {\n        \"x1\": 494,\n        \"x2\": 694,\n        \"y1\": 494,\n        \"y2\": 644\n    },\n    {\n        \"x1\": 694,\n        \"x2\": 894,\n        \"y1\": 494,\n        \"y2\": 644\n    },\n    {\n        \"x1\": 894,\n        \"x2\": 1000,\n        \"y1\": 494,\n        \"y2\": 644\n    },\n    {\n        \"x1\": 494,\n        \"x2\": 694,\n        \"y1\": 644,\n        \"y2\": 794\n    },\n    {\n        \"x1\": 694,\n        \"x2\": 894,\n        \"y1\": 644,\n        \"y2\": 794\n    },\n    {\n        \"x1\": 894,\n        \"x2\": 1000,\n        \"y1\": 644,\n        \"y2\": 794\n    },\n    {\n        \"x1\": 494,\n        \"x2\": 694,\n        \"y1\": 794,\n        \"y2\": 944\n    },\n    {\n        \"x1\": 694,\n        \"x2\": 894,\n        \"y1\": 794,\n        \"y2\": 944\n    },\n    {\n        \"x1\": 894,\n        \"x2\": 1000,\n        \"y1\": 794,\n        \"y2\": 944\n    }\n]\n```",
+   "tokens_in": 3797,
+   "tokens_out": 539,
+   "seconds": 16.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "x1": 494,
+   "x2": 694,
+   "y1": 344,
+   "y2": 494
+  },
+  {
+   "x1": 694,
+   "x2": 894,
+   "y1": 344,
+   "y2": 494
+  },
+  {
+   "x1": 894,
+   "x2": 1000,
+   "y1": 344,
+   "y2": 494
+  },
+  {
+   "x1": 494,
+   "x2": 694,
+   "y1": 494,
+   "y2": 644
+  },
+  {
+   "x1": 694,
+   "x2": 894,
+   "y1": 494,
+   "y2": 644
+  },
+  {
+   "x1": 894,
+   "x2": 1000,
+   "y1": 494,
+   "y2": 644
+  },
+  {
+   "x1": 494,
+   "x2": 694,
+   "y1": 644,
+   "y2": 794
+  },
+  {
+   "x1": 694,
+   "x2": 894,
+   "y1": 644,
+   "y2": 794
+  },
+  {
+   "x1": 894,
+   "x2": 1000,
+   "y1": 644,
+   "y2": 794
+  },
+  {
+   "x1": 494,
+   "x2": 694,
+   "y1": 794,
+   "y2": 944
+  },
+  {
+   "x1": 694,
+   "x2": 894,
+   "y1": 794,
+   "y2": 944
+  },
+  {
+   "x1": 894,
+   "x2": 1000,
+   "y1": 794,
+   "y2": 944
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 150, 50], \"text\": \"3\"},\n    {\"bbox_2d\": [10, 60, 150, 100], \"text\": \"ECW AIR SEPARATOR\"},\n    {\"bbox_2d\": [10, 110, 150, 150], \"text\": \"TKQ2A\"},\n    {\"bbox_2d\": [10, 160, 150, 200], \"text\": \"(TKQ2B)\"},\n    {\"bbox_2d\": [200, 10, 300, 50], \"text\": \"V1013A\"},\n    {\"bbox_2d\": [200, 60, 300, 100], \"text\": \"V1013B\"},\n    {\"bbox_2d\": [350, 10, 450, 50], \"text\": \"ECW PUMP\"},\n    {\"bbox_2d\": [350, 60, 450, 100], \"text\": \"PP01A\"},\n    {\"bbox_2d\": [350, 110, 450, 150], \"text\": \"(PP01B)\"},\n    {\"bbox_2d\": [500, 10, 600, 50], \"text\": \"ECW PUMP\"},\n    {\"bbox_2d\": [500, 60, 600, 100], \"text\": \"PP02A\"},\n    {\"bbox_2d\": [500, 110, 600, 150], \"text\": \"(PP02B)\"},\n    {\"bbox_2d\": [650, 10, 750, 50], \"text\": \"V1014A\"},\n    {\"bbox_2d\": [650, 60, 750, 100], \"text\": \"(V1014B)\"},\n    {\"bbox_2d\": [800, 10, 900, 50], \"text\": \"ECW\"},\n    {\"bbox_2d\": [800, 60, 900, 100], \"text\": \"PUMP\"},\n    {\"bbox_2d\": [800, 110, 900, 150], \"text\": \"PP01A\"},\n    {\"bbox_2d\": [800, 160, 900, 200], \"text\": \"(PP01B)\"},\n    {\"bbox_2d\": [800, 210, 900, 250], \"text\": \"ECW\"},\n    {\"bbox_2d\": [800, 260, 900, 300], \"text\": \"PUMP\"},\n    {\"bbox_2d\": [800, 310, 900, 350], \"text\": \"PP02A\"},\n    {\"bbox_2d\": [800, 360, 900, 400], \"text\": \"(PP02B)\"},\n    {\"bbox_2d\": [800, 410, 900, 450], \"text\": \"V1014A\"},\n    {\"bbox_2d\": [800, 460, 900, 500], \"text\": \"(V1014B)\"},\n    {\"bbox_2d\": [800, 510, 900, 550], \"text\": \"ECW\"},\n    {\"bbox_2d\": [800, 560, 900, 600], \"text\": \"PUMP\"},\n    {\"bbox_2d\": [800, 610, 900, 650], \"text\": \"PP01A\"},\n    {\"bbox_2d\": [800, 660, 900, 700], \"text\": \"(PP01B)\"},\n    {\"bbox_2d\": [800, 710, 900, 750], \"text\": \"ECW\"},\n    {\"bbox_2d\": [800, 760, 900, 800], \"text\": \"PUMP\"},\n    {\"bbox_2d\": [800, 810, 900, 850], \"text\": \"PP02A\"},\n    {\"bbox_2d\": [800, 860, 900, 900], \"text\": \"(PP02B)\"},\n    {\"bbox_2d\": [800, 910, 900, 950], \"text\": \"V1014A\"},\n    {\"bbox_2d\": [800, 960, 900, 1000], \"text\": \"(V1014B)\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 1271,
+   "seconds": 50.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    50
+   ],
+   "text": "3"
+  },
+  {
+   "bbox_2d": [
+    10,
+    60,
+    150,
+    100
+   ],
+   "text": "ECW AIR SEPARATOR"
+  },
+  {
+   "bbox_2d": [
+    10,
+    110,
+    150,
+    150
+   ],
+   "text": "TKQ2A"
+  },
+  {
+   "bbox_2d": [
+    10,
+    160,
+    150,
+    200
+   ],
+   "text": "(TKQ2B)"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    300,
+    50
+   ],
+   "text": "V1013A"
+  },
+  {
+   "bbox_2d": [
+    200,
+    60,
+    300,
+    100
+   ],
+   "text": "V1013B"
+  },
+  {
+   "bbox_2d": [
+    350,
+    10,
+    450,
+    50
+   ],
+   "text": "ECW PUMP"
+  },
+  {
+   "bbox_2d": [
+    350,
+    60,
+    450,
+    100
+   ],
+   "text": "PP01A"
+  },
+  {
+   "bbox_2d": [
+    350,
+    110,
+    450,
+    150
+   ],
+   "text": "(PP01B)"
+  },
+  {
+   "bbox_2d": [
+    500,
+    10,
+    600,
+    50
+   ],
+   "text": "ECW PUMP"
+  },
+  {
+   "bbox_2d": [
+    500,
+    60,
+    600,
+    100
+   ],
+   "text": "PP02A"
+  },
+  {
+   "bbox_2d": [
+    500,
+    110,
+    600,
+    150
+   ],
+   "text": "(PP02B)"
+  },
+  {
+   "bbox_2d": [
+    650,
+    10,
+    750,
+    50
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    650,
+    60,
+    750,
+    100
+   ],
+   "text": "(V1014B)"
+  },
+  {
+   "bbox_2d": [
+    800,
+    10,
+    900,
+    50
+   ],
+   "text": "ECW"
+  },
+  {
+   "bbox_2d": [
+    800,
+    60,
+    900,
+    100
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    800,
+    110,
+    900,
+    150
+   ],
+   "text": "PP01A"
+  },
+  {
+   "bbox_2d": [
+    800,
+    160,
+    900,
+    200
+   ],
+   "text": "(PP01B)"
+  },
+  {
+   "bbox_2d": [
+    800,
+    210,
+    900,
+    250
+   ],
+   "text": "ECW"
+  },
+  {
+   "bbox_2d": [
+    800,
+    260,
+    900,
+    300
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    800,
+    310,
+    900,
+    350
+   ],
+   "text": "PP02A"
+  },
+  {
+   "bbox_2d": [
+    800,
+    360,
+    900,
+    400
+   ],
+   "text": "(PP02B)"
+  },
+  {
+   "bbox_2d": [
+    800,
+    410,
+    900,
+    450
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    800,
+    460,
+    900,
+    500
+   ],
+   "text": "(V1014B)"
+  },
+  {
+   "bbox_2d": [
+    800,
+    510,
+    900,
+    550
+   ],
+   "text": "ECW"
+  },
+  {
+   "bbox_2d": [
+    800,
+    560,
+    900,
+    600
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    800,
+    610,
+    900,
+    650
+   ],
+   "text": "PP01A"
+  },
+  {
+   "bbox_2d": [
+    800,
+    660,
+    900,
+    700
+   ],
+   "text": "(PP01B)"
+  },
+  {
+   "bbox_2d": [
+    800,
+    710,
+    900,
+    750
+   ],
+   "text": "ECW"
+  },
+  {
+   "bbox_2d": [
+    800,
+    760,
+    900,
+    800
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    800,
+    810,
+    900,
+    850
+   ],
+   "text": "PP02A"
+  },
+  {
+   "bbox_2d": [
+    800,
+    860,
+    900,
+    900
+   ],
+   "text": "(PP02B)"
+  },
+  {
+   "bbox_2d": [
+    800,
+    910,
+    900,
+    950
+   ],
+   "text": "V1014A"
+  },
+  {
+   "bbox_2d": [
+    800,
+    960,
+    900,
+    1000
+   ],
+   "text": "(V1014B)"
+  }
+ ]
+}

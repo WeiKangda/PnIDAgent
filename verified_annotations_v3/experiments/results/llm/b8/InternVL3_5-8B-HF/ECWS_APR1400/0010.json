@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [300, 100, 400, 150], \"text\": \"1.ECWS CONSISTS OF TWO MECHANICAL DIVISIONS ONLY ONE OF TWO DIVISIONS IS SHOWN.\"},\n    {\"bbox_2d\": [450, 100, 550, 150], \"text\": \"2.THE PARENTHESES INDICATE THE OTHER DIVISION.\"},\n    {\"bbox_2d\": [100, 500, 200, 550], \"text\": \"ESSENTIAL CHILLER\"},\n    {\"bbox_2d\": [100, 550, 200, 600], \"text\": \"V1020A\"},\n    {\"bbox_2d\": [100, 600, 200, 650], \"text\": \"(V1020B)\"},\n    {\"bbox_2d\": [100, 650, 200, 700], \"text\": \"CH01B\"},\n    {\"bbox_2d\": [100, 700, 200, 750], \"text\": \"ESSENTIAL CHILLER\"},\n    {\"bbox_2d\": [100, 750, 200, 800], \"text\": \"V1024A\"},\n    {\"bbox_2d\": [100, 800, 200, 850], \"text\": \"(V1024B)\"}\n]\n```\n\nNote: The coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 424,
+   "seconds": 16.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    150
+   ],
+   "text": "1.ECWS CONSISTS OF TWO MECHANICAL DIVISIONS ONLY ONE OF TWO DIVISIONS IS SHOWN."
+  },
+  {
+   "bbox_2d": [
+    450,
+    100,
+    550,
+    150
+   ],
+   "text": "2.THE PARENTHESES INDICATE THE OTHER DIVISION."
+  },
+  {
+   "bbox_2d": [
+    100,
+    500,
+    200,
+    550
+   ],
+   "text": "ESSENTIAL CHILLER"
+  },
+  {
+   "bbox_2d": [
+    100,
+    550,
+    200,
+    600
+   ],
+   "text": "V1020A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    600,
+    200,
+    650
+   ],
+   "text": "(V1020B)"
+  },
+  {
+   "bbox_2d": [
+    100,
+    650,
+    200,
+    700
+   ],
+   "text": "CH01B"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    200,
+    750
+   ],
+   "text": "ESSENTIAL CHILLER"
+  },
+  {
+   "bbox_2d": [
+    100,
+    750,
+    200,
+    800
+   ],
+   "text": "V1024A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    800,
+    200,
+    850
+   ],
+   "text": "(V1024B)"
+  }
+ ]
+}

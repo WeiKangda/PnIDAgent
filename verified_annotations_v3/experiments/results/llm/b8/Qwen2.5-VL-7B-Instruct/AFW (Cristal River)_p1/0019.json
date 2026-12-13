@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [140, 136, 195, 287], \"text\": \"MD1\"},\n\t{\"bbox_2d\": [140, 287, 195, 437], \"text\": \"MD1\"},\n\t{\"bbox_2d\": [200, 0, 372, 44], \"text\": \"MD1/s\"},\n\t{\"bbox_2d\": [200, 44, 372, 87], \"text\": \"Mathematics of the reference plants represent\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 144,
+   "seconds": 5.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    140,
+    136,
+    195,
+    287
+   ],
+   "text": "MD1"
+  },
+  {
+   "bbox_2d": [
+    140,
+    287,
+    195,
+    437
+   ],
+   "text": "MD1"
+  },
+  {
+   "bbox_2d": [
+    200,
+    0,
+    372,
+    44
+   ],
+   "text": "MD1/s"
+  },
+  {
+   "bbox_2d": [
+    200,
+    44,
+    372,
+    87
+   ],
+   "text": "Mathematics of the reference plants represent"
+  }
+ ]
+}

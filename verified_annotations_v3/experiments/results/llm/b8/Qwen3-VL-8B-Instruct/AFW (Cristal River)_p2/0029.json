@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [372, 41, 432, 417], \"text\": \"Denotes segment\"},\n\t{\"bbox_2d\": [392, 130, 462, 300], \"text\": \"boundary\"},\n\t{\"bbox_2d\": [552, 0, 632, 417], \"text\": \"Figure D-3.\"},\n\t{\"bbox_2d\": [0, 672, 492, 750], \"text\": \"CR-5500, Vol. 1\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 149,
+   "seconds": 5.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    372,
+    41,
+    432,
+    417
+   ],
+   "text": "Denotes segment"
+  },
+  {
+   "bbox_2d": [
+    392,
+    130,
+    462,
+    300
+   ],
+   "text": "boundary"
+  },
+  {
+   "bbox_2d": [
+    552,
+    0,
+    632,
+    417
+   ],
+   "text": "Figure D-3."
+  },
+  {
+   "bbox_2d": [
+    0,
+    672,
+    492,
+    750
+   ],
+   "text": "CR-5500, Vol. 1"
+  }
+ ]
+}

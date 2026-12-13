@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [10, 950, 110, 980], \"text\": \"Unit 1\"},\n  {\"bbox_2d\": [200, 950, 300, 980], \"text\": \"Intake Canal\"},\n  {\"bbox_2d\": [10, 10, 110, 40], \"text\": \"Cooling Water Intake\"},\n  {\"bbox_2d\": [300, 10, 400, 40], \"text\": \"Intake\"},\n  {\"bbox_2d\": [10, 400, 110, 430], \"text\": \"BC BEARING COOLING\"},\n  {\"bbox_2d\": [10, 500, 110, 530], \"text\": \"CC COMPONENT COOLING\"},\n  {\"bbox_2d\": [10, 600, 110, 630], \"text\": \"CW CIRCULATING WATER\"},\n  {\"bbox_2d\": [10, 700, 110, 730], \"text\": \"Legend\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 291,
+   "seconds": 27.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    950,
+    110,
+    980
+   ],
+   "text": "Unit 1"
+  },
+  {
+   "bbox_2d": [
+    200,
+    950,
+    300,
+    980
+   ],
+   "text": "Intake Canal"
+  },
+  {
+   "bbox_2d": [
+    10,
+    10,
+    110,
+    40
+   ],
+   "text": "Cooling Water Intake"
+  },
+  {
+   "bbox_2d": [
+    300,
+    10,
+    400,
+    40
+   ],
+   "text": "Intake"
+  },
+  {
+   "bbox_2d": [
+    10,
+    400,
+    110,
+    430
+   ],
+   "text": "BC BEARING COOLING"
+  },
+  {
+   "bbox_2d": [
+    10,
+    500,
+    110,
+    530
+   ],
+   "text": "CC COMPONENT COOLING"
+  },
+  {
+   "bbox_2d": [
+    10,
+    600,
+    110,
+    630
+   ],
+   "text": "CW CIRCULATING WATER"
+  },
+  {
+   "bbox_2d": [
+    10,
+    700,
+    110,
+    730
+   ],
+   "text": "Legend"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The diagram contains the following symbols:\n\n*   A tank (bottom left)\n*   A heat exchanger (bottom center)\n*   A pump (bottom center)\n*   A valve (bottom center)\n*   A check valve (bottom center)\n*   A reducer (bottom center)\n*   A flange (bottom center)\n*   An instrument (bottom center)\n*   A valve (top center)\n*   A reducer (top center)\n*   A flange (top center)\n*   A valve (top center)\n*   A check valve (top center)\n*   A pump (top center)\n*   A heat exchanger (top center)\n*   A tank (top center)\n\nThe bounding box coordinates for each symbol are as follows:\n\n*   Tank (bottom left): [0, 0, 200, 200]\n*   Heat exchanger (bottom center): [200, 0, 400, 200]\n*   Pump (bottom center): [400, 0, 600, 200]\n*   Valve (bottom center): [600, 0, 800, 200]\n*   Check valve (bottom center): [800, 0, 1000, 200]\n*   Reducer (bottom center): [1000, 0, 1200, 200]\n*   Flange (bottom center): [1200, 0, 1400, 200]\n*   Instrument (bottom center): [1400, 0, 1600, 200]\n*   Valve (top center): [0, 800, 200, 1000]\n*   Reducer (top center): [200, 800, 400, 1000]\n*   Flange (top center): [400, 800, 600, 1000]\n*   Valve (top center): [600, 800, 800, 1000]\n*   Check valve (top center): [800, 800, 1000, 1000]\n*   Pump (top center): [1000, 800, 1200, 1000]\n*   Heat exchanger (top center): [1200, 800, 1400, 1000]\n*   Tank (top center): [1400, 800, 1600, 1000]\n\nNote that the coordinates are in the format [x1, y1, x2, y2] where (x1, y1) is the top-left corner and (x2, y2) is the bottom-right corner of the bounding box.",
+   "tokens_in": 96,
+   "tokens_out": 543,
+   "seconds": 29.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here\u2019s the JSON output containing the bounding box coordinates and the text for each line of text found in the image:\n\n```json\n[\n  {\"bbox_2d\": [135, 66, 223, 116], \"text\": \"MAINMENT\"},\n  {\"bbox_2d\": [135, 126, 198, 166], \"text\": \"INSIDE\"},\n  {\"bbox_2d\": [135, 206, 198, 246], \"text\": \"RCP COOLER\"},\n  {\"bbox_2d\": [135, 286, 198, 326], \"text\": \"RCP COOLER\"},\n  {\"bbox_2d\": [135, 346, 198, 386], \"text\": \"RCP COOLER\"},\n  {\"bbox_2d\": [135, 406, 198, 446], \"text\": \"RCP COOLER\"},\n  {\"bbox_2d\": [226, 26, 266, 56], \"text\": \"AS\"},\n  {\"bbox_2d\": [426, 26, 466, 56], \"text\": \"2 N\"},\n  {\"bbox_2d\": [426, 186, 466, 216], \"text\": \"2 N\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 347,
+   "seconds": 32.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    135,
+    66,
+    223,
+    116
+   ],
+   "text": "MAINMENT"
+  },
+  {
+   "bbox_2d": [
+    135,
+    126,
+    198,
+    166
+   ],
+   "text": "INSIDE"
+  },
+  {
+   "bbox_2d": [
+    135,
+    206,
+    198,
+    246
+   ],
+   "text": "RCP COOLER"
+  },
+  {
+   "bbox_2d": [
+    135,
+    286,
+    198,
+    326
+   ],
+   "text": "RCP COOLER"
+  },
+  {
+   "bbox_2d": [
+    135,
+    346,
+    198,
+    386
+   ],
+   "text": "RCP COOLER"
+  },
+  {
+   "bbox_2d": [
+    135,
+    406,
+    198,
+    446
+   ],
+   "text": "RCP COOLER"
+  },
+  {
+   "bbox_2d": [
+    226,
+    26,
+    266,
+    56
+   ],
+   "text": "AS"
+  },
+  {
+   "bbox_2d": [
+    426,
+    26,
+    466,
+    56
+   ],
+   "text": "2 N"
+  },
+  {
+   "bbox_2d": [
+    426,
+    186,
+    466,
+    216
+   ],
+   "text": "2 N"
+  }
+ ]
+}

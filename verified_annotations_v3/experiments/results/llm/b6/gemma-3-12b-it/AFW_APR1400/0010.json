@@ -1,0 +1,330 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [110, 220, 140, 250]},\n  {\"symbol\": \"Valve\", \"bbox\": [110, 350, 140, 380]},\n  {\"symbol\": \"Valve\", \"bbox\": [110, 480, 140, 510]},\n  {\"symbol\": \"Valve\", \"bbox\": [110, 610, 140, 640]},\n  {\"symbol\": \"Valve\", \"bbox\": [110, 740, 140, 770]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [250, 100, 280, 130]},\n  {\"symbol\": \"Pump\", \"bbox\": [250, 220, 310, 290]},\n  {\"symbol\": \"Pump\", \"bbox\": [250, 350, 310, 420]},\n  {\"symbol\": \"Tank\", \"bbox\": [250, 480, 310, 550]},\n  {\"symbol\": \"Heat Exchanger\", \"bbox\": [250, 610, 310, 680]},\n  {\"symbol\": \"Heat Exchanger\", \"bbox\": [250, 740, 310, 810]},\n  {\"symbol\": \"Pressure Controller\", \"bbox\": [400, 150, 430, 180]},\n  {\"symbol\": \"Pressure Controller\", \"bbox\": [400, 280, 430, 310]},\n  {\"symbol\": \"Pressure Controller\", \"bbox\": [400, 410, 430, 440]},\n  {\"symbol\": \"Pressure Controller\", \"bbox\": [400, 540, 430, 570]},\n  {\"symbol\": \"Pressure Controller\", \"bbox\": [400, 670, 430, 700]},\n  {\"symbol\": \"Pressure Controller\", \"bbox\": [400, 800, 430, 830]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 150, 510, 180]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 280, 510, 310]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 410, 510, 440]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 540, 510, 570]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 670, 510, 700]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 800, 510, 830]},\n  {\"symbol\": \"Cavitation Venturi\", \"bbox\": [550, 200, 650, 400]},\n  {\"symbol\": \"Steam Generator\", \"bbox\": [550, 450, 650, 550]},\n  {\"symbol\": \"Valve\", \"bbox\": [720, 150, 750, 180]},\n  {\"symbol\": \"Valve\", \"bbox\": [720, 280, 750, 310]},\n  {\"symbol\": \"Valve\", \"bbox\": [720, 410, 750, 440]},\n  {\"symbol\": \"Valve\", \"bbox\": [720, 540, 750, 570]},\n  {\"symbol\": \"Valve\", \"bbox\": [720, 670, 750, 700]},\n  {\"symbol\": \"Valve\", \"bbox\": [720, 800, 750, 830]},\n  {\"symbol\": \"Valve\", \"bbox\": [110, 850, 140, 880]},\n  {\"symbol\": \"Valve\", \"bbox\": [110, 10, 140, 40]},\n  {\"symbol\": \"Valve\", \"bbox\": [110, 130, 140, 160]},\n  {\"symbol\": \"Valve\", \"bbox\": [110, 250, 140, 280]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1107,
+   "seconds": 105.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    110,
+    220,
+    140,
+    250
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    110,
+    350,
+    140,
+    380
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    110,
+    480,
+    140,
+    510
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    110,
+    610,
+    140,
+    640
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    110,
+    740,
+    140,
+    770
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    250,
+    100,
+    280,
+    130
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    250,
+    220,
+    310,
+    290
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    250,
+    350,
+    310,
+    420
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    250,
+    480,
+    310,
+    550
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    250,
+    610,
+    310,
+    680
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    250,
+    740,
+    310,
+    810
+   ]
+  },
+  {
+   "symbol": "Pressure Controller",
+   "bbox": [
+    400,
+    150,
+    430,
+    180
+   ]
+  },
+  {
+   "symbol": "Pressure Controller",
+   "bbox": [
+    400,
+    280,
+    430,
+    310
+   ]
+  },
+  {
+   "symbol": "Pressure Controller",
+   "bbox": [
+    400,
+    410,
+    430,
+    440
+   ]
+  },
+  {
+   "symbol": "Pressure Controller",
+   "bbox": [
+    400,
+    540,
+    430,
+    570
+   ]
+  },
+  {
+   "symbol": "Pressure Controller",
+   "bbox": [
+    400,
+    670,
+    430,
+    700
+   ]
+  },
+  {
+   "symbol": "Pressure Controller",
+   "bbox": [
+    400,
+    800,
+    430,
+    830
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    150,
+    510,
+    180
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    280,
+    510,
+    310
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    410,
+    510,
+    440
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    540,
+    510,
+    570
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    670,
+    510,
+    700
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    800,
+    510,
+    830
+   ]
+  },
+  {
+   "symbol": "Cavitation Venturi",
+   "bbox": [
+    550,
+    200,
+    650,
+    400
+   ]
+  },
+  {
+   "symbol": "Steam Generator",
+   "bbox": [
+    550,
+    450,
+    650,
+    550
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    720,
+    150,
+    750,
+    180
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    720,
+    280,
+    750,
+    310
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    720,
+    410,
+    750,
+    440
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    720,
+    540,
+    750,
+    570
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    720,
+    670,
+    750,
+    700
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    720,
+    800,
+    750,
+    830
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    110,
+    850,
+    140,
+    880
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    110,
+    10,
+    140,
+    40
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    110,
+    130,
+    140,
+    160
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    110,
+    250,
+    140,
+    280
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [10, 10, 100, 100], \"text\": \"NT ROOM\"},\n  {\"bbox_2d\": [10, 120, 100, 120], \"text\": \"SW SERVICE WATER\"},\n  {\"bbox_2d\": [10, 140, 100, 140], \"text\": \"TB TURBINE BUILDING\"},\n  {\"bbox_2d\": [10, 160, 100, 160], \"text\": \"VP VACUUM PRIMING\"},\n  {\"bbox_2d\": [200, 200, 250, 250], \"text\": \"TB SW\"},\n  {\"bbox_2d\": [200, 300, 250, 300], \"text\": \"RWMU PP\"},\n  {\"bbox_2d\": [300, 200, 350, 250], \"text\": \"Low Level\"},\n  {\"bbox_2d\": [300, 250, 350, 260], \"text\": \"Intake\"},\n  {\"bbox_2d\": [300, 280, 350, 290], \"text\": \"(8)\"},\n  {\"bbox_2d\": [300, 300, 350, 310], \"text\": \"CW PI\"},\n  {\"bbox_2d\": [300, 320, 350, 330], \"text\": \"(3)\"},\n  {\"bbox_2d\": [300, 340, 350, 350], \"text\": \"ESW PI\"},\n  {\"bbox_2d\": [400, 200, 450, 250], \"text\": \"Unit 2\"},\n  {\"bbox_2d\": [400, 280, 450, 300], \"text\": \"High Level\"},\n  {\"bbox_2d\": [400, 300, 450, 320], \"text\": \"Intake\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 540,
+   "seconds": 47.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    100,
+    100
+   ],
+   "text": "NT ROOM"
+  },
+  {
+   "bbox_2d": [
+    10,
+    120,
+    100,
+    120
+   ],
+   "text": "SW SERVICE WATER"
+  },
+  {
+   "bbox_2d": [
+    10,
+    140,
+    100,
+    140
+   ],
+   "text": "TB TURBINE BUILDING"
+  },
+  {
+   "bbox_2d": [
+    10,
+    160,
+    100,
+    160
+   ],
+   "text": "VP VACUUM PRIMING"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    250,
+    250
+   ],
+   "text": "TB SW"
+  },
+  {
+   "bbox_2d": [
+    200,
+    300,
+    250,
+    300
+   ],
+   "text": "RWMU PP"
+  },
+  {
+   "bbox_2d": [
+    300,
+    200,
+    350,
+    250
+   ],
+   "text": "Low Level"
+  },
+  {
+   "bbox_2d": [
+    300,
+    250,
+    350,
+    260
+   ],
+   "text": "Intake"
+  },
+  {
+   "bbox_2d": [
+    300,
+    280,
+    350,
+    290
+   ],
+   "text": "(8)"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    350,
+    310
+   ],
+   "text": "CW PI"
+  },
+  {
+   "bbox_2d": [
+    300,
+    320,
+    350,
+    330
+   ],
+   "text": "(3)"
+  },
+  {
+   "bbox_2d": [
+    300,
+    340,
+    350,
+    350
+   ],
+   "text": "ESW PI"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    450,
+    250
+   ],
+   "text": "Unit 2"
+  },
+  {
+   "bbox_2d": [
+    400,
+    280,
+    450,
+    300
+   ],
+   "text": "High Level"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    450,
+    320
+   ],
+   "text": "Intake"
+  }
+ ]
+}

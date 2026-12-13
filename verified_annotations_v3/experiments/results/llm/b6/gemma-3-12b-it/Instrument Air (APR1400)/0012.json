@@ -1,0 +1,411 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [112, 232, 142, 262]},\n  {\"symbol\": \"Valve\", \"bbox\": [222, 232, 252, 262]},\n  {\"symbol\": \"Valve\", \"bbox\": [332, 232, 362, 262]},\n  {\"symbol\": \"Valve\", \"bbox\": [442, 232, 472, 262]},\n  {\"symbol\": \"Valve\", \"bbox\": [552, 232, 582, 262]},\n  {\"symbol\": \"Valve\", \"bbox\": [662, 232, 692, 262]},\n  {\"symbol\": \"Valve\", \"bbox\": [112, 362, 142, 392]},\n  {\"symbol\": \"Valve\", \"bbox\": [222, 362, 252, 392]},\n  {\"symbol\": \"Valve\", \"bbox\": [332, 362, 362, 392]},\n  {\"symbol\": \"Valve\", \"bbox\": [442, 362, 472, 392]},\n  {\"symbol\": \"Valve\", \"bbox\": [552, 362, 582, 392]},\n  {\"symbol\": \"Valve\", \"bbox\": [662, 362, 692, 392]},\n  {\"symbol\": \"Valve\", \"bbox\": [112, 492, 142, 522]},\n  {\"symbol\": \"Valve\", \"bbox\": [222, 492, 252, 522]},\n  {\"symbol\": \"Valve\", \"bbox\": [332, 492, 362, 522]},\n  {\"symbol\": \"Valve\", \"bbox\": [442, 492, 472, 522]},\n  {\"symbol\": \"Valve\", \"bbox\": [552, 492, 582, 522]},\n  {\"symbol\": \"Valve\", \"bbox\": [662, 492, 692, 522]},\n  {\"symbol\": \"Valve\", \"bbox\": [112, 612, 142, 642]},\n  {\"symbol\": \"Valve\", \"bbox\": [222, 612, 252, 642]},\n  {\"symbol\": \"Valve\", \"bbox\": [332, 612, 362, 642]},\n  {\"symbol\": \"Valve\", \"bbox\": [442, 612, 472, 642]},\n  {\"symbol\": \"Valve\", \"bbox\": [552, 612, 582, 642]},\n  {\"symbol\": \"Valve\", \"bbox\": [662, 612, 692, 642]},\n  {\"symbol\": \"Tank\", \"bbox\": [732, 202, 862, 352]},\n  {\"symbol\": \"Valve\", \"bbox\": [762, 342, 792, 372]},\n  {\"symbol\": \"Valve\", \"bbox\": [762, 382, 792, 412]},\n  {\"symbol\": \"Filter\", \"bbox\": [112, 722, 142, 832]},\n  {\"symbol\": \"Instrument\", \"bbox\": [222, 722, 252, 832]},\n  {\"symbol\": \"Valve\", \"bbox\": [112, 862, 142, 892]},\n  {\"symbol\": \"Valve\", \"bbox\": [222, 862, 252, 892]},\n  {\"symbol\": \"Valve\", \"bbox\": [332, 862, 362, 892]},\n  {\"symbol\": \"Valve\", \"bbox\": [442, 862, 472, 892]},\n  {\"symbol\": \"Valve\", \"bbox\": [552, 862, 582, 892]},\n  {\"symbol\": \"Valve\", \"bbox\": [662, 862, 692, 892]},\n  {\"symbol\": \"Valve\", \"bbox\": [112, 932, 142, 962]},\n  {\"symbol\": \"Valve\", \"bbox\": [222, 932, 252, 962]},\n  {\"symbol\": \"Valve\", \"bbox\": [332, 932, 362, 962]},\n  {\"symbol\": \"Valve\", \"bbox\": [442, 932, 472, 962]},\n  {\"symbol\": \"Valve\", \"bbox\": [552, 932, 582, 962]},\n  {\"symbol\": \"Valve\", \"bbox\": [662, 932, 692, 962]},\n  {\"symbol\": \"Pump\", \"bbox\": [732, 432, 862, 582]},\n  {\"symbol\": \"Valve\", \"bbox\": [762, 572, 792, 592]},\n  {\"symbol\": \"Instrument\", \"bbox\": [222, 522, 252, 582]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1373,
+   "seconds": 133.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    112,
+    232,
+    142,
+    262
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    222,
+    232,
+    252,
+    262
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    332,
+    232,
+    362,
+    262
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    442,
+    232,
+    472,
+    262
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    552,
+    232,
+    582,
+    262
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    662,
+    232,
+    692,
+    262
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    112,
+    362,
+    142,
+    392
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    222,
+    362,
+    252,
+    392
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    332,
+    362,
+    362,
+    392
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    442,
+    362,
+    472,
+    392
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    552,
+    362,
+    582,
+    392
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    662,
+    362,
+    692,
+    392
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    112,
+    492,
+    142,
+    522
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    222,
+    492,
+    252,
+    522
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    332,
+    492,
+    362,
+    522
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    442,
+    492,
+    472,
+    522
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    552,
+    492,
+    582,
+    522
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    662,
+    492,
+    692,
+    522
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    112,
+    612,
+    142,
+    642
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    222,
+    612,
+    252,
+    642
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    332,
+    612,
+    362,
+    642
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    442,
+    612,
+    472,
+    642
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    552,
+    612,
+    582,
+    642
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    662,
+    612,
+    692,
+    642
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    732,
+    202,
+    862,
+    352
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    762,
+    342,
+    792,
+    372
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    762,
+    382,
+    792,
+    412
+   ]
+  },
+  {
+   "symbol": "Filter",
+   "bbox": [
+    112,
+    722,
+    142,
+    832
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    222,
+    722,
+    252,
+    832
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    112,
+    862,
+    142,
+    892
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    222,
+    862,
+    252,
+    892
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    332,
+    862,
+    362,
+    892
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    442,
+    862,
+    472,
+    892
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    552,
+    862,
+    582,
+    892
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    662,
+    862,
+    692,
+    892
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    112,
+    932,
+    142,
+    962
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    222,
+    932,
+    252,
+    962
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    332,
+    932,
+    362,
+    962
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    442,
+    932,
+    472,
+    962
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    552,
+    932,
+    582,
+    962
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    662,
+    932,
+    692,
+    962
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    732,
+    432,
+    862,
+    582
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    762,
+    572,
+    792,
+    592
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    222,
+    522,
+    252,
+    582
+   ]
+  }
+ ]
+}

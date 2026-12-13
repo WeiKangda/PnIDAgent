@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [236, 150, 368, 226], \"text\": \"To Unit 2 Service Air Loads\"},\n  {\"bbox_2d\": [236, 350, 368, 426], \"text\": \"To Unit 2 Instrument Air System (Dryer Inlet)\"},\n  {\"bbox_2d\": [50, 700, 180, 780], \"text\": \"Unit 2 Instrument Air\"},\n  {\"bbox_2d\": [750, 100, 820, 180], \"text\": \"Legend\"},\n  {\"bbox_2d\": [750, 220, 780, 250], \"text\": \"M\"},\n  {\"bbox_2d\": [780, 220, 810, 250], \"text\": \"MB\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 233,
+   "seconds": 21.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    236,
+    150,
+    368,
+    226
+   ],
+   "text": "To Unit 2 Service Air Loads"
+  },
+  {
+   "bbox_2d": [
+    236,
+    350,
+    368,
+    426
+   ],
+   "text": "To Unit 2 Instrument Air System (Dryer Inlet)"
+  },
+  {
+   "bbox_2d": [
+    50,
+    700,
+    180,
+    780
+   ],
+   "text": "Unit 2 Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    750,
+    100,
+    820,
+    180
+   ],
+   "text": "Legend"
+  },
+  {
+   "bbox_2d": [
+    750,
+    220,
+    780,
+    250
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    780,
+    220,
+    810,
+    250
+   ],
+   "text": "MB"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [118, 686, 216, 713], \"text\": \"HEATER DRAIN\"},\n  {\"bbox_2d\": [253, 686, 351, 713], \"text\": \"PUMP\"},\n  {\"bbox_2d\": [11, 11, 118, 128], \"text\": \"WATER DRAIN\"},\n  {\"bbox_2d\": [11, 138, 118, 155], \"text\": \"TANK\"},\n  {\"bbox_2d\": [686, 11, 784, 128], \"text\": \"CONDENSATE\"},\n  {\"bbox_2d\": [686, 138, 784, 155], \"text\": \"POLISHERS\"},\n  {\"bbox_2d\": [20, 266, 118, 283], \"text\": \"6E\"},\n  {\"bbox_2d\": [20, 386, 118, 403], \"text\": \"5B\"},\n  {\"bbox_2d\": [11, 506, 118, 523], \"text\": \"UNUP\"},\n  {\"bbox_2d\": [11, 586, 118, 603], \"text\": \"AF\"},\n  {\"bbox_2d\": [253, 266, 351, 283], \"text\": \"Y\"},\n  {\"bbox_2d\": [253, 386, 351, 403], \"text\": \"X\"},\n  {\"bbox_2d\": [118, 486, 156, 503], \"text\": \"M\"},\n  {\"bbox_2d\": [118, 386, 156, 403], \"text\": \"M\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 490,
+   "seconds": 44.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    118,
+    686,
+    216,
+    713
+   ],
+   "text": "HEATER DRAIN"
+  },
+  {
+   "bbox_2d": [
+    253,
+    686,
+    351,
+    713
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    11,
+    11,
+    118,
+    128
+   ],
+   "text": "WATER DRAIN"
+  },
+  {
+   "bbox_2d": [
+    11,
+    138,
+    118,
+    155
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    686,
+    11,
+    784,
+    128
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    686,
+    138,
+    784,
+    155
+   ],
+   "text": "POLISHERS"
+  },
+  {
+   "bbox_2d": [
+    20,
+    266,
+    118,
+    283
+   ],
+   "text": "6E"
+  },
+  {
+   "bbox_2d": [
+    20,
+    386,
+    118,
+    403
+   ],
+   "text": "5B"
+  },
+  {
+   "bbox_2d": [
+    11,
+    506,
+    118,
+    523
+   ],
+   "text": "UNUP"
+  },
+  {
+   "bbox_2d": [
+    11,
+    586,
+    118,
+    603
+   ],
+   "text": "AF"
+  },
+  {
+   "bbox_2d": [
+    253,
+    266,
+    351,
+    283
+   ],
+   "text": "Y"
+  },
+  {
+   "bbox_2d": [
+    253,
+    386,
+    351,
+    403
+   ],
+   "text": "X"
+  },
+  {
+   "bbox_2d": [
+    118,
+    486,
+    156,
+    503
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    118,
+    386,
+    156,
+    403
+   ],
+   "text": "M"
+  }
+ ]
+}

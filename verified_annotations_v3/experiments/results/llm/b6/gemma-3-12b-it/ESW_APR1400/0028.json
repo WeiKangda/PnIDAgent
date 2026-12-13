@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here are the bounding box detections for the symbols in the image, formatted as a JSON array:\n\n```json\n[\n  {\"bbox\": [171, 161, 233, 266], \"label\": \"tank\"},\n  {\"bbox\": [351, 161, 413, 266], \"label\": \"tank\"},\n  {\"bbox\": [531, 161, 593, 266], \"label\": \"tank\"},\n  {\"bbox\": [711, 161, 773, 266], \"label\": \"tank\"}\n]\n```\n**Note:**  The image only contains tank symbols.  There are no valves, pumps, heat exchangers, instruments, reducers, or flanges.",
+   "tokens_in": 357,
+   "tokens_out": 184,
+   "seconds": 18.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    171,
+    161,
+    233,
+    266
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    351,
+    161,
+    413,
+    266
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    531,
+    161,
+    593,
+    266
+   ],
+   "label": "tank"
+  },
+  {
+   "bbox": [
+    711,
+    161,
+    773,
+    266
+   ],
+   "label": "tank"
+  }
+ ]
+}

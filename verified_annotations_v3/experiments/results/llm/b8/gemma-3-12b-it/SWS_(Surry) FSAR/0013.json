@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [151, 52, 268, 114], \"text\": \"Unit 1\"},\n  {\"bbox_2d\": [203, 121, 310, 185], \"text\": \"BC HXS\"},\n  {\"bbox_2d\": [168, 222, 248, 268], \"text\": \"(3)\"},\n  {\"bbox_2d\": [651, 255, 731, 317], \"text\": \"Unit 1\"},\n  {\"bbox_2d\": [763, 255, 843, 317], \"text\": \"Cond\"},\n  {\"bbox_2d\": [151, 425, 268, 487], \"text\": \"Unit 1\"},\n  {\"bbox_2d\": [203, 494, 310, 558], \"text\": \"BC HXS\"},\n  {\"bbox_2d\": [151, 725, 268, 787], \"text\": \"Unit 1\"},\n  {\"bbox_2d\": [203, 794, 310, 858], \"text\": \"BC HXS\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 329,
+   "seconds": 30.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    151,
+    52,
+    268,
+    114
+   ],
+   "text": "Unit 1"
+  },
+  {
+   "bbox_2d": [
+    203,
+    121,
+    310,
+    185
+   ],
+   "text": "BC HXS"
+  },
+  {
+   "bbox_2d": [
+    168,
+    222,
+    248,
+    268
+   ],
+   "text": "(3)"
+  },
+  {
+   "bbox_2d": [
+    651,
+    255,
+    731,
+    317
+   ],
+   "text": "Unit 1"
+  },
+  {
+   "bbox_2d": [
+    763,
+    255,
+    843,
+    317
+   ],
+   "text": "Cond"
+  },
+  {
+   "bbox_2d": [
+    151,
+    425,
+    268,
+    487
+   ],
+   "text": "Unit 1"
+  },
+  {
+   "bbox_2d": [
+    203,
+    494,
+    310,
+    558
+   ],
+   "text": "BC HXS"
+  },
+  {
+   "bbox_2d": [
+    151,
+    725,
+    268,
+    787
+   ],
+   "text": "Unit 1"
+  },
+  {
+   "bbox_2d": [
+    203,
+    794,
+    310,
+    858
+   ],
+   "text": "BC HXS"
+  }
+ ]
+}

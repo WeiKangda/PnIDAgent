@@ -1,0 +1,132 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [340, 3, 587, 16], \"text\": \"1. ECWS CONSISTS OF TWO MECHANICAL DIVISIONS.\"},\n\t{\"bbox_2d\": [340, 19, 587, 32], \"text\": \"ONLY ONE OF TWO DIVISIONS IS SHOWN.\"},\n\t{\"bbox_2d\": [340, 55, 587, 70], \"text\": \"2. THE PARENTHESES INDICATE THE OTHER\"},\n\t{\"bbox_2d\": [0, 302, 100, 322], \"text\": \"ESSENTIAL\"},\n\t{\"bbox_2d\": [0, 322, 100, 342], \"text\": \"CHILLER\"},\n\t{\"bbox_2d\": [0, 382, 100, 402], \"text\": \"CH01A\"},\n\t{\"bbox_2d\": [0, 402, 100, 422], \"text\": \"CH01B)\"},\n\t{\"bbox_2d\": [0, 498, 100, 518], \"text\": \"ESSENTIAL\"},\n\t{\"bbox_2d\": [0, 518, 100, 538], \"text\": \"CHILLER\"},\n\t{\"bbox_2d\": [166, 342, 222, 358], \"text\": \"V1020A\"},\n\t{\"bbox_2d\": [166, 358, 222, 374], \"text\": \"(V1020B)\"},\n\t{\"bbox_2d\": [166, 538, 222, 554], \"text\": \"V1024A\"},\n\t{\"bbox_2d\": [166, 554, 222, 570], \"text\": \"(V1024B)\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 485,
+   "seconds": 15.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    340,
+    3,
+    587,
+    16
+   ],
+   "text": "1. ECWS CONSISTS OF TWO MECHANICAL DIVISIONS."
+  },
+  {
+   "bbox_2d": [
+    340,
+    19,
+    587,
+    32
+   ],
+   "text": "ONLY ONE OF TWO DIVISIONS IS SHOWN."
+  },
+  {
+   "bbox_2d": [
+    340,
+    55,
+    587,
+    70
+   ],
+   "text": "2. THE PARENTHESES INDICATE THE OTHER"
+  },
+  {
+   "bbox_2d": [
+    0,
+    302,
+    100,
+    322
+   ],
+   "text": "ESSENTIAL"
+  },
+  {
+   "bbox_2d": [
+    0,
+    322,
+    100,
+    342
+   ],
+   "text": "CHILLER"
+  },
+  {
+   "bbox_2d": [
+    0,
+    382,
+    100,
+    402
+   ],
+   "text": "CH01A"
+  },
+  {
+   "bbox_2d": [
+    0,
+    402,
+    100,
+    422
+   ],
+   "text": "CH01B)"
+  },
+  {
+   "bbox_2d": [
+    0,
+    498,
+    100,
+    518
+   ],
+   "text": "ESSENTIAL"
+  },
+  {
+   "bbox_2d": [
+    0,
+    518,
+    100,
+    538
+   ],
+   "text": "CHILLER"
+  },
+  {
+   "bbox_2d": [
+    166,
+    342,
+    222,
+    358
+   ],
+   "text": "V1020A"
+  },
+  {
+   "bbox_2d": [
+    166,
+    358,
+    222,
+    374
+   ],
+   "text": "(V1020B)"
+  },
+  {
+   "bbox_2d": [
+    166,
+    538,
+    222,
+    554
+   ],
+   "text": "V1024A"
+  },
+  {
+   "bbox_2d": [
+    166,
+    554,
+    222,
+    570
+   ],
+   "text": "(V1024B)"
+  }
+ ]
+}

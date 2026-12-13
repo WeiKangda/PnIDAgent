@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [211, 115, 241, 141], \"text\": \"CIV\"},\n  {\"bbox_2d\": [131, 225, 159, 251], \"text\": \"3L\"},\n  {\"bbox_2d\": [131, 333, 159, 360], \"text\": \"2L\"},\n  {\"bbox_2d\": [681, 225, 709, 251], \"text\": \"3I\"},\n  {\"bbox_2d\": [681, 333, 709, 360], \"text\": \"2I\"},\n  {\"bbox_2d\": [131, 451, 159, 477], \"text\": \"L\"},\n  {\"bbox_2d\": [681, 451, 709, 477], \"text\": \"L\"},\n  {\"bbox_2d\": [211, 569, 241, 595], \"text\": \"C\"},\n  {\"bbox_2d\": [131, 680, 159, 706], \"text\": \"3L\"},\n  {\"bbox_2d\": [131, 798, 159, 824], \"text\": \"2L\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 355,
+   "seconds": 32.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    211,
+    115,
+    241,
+    141
+   ],
+   "text": "CIV"
+  },
+  {
+   "bbox_2d": [
+    131,
+    225,
+    159,
+    251
+   ],
+   "text": "3L"
+  },
+  {
+   "bbox_2d": [
+    131,
+    333,
+    159,
+    360
+   ],
+   "text": "2L"
+  },
+  {
+   "bbox_2d": [
+    681,
+    225,
+    709,
+    251
+   ],
+   "text": "3I"
+  },
+  {
+   "bbox_2d": [
+    681,
+    333,
+    709,
+    360
+   ],
+   "text": "2I"
+  },
+  {
+   "bbox_2d": [
+    131,
+    451,
+    159,
+    477
+   ],
+   "text": "L"
+  },
+  {
+   "bbox_2d": [
+    681,
+    451,
+    709,
+    477
+   ],
+   "text": "L"
+  },
+  {
+   "bbox_2d": [
+    211,
+    569,
+    241,
+    595
+   ],
+   "text": "C"
+  },
+  {
+   "bbox_2d": [
+    131,
+    680,
+    159,
+    706
+   ],
+   "text": "3L"
+  },
+  {
+   "bbox_2d": [
+    131,
+    798,
+    159,
+    824
+   ],
+   "text": "2L"
+  }
+ ]
+}

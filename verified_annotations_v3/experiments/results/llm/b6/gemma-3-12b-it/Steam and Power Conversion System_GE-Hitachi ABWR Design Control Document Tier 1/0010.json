@@ -1,0 +1,204 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"CIV Valve\", \"bbox\": [120, 50, 220, 150]},\n  {\"symbol\": \"CIV Valve\", \"bbox\": [680, 50, 780, 150]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [120, 220, 180, 260]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [680, 220, 740, 260]},\n  {\"symbol\": \"Pump\", \"bbox\": [180, 320, 280, 420]},\n  {\"symbol\": \"Pump\", \"bbox\": [760, 320, 860, 420]},\n  {\"symbol\": \"Tank\", \"bbox\": [100, 500, 200, 600]},\n  {\"symbol\": \"Tank\", \"bbox\": [660, 500, 760, 600]},\n  {\"symbol\": \"Heat Exchanger\", \"bbox\": [180, 680, 280, 800]},\n  {\"symbol\": \"Heat Exchanger\", \"bbox\": [760, 680, 860, 800]},\n  {\"symbol\": \"Pump\", \"bbox\": [180, 850, 280, 950]},\n  {\"symbol\": \"Pump\", \"bbox\": [760, 850, 860, 950]},\n  {\"symbol\": \"Instrument (2I)\", \"bbox\": [220, 320, 260, 360]},\n  {\"symbol\": \"Instrument (3H)\", \"bbox\": [220, 680, 260, 720]},\n  {\"symbol\": \"Instrument (2H)\", \"bbox\": [220, 850, 260, 890]},\n  {\"symbol\": \"Flange\", \"bbox\": [120, 160, 140, 180]},\n  {\"symbol\": \"Flange\", \"bbox\": [680, 160, 700, 180]},\n  {\"symbol\": \"Flange\", \"bbox\": [120, 270, 140, 290]},\n  {\"symbol\": \"Flange\", \"bbox\": [680, 270, 700, 290]},\n  {\"symbol\": \"Reducer\", \"bbox\": [180, 440, 220, 480]},\n  {\"symbol\": \"Reducer\", \"bbox\": [760, 440, 800, 480]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 679,
+   "seconds": 65.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "CIV Valve",
+   "bbox": [
+    120,
+    50,
+    220,
+    150
+   ]
+  },
+  {
+   "symbol": "CIV Valve",
+   "bbox": [
+    680,
+    50,
+    780,
+    150
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    120,
+    220,
+    180,
+    260
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    680,
+    220,
+    740,
+    260
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    180,
+    320,
+    280,
+    420
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    760,
+    320,
+    860,
+    420
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    100,
+    500,
+    200,
+    600
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    660,
+    500,
+    760,
+    600
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    180,
+    680,
+    280,
+    800
+   ]
+  },
+  {
+   "symbol": "Heat Exchanger",
+   "bbox": [
+    760,
+    680,
+    860,
+    800
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    180,
+    850,
+    280,
+    950
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    760,
+    850,
+    860,
+    950
+   ]
+  },
+  {
+   "symbol": "Instrument (2I)",
+   "bbox": [
+    220,
+    320,
+    260,
+    360
+   ]
+  },
+  {
+   "symbol": "Instrument (3H)",
+   "bbox": [
+    220,
+    680,
+    260,
+    720
+   ]
+  },
+  {
+   "symbol": "Instrument (2H)",
+   "bbox": [
+    220,
+    850,
+    260,
+    890
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    120,
+    160,
+    140,
+    180
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    680,
+    160,
+    700,
+    180
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    120,
+    270,
+    140,
+    290
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    680,
+    270,
+    700,
+    290
+   ]
+  },
+  {
+   "symbol": "Reducer",
+   "bbox": [
+    180,
+    440,
+    220,
+    480
+   ]
+  },
+  {
+   "symbol": "Reducer",
+   "bbox": [
+    760,
+    440,
+    800,
+    480
+   ]
+  }
+ ]
+}

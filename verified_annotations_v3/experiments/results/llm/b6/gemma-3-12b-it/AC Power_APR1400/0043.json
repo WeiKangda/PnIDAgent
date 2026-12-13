@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"switch\", \"bbox\": [130, 150, 180, 210]},\n  {\"symbol\": \"switch\", \"bbox\": [240, 150, 300, 210]},\n  {\"symbol\": \"switch\", \"bbox\": [350, 150, 410, 210]},\n  {\"symbol\": \"switch\", \"bbox\": [460, 150, 520, 210]},\n  {\"symbol\": \"transformer\", \"bbox\": [150, 350, 520, 500]},\n  {\"symbol\": \"switch\", \"bbox\": [130, 650, 180, 710]},\n  {\"symbol\": \"motor\", \"bbox\": [240, 650, 300, 710]},\n  {\"symbol\": \"switch\", \"bbox\": [350, 650, 410, 710]},\n  {\"symbol\": \"switch\", \"bbox\": [460, 650, 520, 710]},\n  {\"symbol\": \"MCC\", \"bbox\": [400, 800, 550, 880]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 319,
+   "seconds": 30.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "switch",
+   "bbox": [
+    130,
+    150,
+    180,
+    210
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    240,
+    150,
+    300,
+    210
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    350,
+    150,
+    410,
+    210
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    460,
+    150,
+    520,
+    210
+   ]
+  },
+  {
+   "symbol": "transformer",
+   "bbox": [
+    150,
+    350,
+    520,
+    500
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    130,
+    650,
+    180,
+    710
+   ]
+  },
+  {
+   "symbol": "motor",
+   "bbox": [
+    240,
+    650,
+    300,
+    710
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    350,
+    650,
+    410,
+    710
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    460,
+    650,
+    520,
+    710
+   ]
+  },
+  {
+   "symbol": "MCC",
+   "bbox": [
+    400,
+    800,
+    550,
+    880
+   ]
+  }
+ ]
+}

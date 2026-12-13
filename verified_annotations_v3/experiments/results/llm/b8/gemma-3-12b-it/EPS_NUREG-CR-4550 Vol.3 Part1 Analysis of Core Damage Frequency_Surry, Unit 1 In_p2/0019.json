@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and text for each identified text element in the image:\n\n```json\n[\n  {\"bbox_2d\": [231, 223, 286, 256], \"text\": \"P-101\"},\n  {\"bbox_2d\": [231, 258, 286, 291], \"text\": \"Pump\"},\n  {\"bbox_2d\": [231, 323, 286, 356], \"text\": \"Water\"},\n  {\"bbox_2d\": [231, 387, 286, 420], \"text\": \"10 GPM\"},\n  {\"bbox_2d\": [231, 451, 286, 484], \"text\": \"20 PSI\"},\n  {\"bbox_2d\": [231, 515, 286, 548], \"text\": \"Motor\"},\n  {\"bbox_2d\": [231, 581, 286, 614], \"text\": \"1 HP\"},\n  {\"bbox_2d\": [231, 635, 286, 668], \"text\": \"3 Phase\"},\n  {\"bbox_2d\": [231, 699, 286, 732], \"text\": \"230V\"},\n  {\"bbox_2d\": [231, 763, 286, 796], \"text\": \"60 Hz\"}\n]\n```\n\n**Explanation of the format:**\n\n*   `bbox_2d`:  An array of four numbers `[x1, y1, x2, y2]` representing the top-left and bottom-right coordinates of the bounding box around the text.\n*   `text`: The actual text string extracted from the image.\n\n**Important Notes:**\n\n*   The coordinates are scaled to the image dimensions (0-1000).\n*   The accuracy of the text recognition and bounding box placement depends on the image quality and clarity.",
+   "tokens_in": 371,
+   "tokens_out": 502,
+   "seconds": 46.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

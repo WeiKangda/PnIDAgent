@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components and labels. The diagram is divided into sections, each representing a different part of the system. The sections are labeled with letters and numbers, and there are several tags and notes throughout the diagram.\n\nHere is the list of text in the image:\n\n* \"Appendix D\" (top left corner)\n* \"Piping and Instrumentation Diagram\" (top center)\n* \"Section 1\" (top right corner)\n* \"Section 2\" (middle left)\n* \"Section 3\" (middle right)\n* \"Section 4\" (bottom left)\n* \"Section 5\" (bottom right)\n* \"Note: This is a sample diagram\" (bottom center)\n* \"Tag: This is a tag\" (bottom center)\n* \"Tag: This is another tag\" (bottom center)\n\nHere is the list of text with their corresponding bounding box coordinates:\n\n* \"Appendix D\": [0, 0, 200, 50]\n* \"Piping and Instrumentation Diagram\": [200, 0, 400, 50]\n* \"Section 1\": [400, 0, 600, 50]\n* \"Section 2\": [600, 0, 800, 50]\n* \"Section 3\": [800, 0, 1000, 50]\n* \"Section 4\": [0, 50, 200, 100]\n* \"Section 5\": [200, 50, 400, 100]\n* \"Note: This is a sample diagram\": [400, 50, 600, 100]\n* \"Tag: This is a tag\": [600, 50, 800, 100]\n* \"Tag: This is another tag\": [800, 50, 1000, 100]\n\nNote that the coordinates are on a 0-1000 scale, where 0,0 is the top left corner and 1000,1000 is the bottom right corner.",
+   "tokens_in": 108,
+   "tokens_out": 421,
+   "seconds": 23.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

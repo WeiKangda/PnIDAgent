@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here are the bounding box detections for the symbols in the P&ID image, formatted as a JSON array:\n\n```json\n[\n  {\"bbox\": [160, 840, 210, 880], \"label\": \"Valve\"},\n  {\"bbox\": [280, 840, 330, 880], \"label\": \"Valve\"},\n  {\"bbox\": [390, 840, 440, 880], \"label\": \"Valve\"},\n  {\"bbox\": [500, 840, 550, 880], \"label\": \"Valve\"},\n  {\"bbox\": [610, 840, 660, 880], \"label\": \"Valve\"},\n  {\"bbox\": [720, 840, 770, 880], \"label\": \"Valve\"},\n  {\"bbox\": [830, 840, 880, 880], \"label\": \"Valve\"}\n]\n```\n\n**Note:**\n\n*   The bounding boxes are approximate due to the image quality and the nature of symbol detection.\n*   I've focused on the distinct symbols and avoided including lines or text labels.",
+   "tokens_in": 357,
+   "tokens_out": 292,
+   "seconds": 27.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    160,
+    840,
+    210,
+    880
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    280,
+    840,
+    330,
+    880
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    390,
+    840,
+    440,
+    880
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    500,
+    840,
+    550,
+    880
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    610,
+    840,
+    660,
+    880
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    720,
+    840,
+    770,
+    880
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    830,
+    840,
+    880,
+    880
+   ],
+   "label": "Valve"
+  }
+ ]
+}

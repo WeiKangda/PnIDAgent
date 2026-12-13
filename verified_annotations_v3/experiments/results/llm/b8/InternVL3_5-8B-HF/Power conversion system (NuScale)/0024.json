@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"Condenser\"},\n    {\"bbox_2d\": [250, 100, 350, 150], \"text\": \"CFWS\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"From CWS\"},\n    {\"bbox_2d\": [550, 100, 650, 150], \"text\": \"cws\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"CARS\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"CFWS\"},\n    {\"bbox_2d\": [250, 200, 350, 250], \"text\": \"To\"},\n    {\"bbox_2d\": [400, 200, 500, 250], \"text\": \"Atm\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"RT\"},\n    {\"bbox_2d\": [250, 300, 350, 350], \"text\": \"To\"},\n    {\"bbox_2d\": [400, 300, 500, 350], \"text\": \"Atm\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 441,
+   "seconds": 17.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "Condenser"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    350,
+    150
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "From CWS"
+  },
+  {
+   "bbox_2d": [
+    550,
+    100,
+    650,
+    150
+   ],
+   "text": "cws"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "CARS"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    250,
+    200,
+    350,
+    250
+   ],
+   "text": "To"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    250
+   ],
+   "text": "Atm"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "RT"
+  },
+  {
+   "bbox_2d": [
+    250,
+    300,
+    350,
+    350
+   ],
+   "text": "To"
+  },
+  {
+   "bbox_2d": [
+    400,
+    300,
+    500,
+    350
+   ],
+   "text": "Atm"
+  }
+ ]
+}

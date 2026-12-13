@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [131, 110, 186, 148], \"text\": \"MDS\"},\n  {\"bbox_2d\": [368, 110, 423, 148], \"text\": \"AFWST\"},\n  {\"bbox_2d\": [236, 266, 333, 312], \"text\": \"CCW MAKEUP PUMP PP03A\"},\n  {\"bbox_2d\": [368, 266, 423, 292], \"text\": \"CCWSTLAS\"},\n  {\"bbox_2d\": [368, 326, 423, 352], \"text\": \"CCWSTLAS\"},\n  {\"bbox_2d\": [453, 326, 483, 352], \"text\": \"V011\"},\n  {\"bbox_2d\": [536, 326, 566, 352], \"text\": \"W\"},\n  {\"bbox_2d\": [666, 326, 706, 352], \"text\": \"V\"},\n  {\"bbox_2d\": [131, 396, 186, 424], \"text\": \"CCWSTLAS\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 339,
+   "seconds": 30.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    131,
+    110,
+    186,
+    148
+   ],
+   "text": "MDS"
+  },
+  {
+   "bbox_2d": [
+    368,
+    110,
+    423,
+    148
+   ],
+   "text": "AFWST"
+  },
+  {
+   "bbox_2d": [
+    236,
+    266,
+    333,
+    312
+   ],
+   "text": "CCW MAKEUP PUMP PP03A"
+  },
+  {
+   "bbox_2d": [
+    368,
+    266,
+    423,
+    292
+   ],
+   "text": "CCWSTLAS"
+  },
+  {
+   "bbox_2d": [
+    368,
+    326,
+    423,
+    352
+   ],
+   "text": "CCWSTLAS"
+  },
+  {
+   "bbox_2d": [
+    453,
+    326,
+    483,
+    352
+   ],
+   "text": "V011"
+  },
+  {
+   "bbox_2d": [
+    536,
+    326,
+    566,
+    352
+   ],
+   "text": "W"
+  },
+  {
+   "bbox_2d": [
+    666,
+    326,
+    706,
+    352
+   ],
+   "text": "V"
+  },
+  {
+   "bbox_2d": [
+    131,
+    396,
+    186,
+    424
+   ],
+   "text": "CCWSTLAS"
+  }
+ ]
+}

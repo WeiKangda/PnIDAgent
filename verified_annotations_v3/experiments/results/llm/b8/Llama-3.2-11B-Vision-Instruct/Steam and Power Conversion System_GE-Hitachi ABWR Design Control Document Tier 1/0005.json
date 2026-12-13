@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a partial piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n*   \"ABWR\" is located at the bottom right corner of the image, with its top edge at approximately 200 pixels from the bottom and its left edge at approximately 400 pixels from the right.\n*   \"CIV\" is located at the bottom left corner of the image, with its top edge at approximately 200 pixels from the bottom and its left edge at approximately 100 pixels from the left.\n*   \"GEN\" is located at the bottom left corner of the image, with its top edge at approximately 200 pixels from the bottom and its left edge at approximately 150 pixels from the left.\n*   \"BINE\" is located at the top left corner of the image, with its top edge at approximately 100 pixels from the top and its left edge at approximately 100 pixels from the left.\n\nHere is the JSON output for the text and their corresponding bounding box coordinates:\n\n[{\"bbox_2d\": [400, 200, 500, 300], \"text\": \"ABWR\"}, {\"bbox_2d\": [100, 200, 150, 300], \"text\": \"GEN\"}, {\"bbox_2d\": [100, 200, 150, 300], \"text\": \"CIV\"}, {\"bbox_2d\": [100, 100, 200, 200], \"text\": \"BINE\"}]",
+   "tokens_in": 108,
+   "tokens_out": 308,
+   "seconds": 16.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    300
+   ],
+   "text": "ABWR"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    150,
+    300
+   ],
+   "text": "GEN"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    150,
+    300
+   ],
+   "text": "CIV"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "BINE"
+  }
+ ]
+}

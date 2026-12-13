@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The diagram shows a piping and instrumentation diagram (P&ID) with various components and lines representing pipes and instruments. The diagram is divided into sections, each representing a different part of the system.\n\nHere are the coordinates and text for each line of text in the diagram:\n\n1. **Title**: \"Piping and Instrumentation Diagram\"\n\t* BBox: [0, 0, 1000, 100]\n\t* Text: \"Piping and Instrumentation Diagram\"\n2. **Section 1**: \"Suction\"\n\t* BBox: [100, 100, 300, 300]\n\t* Text: \"Suction\"\n3. **Section 2**: \"Compressor\"\n\t* BBox: [300, 300, 500, 500]\n\t* Text: \"Compressor\"\n4. **Section 3**: \"Pump\"\n\t* BBox: [500, 500, 700, 700]\n\t* Text: \"Pump\"\n5. **Section 4**: \"Valve\"\n\t* BBox: [700, 700, 900, 900]\n\t* Text: \"Valve\"\n6. **Section 5**: \"Instrumentation\"\n\t* BBox: [900, 900, 1000, 1000]\n\t* Text: \"Instrumentation\"\n7. **Date**: \"9/30/21\"\n\t* BBox: [900, 0, 1000, 100]\n\t* Text: \"9/30/21\"\n8. **Company**: \"SPS U\"\n\t* BBox: [0, 900, 1000, 1000]\n\t* Text: \"SPS U\"\n\nNote that the BBox coordinates are in the format [x1, y1, x2, y2], where (x1, y1) is the top-left corner of the text and (x2, y2) is the bottom-right corner. The coordinates are on a 0-1000 scale, with 0,0 being the top-left corner and 1000,1000 being the bottom-right corner.",
+   "tokens_in": 108,
+   "tokens_out": 447,
+   "seconds": 24.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

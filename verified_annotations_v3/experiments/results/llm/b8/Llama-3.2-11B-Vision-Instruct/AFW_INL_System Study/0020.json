@@ -1,0 +1,184 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a table with text in it. The text is in a black font and is placed on a white background. The table has 3 columns and 10 rows. The first column is labeled \"Class 2\" and the second column is labeled \"Class 3\". The third column is not labeled. The text in the table is as follows:\n\n* Class 2: Byron, Prairie, Prairie, Arkansas, Beaver, Callaway, Cataw, Coma\n* Class 3: Prairie, Arkansas, Callaway, Cataw, Coma\n\nTo find the bounding box coordinates for each piece of text, we need to determine the x and y coordinates of the top-left and bottom-right corners of each text block. We can do this by using the following steps:\n\n1. Identify the text blocks: The text blocks are the individual pieces of text in the table.\n2. Determine the x and y coordinates of the top-left corner of each text block: The x coordinate is the column number (0-2) and the y coordinate is the row number (0-9).\n3. Determine the x and y coordinates of the bottom-right corner of each text block: The x coordinate is the column number (0-2) and the y coordinate is the row number (0-9).\n4. Calculate the width and height of each text block: The width is the difference between the x coordinates of the top-left and bottom-right corners, and the height is the difference between the y coordinates of the top-left and bottom-right corners.\n5. Calculate the bounding box coordinates: The bounding box coordinates are the x and y coordinates of the top-left corner of each text block, and the width and height of each text block.\n\nHere is the JSON output with the bounding box coordinates and the text for each piece of text:\n\n[{\"bbox_2d\": [0, 0, 100, 50, 0, 50, 100, 100], \"text\": \"Byron\"}, {\"bbox_2d\": [0, 50, 100, 100, 0, 100, 100, 150], \"text\": \"Prairie\"}, {\"bbox_2d\": [0, 100, 100, 150, 0, 150, 100, 200], \"text\": \"Prairie\"}, {\"bbox_2d\": [0, 150, 100, 200, 0, 200, 100, 250], \"text\": \"Arkansas\"}, {\"bbox_2d\": [0, 200, 100, 250, 0, 250, 100, 300], \"text\": \"Beaver\"}, {\"bbox_2d\": [0, 250, 100, 300, 0, 300, 100, 350], \"text\": \"Callaway\"}, {\"bbox_2d\": [0, 300, 100, 350, 0, 350, 100, 400], \"text\": \"Cataw\"}, {\"bbox_2d\": [0, 350, 100, 400, 0, 400, 100, 450], \"text\": \"Coma\"}, {\"bbox_2d\": [0, 400, 100, 450, 0, 450, 100, 500], \"text\": \"Prairie\"}, {\"bbox_2d\": [0, 450, 100, 500, 0, 500, 100, 550], \"text\": \"Arkansas\"}, {\"bbox_2d\": [0, 500, 100, 550, 0, 550, 100, 600], \"text\": \"Callaway\"}, {\"bbox_2d\": [0, 550, 100, 600, 0, 600, 100, 650], \"text\": \"Cataw\"}, {\"bbox_2d\": [0, 600, 100, 650, 0, 650, 100, 700], \"text\": \"Coma\"}]\n\nNote that the x and y coordinates are on a 0-1000 scale, where 0,0 is the top-left corner of the image and 1000,1000 is the bottom-right corner.",
+   "tokens_in": 108,
+   "tokens_out": 903,
+   "seconds": 48.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    50,
+    0,
+    50,
+    100,
+    100
+   ],
+   "text": "Byron"
+  },
+  {
+   "bbox_2d": [
+    0,
+    50,
+    100,
+    100,
+    0,
+    100,
+    100,
+    150
+   ],
+   "text": "Prairie"
+  },
+  {
+   "bbox_2d": [
+    0,
+    100,
+    100,
+    150,
+    0,
+    150,
+    100,
+    200
+   ],
+   "text": "Prairie"
+  },
+  {
+   "bbox_2d": [
+    0,
+    150,
+    100,
+    200,
+    0,
+    200,
+    100,
+    250
+   ],
+   "text": "Arkansas"
+  },
+  {
+   "bbox_2d": [
+    0,
+    200,
+    100,
+    250,
+    0,
+    250,
+    100,
+    300
+   ],
+   "text": "Beaver"
+  },
+  {
+   "bbox_2d": [
+    0,
+    250,
+    100,
+    300,
+    0,
+    300,
+    100,
+    350
+   ],
+   "text": "Callaway"
+  },
+  {
+   "bbox_2d": [
+    0,
+    300,
+    100,
+    350,
+    0,
+    350,
+    100,
+    400
+   ],
+   "text": "Cataw"
+  },
+  {
+   "bbox_2d": [
+    0,
+    350,
+    100,
+    400,
+    0,
+    400,
+    100,
+    450
+   ],
+   "text": "Coma"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    100,
+    450,
+    0,
+    450,
+    100,
+    500
+   ],
+   "text": "Prairie"
+  },
+  {
+   "bbox_2d": [
+    0,
+    450,
+    100,
+    500,
+    0,
+    500,
+    100,
+    550
+   ],
+   "text": "Arkansas"
+  },
+  {
+   "bbox_2d": [
+    0,
+    500,
+    100,
+    550,
+    0,
+    550,
+    100,
+    600
+   ],
+   "text": "Callaway"
+  },
+  {
+   "bbox_2d": [
+    0,
+    550,
+    100,
+    600,
+    0,
+    600,
+    100,
+    650
+   ],
+   "text": "Cataw"
+  },
+  {
+   "bbox_2d": [
+    0,
+    600,
+    100,
+    650,
+    0,
+    650,
+    100,
+    700
+   ],
+   "text": "Coma"
+  }
+ ]
+}

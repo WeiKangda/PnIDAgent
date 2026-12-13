@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [95, 71, 130, 105], \"text\": \"CIV\"},\n\t{\"bbox_2d\": [607, 71, 642, 105], \"text\": \"CIV\"},\n\t{\"bbox_2d\": [150, 667, 210, 700], \"text\": \"21\"},\n\t{\"bbox_2d\": [520, 667, 580, 700], \"text\": \"31\"},\n\t{\"bbox_2d\": [840, 667, 900, 700], \"text\": \"21\"},\n\t{\"bbox_2d\": [520, 700, 580, 733], \"text\": \"31\"},\n\t{\"bbox_2d\": [840, 700, 900, 733], \"text\": \"21\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 242,
+   "seconds": 9.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    95,
+    71,
+    130,
+    105
+   ],
+   "text": "CIV"
+  },
+  {
+   "bbox_2d": [
+    607,
+    71,
+    642,
+    105
+   ],
+   "text": "CIV"
+  },
+  {
+   "bbox_2d": [
+    150,
+    667,
+    210,
+    700
+   ],
+   "text": "21"
+  },
+  {
+   "bbox_2d": [
+    520,
+    667,
+    580,
+    700
+   ],
+   "text": "31"
+  },
+  {
+   "bbox_2d": [
+    840,
+    667,
+    900,
+    700
+   ],
+   "text": "21"
+  },
+  {
+   "bbox_2d": [
+    520,
+    700,
+    580,
+    733
+   ],
+   "text": "31"
+  },
+  {
+   "bbox_2d": [
+    840,
+    700,
+    900,
+    733
+   ],
+   "text": "21"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"switch\", \"bbox\": [130, 150, 180, 200]},\n  {\"symbol\": \"switch\", \"bbox\": [130, 250, 180, 300]},\n  {\"symbol\": \"switch\", \"bbox\": [650, 150, 700, 200]},\n  {\"symbol\": \"switch\", \"bbox\": [650, 300, 700, 350]},\n  {\"symbol\": \"switch\", \"bbox\": [130, 400, 180, 450]},\n  {\"symbol\": \"switch\", \"bbox\": [650, 400, 700, 450]},\n  {\"symbol\": \"UPS\", \"bbox\": [130, 550, 220, 650]},\n  {\"symbol\": \"UPS\", \"bbox\": [650, 550, 740, 650]},\n  {\"symbol\": \"switch\", \"bbox\": [130, 700, 180, 750]},\n  {\"symbol\": \"switch\", \"bbox\": [650, 700, 700, 750]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 319,
+   "seconds": 28.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "switch",
+   "bbox": [
+    130,
+    150,
+    180,
+    200
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    130,
+    250,
+    180,
+    300
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    650,
+    150,
+    700,
+    200
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    650,
+    300,
+    700,
+    350
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    130,
+    400,
+    180,
+    450
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    650,
+    400,
+    700,
+    450
+   ]
+  },
+  {
+   "symbol": "UPS",
+   "bbox": [
+    130,
+    550,
+    220,
+    650
+   ]
+  },
+  {
+   "symbol": "UPS",
+   "bbox": [
+    650,
+    550,
+    740,
+    650
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    130,
+    700,
+    180,
+    750
+   ]
+  },
+  {
+   "symbol": "switch",
+   "bbox": [
+    650,
+    700,
+    700,
+    750
+   ]
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 68, 186, 111], \"text\": \"CONDENSATE\"},\n  {\"bbox_2d\": [223, 68, 293, 111], \"text\": \"PUMPS\"},\n  {\"bbox_2d\": [413, 68, 483, 111], \"text\": \"CONDENSATE\"},\n  {\"bbox_2d\": [653, 68, 723, 111], \"text\": \"C.W.\"},\n  {\"bbox_2d\": [773, 68, 843, 111], \"text\": \"LP COND.\"},\n  {\"bbox_2d\": [116, 223, 186, 256], \"text\": \"CONDENSATE\"},\n  {\"bbox_2d\": [116, 353, 186, 386], \"text\": \"CONDENSATE\"},\n  {\"bbox_2d\": [116, 483, 186, 516], \"text\": \"CONDENSATE\"},\n  {\"bbox_2d\": [116, 613, 186, 646], \"text\": \"CONDENSATE\"},\n  {\"bbox_2d\": [116, 743, 186, 776], \"text\": \"CONDENSATE\"},\n  {\"bbox_2d\": [223, 223, 293, 256], \"text\": \"PUMPS\"},\n  {\"bbox_2d\": [223, 353, 293, 386], \"text\": \"PUMPS\"},\n  {\"bbox_2d\": [223, 483, 293, 516], \"text\": \"PUMPS\"},\n  {\"bbox_2d\": [223, 613, 293, 646], \"text\": \"PUMPS\"},\n  {\"bbox_2d\": [223, 743, 293, 776], \"text\": \"PUMPS\"},\n  {\"bbox_2d\": [413, 223, 483, 256], \"text\": \"C.W.\"},\n  {\"bbox_2d\": [413, 353, 483, 386], \"text\": \"C.W.\"},\n  {\"bbox_2d\": [413, 483, 483, 516], \"text\": \"C.W.\"},\n  {\"bbox_2d\": [413, 613, 483, 646], \"text\": \"C.W.\"},\n  {\"bbox_2d\": [413, 743, 483, 776], \"text\": \"C.W.\"},\n  {\"bbox_2d\": [653, 223, 723, 256], \"text\": \"LP COND.\"},\n  {\"bbox_2d\": [653, 353, 723, 386], \"text\": \"LP COND.\"},\n  {\"bbox_2d\": [653, 483, 723, 516], \"text\": \"LP COND.\"},\n  {\"bbox_2d\": [653, 613, 723, 646], \"text\": \"LP COND.\"},\n  {\"bbox_2d\": [653, 743, 723, 776], \"text\": \"LP COND.\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 893,
+   "seconds": 83.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    68,
+    186,
+    111
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    223,
+    68,
+    293,
+    111
+   ],
+   "text": "PUMPS"
+  },
+  {
+   "bbox_2d": [
+    413,
+    68,
+    483,
+    111
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    653,
+    68,
+    723,
+    111
+   ],
+   "text": "C.W."
+  },
+  {
+   "bbox_2d": [
+    773,
+    68,
+    843,
+    111
+   ],
+   "text": "LP COND."
+  },
+  {
+   "bbox_2d": [
+    116,
+    223,
+    186,
+    256
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    116,
+    353,
+    186,
+    386
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    116,
+    483,
+    186,
+    516
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    116,
+    613,
+    186,
+    646
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    116,
+    743,
+    186,
+    776
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    223,
+    223,
+    293,
+    256
+   ],
+   "text": "PUMPS"
+  },
+  {
+   "bbox_2d": [
+    223,
+    353,
+    293,
+    386
+   ],
+   "text": "PUMPS"
+  },
+  {
+   "bbox_2d": [
+    223,
+    483,
+    293,
+    516
+   ],
+   "text": "PUMPS"
+  },
+  {
+   "bbox_2d": [
+    223,
+    613,
+    293,
+    646
+   ],
+   "text": "PUMPS"
+  },
+  {
+   "bbox_2d": [
+    223,
+    743,
+    293,
+    776
+   ],
+   "text": "PUMPS"
+  },
+  {
+   "bbox_2d": [
+    413,
+    223,
+    483,
+    256
+   ],
+   "text": "C.W."
+  },
+  {
+   "bbox_2d": [
+    413,
+    353,
+    483,
+    386
+   ],
+   "text": "C.W."
+  },
+  {
+   "bbox_2d": [
+    413,
+    483,
+    483,
+    516
+   ],
+   "text": "C.W."
+  },
+  {
+   "bbox_2d": [
+    413,
+    613,
+    483,
+    646
+   ],
+   "text": "C.W."
+  },
+  {
+   "bbox_2d": [
+    413,
+    743,
+    483,
+    776
+   ],
+   "text": "C.W."
+  },
+  {
+   "bbox_2d": [
+    653,
+    223,
+    723,
+    256
+   ],
+   "text": "LP COND."
+  },
+  {
+   "bbox_2d": [
+    653,
+    353,
+    723,
+    386
+   ],
+   "text": "LP COND."
+  },
+  {
+   "bbox_2d": [
+    653,
+    483,
+    723,
+    516
+   ],
+   "text": "LP COND."
+  },
+  {
+   "bbox_2d": [
+    653,
+    613,
+    723,
+    646
+   ],
+   "text": "LP COND."
+  },
+  {
+   "bbox_2d": [
+    653,
+    743,
+    723,
+    776
+   ],
+   "text": "LP COND."
+  }
+ ]
+}

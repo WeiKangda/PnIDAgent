@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 150, 30], \"text\": \"G-D\"},\n    {\"bbox_2d\": [160, 10, 210, 30], \"text\": \"V906\"},\n    {\"bbox_2d\": [220, 10, 270, 30], \"text\": \"V132\"},\n    {\"bbox_2d\": [30, 340, 340, 360], \"text\": \"Cooling Water System\"},\n    {\"bbox_2d\": [580, 200, 630, 220], \"text\": \"CCWST\"},\n    {\"bbox_2d\": [640, 200, 690, 220], \"text\": \"SIAS\"},\n    {\"bbox_2d\": [480, 250, 530, 270], \"text\": \"M\"},\n    {\"bbox_2d\": [540, 250, 590, 270], \"text\": \"V150\"}\n]\n```\n\n### Explanation:\n1. **\"G-D\"**: Located at the top left corner near the piping.\n2. **\"V906\"**: To the right of \"G-D\".\n3. **\"V132\"**: To the right of \"V906\".\n4. **\"Cooling Water System\"**: Centrally located in the middle of the image.\n5. **\"CCWST\"** and **\"SIAS\"**: Near the middle right part of the image, associated with the tag \"M\".\n6. **\"M\"**: Positioned above \"V150\".\n7. **\"V150\"**: Located at the bottom right part of the image.\n\nThe bounding box coordinates are approximations based on the visible text locations in the image.",
+   "tokens_in": 370,
+   "tokens_out": 475,
+   "seconds": 18.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    30
+   ],
+   "text": "G-D"
+  },
+  {
+   "bbox_2d": [
+    160,
+    10,
+    210,
+    30
+   ],
+   "text": "V906"
+  },
+  {
+   "bbox_2d": [
+    220,
+    10,
+    270,
+    30
+   ],
+   "text": "V132"
+  },
+  {
+   "bbox_2d": [
+    30,
+    340,
+    340,
+    360
+   ],
+   "text": "Cooling Water System"
+  },
+  {
+   "bbox_2d": [
+    580,
+    200,
+    630,
+    220
+   ],
+   "text": "CCWST"
+  },
+  {
+   "bbox_2d": [
+    640,
+    200,
+    690,
+    220
+   ],
+   "text": "SIAS"
+  },
+  {
+   "bbox_2d": [
+    480,
+    250,
+    530,
+    270
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    540,
+    250,
+    590,
+    270
+   ],
+   "text": "V150"
+  }
+ ]
+}

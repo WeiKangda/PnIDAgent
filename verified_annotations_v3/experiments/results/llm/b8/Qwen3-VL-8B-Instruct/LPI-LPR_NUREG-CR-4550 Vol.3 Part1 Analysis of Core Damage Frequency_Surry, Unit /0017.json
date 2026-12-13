@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 67, 274, 115], \"text\": \"LEG LOOP 2\"},\n\t{\"bbox_2d\": [0, 238, 298, 286], \"text\": \"D LEG LOOP 1\"},\n\t{\"bbox_2d\": [0, 367, 298, 415], \"text\": \"D LEG LOOP 2\"},\n\t{\"bbox_2d\": [0, 528, 300, 576], \"text\": \"D LEG LOOP 3\"},\n\t{\"bbox_2d\": [0, 679, 274, 727], \"text\": \"LEG LOOP 1\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 179,
+   "seconds": 7.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    67,
+    274,
+    115
+   ],
+   "text": "LEG LOOP 2"
+  },
+  {
+   "bbox_2d": [
+    0,
+    238,
+    298,
+    286
+   ],
+   "text": "D LEG LOOP 1"
+  },
+  {
+   "bbox_2d": [
+    0,
+    367,
+    298,
+    415
+   ],
+   "text": "D LEG LOOP 2"
+  },
+  {
+   "bbox_2d": [
+    0,
+    528,
+    300,
+    576
+   ],
+   "text": "D LEG LOOP 3"
+  },
+  {
+   "bbox_2d": [
+    0,
+    679,
+    274,
+    727
+   ],
+   "text": "LEG LOOP 1"
+  }
+ ]
+}

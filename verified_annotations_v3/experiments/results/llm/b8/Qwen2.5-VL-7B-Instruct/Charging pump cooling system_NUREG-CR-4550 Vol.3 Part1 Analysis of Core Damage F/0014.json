@@ -1,0 +1,28 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [30, 58, 67, 74], \"text\": \"TR2B\"},\n\t{\"bbox_2d\": [109, 58, 180, 74], \"text\": \"MDPSW10B\"},\n\t{\"bbox_2d\": [109, 104, 180, 119], \"text\": \"TO UNIT 2\"},\n\t{\"bbox_2d\": [109, 119, 180, 134], \"text\": \"CH.\"},\n\t{\"bbox_2d\": [109, 134, 180, 149], \"text\": \"PMP COOLING\"},\n\t{\"bbox_2d\": [258, 119, 330, 134], \"text\": \"CROSSTIE\"},\n\t{\"bbox_2d\": [258, 134, 330, 149], \"text\": \"W/ UNIT 2\"},\n\t{\"bbox_2d\": [476, 34, 500, 49], \"text\": \"XV11\"},\n\t{\"bbox_2d\": [476, 119, 500, 134], \"text\": \"XV110\"},\n\t{\"bbox_2d\": [109, 288, 180, 303], \"text\": \"PS111\"},\n\t{\"bbox_2d\": [109, 303, 180, 318], \"text\": \"MDPCC2B\"},\n\t{\"bbox_2d\": [109, 318, 122, 333], \"text\": \"2B\"},\n\t{\"bbox_2d\": [109, 388, 180, 403], \"text\": \"TO SURGE TANK\"},\n\t{\"bbox_2d\": [109, 443, 122, 458], \"text\": \"2A\"},\n\t{\"bbox_2d\": [109, 483, 122, 498], \"text\": \"2A\"},\n\t{\"bbox_2d\": [258, 340, 271, 355], \"text\": \"XV781\"},\n\t{\"bbox_2d\": [258, 388, 271, 403], \"text\": \"XV783\"},\n\t{\"bbox_2d\": [258, 443, 271, 458], \"text\": \"XV782\"},\n\t{\"bbox_2d\": [258, 483, 271, 498], \"text\": \"XV769\"},\n\t{\"bbox_2d\": [330, 340, 343, 355], \"text\": \"XV780\"},\n\t{\"bbox_2d\": [330, 388, 343, 403], \"text\": \"XV931\"},\n\t{\"bbox_2d\": [330, 443, 343, 458], \"text\": \"XV769\"},\n\t{\"bbox_2d\": [330, 483, 343, 498], \"text\": \"XV769\"},\n\t{\"bbox_2d\": [399, 340, 412, 355], \"text\": \"XV780\"},\n\t{\"bbox_2d\": [399, 388, 412, 403], \"text\": \"XV931\"},\n\t{\"bbox_2d\": [399, 443, 412, 458], \"text\": \"XV782\"},\n\t{\"bbox_2d\": [399, 483, 412, 498], \"text\": \"XV769\"},\n\t{\"bbox_2d\": [476, 34, 500, 49], \"text\": \"XV11\"},\n\t{\"bbox_2d\": [476, 119, 500, 134], \"text\": \"XV110\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 1051,
+   "seconds": 38.5,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [17, 140, 95, 156], \"text\": \"TO UNIT 2\"},\n\t{\"bbox_2d\": [113, 140, 208, 156], \"text\": \"CH. PMP COOLING\"},\n\t{\"bbox_2d\": [16, 315, 34, 332], \"text\": \"701\"},\n\t{\"bbox_2d\": [64, 315, 134, 332], \"text\": \"CV752\"},\n\t{\"bbox_2d\": [142, 315, 205, 332], \"text\": \"MDPCC2B\"},\n\t{\"bbox_2d\": [215, 315, 227, 332], \"text\": \"2B\"},\n\t{\"bbox_2d\": [277, 315, 315, 332], \"text\": \"XV781\"},\n\t{\"bbox_2d\": [329, 315, 385, 332], \"text\": \"PS10\"},\n\t{\"bbox_2d\": [400, 315, 442, 332], \"text\": \"PS10B\"},\n\t{\"bbox_2d\": [457, 315, 528, 332], \"text\": \"XV780\"},\n\t{\"bbox_2d\": [14, 448, 98, 465], \"text\": \"TO SURGE TANK\"},\n\t{\"bbox_2d\": [16, 515, 40, 532], \"text\": \"7763\"},\n\t{\"bbox_2d\": [49, 515, 67, 532], \"text\": \"2A\"},\n\t{\"bbox_2d\": [16, 559, 58, 576], \"text\": \"XV782\"},\n\t{\"bbox_2d\": [128, 559, 164, 576], \"text\": \"XV769\"},\n\t{\"bbox_2d\": [11, 2, 30, 20], \"text\": \"TR2B\"},\n\t{\"bbox_2d\": [86, 2, 132, 20], \"text\": \"MDPSW10B\"},\n\t{\"bbox_2d\": [156, 2, 191, 20], \"text\": \"N\"},\n\t{\"bbox_2d\": [212, 2, 245, 20], \"text\": \"N\"},\n\t{\"bbox_2d\": [266, 2, 312, 20], \"text\": \"XV111\"},\n\t{\"bbox_2d\": [334, 2, 362, 20], \"text\": \"XV110\"},\n\t{\"bbox_2d\": [413, 2, 484, 20], \"text\": \"XV110\"},\n\t{\"bbox_2d\": [146, 100, 209, 117], \"text\": \"CROSSTIE\"},\n\t{\"bbox_2d\": [146, 117, 209, 134], \"text\": \"W/ UNIT 2\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 836,
+   "seconds": 28.1,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [23, 40, 74, 56], \"text\": \"TR2B\"},\n\t{\"bbox_2d\": [98, 40, 172, 56], \"text\": \"MDPSW10B\"},\n\t{\"bbox_2d\": [24, 110, 143, 127], \"text\": \"TO UNIT 2\"},\n\t{\"bbox_2d\": [24, 127, 155, 143], \"text\": \"CH. PMP COOLING\"},\n\t{\"bbox_2d\": [187, 110, 278, 127], \"text\": \"CROSSTIE\"},\n\t{\"bbox_2d\": [187, 127, 278, 143], \"text\": \"W/ UNIT 2\"},\n\t{\"bbox_2d\": [338, 110, 388, 127], \"text\": \"XV110\"},\n\t{\"bbox_2d\": [16, 346, 38, 363], \"text\": \"701\"},\n\t{\"bbox_2d\": [64, 346, 92, 363], \"text\": \"CV752\"},\n\t{\"bbox_2d\": [112, 346, 140, 363], \"text\": \"2B\"},\n\t{\"bbox_2d\": [168, 346, 232, 363], \"text\": \"MDPCC2B\"},\n\t{\"bbox_2d\": [294, 346, 325, 363], \"text\": \"XV781\"},\n\t{\"bbox_2d\": [344, 346, 374, 363], \"text\": \"XV783\"},\n\t{\"bbox_2d\": [411, 346, 472, 363], \"text\": \"XV931\"},\n\t{\"bbox_2d\": [103, 446, 216, 466], \"text\": \"TO SURGE TANK\"},\n\t{\"bbox_2d\": [16, 512, 38, 528], \"text\": \"7763\"},\n\t{\"bbox_2d\": [64, 512, 92, 528], \"text\": \"2A\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 608,
+   "seconds": 17.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"check valve\", \"bbox\": [132, 233, 186, 316]},\n  {\"symbol\": \"check valve\", \"bbox\": [132, 443, 186, 526]},\n  {\"symbol\": \"pump\", \"bbox\": [232, 163, 363, 316]},\n  {\"symbol\": \"pump\", \"bbox\": [232, 503, 363, 656]},\n  {\"symbol\": \"flange\", \"bbox\": [116, 214, 141, 258]},\n  {\"symbol\": \"flange\", \"bbox\": [116, 418, 141, 462]},\n  {\"symbol\": \"flange\", \"bbox\": [413, 496, 441, 532]},\n  {\"symbol\": \"flange\", \"bbox\": [413, 146, 441, 182]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 263,
+   "seconds": 24.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "check valve",
+   "bbox": [
+    132,
+    233,
+    186,
+    316
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    132,
+    443,
+    186,
+    526
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    232,
+    163,
+    363,
+    316
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    232,
+    503,
+    363,
+    656
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    116,
+    214,
+    141,
+    258
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    116,
+    418,
+    141,
+    462
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    413,
+    496,
+    441,
+    532
+   ]
+  },
+  {
+   "symbol": "flange",
+   "bbox": [
+    413,
+    146,
+    441,
+    182
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"check valve\",\n        \"x\": 100,\n        \"y\": 200,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"pump\",\n        \"x\": 200,\n        \"y\": 200,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"heat exchanger\",\n        \"x\": 300,\n        \"y\": 200,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"instruments\",\n        \"x\": 400,\n        \"y\": 200,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"reducer\",\n        \"x\": 500,\n        \"y\": 200,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"flange\",\n        \"x\": 600,\n        \"y\": 200,\n        \"width\": 100,\n        \"height\": 100\n    },\n    {\n        \"type\": \"tank\",\n        \"x\": 700,\n        \"y\": 200,\n        \"width\": 100,\n        \"height\": 100\n    }\n]\n```",
+   "tokens_in": 3798,
+   "tokens_out": 343,
+   "seconds": 10.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "check valve",
+   "x": 100,
+   "y": 200,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "pump",
+   "x": 200,
+   "y": 200,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "heat exchanger",
+   "x": 300,
+   "y": 200,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "instruments",
+   "x": 400,
+   "y": 200,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "reducer",
+   "x": 500,
+   "y": 200,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "flange",
+   "x": 600,
+   "y": 200,
+   "width": 100,
+   "height": 100
+  },
+  {
+   "type": "tank",
+   "x": 700,
+   "y": 200,
+   "width": 100,
+   "height": 100
+  }
+ ]
+}

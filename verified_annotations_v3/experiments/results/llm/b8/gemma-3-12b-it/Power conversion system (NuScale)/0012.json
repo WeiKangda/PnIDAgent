@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 116, 213, 186], \"text\": \"Seismic\"},\n  {\"bbox_2d\": [116, 213, 213, 283], \"text\": \"I\"},\n  {\"bbox_2d\": [116, 286, 213, 356], \"text\": \"III\"},\n  {\"bbox_2d\": [323, 116, 523, 213], \"text\": \"Seismic Anchor\\nLocated at Exit\\nFrom RXB\"},\n  {\"bbox_2d\": [656, 116, 756, 186], \"text\": \"\u25b2\"},\n  {\"bbox_2d\": [116, 476, 213, 546], \"text\": \"Secondary Main\\nIsolation\"},\n  {\"bbox_2d\": [323, 476, 523, 546], \"text\": \"MSS\"},\n  {\"bbox_2d\": [323, 546, 523, 616], \"text\": \"ABS\"},\n  {\"bbox_2d\": [116, 736, 213, 806], \"text\": \"\u25b2\"},\n  {\"bbox_2d\": [656, 736, 756, 806], \"text\": \"\u25b2\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 366,
+   "seconds": 34.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    213,
+    186
+   ],
+   "text": "Seismic"
+  },
+  {
+   "bbox_2d": [
+    116,
+    213,
+    213,
+    283
+   ],
+   "text": "I"
+  },
+  {
+   "bbox_2d": [
+    116,
+    286,
+    213,
+    356
+   ],
+   "text": "III"
+  },
+  {
+   "bbox_2d": [
+    323,
+    116,
+    523,
+    213
+   ],
+   "text": "Seismic Anchor\nLocated at Exit\nFrom RXB"
+  },
+  {
+   "bbox_2d": [
+    656,
+    116,
+    756,
+    186
+   ],
+   "text": "\u25b2"
+  },
+  {
+   "bbox_2d": [
+    116,
+    476,
+    213,
+    546
+   ],
+   "text": "Secondary Main\nIsolation"
+  },
+  {
+   "bbox_2d": [
+    323,
+    476,
+    523,
+    546
+   ],
+   "text": "MSS"
+  },
+  {
+   "bbox_2d": [
+    323,
+    546,
+    523,
+    616
+   ],
+   "text": "ABS"
+  },
+  {
+   "bbox_2d": [
+    116,
+    736,
+    213,
+    806
+   ],
+   "text": "\u25b2"
+  },
+  {
+   "bbox_2d": [
+    656,
+    736,
+    756,
+    806
+   ],
+   "text": "\u25b2"
+  }
+ ]
+}

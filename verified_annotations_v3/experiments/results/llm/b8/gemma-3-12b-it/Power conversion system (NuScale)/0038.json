@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [116, 116, 221, 146], \"text\": \"Main Steam\"},\n  {\"bbox_2d\": [783, 116, 888, 146], \"text\": \"Regulating Valve\"},\n  {\"bbox_2d\": [256, 766, 361, 791], \"text\": \"CNTS\"},\n  {\"bbox_2d\": [386, 766, 491, 791], \"text\": \"CFWS\"},\n  {\"bbox_2d\": [516, 766, 541, 791], \"text\": \"PDT\"},\n  {\"bbox_2d\": [10, 826, 110, 851], \"text\": \"Generator & Aux Boiler\"},\n  {\"bbox_2d\": [10, 736, 110, 761], \"text\": \"Containment System\"},\n  {\"bbox_2d\": [10, 646, 110, 671], \"text\": \"Main Steam System\"},\n  {\"bbox_2d\": [10, 556, 110, 581], \"text\": \"Generator System\"},\n  {\"bbox_2d\": [10, 466, 110, 491], \"text\": \"Feedwater System\"},\n  {\"bbox_2d\": [10, 376, 110, 401], \"text\": \"Condensate Removal System\"},\n  {\"bbox_2d\": [10, 876, 110, 901], \"text\": \"LEGEND\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 431,
+   "seconds": 40.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    116,
+    116,
+    221,
+    146
+   ],
+   "text": "Main Steam"
+  },
+  {
+   "bbox_2d": [
+    783,
+    116,
+    888,
+    146
+   ],
+   "text": "Regulating Valve"
+  },
+  {
+   "bbox_2d": [
+    256,
+    766,
+    361,
+    791
+   ],
+   "text": "CNTS"
+  },
+  {
+   "bbox_2d": [
+    386,
+    766,
+    491,
+    791
+   ],
+   "text": "CFWS"
+  },
+  {
+   "bbox_2d": [
+    516,
+    766,
+    541,
+    791
+   ],
+   "text": "PDT"
+  },
+  {
+   "bbox_2d": [
+    10,
+    826,
+    110,
+    851
+   ],
+   "text": "Generator & Aux Boiler"
+  },
+  {
+   "bbox_2d": [
+    10,
+    736,
+    110,
+    761
+   ],
+   "text": "Containment System"
+  },
+  {
+   "bbox_2d": [
+    10,
+    646,
+    110,
+    671
+   ],
+   "text": "Main Steam System"
+  },
+  {
+   "bbox_2d": [
+    10,
+    556,
+    110,
+    581
+   ],
+   "text": "Generator System"
+  },
+  {
+   "bbox_2d": [
+    10,
+    466,
+    110,
+    491
+   ],
+   "text": "Feedwater System"
+  },
+  {
+   "bbox_2d": [
+    10,
+    376,
+    110,
+    401
+   ],
+   "text": "Condensate Removal System"
+  },
+  {
+   "bbox_2d": [
+    10,
+    876,
+    110,
+    901
+   ],
+   "text": "LEGEND"
+  }
+ ]
+}

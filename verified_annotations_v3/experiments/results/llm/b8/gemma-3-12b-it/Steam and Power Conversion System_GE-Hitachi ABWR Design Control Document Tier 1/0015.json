@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [216, 763, 266, 786], \"text\": \"IP CONDENSER\"},\n  {\"bbox_2d\": [533, 763, 583, 786], \"text\": \"IP CONDENSER\"},\n  {\"bbox_2d\": [153, 223, 193, 246], \"text\": \"3L\"},\n  {\"bbox_2d\": [153, 333, 193, 356], \"text\": \"2L\"},\n  {\"bbox_2d\": [153, 443, 193, 466], \"text\": \"3I\"},\n  {\"bbox_2d\": [153, 553, 193, 576], \"text\": \"4L\"},\n  {\"bbox_2d\": [153, 663, 193, 686], \"text\": \"1L\"},\n  {\"bbox_2d\": [153, 773, 193, 796], \"text\": \"4I\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 293,
+   "seconds": 27.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    216,
+    763,
+    266,
+    786
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    533,
+    763,
+    583,
+    786
+   ],
+   "text": "IP CONDENSER"
+  },
+  {
+   "bbox_2d": [
+    153,
+    223,
+    193,
+    246
+   ],
+   "text": "3L"
+  },
+  {
+   "bbox_2d": [
+    153,
+    333,
+    193,
+    356
+   ],
+   "text": "2L"
+  },
+  {
+   "bbox_2d": [
+    153,
+    443,
+    193,
+    466
+   ],
+   "text": "3I"
+  },
+  {
+   "bbox_2d": [
+    153,
+    553,
+    193,
+    576
+   ],
+   "text": "4L"
+  },
+  {
+   "bbox_2d": [
+    153,
+    663,
+    193,
+    686
+   ],
+   "text": "1L"
+  },
+  {
+   "bbox_2d": [
+    153,
+    773,
+    193,
+    796
+   ],
+   "text": "4I"
+  }
+ ]
+}

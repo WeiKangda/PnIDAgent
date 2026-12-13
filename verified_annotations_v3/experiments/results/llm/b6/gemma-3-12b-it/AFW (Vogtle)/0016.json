@@ -1,0 +1,141 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [160, 230, 220, 290]},\n  {\"symbol\": \"Valve\", \"bbox\": [240, 230, 300, 290]},\n  {\"symbol\": \"Valve\", \"bbox\": [360, 230, 420, 290]},\n  {\"symbol\": \"Pump\", \"bbox\": [550, 200, 650, 300]},\n  {\"symbol\": \"Tank\", \"bbox\": [700, 100, 950, 300]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [100, 100, 150, 150]},\n  {\"symbol\": \"Reducer\", \"bbox\": [400, 100, 500, 200]},\n  {\"symbol\": \"Flange\", \"bbox\": [1000, 100, 1050, 150]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 400, 220, 460]},\n  {\"symbol\": \"Valve\", \"bbox\": [240, 400, 300, 460]},\n  {\"symbol\": \"Valve\", \"bbox\": [360, 400, 420, 460]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 400, 750, 450]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 550, 750, 600]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 700, 750, 750]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 447,
+   "seconds": 42.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    230,
+    220,
+    290
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    240,
+    230,
+    300,
+    290
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    360,
+    230,
+    420,
+    290
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    550,
+    200,
+    650,
+    300
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    700,
+    100,
+    950,
+    300
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    100,
+    100,
+    150,
+    150
+   ]
+  },
+  {
+   "symbol": "Reducer",
+   "bbox": [
+    400,
+    100,
+    500,
+    200
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    1000,
+    100,
+    1050,
+    150
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    400,
+    220,
+    460
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    240,
+    400,
+    300,
+    460
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    360,
+    400,
+    420,
+    460
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    400,
+    750,
+    450
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    550,
+    750,
+    600
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    700,
+    750,
+    750
+   ]
+  }
+ ]
+}

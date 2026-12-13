@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"4160-480V TR\"},\n    {\"bbox_2d\": [250, 100, 350, 150], \"text\": \"TGB CCW PUMP 1\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"ADMIN BLDG\"},\n    {\"bbox_2d\": [550, 100, 650, 150], \"text\": \"DIV.I\"},\n    {\"bbox_2d\": [100, 200, 200, 250], \"text\": \"480V LC\"},\n    {\"bbox_2d\": [100, 300, 200, 350], \"text\": \"MCC\"},\n    {\"bbox_2d\": [700, 400, 800, 450], \"text\": \"NO\"},\n    {\"bbox_2d\": [700, 500, 800, 550], \"text\": \"CONNECTION BOX FOR\"},\n    {\"bbox_2d\": [700, 600, 800, 650], \"text\": \"480V MOTOR\"},\n    {\"bbox_2d\": [700, 700, 800, 750], \"text\": \"Q15_\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 434,
+   "seconds": 22.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "4160-480V TR"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    350,
+    150
+   ],
+   "text": "TGB CCW PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "ADMIN BLDG"
+  },
+  {
+   "bbox_2d": [
+    550,
+    100,
+    650,
+    150
+   ],
+   "text": "DIV.I"
+  },
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    250
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    350
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    700,
+    400,
+    800,
+    450
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    700,
+    500,
+    800,
+    550
+   ],
+   "text": "CONNECTION BOX FOR"
+  },
+  {
+   "bbox_2d": [
+    700,
+    600,
+    800,
+    650
+   ],
+   "text": "480V MOTOR"
+  },
+  {
+   "bbox_2d": [
+    700,
+    700,
+    800,
+    750
+   ],
+   "text": "Q15_"
+  }
+ ]
+}

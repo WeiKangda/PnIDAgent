@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components and labels. The diagram is drawn in a simple, two-dimensional style, with lines and shapes representing different parts of the system.\n\nHere are the details of the diagram:\n\n*   **Pumps**\n    *   There are two pumps in the diagram, one on the left side and one on the right side.\n    *   The pumps are represented by a circle with an arrow pointing towards the center, indicating the direction of flow.\n*   **Valves**\n    *   There are several valves in the diagram, located at various points along the pipes.\n    *   The valves are represented by a triangle with an arrow pointing towards the center, indicating the direction of flow.\n*   **Tanks**\n    *   There are two tanks in the diagram, one on the left side and one on the right side.\n    *   The tanks are represented by a rectangle with a horizontal line across the top, indicating the level of the liquid.\n*   **Pipes**\n    *   There are several pipes in the diagram, connecting the pumps, valves, and tanks.\n    *   The pipes are represented by a series of connected lines, with arrows indicating the direction of flow.\n*   **Labels**\n    *   There are several labels in the diagram, providing information about the different components and their functions.\n    *   The labels are represented by text boxes with arrows pointing to the corresponding components.\n\nOverall, the diagram provides a clear and concise visual representation of the piping and instrumentation system, making it easy to understand the relationships between the different components and how they work together.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 100], \"text\": \"PUMP\"}, {\"bbox_2d\": [200, 0, 300, 100], \"text\": \"VALVE\"}, {\"bbox_2d\": [400, 0, 500, 100], \"text\": \"TANK\"}, {\"bbox_2d\": [600, 0, 700, 100], \"text\": \"PUMP\"}, {\"bbox_2d\": [800, 0, 900, 100], \"text\": \"VALVE\"}, {\"bbox_2d\": [0, 200, 100, 300], \"text\": \"PIPE\"}, {\"bbox_2d\": [200, 200, 300, 300], \"text\": \"VALVE\"}, {\"bbox_2d\": [400, 200, 500, 300], \"text\": \"TANK\"}, {\"bbox_2d\": [600, 200, 700, 300], \"text\": \"PIPE\"}, {\"bbox_2d\": [800, 200, 900, 300], \"text\": \"VALVE\"}, {\"bbox_2d\": [0, 400, 100, 500], \"text\": \"PIPE\"}, {\"bbox_2d\": [200, 400, 300, 500], \"text\": \"VALVE\"}, {\"bbox_2d\": [400, 400, 500, 500], \"text\": \"TANK\"}, {\"bbox_2d\": [600, 400, 700, 500], \"text\": \"PIPE\"}, {\"bbox_2d\": [800, 400, 900, 500], \"text\": \"VALVE\"}]",
+   "tokens_in": 108,
+   "tokens_out": 708,
+   "seconds": 38.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    100
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    200,
+    0,
+    300,
+    100
+   ],
+   "text": "VALVE"
+  },
+  {
+   "bbox_2d": [
+    400,
+    0,
+    500,
+    100
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    600,
+    0,
+    700,
+    100
+   ],
+   "text": "PUMP"
+  },
+  {
+   "bbox_2d": [
+    800,
+    0,
+    900,
+    100
+   ],
+   "text": "VALVE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    200,
+    100,
+    300
+   ],
+   "text": "PIPE"
+  },
+  {
+   "bbox_2d": [
+    200,
+    200,
+    300,
+    300
+   ],
+   "text": "VALVE"
+  },
+  {
+   "bbox_2d": [
+    400,
+    200,
+    500,
+    300
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    600,
+    200,
+    700,
+    300
+   ],
+   "text": "PIPE"
+  },
+  {
+   "bbox_2d": [
+    800,
+    200,
+    900,
+    300
+   ],
+   "text": "VALVE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    100,
+    500
+   ],
+   "text": "PIPE"
+  },
+  {
+   "bbox_2d": [
+    200,
+    400,
+    300,
+    500
+   ],
+   "text": "VALVE"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    500,
+    500
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    600,
+    400,
+    700,
+    500
+   ],
+   "text": "PIPE"
+  },
+  {
+   "bbox_2d": [
+    800,
+    400,
+    900,
+    500
+   ],
+   "text": "VALVE"
+  }
+ ]
+}

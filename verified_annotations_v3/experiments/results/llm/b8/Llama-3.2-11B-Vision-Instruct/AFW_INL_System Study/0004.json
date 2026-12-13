@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with two lines of text. The first line of text is \"MAIN FEED\" and is located at the top left of the image, with an arrow pointing to the right. The second line of text is \"STEAM GENERATOR\" and is located below the first line of text, with an arrow pointing to the right.\n\nTo find the bounding box coordinates for each line of text, we need to measure the width and height of each line of text. The width of the first line of text is approximately 150 units, and the height is approximately 20 units. The width of the second line of text is approximately 200 units, and the height is approximately 30 units.\n\nHere are the bounding box coordinates for each line of text in JSON format:\n\n*   {\"bbox_2d\": [0, 0, 150, 20], \"text\": \"MAIN FEED\"}\n*   {\"bbox_2d\": [0, 40, 200, 70], \"text\": \"STEAM GENERATOR\"}\n\nNote that the coordinates are on a 0-1000 scale, where 0,0 is the top left corner of the image and 1000,1000 is the bottom right corner.",
+   "tokens_in": 108,
+   "tokens_out": 259,
+   "seconds": 13.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

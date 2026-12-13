@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"NO\"},\n    {\"bbox_2d\": [250, 100, 350, 150], \"text\": \"NON-CLASS 1E 4.16KV SWGR\"},\n    {\"bbox_2d\": [400, 100, 500, 150], \"text\": \"NO\"},\n    {\"bbox_2d\": [550, 100, 650, 150], \"text\": \"CLASS 1E EMERGENCY DIESEL 4.16KV\"},\n    {\"bbox_2d\": [700, 100, 800, 150], \"text\": \"NO\"},\n    {\"bbox_2d\": [850, 100, 950, 150], \"text\": \"CLASS 1E 4.16KV\"}\n]\n```\n\nNote: The coordinates are approximations and may need adjustment based on precise measurement tools.",
+   "tokens_in": 370,
+   "tokens_out": 280,
+   "seconds": 11.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    350,
+    150
+   ],
+   "text": "NON-CLASS 1E 4.16KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    400,
+    100,
+    500,
+    150
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    550,
+    100,
+    650,
+    150
+   ],
+   "text": "CLASS 1E EMERGENCY DIESEL 4.16KV"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    150
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    850,
+    100,
+    950,
+    150
+   ],
+   "text": "CLASS 1E 4.16KV"
+  }
+ ]
+}

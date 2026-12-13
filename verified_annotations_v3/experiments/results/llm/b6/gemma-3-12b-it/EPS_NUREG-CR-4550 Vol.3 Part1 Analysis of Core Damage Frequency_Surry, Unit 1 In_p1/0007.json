@@ -1,0 +1,303 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [160, 220, 220, 280]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 320, 220, 380]},\n  {\"symbol\": \"Valve\", \"bbox\": [280, 150, 340, 210]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 150, 440, 210]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 150, 540, 210]},\n  {\"symbol\": \"Valve\", \"bbox\": [580, 150, 640, 210]},\n  {\"symbol\": \"Valve\", \"bbox\": [680, 150, 740, 210]},\n  {\"symbol\": \"Valve\", \"bbox\": [780, 150, 840, 210]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 440, 220, 500]},\n  {\"symbol\": \"Valve\", \"bbox\": [160, 560, 220, 620]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 440, 440, 500]},\n  {\"symbol\": \"Valve\", \"bbox\": [380, 560, 440, 620]},\n  {\"symbol\": \"Valve\", \"bbox\": [580, 440, 640, 500]},\n  {\"symbol\": \"Valve\", \"bbox\": [580, 560, 640, 620]},\n  {\"symbol\": \"Valve\", \"bbox\": [780, 440, 840, 500]},\n  {\"symbol\": \"Valve\", \"bbox\": [780, 560, 840, 620]},\n  {\"symbol\": \"DG\", \"bbox\": [400, 440, 480, 520]},\n  {\"symbol\": \"Stub\", \"bbox\": [400, 540, 480, 620]},\n  {\"symbol\": \"Flange\", \"bbox\": [160, 100, 220, 160]},\n  {\"symbol\": \"Flange\", \"bbox\": [280, 100, 340, 160]},\n  {\"symbol\": \"Flange\", \"bbox\": [380, 100, 440, 160]},\n  {\"symbol\": \"Flange\", \"bbox\": [480, 100, 540, 160]},\n  {\"symbol\": \"Flange\", \"bbox\": [580, 100, 640, 160]},\n  {\"symbol\": \"Flange\", \"bbox\": [680, 100, 740, 160]},\n  {\"symbol\": \"Flange\", \"bbox\": [780, 100, 840, 160]},\n  {\"symbol\": \"Flange\", \"bbox\": [160, 640, 220, 700]},\n  {\"symbol\": \"Flange\", \"bbox\": [280, 640, 340, 700]},\n  {\"symbol\": \"Flange\", \"bbox\": [380, 640, 440, 700]},\n  {\"symbol\": \"Flange\", \"bbox\": [480, 640, 540, 700]},\n  {\"symbol\": \"Flange\", \"bbox\": [580, 640, 640, 700]},\n  {\"symbol\": \"Flange\", \"bbox\": [680, 640, 740, 700]},\n  {\"symbol\": \"Flange\", \"bbox\": [780, 640, 840, 700]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1015,
+   "seconds": 99.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    220,
+    220,
+    280
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    320,
+    220,
+    380
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    280,
+    150,
+    340,
+    210
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    150,
+    440,
+    210
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    150,
+    540,
+    210
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    580,
+    150,
+    640,
+    210
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    680,
+    150,
+    740,
+    210
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    780,
+    150,
+    840,
+    210
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    440,
+    220,
+    500
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    160,
+    560,
+    220,
+    620
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    440,
+    440,
+    500
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    380,
+    560,
+    440,
+    620
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    580,
+    440,
+    640,
+    500
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    580,
+    560,
+    640,
+    620
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    780,
+    440,
+    840,
+    500
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    780,
+    560,
+    840,
+    620
+   ]
+  },
+  {
+   "symbol": "DG",
+   "bbox": [
+    400,
+    440,
+    480,
+    520
+   ]
+  },
+  {
+   "symbol": "Stub",
+   "bbox": [
+    400,
+    540,
+    480,
+    620
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    160,
+    100,
+    220,
+    160
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    280,
+    100,
+    340,
+    160
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    380,
+    100,
+    440,
+    160
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    480,
+    100,
+    540,
+    160
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    580,
+    100,
+    640,
+    160
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    680,
+    100,
+    740,
+    160
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    780,
+    100,
+    840,
+    160
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    160,
+    640,
+    220,
+    700
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    280,
+    640,
+    340,
+    700
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    380,
+    640,
+    440,
+    700
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    480,
+    640,
+    540,
+    700
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    580,
+    640,
+    640,
+    700
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    680,
+    640,
+    740,
+    700
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    780,
+    640,
+    840,
+    700
+   ]
+  }
+ ]
+}

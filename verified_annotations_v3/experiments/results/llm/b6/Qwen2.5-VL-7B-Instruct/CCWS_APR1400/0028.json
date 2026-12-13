@@ -1,0 +1,67 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format.",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [418, 56, 479, 103], \"label\": \"valve\"},\n\t{\"bbox_2d\": [364, 222, 397, 254], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [109, 44, 200, 103], \"label\": \"pump\"},\n\t{\"bbox_2d\": [364, 222, 397, 254], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [364, 222, 397, 254], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [364, 222, 397, 254], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [364, 222, 397, 254], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [364, 222, 397, 254], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [364, 222, 397, 254], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [364, 222, 397, 254], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [364, 222, 397, 254], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [",
+   "tokens_in": 556,
+   "tokens_out": 384,
+   "seconds": 11.9,
+   "stopped_loop": true
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [451, 76, 498, 130], \"label\": \"valve\"},\n\t{\"bbox_2d\": [498, 130, 522, 149], \"label\": \"valve\"},\n\t{\"bbox_2d\": [383, 217, 417, 254], \"label\": \"check valve\"},\n\t{\"bbox_2d\": [126, 43, 207, 104], \"label\": \"pump\"},\n\t{\"bbox_2d\": [364, 247, 540, 488], \"label\": \"tank\"}\n]\n```",
+   "tokens_in": 556,
+   "tokens_out": 174,
+   "seconds": 5.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    451,
+    76,
+    498,
+    130
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox_2d": [
+    498,
+    130,
+    522,
+    149
+   ],
+   "label": "valve"
+  },
+  {
+   "bbox_2d": [
+    383,
+    217,
+    417,
+    254
+   ],
+   "label": "check valve"
+  },
+  {
+   "bbox_2d": [
+    126,
+    43,
+    207,
+    104
+   ],
+   "label": "pump"
+  },
+  {
+   "bbox_2d": [
+    364,
+    247,
+    540,
+    488
+   ],
+   "label": "tank"
+  }
+ ]
+}

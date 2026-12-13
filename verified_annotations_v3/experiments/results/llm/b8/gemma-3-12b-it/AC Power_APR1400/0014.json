@@ -1,0 +1,177 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [230, 100, 410, 160], \"text\": \"CLASS 1E\\nEMERGENCY\\nDIESEL GEN. 1A\"},\n  {\"bbox_2d\": [600, 100, 780, 160], \"text\": \"CONNECTION\\nBOX FOR\\nMOBILE\\nGENERATOR\"},\n  {\"bbox_2d\": [230, 280, 410, 340], \"text\": \"CLASS 1E\\n4.16KV SWGR 1A\"},\n  {\"bbox_2d\": [100, 380, 180, 420], \"text\": \"SC PUMP 1\"},\n  {\"bbox_2d\": [100, 430, 180, 470], \"text\": \"SI PUMP 1\"},\n  {\"bbox_2d\": [100, 480, 220, 520], \"text\": \"ESW PUMP 1A\"},\n  {\"bbox_2d\": [100, 530, 160, 570], \"text\": \"AF PUMP A\"},\n  {\"bbox_2d\": [100, 580, 180, 620], \"text\": \"CCW PUMP 1A\"},\n  {\"bbox_2d\": [100, 630, 200, 670], \"text\": \"CHARGING PUMP 1\"},\n  {\"bbox_2d\": [100, 680, 220, 720], \"text\": \"COOLING TOWER\"},\n  {\"bbox_2d\": [100, 730, 140, 770], \"text\": \"FAN 1A\"},\n  {\"bbox_2d\": [100, 780, 180, 820], \"text\": \"M\"},\n  {\"bbox_2d\": [100, 850, 180, 890], \"text\": \"NO\"},\n  {\"bbox_2d\": [320, 850, 380, 890], \"text\": \"NO\"},\n  {\"bbox_2d\": [580, 850, 640, 890], \"text\": \"NO\"},\n  {\"bbox_2d\": [100, 100, 180, 140], \"text\": \"13.8KV\"},\n  {\"bbox_2d\": [100, 900, 180, 940], \"text\": \"6KV\"},\n  {\"bbox_2d\": [200, 100, 220, 140], \"text\": \"x\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 704,
+   "seconds": 64.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    230,
+    100,
+    410,
+    160
+   ],
+   "text": "CLASS 1E\nEMERGENCY\nDIESEL GEN. 1A"
+  },
+  {
+   "bbox_2d": [
+    600,
+    100,
+    780,
+    160
+   ],
+   "text": "CONNECTION\nBOX FOR\nMOBILE\nGENERATOR"
+  },
+  {
+   "bbox_2d": [
+    230,
+    280,
+    410,
+    340
+   ],
+   "text": "CLASS 1E\n4.16KV SWGR 1A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    380,
+    180,
+    420
+   ],
+   "text": "SC PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    100,
+    430,
+    180,
+    470
+   ],
+   "text": "SI PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    100,
+    480,
+    220,
+    520
+   ],
+   "text": "ESW PUMP 1A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    530,
+    160,
+    570
+   ],
+   "text": "AF PUMP A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    580,
+    180,
+    620
+   ],
+   "text": "CCW PUMP 1A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    630,
+    200,
+    670
+   ],
+   "text": "CHARGING PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    100,
+    680,
+    220,
+    720
+   ],
+   "text": "COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    100,
+    730,
+    140,
+    770
+   ],
+   "text": "FAN 1A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    780,
+    180,
+    820
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    100,
+    850,
+    180,
+    890
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    320,
+    850,
+    380,
+    890
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    580,
+    850,
+    640,
+    890
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    100,
+    100,
+    180,
+    140
+   ],
+   "text": "13.8KV"
+  },
+  {
+   "bbox_2d": [
+    100,
+    900,
+    180,
+    940
+   ],
+   "text": "6KV"
+  },
+  {
+   "bbox_2d": [
+    200,
+    100,
+    220,
+    140
+   ],
+   "text": "x"
+  }
+ ]
+}

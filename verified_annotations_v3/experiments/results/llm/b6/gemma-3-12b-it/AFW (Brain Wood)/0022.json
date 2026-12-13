@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"pump\", \"bbox\": [200, 600, 300, 750]},\n  {\"symbol\": \"pump\", \"bbox\": [600, 600, 700, 750]},\n  {\"symbol\": \"check valve\", \"bbox\": [200, 400, 250, 450]},\n  {\"symbol\": \"check valve\", \"bbox\": [600, 400, 650, 450]},\n  {\"symbol\": \"tank\", \"bbox\": [100, 100, 300, 300]},\n  {\"symbol\": \"tank\", \"bbox\": [500, 100, 700, 300]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [200, 200, 300, 350]},\n  {\"symbol\": \"heat exchanger\", \"bbox\": [600, 200, 700, 350]},\n  {\"symbol\": \"reducer\", \"bbox\": [200, 800, 250, 850]},\n  {\"symbol\": \"reducer\", \"bbox\": [600, 800, 650, 850]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 323,
+   "seconds": 29.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "pump",
+   "bbox": [
+    200,
+    600,
+    300,
+    750
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    600,
+    600,
+    700,
+    750
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    200,
+    400,
+    250,
+    450
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    600,
+    400,
+    650,
+    450
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    100,
+    100,
+    300,
+    300
+   ]
+  },
+  {
+   "symbol": "tank",
+   "bbox": [
+    500,
+    100,
+    700,
+    300
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    200,
+    200,
+    300,
+    350
+   ]
+  },
+  {
+   "symbol": "heat exchanger",
+   "bbox": [
+    600,
+    200,
+    700,
+    350
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    200,
+    800,
+    250,
+    850
+   ]
+  },
+  {
+   "symbol": "reducer",
+   "bbox": [
+    600,
+    800,
+    650,
+    850
+   ]
+  }
+ ]
+}

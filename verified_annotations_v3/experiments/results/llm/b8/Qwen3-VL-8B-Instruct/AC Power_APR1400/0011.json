@@ -1,0 +1,150 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 0, 100, 28], \"text\": \"N GEN.\"},\n\t{\"bbox_2d\": [250, 57, 450, 85], \"text\": \"GEN. CIRCUIT BRK.\"},\n\t{\"bbox_2d\": [700, 85, 880, 113], \"text\": \"EXCITATION\"},\n\t{\"bbox_2d\": [700, 113, 880, 141], \"text\": \"XFMR\"},\n\t{\"bbox_2d\": [520, 157, 700, 185], \"text\": \"EXCITATION\"},\n\t{\"bbox_2d\": [520, 185, 700, 213], \"text\": \"SYSTEM\"},\n\t{\"bbox_2d\": [100, 377, 300, 405], \"text\": \"NON-CLASS 1E\"},\n\t{\"bbox_2d\": [100, 405, 300, 433], \"text\": \"13.8KV SWGR\"},\n\t{\"bbox_2d\": [330, 433, 370, 451], \"text\": \"NO\"},\n\t{\"bbox_2d\": [520, 433, 560, 451], \"text\": \"NO\"},\n\t{\"bbox_2d\": [520, 577, 720, 605], \"text\": \"NON-CLASS 1E\"},\n\t{\"bbox_2d\": [520, 605, 720, 633], \"text\": \"13.8KV SWGR\"},\n\t{\"bbox_2d\": [200, 733, 370, 761], \"text\": \"RC PUMP 1A, 2A\"},\n\t{\"bbox_2d\": [700, 733, 880, 761], \"text\": \"CONDENS, FW BOOST\"},\n\t{\"bbox_2d\": [700, 761, 880, 789], \"text\": \"PUMP\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 545,
+   "seconds": 21.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    100,
+    28
+   ],
+   "text": "N GEN."
+  },
+  {
+   "bbox_2d": [
+    250,
+    57,
+    450,
+    85
+   ],
+   "text": "GEN. CIRCUIT BRK."
+  },
+  {
+   "bbox_2d": [
+    700,
+    85,
+    880,
+    113
+   ],
+   "text": "EXCITATION"
+  },
+  {
+   "bbox_2d": [
+    700,
+    113,
+    880,
+    141
+   ],
+   "text": "XFMR"
+  },
+  {
+   "bbox_2d": [
+    520,
+    157,
+    700,
+    185
+   ],
+   "text": "EXCITATION"
+  },
+  {
+   "bbox_2d": [
+    520,
+    185,
+    700,
+    213
+   ],
+   "text": "SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    100,
+    377,
+    300,
+    405
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    100,
+    405,
+    300,
+    433
+   ],
+   "text": "13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    330,
+    433,
+    370,
+    451
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    520,
+    433,
+    560,
+    451
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    520,
+    577,
+    720,
+    605
+   ],
+   "text": "NON-CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    520,
+    605,
+    720,
+    633
+   ],
+   "text": "13.8KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    200,
+    733,
+    370,
+    761
+   ],
+   "text": "RC PUMP 1A, 2A"
+  },
+  {
+   "bbox_2d": [
+    700,
+    733,
+    880,
+    761
+   ],
+   "text": "CONDENS, FW BOOST"
+  },
+  {
+   "bbox_2d": [
+    700,
+    761,
+    880,
+    789
+   ],
+   "text": "PUMP"
+  }
+ ]
+}

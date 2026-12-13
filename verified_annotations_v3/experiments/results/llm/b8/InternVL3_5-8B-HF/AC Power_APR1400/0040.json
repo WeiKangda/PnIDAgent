@@ -1,0 +1,222 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [250, 10, 350, 20], \"text\": \"4.16KV SWGR\"},\n    {\"bbox_2d\": [450, 10, 550, 20], \"text\": \"4.16KV\"},\n    {\"bbox_2d\": [450, 150, 550, 160], \"text\": \"TGB CCW\"},\n    {\"bbox_2d\": [450, 170, 550, 180], \"text\": \"PUMP 2\"},\n    {\"bbox_2d\": [450, 200, 550, 210], \"text\": \"M\"},\n    {\"bbox_2d\": [250, 220, 350, 230], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [450, 220, 550, 230], \"text\": \"TR\"},\n    {\"bbox_2d\": [250, 250, 350, 260], \"text\": \"480V LC\"},\n    {\"bbox_2d\": [250, 280, 350, 290], \"text\": \"MCC\"},\n    {\"bbox_2d\": [250, 310, 350, 320], \"text\": \"H\"},\n    {\"bbox_2d\": [650, 10, 750, 20], \"text\": \"4.16KV SWGR\"},\n    {\"bbox_2d\": [850, 10, 950, 20], \"text\": \"4.16KV\"},\n    {\"bbox_2d\": [850, 150, 950, 160], \"text\": \"TGB CCW\"},\n    {\"bbox_2d\": [850, 170, 950, 180], \"text\": \"PUMP 2\"},\n    {\"bbox_2d\": [850, 200, 950, 210], \"text\": \"M\"},\n    {\"bbox_2d\": [850, 220, 950, 230], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [850, 250, 950, 260], \"text\": \"TR\"},\n    {\"bbox_2d\": [850, 280, 950, 290], \"text\": \"480V LC\"},\n    {\"bbox_2d\": [850, 310, 950, 320], \"text\": \"NO\"},\n    {\"bbox_2d\": [850, 340, 950, 350], \"text\": \"CONNECTION\"},\n    {\"bbox_2d\": [850, 360, 950, 370], \"text\": \"BOX FOR\"},\n    {\"bbox_2d\": [850, 380, 950, 390], \"text\": \"480V MOBILE\"},\n    {\"bbox_2d\": [850, 400, 950, 410], \"text\": \"GTG\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 878,
+   "seconds": 34.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    250,
+    10,
+    350,
+    20
+   ],
+   "text": "4.16KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    450,
+    10,
+    550,
+    20
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    450,
+    150,
+    550,
+    160
+   ],
+   "text": "TGB CCW"
+  },
+  {
+   "bbox_2d": [
+    450,
+    170,
+    550,
+    180
+   ],
+   "text": "PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    450,
+    200,
+    550,
+    210
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    250,
+    220,
+    350,
+    230
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    450,
+    220,
+    550,
+    230
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    250,
+    250,
+    350,
+    260
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    250,
+    280,
+    350,
+    290
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    250,
+    310,
+    350,
+    320
+   ],
+   "text": "H"
+  },
+  {
+   "bbox_2d": [
+    650,
+    10,
+    750,
+    20
+   ],
+   "text": "4.16KV SWGR"
+  },
+  {
+   "bbox_2d": [
+    850,
+    10,
+    950,
+    20
+   ],
+   "text": "4.16KV"
+  },
+  {
+   "bbox_2d": [
+    850,
+    150,
+    950,
+    160
+   ],
+   "text": "TGB CCW"
+  },
+  {
+   "bbox_2d": [
+    850,
+    170,
+    950,
+    180
+   ],
+   "text": "PUMP 2"
+  },
+  {
+   "bbox_2d": [
+    850,
+    200,
+    950,
+    210
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    850,
+    220,
+    950,
+    230
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    850,
+    250,
+    950,
+    260
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    850,
+    280,
+    950,
+    290
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    850,
+    310,
+    950,
+    320
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    850,
+    340,
+    950,
+    350
+   ],
+   "text": "CONNECTION"
+  },
+  {
+   "bbox_2d": [
+    850,
+    360,
+    950,
+    370
+   ],
+   "text": "BOX FOR"
+  },
+  {
+   "bbox_2d": [
+    850,
+    380,
+    950,
+    390
+   ],
+   "text": "480V MOBILE"
+  },
+  {
+   "bbox_2d": [
+    850,
+    400,
+    950,
+    410
+   ],
+   "text": "GTG"
+  }
+ ]
+}

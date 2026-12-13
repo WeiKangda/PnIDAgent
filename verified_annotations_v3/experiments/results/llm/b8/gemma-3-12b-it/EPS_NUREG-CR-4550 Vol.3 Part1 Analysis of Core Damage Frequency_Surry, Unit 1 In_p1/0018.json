@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [236, 11, 271, 36], \"text\": \"J1-1\"},\n  {\"bbox_2d\": [521, 11, 546, 36], \"text\": \"MCC 1J1-2\"},\n  {\"bbox_2d\": [286, 113, 311, 138], \"text\": \"FE98F\"},\n  {\"bbox_2d\": [546, 113, 571, 138], \"text\": \"FE98J\"},\n  {\"bbox_2d\": [751, 113, 776, 138], \"text\": \"FE98K\"},\n  {\"bbox_2d\": [131, 236, 156, 261], \"text\": \"1B\"},\n  {\"bbox_2d\": [666, 236, 691, 261], \"text\": \"UPS 1B2\"},\n  {\"bbox_2d\": [131, 361, 156, 386], \"text\": \"24\"},\n  {\"bbox_2d\": [666, 361, 691, 386], \"text\": \"23\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 336,
+   "seconds": 30.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    236,
+    11,
+    271,
+    36
+   ],
+   "text": "J1-1"
+  },
+  {
+   "bbox_2d": [
+    521,
+    11,
+    546,
+    36
+   ],
+   "text": "MCC 1J1-2"
+  },
+  {
+   "bbox_2d": [
+    286,
+    113,
+    311,
+    138
+   ],
+   "text": "FE98F"
+  },
+  {
+   "bbox_2d": [
+    546,
+    113,
+    571,
+    138
+   ],
+   "text": "FE98J"
+  },
+  {
+   "bbox_2d": [
+    751,
+    113,
+    776,
+    138
+   ],
+   "text": "FE98K"
+  },
+  {
+   "bbox_2d": [
+    131,
+    236,
+    156,
+    261
+   ],
+   "text": "1B"
+  },
+  {
+   "bbox_2d": [
+    666,
+    236,
+    691,
+    261
+   ],
+   "text": "UPS 1B2"
+  },
+  {
+   "bbox_2d": [
+    131,
+    361,
+    156,
+    386
+   ],
+   "text": "24"
+  },
+  {
+   "bbox_2d": [
+    666,
+    361,
+    691,
+    386
+   ],
+   "text": "23"
+  }
+ ]
+}

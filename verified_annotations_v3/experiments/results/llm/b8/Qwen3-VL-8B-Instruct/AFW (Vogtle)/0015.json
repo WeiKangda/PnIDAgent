@@ -1,0 +1,87 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [674, 291, 712, 702], \"text\": \"MAIN STEAM SYSTEM\"},\n\t{\"bbox_2d\": [674, 837, 712, 897], \"text\": \"4\\\"\"},\n\t{\"bbox_2d\": [934, 692, 976, 897], \"text\": \"TRIP AND\"},\n\t{\"bbox_2d\": [934, 702, 976, 902], \"text\": \"THROTTLE\"},\n\t{\"bbox_2d\": [934, 512, 976, 652], \"text\": \"SPEED\"},\n\t{\"bbox_2d\": [934, 392, 976, 652], \"text\": \"GOVERNOR\"},\n\t{\"bbox_2d\": [586, 102, 616, 152], \"text\": \"4\\\"\"},\n\t{\"bbox_2d\": [776, 102, 806, 152], \"text\": \"4\\\"\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 285,
+   "seconds": 11.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    674,
+    291,
+    712,
+    702
+   ],
+   "text": "MAIN STEAM SYSTEM"
+  },
+  {
+   "bbox_2d": [
+    674,
+    837,
+    712,
+    897
+   ],
+   "text": "4\""
+  },
+  {
+   "bbox_2d": [
+    934,
+    692,
+    976,
+    897
+   ],
+   "text": "TRIP AND"
+  },
+  {
+   "bbox_2d": [
+    934,
+    702,
+    976,
+    902
+   ],
+   "text": "THROTTLE"
+  },
+  {
+   "bbox_2d": [
+    934,
+    512,
+    976,
+    652
+   ],
+   "text": "SPEED"
+  },
+  {
+   "bbox_2d": [
+    934,
+    392,
+    976,
+    652
+   ],
+   "text": "GOVERNOR"
+  },
+  {
+   "bbox_2d": [
+    586,
+    102,
+    616,
+    152
+   ],
+   "text": "4\""
+  },
+  {
+   "bbox_2d": [
+    776,
+    102,
+    806,
+    152
+   ],
+   "text": "4\""
+  }
+ ]
+}

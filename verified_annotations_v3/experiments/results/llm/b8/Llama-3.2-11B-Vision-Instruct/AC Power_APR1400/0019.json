@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located in the following positions:\n\n*   \"MCC\" is located at (0, 480)\n*   \"480V\" is located at (0, 480)\n*   \"TR\" is located at (0, 480)\n*   \"13800-480V\" is located at (0, 480)\n\nTo find the bounding box coordinates for each piece of text, we can use the following formula:\n\n*   x1 = minimum x-coordinate of the text\n*   y1 = minimum y-coordinate of the text\n*   x2 = maximum x-coordinate of the text\n*   y2 = maximum y-coordinate of the text\n\nBased on the image, the bounding box coordinates for each piece of text are:\n\n*   \"MCC\": (0, 480, 100, 500)\n*   \"480V\": (0, 480, 100, 500)\n*   \"TR\": (0, 480, 100, 500)\n*   \"13800-480V\": (0, 480, 100, 500)\n\nTherefore, the JSON output would be:\n\n[{\"bbox_2d\": [0, 480, 100, 500], \"text\": \"MCC\"}, {\"bbox_2d\": [0, 480, 100, 500], \"text\": \"480V\"}, {\"bbox_2d\": [0, 480, 100, 500], \"text\": \"TR\"}, {\"bbox_2d\": [0, 480, 100, 500], \"text\": \"13800-480V\"}]",
+   "tokens_in": 108,
+   "tokens_out": 355,
+   "seconds": 21.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    480,
+    100,
+    500
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    0,
+    480,
+    100,
+    500
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    0,
+    480,
+    100,
+    500
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    0,
+    480,
+    100,
+    500
+   ],
+   "text": "13800-480V"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [192, 0, 752, 38], \"text\": \"To Unit 2 Instrument Air\"},\n\t{\"bbox_2d\": [192, 38, 677, 85], \"text\": \"System (Dryer Inlet)\"},\n\t{\"bbox_2d\": [830, 38, 999, 85], \"text\": \"Legen\"},\n\t{\"bbox_2d\": [100, 185, 630, 232], \"text\": \"Unit 2 Instrument Air\"},\n\t{\"bbox_2d\": [100, 232, 500, 279], \"text\": \"System Receiver\"},\n\t{\"bbox_2d\": [830, 185, 875, 232], \"text\": \"M\"},\n\t{\"bbox_2d\": [925, 185, 999, 232], \"text\": \"Ml\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 248,
+   "seconds": 9.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    192,
+    0,
+    752,
+    38
+   ],
+   "text": "To Unit 2 Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    192,
+    38,
+    677,
+    85
+   ],
+   "text": "System (Dryer Inlet)"
+  },
+  {
+   "bbox_2d": [
+    830,
+    38,
+    999,
+    85
+   ],
+   "text": "Legen"
+  },
+  {
+   "bbox_2d": [
+    100,
+    185,
+    630,
+    232
+   ],
+   "text": "Unit 2 Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    100,
+    232,
+    500,
+    279
+   ],
+   "text": "System Receiver"
+  },
+  {
+   "bbox_2d": [
+    830,
+    185,
+    875,
+    232
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    925,
+    185,
+    999,
+    232
+   ],
+   "text": "Ml"
+  }
+ ]
+}

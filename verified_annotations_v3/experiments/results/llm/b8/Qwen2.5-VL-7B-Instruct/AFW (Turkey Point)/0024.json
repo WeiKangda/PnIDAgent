@@ -1,0 +1,42 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [358, 240, 467, 390], \"text\": \"Pump Suction\"},\n\t{\"bbox_2d\": [358, 400, 467, 550], \"text\": \"3.(continued)\"},\n\t{\"bbox_2d\": [0, 550, 100, 600], \"text\": \"TD-STM4C\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 113,
+   "seconds": 3.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    358,
+    240,
+    467,
+    390
+   ],
+   "text": "Pump Suction"
+  },
+  {
+   "bbox_2d": [
+    358,
+    400,
+    467,
+    550
+   ],
+   "text": "3.(continued)"
+  },
+  {
+   "bbox_2d": [
+    0,
+    550,
+    100,
+    600
+   ],
+   "text": "TD-STM4C"
+  }
+ ]
+}

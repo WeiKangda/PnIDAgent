@@ -1,0 +1,555 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [230, 200, 260, 230]},\n  {\"symbol\": \"Valve\", \"bbox\": [230, 310, 260, 340]},\n  {\"symbol\": \"Valve\", \"bbox\": [230, 420, 260, 450]},\n  {\"symbol\": \"Valve\", \"bbox\": [230, 530, 260, 560]},\n  {\"symbol\": \"Valve\", \"bbox\": [230, 640, 260, 670]},\n  {\"symbol\": \"Valve\", \"bbox\": [230, 750, 260, 780]},\n  {\"symbol\": \"Valve\", \"bbox\": [230, 860, 260, 890]},\n  {\"symbol\": \"Valve\", \"bbox\": [230, 970, 260, 1000]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 200, 510, 230]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 310, 510, 340]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 420, 510, 450]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 530, 510, 560]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 640, 510, 670]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 750, 510, 780]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 860, 510, 890]},\n  {\"symbol\": \"Valve\", \"bbox\": [480, 970, 510, 1000]},\n  {\"symbol\": \"Valve\", \"bbox\": [730, 200, 760, 230]},\n  {\"symbol\": \"Valve\", \"bbox\": [730, 310, 760, 340]},\n  {\"symbol\": \"Valve\", \"bbox\": [730, 420, 760, 450]},\n  {\"symbol\": \"Valve\", \"bbox\": [730, 530, 760, 560]},\n  {\"symbol\": \"Valve\", \"bbox\": [730, 640, 760, 670]},\n  {\"symbol\": \"Valve\", \"bbox\": [730, 750, 760, 780]},\n  {\"symbol\": \"Valve\", \"bbox\": [730, 860, 760, 890]},\n  {\"symbol\": \"Valve\", \"bbox\": [730, 970, 760, 1000]},\n  {\"symbol\": \"Tank\", \"bbox\": [800, 100, 900, 200]},\n  {\"symbol\": \"Tank\", \"bbox\": [800, 700, 900, 800]},\n  {\"symbol\": \"Instrument\", \"bbox\": [300, 200, 330, 230]},\n  {\"symbol\": \"Instrument\", \"bbox\": [300, 310, 330, 340]},\n  {\"symbol\": \"Instrument\", \"bbox\": [300, 420, 330, 450]},\n  {\"symbol\": \"Instrument\", \"bbox\": [300, 530, 330, 560]},\n  {\"symbol\": \"Instrument\", \"bbox\": [300, 640, 330, 670]},\n  {\"symbol\": \"Instrument\", \"bbox\": [300, 750, 330, 780]},\n  {\"symbol\": \"Instrument\", \"bbox\": [300, 860, 330, 890]},\n  {\"symbol\": \"Instrument\", \"bbox\": [300, 970, 330, 1000]},\n  {\"symbol\": \"Instrument\", \"bbox\": [450, 200, 480, 230]},\n  {\"symbol\": \"Instrument\", \"bbox\": [450, 310, 480, 340]},\n  {\"symbol\": \"Instrument\", \"bbox\": [450, 420, 480, 450]},\n  {\"symbol\": \"Instrument\", \"bbox\": [450, 530, 480, 560]},\n  {\"symbol\": \"Instrument\", \"bbox\": [450, 640, 480, 670]},\n  {\"symbol\": \"Instrument\", \"bbox\": [450, 750, 480, 780]},\n  {\"symbol\": \"Instrument\", \"bbox\": [450, 860, 480, 890]},\n  {\"symbol\": \"Instrument\", \"bbox\": [450, 970, 480, 1000]},\n  {\"symbol\": \"Instrument\", \"bbox\": [600, 200, 630, 230]},\n  {\"symbol\": \"Instrument\", \"bbox\": [600, 310, 630, 340]},\n  {\"symbol\": \"Instrument\", \"bbox\": [600, 420, 630, 450]},\n  {\"symbol\": \"Instrument\", \"bbox\": [600, 530, 630, 560]},\n  {\"symbol\": \"Instrument\", \"bbox\": [600, 640, 630, 670]},\n  {\"symbol\": \"Instrument\", \"bbox\": [600, 750, 630, 780]},\n  {\"symbol\": \"Instrument\", \"bbox\": [600, 860, 630, 890]},\n  {\"symbol\": \"Instrument\", \"bbox\": [600, 970, 630, 1000]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 200, 730, 230]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 310, 730, 340]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 420, 730, 450]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 530, 730, 560]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 640, 730, 670]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 750, 730, 780]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 860, 730, 890]},\n  {\"symbol\": \"Instrument\", \"bbox\": [700, 970, 730, 1000]},\n  {\"symbol\": \"Instrument\", \"bbox\": [850, 100, 880, 130]},\n  {\"symbol\": \"Instrument\", \"bbox\": [850, 700, 880, 730]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1876,
+   "seconds": 188.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    230,
+    200,
+    260,
+    230
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    230,
+    310,
+    260,
+    340
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    230,
+    420,
+    260,
+    450
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    230,
+    530,
+    260,
+    560
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    230,
+    640,
+    260,
+    670
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    230,
+    750,
+    260,
+    780
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    230,
+    860,
+    260,
+    890
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    230,
+    970,
+    260,
+    1000
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    200,
+    510,
+    230
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    310,
+    510,
+    340
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    420,
+    510,
+    450
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    530,
+    510,
+    560
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    640,
+    510,
+    670
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    750,
+    510,
+    780
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    860,
+    510,
+    890
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    480,
+    970,
+    510,
+    1000
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    730,
+    200,
+    760,
+    230
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    730,
+    310,
+    760,
+    340
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    730,
+    420,
+    760,
+    450
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    730,
+    530,
+    760,
+    560
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    730,
+    640,
+    760,
+    670
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    730,
+    750,
+    760,
+    780
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    730,
+    860,
+    760,
+    890
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    730,
+    970,
+    760,
+    1000
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    800,
+    100,
+    900,
+    200
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    800,
+    700,
+    900,
+    800
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    300,
+    200,
+    330,
+    230
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    300,
+    310,
+    330,
+    340
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    300,
+    420,
+    330,
+    450
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    300,
+    530,
+    330,
+    560
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    300,
+    640,
+    330,
+    670
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    300,
+    750,
+    330,
+    780
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    300,
+    860,
+    330,
+    890
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    300,
+    970,
+    330,
+    1000
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    450,
+    200,
+    480,
+    230
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    450,
+    310,
+    480,
+    340
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    450,
+    420,
+    480,
+    450
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    450,
+    530,
+    480,
+    560
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    450,
+    640,
+    480,
+    670
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    450,
+    750,
+    480,
+    780
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    450,
+    860,
+    480,
+    890
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    450,
+    970,
+    480,
+    1000
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    600,
+    200,
+    630,
+    230
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    600,
+    310,
+    630,
+    340
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    600,
+    420,
+    630,
+    450
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    600,
+    530,
+    630,
+    560
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    600,
+    640,
+    630,
+    670
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    600,
+    750,
+    630,
+    780
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    600,
+    860,
+    630,
+    890
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    600,
+    970,
+    630,
+    1000
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    200,
+    730,
+    230
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    310,
+    730,
+    340
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    420,
+    730,
+    450
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    530,
+    730,
+    560
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    640,
+    730,
+    670
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    750,
+    730,
+    780
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    860,
+    730,
+    890
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    700,
+    970,
+    730,
+    1000
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    850,
+    100,
+    880,
+    130
+   ]
+  },
+  {
+   "symbol": "Instrument",
+   "bbox": [
+    850,
+    700,
+    880,
+    730
+   ]
+  }
+ ]
+}

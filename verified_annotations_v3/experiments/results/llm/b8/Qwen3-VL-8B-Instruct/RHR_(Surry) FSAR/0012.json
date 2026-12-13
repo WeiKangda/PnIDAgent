@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [856, 400, 999, 452], \"text\": \"Loop\"},\n\t{\"bbox_2d\": [836, 452, 999, 515], \"text\": \"Cold L\"},\n\t{\"bbox_2d\": [856, 595, 999, 647], \"text\": \"Loop\"},\n\t{\"bbox_2d\": [836, 647, 999, 710], \"text\": \"Cold L\"}\n]\n```",
+   "tokens_in": 473,
+   "tokens_out": 141,
+   "seconds": 5.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    856,
+    400,
+    999,
+    452
+   ],
+   "text": "Loop"
+  },
+  {
+   "bbox_2d": [
+    836,
+    452,
+    999,
+    515
+   ],
+   "text": "Cold L"
+  },
+  {
+   "bbox_2d": [
+    856,
+    595,
+    999,
+    647
+   ],
+   "text": "Loop"
+  },
+  {
+   "bbox_2d": [
+    836,
+    647,
+    999,
+    710
+   ],
+   "text": "Cold L"
+  }
+ ]
+}

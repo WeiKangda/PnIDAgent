@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [308, 465, 479, 500], \"text\": \"CONDENSATE\"},\n\t{\"bbox_2d\": [308, 500, 479, 535], \"text\": \"STORAGE\"},\n\t{\"bbox_2d\": [308, 535, 479, 570], \"text\": \"TANK\"},\n\t{\"bbox_2d\": [308, 588, 479, 623], \"text\": \"Figure 9. Simplified\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 148,
+   "seconds": 4.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    308,
+    465,
+    479,
+    500
+   ],
+   "text": "CONDENSATE"
+  },
+  {
+   "bbox_2d": [
+    308,
+    500,
+    479,
+    535
+   ],
+   "text": "STORAGE"
+  },
+  {
+   "bbox_2d": [
+    308,
+    535,
+    479,
+    570
+   ],
+   "text": "TANK"
+  },
+  {
+   "bbox_2d": [
+    308,
+    588,
+    479,
+    623
+   ],
+   "text": "Figure 9. Simplified"
+  }
+ ]
+}

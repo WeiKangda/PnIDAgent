@@ -1,0 +1,51 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided P&ID image:\n\n```json\n[\n    {\n        \"bbox_2d\": [150, 10, 250, 30],\n        \"text\": \"Unit 1\"\n    },\n    {\n        \"bbox_2d\": [150, 40, 300, 60],\n        \"text\": \"Instrument Air\"\n    },\n    {\n        \"bbox_2d\": [150, 70, 300, 90],\n        \"text\": \"Compressor\"\n    },\n    {\n        \"bbox_2d\": [150, 100, 160, 150],\n        \"text\": \"M\"\n    }\n]\n```\n\nNote: The coordinates are approximations based on visual inspection. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 204,
+   "seconds": 10.5,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    150,
+    10,
+    250,
+    30
+   ],
+   "text": "Unit 1"
+  },
+  {
+   "bbox_2d": [
+    150,
+    40,
+    300,
+    60
+   ],
+   "text": "Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    150,
+    70,
+    300,
+    90
+   ],
+   "text": "Compressor"
+  },
+  {
+   "bbox_2d": [
+    150,
+    100,
+    160,
+    150
+   ],
+   "text": "M"
+  }
+ ]
+}

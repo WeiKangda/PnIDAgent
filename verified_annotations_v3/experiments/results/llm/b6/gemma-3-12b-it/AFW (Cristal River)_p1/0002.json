@@ -1,0 +1,420 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox\": [133, 133, 183, 183], \"label\": \"Pump\"},\n  {\"bbox\": [223, 133, 273, 183], \"label\": \"Tank\"},\n  {\"bbox\": [323, 133, 373, 183], \"label\": \"Heat Exchanger\"},\n  {\"bbox\": [423, 133, 473, 183], \"label\": \"Tank\"},\n  {\"bbox\": [523, 133, 573, 183], \"label\": \"Pump\"},\n  {\"bbox\": [133, 233, 153, 253], \"label\": \"Valve\"},\n  {\"bbox\": [183, 233, 203, 253], \"label\": \"Valve\"},\n  {\"bbox\": [223, 233, 243, 253], \"label\": \"Valve\"},\n  {\"bbox\": [273, 233, 293, 253], \"label\": \"Valve\"},\n  {\"bbox\": [323, 233, 343, 253], \"label\": \"Valve\"},\n  {\"bbox\": [373, 233, 393, 253], \"label\": \"Valve\"},\n  {\"bbox\": [423, 233, 443, 253], \"label\": \"Valve\"},\n  {\"bbox\": [473, 233, 493, 253], \"label\": \"Valve\"},\n  {\"bbox\": [523, 233, 543, 253], \"label\": \"Valve\"},\n  {\"bbox\": [573, 233, 593, 253], \"label\": \"Valve\"},\n  {\"bbox\": [133, 333, 153, 353], \"label\": \"Check Valve\"},\n  {\"bbox\": [183, 333, 203, 353], \"label\": \"Check Valve\"},\n  {\"bbox\": [223, 333, 243, 353], \"label\": \"Check Valve\"},\n  {\"bbox\": [273, 333, 293, 353], \"label\": \"Check Valve\"},\n  {\"bbox\": [323, 333, 343, 353], \"label\": \"Check Valve\"},\n  {\"bbox\": [373, 333, 393, 353], \"label\": \"Check Valve\"},\n  {\"bbox\": [423, 333, 443, 353], \"label\": \"Check Valve\"},\n  {\"bbox\": [473, 333, 493, 353], \"label\": \"Check Valve\"},\n  {\"bbox\": [523, 333, 543, 353], \"label\": \"Check Valve\"},\n  {\"bbox\": [573, 333, 593, 353], \"label\": \"Check Valve\"},\n  {\"bbox\": [133, 433, 153, 453], \"label\": \"Reducer\"},\n  {\"bbox\": [183, 433, 203, 453], \"label\": \"Reducer\"},\n  {\"bbox\": [223, 433, 243, 453], \"label\": \"Reducer\"},\n  {\"bbox\": [273, 433, 293, 453], \"label\": \"Reducer\"},\n  {\"bbox\": [323, 433, 343, 453], \"label\": \"Reducer\"},\n  {\"bbox\": [373, 433, 393, 453], \"label\": \"Reducer\"},\n  {\"bbox\": [423, 433, 443, 453], \"label\": \"Reducer\"},\n  {\"bbox\": [473, 433, 493, 453], \"label\": \"Reducer\"},\n  {\"bbox\": [523, 433, 543, 453], \"label\": \"Reducer\"},\n  {\"bbox\": [573, 433, 593, 453], \"label\": \"Reducer\"},\n  {\"bbox\": [133, 533, 153, 553], \"label\": \"Flange\"},\n  {\"bbox\": [183, 533, 203, 553], \"label\": \"Flange\"},\n  {\"bbox\": [223, 533, 243, 553], \"label\": \"Flange\"},\n  {\"bbox\": [273, 533, 293, 553], \"label\": \"Flange\"},\n  {\"bbox\": [323, 533, 343, 553], \"label\": \"Flange\"},\n  {\"bbox\": [373, 533, 393, 553], \"label\": \"Flange\"},\n  {\"bbox\": [423, 533, 443, 553], \"label\": \"Flange\"},\n  {\"bbox\": [473, 533, 493, 553], \"label\": \"Flange\"},\n  {\"bbox\": [523, 533, 543, 553], \"label\": \"Flange\"},\n  {\"bbox\": [573, 533, 593, 553], \"label\": \"Flange\"}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1426,
+   "seconds": 140.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox": [
+    133,
+    133,
+    183,
+    183
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    223,
+    133,
+    273,
+    183
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    323,
+    133,
+    373,
+    183
+   ],
+   "label": "Heat Exchanger"
+  },
+  {
+   "bbox": [
+    423,
+    133,
+    473,
+    183
+   ],
+   "label": "Tank"
+  },
+  {
+   "bbox": [
+    523,
+    133,
+    573,
+    183
+   ],
+   "label": "Pump"
+  },
+  {
+   "bbox": [
+    133,
+    233,
+    153,
+    253
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    183,
+    233,
+    203,
+    253
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    223,
+    233,
+    243,
+    253
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    273,
+    233,
+    293,
+    253
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    323,
+    233,
+    343,
+    253
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    373,
+    233,
+    393,
+    253
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    423,
+    233,
+    443,
+    253
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    473,
+    233,
+    493,
+    253
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    523,
+    233,
+    543,
+    253
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    573,
+    233,
+    593,
+    253
+   ],
+   "label": "Valve"
+  },
+  {
+   "bbox": [
+    133,
+    333,
+    153,
+    353
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    183,
+    333,
+    203,
+    353
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    223,
+    333,
+    243,
+    353
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    273,
+    333,
+    293,
+    353
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    323,
+    333,
+    343,
+    353
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    373,
+    333,
+    393,
+    353
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    423,
+    333,
+    443,
+    353
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    473,
+    333,
+    493,
+    353
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    523,
+    333,
+    543,
+    353
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    573,
+    333,
+    593,
+    353
+   ],
+   "label": "Check Valve"
+  },
+  {
+   "bbox": [
+    133,
+    433,
+    153,
+    453
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    183,
+    433,
+    203,
+    453
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    223,
+    433,
+    243,
+    453
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    273,
+    433,
+    293,
+    453
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    323,
+    433,
+    343,
+    453
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    373,
+    433,
+    393,
+    453
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    423,
+    433,
+    443,
+    453
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    473,
+    433,
+    493,
+    453
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    523,
+    433,
+    543,
+    453
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    573,
+    433,
+    593,
+    453
+   ],
+   "label": "Reducer"
+  },
+  {
+   "bbox": [
+    133,
+    533,
+    153,
+    553
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    183,
+    533,
+    203,
+    553
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    223,
+    533,
+    243,
+    553
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    273,
+    533,
+    293,
+    553
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    323,
+    533,
+    343,
+    553
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    373,
+    533,
+    393,
+    553
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    423,
+    533,
+    443,
+    553
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    473,
+    533,
+    493,
+    553
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    523,
+    533,
+    543,
+    553
+   ],
+   "label": "Flange"
+  },
+  {
+   "bbox": [
+    573,
+    533,
+    593,
+    553
+   ],
+   "label": "Flange"
+  }
+ ]
+}

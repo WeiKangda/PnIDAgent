@@ -1,0 +1,105 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located throughout the diagram, including labels, tags, and notes.\n\nHere are the coordinates and text for each line of text in the diagram:\n\n*   AFWST: (100, 100, 200, 200)\n*   CCWSTLAS: (300, 100, 400, 200)\n*   CCWSTLAS: (500, 100, 600, 200)\n*   CCW MAKEUP PUMP PP03B: (700, 100, 800, 200)\n*   V1108: (900, 100, 1000, 200)\n*   SURGE TANK TK01B: (100, 300, 200, 400)\n*   V012: (300, 300, 400, 400)\n*   N: (500, 300, 600, 400)\n*   V: (700, 300, 800, 400)\n*   A: (900, 300, 1000, 400)\n\nThe diagram shows a surge tank with a pump and various valves and lines connecting it to other components. The text labels and tags provide information about the different parts of the system.\n\n**Answer:** [{\"bbox_2d\": [100, 100, 200, 200], \"text\": \"AFWST\"}, {\"bbox_2d\": [300, 100, 400, 200], \"text\": \"CCWSTLAS\"}, {\"bbox_2d\": [500, 100, 600, 200], \"text\": \"CCWSTLAS\"}, {\"bbox_2d\": [700, 100, 800, 200], \"text\": \"CCW MAKEUP PUMP PP03B\"}, {\"bbox_2d\": [900, 100, 1000, 200], \"text\": \"V1108\"}, {\"bbox_2d\": [100, 300, 200, 400], \"text\": \"SURGE TANK TK01B\"}, {\"bbox_2d\": [300, 300, 400, 400], \"text\": \"V012\"}, {\"bbox_2d\": [500, 300, 600, 400], \"text\": \"N\"}, {\"bbox_2d\": [700, 300, 800, 400], \"text\": \"V\"}, {\"bbox_2d\": [900, 300, 1000, 400], \"text\": \"A\"}]",
+   "tokens_in": 108,
+   "tokens_out": 539,
+   "seconds": 28.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    200
+   ],
+   "text": "AFWST"
+  },
+  {
+   "bbox_2d": [
+    300,
+    100,
+    400,
+    200
+   ],
+   "text": "CCWSTLAS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    100,
+    600,
+    200
+   ],
+   "text": "CCWSTLAS"
+  },
+  {
+   "bbox_2d": [
+    700,
+    100,
+    800,
+    200
+   ],
+   "text": "CCW MAKEUP PUMP PP03B"
+  },
+  {
+   "bbox_2d": [
+    900,
+    100,
+    1000,
+    200
+   ],
+   "text": "V1108"
+  },
+  {
+   "bbox_2d": [
+    100,
+    300,
+    200,
+    400
+   ],
+   "text": "SURGE TANK TK01B"
+  },
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    400
+   ],
+   "text": "V012"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    400
+   ],
+   "text": "N"
+  },
+  {
+   "bbox_2d": [
+    700,
+    300,
+    800,
+    400
+   ],
+   "text": "V"
+  },
+  {
+   "bbox_2d": [
+    900,
+    300,
+    1000,
+    400
+   ],
+   "text": "A"
+  }
+ ]
+}

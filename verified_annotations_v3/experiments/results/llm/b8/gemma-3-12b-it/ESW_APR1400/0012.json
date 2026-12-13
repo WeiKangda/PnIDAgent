@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [100, 100, 250, 180], \"text\": \"FILTER\\nFT02A\"},\n  {\"bbox_2d\": [600, 150, 750, 250], \"text\": \"CCWS\"},\n  {\"bbox_2d\": [250, 300, 400, 380], \"text\": \"PDIT\"},\n  {\"bbox_2d\": [300, 320, 350, 360], \"text\": \"F\"},\n  {\"bbox_2d\": [100, 450, 250, 530], \"text\": \"ESW\\nDEBRIS\\nFILTER\\nFT03A\"},\n  {\"bbox_2d\": [100, 650, 250, 730], \"text\": \"DIVISION I\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 237,
+   "seconds": 22.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    250,
+    180
+   ],
+   "text": "FILTER\nFT02A"
+  },
+  {
+   "bbox_2d": [
+    600,
+    150,
+    750,
+    250
+   ],
+   "text": "CCWS"
+  },
+  {
+   "bbox_2d": [
+    250,
+    300,
+    400,
+    380
+   ],
+   "text": "PDIT"
+  },
+  {
+   "bbox_2d": [
+    300,
+    320,
+    350,
+    360
+   ],
+   "text": "F"
+  },
+  {
+   "bbox_2d": [
+    100,
+    450,
+    250,
+    530
+   ],
+   "text": "ESW\nDEBRIS\nFILTER\nFT03A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    650,
+    250,
+    730
+   ],
+   "text": "DIVISION I"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image is a black and white diagram of a piping and instrumentation system. The diagram is drawn in black on a white background. The diagram is oriented with the top left corner at the origin (0,0) and the bottom right corner at (1000,1000). The diagram is divided into two sections by a vertical dashed line. The left section contains a tank, a pump, and a heat exchanger. The right section contains a valve, a check valve, and a flow meter. The diagram also includes several lines and arrows that represent the flow of fluids through the system. The diagram is labeled \"From\" on the right side, indicating the direction of flow.\n\nThe following is a list of the symbols in the diagram, along with their bounding box coordinates:\n\n*   **Tank**: (200, 200, 400, 600)\n*   **Pump**: (400, 200, 600, 600)\n*   **Heat Exchanger**: (600, 200, 800, 600)\n*   **Valve**: (800, 200, 1000, 600)\n*   **Check Valve**: (1000, 200, 1200, 600)\n*   **Flow Meter**: (1200, 200, 1400, 600)\n\nNote that the coordinates are in the format (x, y, width, height), where (x, y) is the top-left corner of the bounding box and width and height are the dimensions of the box.",
+   "tokens_in": 96,
+   "tokens_out": 313,
+   "seconds": 17.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

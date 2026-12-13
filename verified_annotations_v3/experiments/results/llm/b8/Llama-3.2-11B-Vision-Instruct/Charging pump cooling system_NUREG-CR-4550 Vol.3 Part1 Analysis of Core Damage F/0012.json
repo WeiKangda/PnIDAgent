@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image contains the following text:\n\n* \"CPC System Simplified Sketch\"\n* \"Figure 4.6-4\"\n* \"4.6-28\"\n* \"CONDENSER LINE\"\n* \"XV778\"\n* \"XV723\"\n* \"XV773\"\n* \"XV69\"\n\nThe bounding box coordinates for each text are as follows:\n\n* \"CPC System Simplified Sketch\": [0, 0.2, 0.4, 0.4]\n* \"Figure 4.6-4\": [0.4, 0.4, 0.6, 0.6]\n* \"4.6-28\": [0.6, 0.6, 0.8, 0.8]\n* \"CONDENSER LINE\": [0.8, 0.8, 1, 1]\n* \"XV778\": [0.4, 0.6, 0.6, 0.8]\n* \"XV723\": [0.6, 0.6, 0.8, 0.8]\n* \"XV773\": [0.8, 0.6, 1, 0.8]\n* \"XV69\": [0.8, 0.8, 1, 1]\n\nThe JSON output is:\n\n[{\"bbox_2d\": [0, 0.2, 0.4, 0.4], \"text\": \"CPC System Simplified Sketch\"}, {\"bbox_2d\": [0.4, 0.4, 0.6, 0.6], \"text\": \"Figure 4.6-4\"}, {\"bbox_2d\": [0.6, 0.6, 0.8, 0.8], \"text\": \"4.6-28\"}, {\"bbox_2d\": [0.8, 0.8, 1, 1], \"text\": \"CONDENSER LINE\"}, {\"bbox_2d\": [0.4, 0.6, 0.6, 0.8], \"text\": \"XV778\"}, {\"bbox_2d\": [0.6, 0.6, 0.8, 0.8], \"text\": \"XV723\"}, {\"bbox_2d\": [0.8, 0.6, 1, 0.8], \"text\": \"XV773\"}, {\"bbox_2d\": [0.8, 0.8, 1, 1], \"text\": \"XV69\"}]",
+   "tokens_in": 108,
+   "tokens_out": 560,
+   "seconds": 29.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

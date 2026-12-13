@@ -1,0 +1,159 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various lines of text. The text is located throughout the diagram, including labels, tags, and notes.\n\nHere are the coordinates and text for each line of text:\n\n*   **16KV AAC SWGR 3N**: (0, 0) - (1000, 100)\n*   **NO**: (0, 100) - (100, 200)\n*   **1A**: (0, 200) - (100, 300)\n*   **TO 4.16KV SWGR 1A**: (0, 300) - (100, 400)\n*   **NO**: (0, 400) - (100, 500)\n*   **1B**: (0, 500) - (100, 600)\n*   **TO 4.16KV SWGR 1B**: (0, 600) - (100, 700)\n*   **NO**: (0, 700) - (100, 800)\n*   **1M**: (0, 800) - (100, 900)\n*   **TO 4.16KV SWGR 1M**: (0, 900) - (100, 1000)\n*   **1N**: (0, 1000) - (100, 1100)\n*   **TO 4.16KV SWGR 1N**: (0, 1100) - (100, 1200)\n*   **4160-480V TR**: (0, 1200) - (100, 1300)\n*   **NO**: (0, 1300) - (100, 1400)\n*   **480V AAC LC**: (0, 1400) - (100, 1500)\n*   **MCC**: (0, 1500) - (100, 1600)\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 1000, 100], \"text\": \"16KV AAC SWGR 3N\"}, {\"bbox_2d\": [0, 100, 100, 200], \"text\": \"NO\"}, {\"bbox_2d\": [0, 200, 100, 300], \"text\": \"1A\"}, {\"bbox_2d\": [0, 300, 100, 400], \"text\": \"TO 4.16KV SWGR 1A\"}, {\"bbox_2d\": [0, 400, 100, 500], \"text\": \"NO\"}, {\"bbox_2d\": [0, 500, 100, 600], \"text\": \"1B\"}, {\"bbox_2d\": [0, 600, 100, 700], \"text\": \"TO 4.16KV SWGR 1B\"}, {\"bbox_2d\": [0, 700, 100, 800], \"text\": \"NO\"}, {\"bbox_2d\": [0, 800, 100, 900], \"text\": \"1M\"}, {\"bbox_2d\": [0, 900, 100, 1000], \"text\": \"TO 4.16KV SWGR 1M\"}, {\"bbox_2d\": [0, 1000, 100, 1100], \"text\": \"1N\"}, {\"bbox_2d\": [0, 1100, 100, 1200], \"text\": \"TO 4.16KV SWGR 1N\"}, {\"bbox_2d\": [0, 1200, 100, 1300], \"text\": \"4160-480V TR\"}, {\"bbox_2d\": [0, 1300, 100, 1400], \"text\": \"NO\"}, {\"bbox_2d\": [0, 1400, 100, 1500], \"text\": \"480V AAC LC\"}, {\"bbox_2d\": [0, 1500, 100, 1600], \"text\": \"MCC\"}]",
+   "tokens_in": 108,
+   "tokens_out": 871,
+   "seconds": 45.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    0,
+    1000,
+    100
+   ],
+   "text": "16KV AAC SWGR 3N"
+  },
+  {
+   "bbox_2d": [
+    0,
+    100,
+    100,
+    200
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    0,
+    200,
+    100,
+    300
+   ],
+   "text": "1A"
+  },
+  {
+   "bbox_2d": [
+    0,
+    300,
+    100,
+    400
+   ],
+   "text": "TO 4.16KV SWGR 1A"
+  },
+  {
+   "bbox_2d": [
+    0,
+    400,
+    100,
+    500
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    0,
+    500,
+    100,
+    600
+   ],
+   "text": "1B"
+  },
+  {
+   "bbox_2d": [
+    0,
+    600,
+    100,
+    700
+   ],
+   "text": "TO 4.16KV SWGR 1B"
+  },
+  {
+   "bbox_2d": [
+    0,
+    700,
+    100,
+    800
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    0,
+    800,
+    100,
+    900
+   ],
+   "text": "1M"
+  },
+  {
+   "bbox_2d": [
+    0,
+    900,
+    100,
+    1000
+   ],
+   "text": "TO 4.16KV SWGR 1M"
+  },
+  {
+   "bbox_2d": [
+    0,
+    1000,
+    100,
+    1100
+   ],
+   "text": "1N"
+  },
+  {
+   "bbox_2d": [
+    0,
+    1100,
+    100,
+    1200
+   ],
+   "text": "TO 4.16KV SWGR 1N"
+  },
+  {
+   "bbox_2d": [
+    0,
+    1200,
+    100,
+    1300
+   ],
+   "text": "4160-480V TR"
+  },
+  {
+   "bbox_2d": [
+    0,
+    1300,
+    100,
+    1400
+   ],
+   "text": "NO"
+  },
+  {
+   "bbox_2d": [
+    0,
+    1400,
+    100,
+    1500
+   ],
+   "text": "480V AAC LC"
+  },
+  {
+   "bbox_2d": [
+    0,
+    1500,
+    100,
+    1600
+   ],
+   "text": "MCC"
+  }
+ ]
+}

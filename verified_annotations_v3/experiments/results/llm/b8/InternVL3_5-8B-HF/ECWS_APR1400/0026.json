@@ -1,0 +1,69 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the image:\n\n```json\n[\n    {\n        \"bbox_2d\": [300, 300, 400, 350],\n        \"text\": \"Figure 2.7.2.3-1\"\n    },\n    {\n        \"bbox_2d\": [500, 300, 600, 350],\n        \"text\": \"Essential\"\n    },\n    {\n        \"bbox_2d\": [400, 400, 500, 450],\n        \"text\": \"UNIT\"\n    },\n    {\n        \"bbox_2d\": [300, 500, 400, 550],\n        \"text\": \"EDG AREA\"\n    },\n    {\n        \"bbox_2d\": [300, 550, 400, 600],\n        \"text\": \"CUBICLE COOLERS\"\n    },\n    {\n        \"bbox_2d\": [400, 650, 500, 700],\n        \"text\": \"2.7-11\"\n    }\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 310,
+   "seconds": 12.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    300,
+    300,
+    400,
+    350
+   ],
+   "text": "Figure 2.7.2.3-1"
+  },
+  {
+   "bbox_2d": [
+    500,
+    300,
+    600,
+    350
+   ],
+   "text": "Essential"
+  },
+  {
+   "bbox_2d": [
+    400,
+    400,
+    500,
+    450
+   ],
+   "text": "UNIT"
+  },
+  {
+   "bbox_2d": [
+    300,
+    500,
+    400,
+    550
+   ],
+   "text": "EDG AREA"
+  },
+  {
+   "bbox_2d": [
+    300,
+    550,
+    400,
+    600
+   ],
+   "text": "CUBICLE COOLERS"
+  },
+  {
+   "bbox_2d": [
+    400,
+    650,
+    500,
+    700
+   ],
+   "text": "2.7-11"
+  }
+ ]
+}

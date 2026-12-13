@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components and labels. The diagram is divided into sections, each representing a different part of the system.\n\n*   **Gland Steam Condenser**\n    *   Bounding box: [0, 0.5, 0.5, 0.5]\n    *   Text: \"Gland Steam Condenser\"\n*   **LP Heater**\n    *   Bounding box: [0.5, 0.5, 0.5, 0.5]\n    *   Text: \"LP Heater\"\n*   **To Cond**\n    *   Bounding box: [0.5, 0.5, 0.5, 0.5]\n    *   Text: \"To Cond\"\n*   **CFWS**\n    *   Bounding box: [0.5, 0.5, 0.5, 0.5]\n    *   Text: \"CFWS\"\n*   **TG**\n    *   Bounding box: [0.5, 0.5, 0.5, 0.5]\n    *   Text: \"TG\"\n*   **NuScale**\n    *   Bounding box: [0.5, 0.5, 0.5, 0.5]\n    *   Text: \"NuScale\"\n\nThe diagram shows the flow of steam through the system, with the LP Heater and Gland Steam Condenser being the main components. The CFWS and TG labels indicate the flow of water and steam, respectively. The NuScale label is located at the bottom of the diagram, indicating the name of the system or company.\n\n**Answer**: [{\"bbox_2d\": [0, 0.5, 0.5, 0.5], \"text\": \"Gland Steam Condenser\"}, {\"bbox_2d\": [0.5, 0.5, 0.5, 0.5], \"text\": \"LP Heater\"}, {\"bbox_2d\": [0.5, 0.5, 0.5, 0.5], \"text\": \"To Cond\"}, {\"bbox_2d\": [0.5, 0.5, 0.5, 0.5], \"text\": \"CFWS\"}, {\"bbox_2d\": [0.5, 0.5, 0.5, 0.5], \"text\": \"TG\"}, {\"bbox_2d\": [0.5, 0.5, 0.5, 0.5], \"text\": \"NuScale\"}]",
+   "tokens_in": 108,
+   "tokens_out": 551,
+   "seconds": 31.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

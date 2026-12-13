@@ -1,0 +1,58 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n{\n  \"symbols\": [\n    {\n      \"type\": \"control_valve\",\n      \"bbox\": [380, 10, 430, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [430, 10, 480, 50]\n    },\n    {\n      \"type\": \"flange\",\n      \"bbox\": [480, 10, 530, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [530, 10, 580, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [580, 10, 630, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [630, 10, 680, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [680, 10, 730, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [730, 10, 780, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [780, 10, 830, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [830, 10, 880, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [880, 10, 930, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [930, 10, 980, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [980, 10, 1000, 50]\n    },\n    {\n      \"type\": \"instrument\",\n      \"bbox\": [980, 150, 1000, 200]\n    }\n  ]\n}\n```",
+   "tokens_in": 358,
+   "tokens_out": 483,
+   "seconds": 24.5,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n    {\n        \"type\": \"instrument\",\n        \"bbox\": [395, 0, 435, 50]\n    },\n    {\n        \"type\": \"arrow\",\n        \"bbox\": [590, 0, 610, 50]\n    },\n    {\n        \"type\": \"arrow\",\n        \"bbox\": [940, 170, 960, 200]\n    },\n    {\n        \"type\": \"arrow\",\n        \"bbox\": [940, 300, 960, 330]\n    }\n]\n```",
+   "tokens_in": 358,
+   "tokens_out": 141,
+   "seconds": 7.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "type": "instrument",
+   "bbox": [
+    395,
+    0,
+    435,
+    50
+   ]
+  },
+  {
+   "type": "arrow",
+   "bbox": [
+    590,
+    0,
+    610,
+    50
+   ]
+  },
+  {
+   "type": "arrow",
+   "bbox": [
+    940,
+    170,
+    960,
+    200
+   ]
+  },
+  {
+   "type": "arrow",
+   "bbox": [
+    940,
+    300,
+    960,
+    330
+   ]
+  }
+ ]
+}

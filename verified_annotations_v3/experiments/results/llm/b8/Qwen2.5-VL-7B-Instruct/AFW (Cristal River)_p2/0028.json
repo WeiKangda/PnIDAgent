@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [50, 143, 108, 276], \"text\": \"STEAM\"},\n\t{\"bbox_2d\": [59, 276, 110, 390], \"text\": \"GENERATOR\"},\n\t{\"bbox_2d\": [110, 390, 128, 407], \"text\": \"12\"},\n\t{\"bbox_2d\": [414, 0, 462, 162], \"text\": \"FEED/CH\"},\n\t{\"bbox_2d\": [269, 432, 587, 470], \"text\": \"NUREG/CR-5500\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 182,
+   "seconds": 6.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    50,
+    143,
+    108,
+    276
+   ],
+   "text": "STEAM"
+  },
+  {
+   "bbox_2d": [
+    59,
+    276,
+    110,
+    390
+   ],
+   "text": "GENERATOR"
+  },
+  {
+   "bbox_2d": [
+    110,
+    390,
+    128,
+    407
+   ],
+   "text": "12"
+  },
+  {
+   "bbox_2d": [
+    414,
+    0,
+    462,
+    162
+   ],
+   "text": "FEED/CH"
+  },
+  {
+   "bbox_2d": [
+    269,
+    432,
+    587,
+    470
+   ],
+   "text": "NUREG/CR-5500"
+  }
+ ]
+}

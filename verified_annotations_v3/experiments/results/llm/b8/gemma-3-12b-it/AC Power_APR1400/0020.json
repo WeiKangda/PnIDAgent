@@ -1,0 +1,186 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [216, 763, 266, 786], \"text\": \"RC PUMP 1A\"},\n  {\"bbox_2d\": [286, 763, 296, 776], \"text\": \"2A\"},\n  {\"bbox_2d\": [416, 256, 486, 286], \"text\": \"13800-480V\"},\n  {\"bbox_2d\": [496, 256, 536, 276], \"text\": \"TR\"},\n  {\"bbox_2d\": [686, 763, 746, 786], \"text\": \"CONDENS\"},\n  {\"bbox_2d\": [756, 763, 786, 776], \"text\": \"FW BOOST\"},\n  {\"bbox_2d\": [796, 763, 826, 786], \"text\": \"CW PUMP\"},\n  {\"bbox_2d\": [136, 456, 216, 486], \"text\": \"480V LC\"},\n  {\"bbox_2d\": [366, 456, 446, 486], \"text\": \"480V LC\"},\n  {\"bbox_2d\": [616, 456, 696, 486], \"text\": \"480V LC\"},\n  {\"bbox_2d\": [10, 326, 76, 346], \"text\": \"MCC\"},\n  {\"bbox_2d\": [256, 326, 336, 346], \"text\": \"MCC\"},\n  {\"bbox_2d\": [506, 326, 586, 346], \"text\": \"MCC\"},\n  {\"bbox_2d\": [10, 116, 116, 136], \"text\": \"TO MAIN\"},\n  {\"bbox_2d\": [126, 116, 186, 136], \"text\": \"GENERATOR\"},\n  {\"bbox_2d\": [196, 116, 236, 136], \"text\": \"(DIV 1)\"},\n  {\"bbox_2d\": [456, 763, 516, 786], \"text\": \"COOLING\"},\n  {\"bbox_2d\": [526, 763, 586, 786], \"text\": \"TOWER\"},\n  {\"bbox_2d\": [596, 763, 656, 786], \"text\": \"FAN GROUP\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 691,
+   "seconds": 62.6,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    216,
+    763,
+    266,
+    786
+   ],
+   "text": "RC PUMP 1A"
+  },
+  {
+   "bbox_2d": [
+    286,
+    763,
+    296,
+    776
+   ],
+   "text": "2A"
+  },
+  {
+   "bbox_2d": [
+    416,
+    256,
+    486,
+    286
+   ],
+   "text": "13800-480V"
+  },
+  {
+   "bbox_2d": [
+    496,
+    256,
+    536,
+    276
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    686,
+    763,
+    746,
+    786
+   ],
+   "text": "CONDENS"
+  },
+  {
+   "bbox_2d": [
+    756,
+    763,
+    786,
+    776
+   ],
+   "text": "FW BOOST"
+  },
+  {
+   "bbox_2d": [
+    796,
+    763,
+    826,
+    786
+   ],
+   "text": "CW PUMP"
+  },
+  {
+   "bbox_2d": [
+    136,
+    456,
+    216,
+    486
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    366,
+    456,
+    446,
+    486
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    616,
+    456,
+    696,
+    486
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    10,
+    326,
+    76,
+    346
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    256,
+    326,
+    336,
+    346
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    506,
+    326,
+    586,
+    346
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    10,
+    116,
+    116,
+    136
+   ],
+   "text": "TO MAIN"
+  },
+  {
+   "bbox_2d": [
+    126,
+    116,
+    186,
+    136
+   ],
+   "text": "GENERATOR"
+  },
+  {
+   "bbox_2d": [
+    196,
+    116,
+    236,
+    136
+   ],
+   "text": "(DIV 1)"
+  },
+  {
+   "bbox_2d": [
+    456,
+    763,
+    516,
+    786
+   ],
+   "text": "COOLING"
+  },
+  {
+   "bbox_2d": [
+    526,
+    763,
+    586,
+    786
+   ],
+   "text": "TOWER"
+  },
+  {
+   "bbox_2d": [
+    596,
+    763,
+    656,
+    786
+   ],
+   "text": "FAN GROUP"
+  }
+ ]
+}

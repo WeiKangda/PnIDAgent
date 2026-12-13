@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components, including valves, pumps, and safety devices. The diagram is labeled with text that provides information about the system's operation and safety features.\n\nHere are the locations and text of the lines of text in the image:\n\n*   **Safety**: Located at the top left of the diagram, this label indicates the safety features of the system.\n*   **SR**: Located below the \"Safety\" label, this abbreviation stands for \"Safety Relief\" and indicates a safety valve.\n*   **NS**: Located to the right of the \"SR\" label, this abbreviation stands for \"Non-Return\" and indicates a non-return valve.\n*   **RIT**: Located in the center of the diagram, this abbreviation stands for \"Rapid Isolation Valve\" and indicates a valve that can be used to isolate the system in case of an emergency.\n*   **RIT**: Located below the first \"RIT\" label, this abbreviation stands for \"Rapid Isolation Valve\" and indicates another valve that can be used to isolate the system in case of an emergency.\n*   **Main Steam Isolation Valves**: Located at the bottom left of the diagram, this label indicates the main steam isolation valves, which are used to isolate the system from the main steam supply.\n*   **Secondary Steam Isolation Valves**: Located at the bottom right of the diagram, this label indicates the secondary steam isolation valves, which are used to isolate the system from the secondary steam supply.\n\nThe following are the bounding box coordinates for each line of text:\n\n*   **Safety**: [0, 0, 100, 20]\n*   **SR**: [0, 20, 100, 40]\n*   **NS**: [0, 40, 100, 60]\n*   **RIT**: [0, 60, 100, 80]\n*   **RIT**: [0, 80, 100, 100]\n*   **Main Steam Isolation Valves**: [0, 100, 100, 120]\n*   **Secondary Steam Isolation Valves**: [0, 120, 100, 140]\n\nNote that the coordinates are on a 0-1000 scale, with 0,0 being the top left corner of the image and 1000,1000 being the bottom right corner.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [0, 0, 100, 20], \"text\": \"Safety\"}, {\"bbox_2d\": [0, 20, 100, 40], \"text\": \"SR\"}, {\"bbox_2d\": [0, 40, 100, 60], \"text\": \"NS\"}, {\"bbox_2d\": [0, 60, 100, 80], \"text\": \"RIT\"}, {\"bbox_2d\": [0, 80, 100, 100], \"text\": \"RIT\"}, {\"bbox_2d\": [0, 100, 100, 120], \"text\": \"Main Steam Isolation Valves\"}, {\"bbox_2d\": [0, 120, 100, 140], \"text\": \"Secondary Steam Isolation Valves\"}]",
+   "tokens_in": 108,
+   "tokens_out": 680,
+   "seconds": 36.4,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [204, 56, 398, 74], \"text\": \"To Unit 1 Instrument Air\"},\n\t{\"bbox_2d\": [204, 74, 398, 92], \"text\": \"System (Dryer Inlet)\"},\n\t{\"bbox_2d\": [204, 308, 398, 326], \"text\": \"To Unit 1\"},\n\t{\"bbox_2d\": [204, 326, 398, 344], \"text\": \"Service Air\"},\n\t{\"bbox_2d\": [204, 344, 398, 362], \"text\": \"Loads\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 182,
+   "seconds": 5.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    204,
+    56,
+    398,
+    74
+   ],
+   "text": "To Unit 1 Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    204,
+    74,
+    398,
+    92
+   ],
+   "text": "System (Dryer Inlet)"
+  },
+  {
+   "bbox_2d": [
+    204,
+    308,
+    398,
+    326
+   ],
+   "text": "To Unit 1"
+  },
+  {
+   "bbox_2d": [
+    204,
+    326,
+    398,
+    344
+   ],
+   "text": "Service Air"
+  },
+  {
+   "bbox_2d": [
+    204,
+    344,
+    398,
+    362
+   ],
+   "text": "Loads"
+  }
+ ]
+}

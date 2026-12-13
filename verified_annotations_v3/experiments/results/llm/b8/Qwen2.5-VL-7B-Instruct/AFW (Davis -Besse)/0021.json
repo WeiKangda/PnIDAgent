@@ -1,0 +1,83 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}]",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 468, 73, 549], \"text\": \"FROM FIRE\"},\n\t{\"bbox_2d\": [0, 550, 73, 630], \"text\": \"DETECTION\"},\n\t{\"bbox_2d\": [140, 550, 200, 630], \"text\": \"FROM\"},\n\t{\"bbox_2d\": [140, 630, 200, 710], \"text\": \"DEVICE\"},\n\t{\"bbox_2d\": [140, 710, 200, 790], \"text\": \"AFTER\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 169,
+   "seconds": 5.0,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 507, 81, 639], \"text\": \"FROM FIRE\"},\n\t{\"bbox_2d\": [149, 527, 247, 639], \"text\": \"FROM\"},\n\t{\"bbox_2d\": [149, 527, 247, 639], \"text\": \"DEVICE\"},\n\t{\"bbox_2d\": [149, 527, 247, 639], \"text\": \"AFTER\"},\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 138,
+   "seconds": 4.2,
+   "stopped_loop": false
+  },
+  {
+   "response": "```json\n[\n\t{\"bbox_2d\": [0, 487, 64, 539], \"text\": \"FROM\"},\n\t{\"bbox_2d\": [0, 539, 64, 589], \"text\": \"FIRE\"},\n\t{\"bbox_2d\": [0, 589, 64, 641], \"text\": \"DETECTION\"},\n\t{\"bbox_2d\": [0, 641, 64, 692], \"text\": \"FROM\"},\n\t{\"bbox_2d\": [0, 692, 64, 743], \"text\": \"DEVICE\"},\n\t{\"bbox_2d\": [0, 743, 64, 794], \"text\": \"AFTER\"}\n]\n```",
+   "tokens_in": 568,
+   "tokens_out": 190,
+   "seconds": 5.7,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    0,
+    487,
+    64,
+    539
+   ],
+   "text": "FROM"
+  },
+  {
+   "bbox_2d": [
+    0,
+    539,
+    64,
+    589
+   ],
+   "text": "FIRE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    589,
+    64,
+    641
+   ],
+   "text": "DETECTION"
+  },
+  {
+   "bbox_2d": [
+    0,
+    641,
+    64,
+    692
+   ],
+   "text": "FROM"
+  },
+  {
+   "bbox_2d": [
+    0,
+    692,
+    64,
+    743
+   ],
+   "text": "DEVICE"
+  },
+  {
+   "bbox_2d": [
+    0,
+    743,
+    64,
+    794
+   ],
+   "text": "AFTER"
+  }
+ ]
+}

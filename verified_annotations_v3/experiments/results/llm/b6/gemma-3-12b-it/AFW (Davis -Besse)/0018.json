@@ -1,0 +1,114 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [130, 100, 180, 140]},\n  {\"symbol\": \"Valve\", \"bbox\": [130, 160, 180, 200]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [130, 260, 180, 300]},\n  {\"symbol\": \"Pump\", \"bbox\": [250, 150, 350, 250]},\n  {\"symbol\": \"Valve\", \"bbox\": [450, 200, 480, 240]},\n  {\"symbol\": \"Tank\", \"bbox\": [500, 100, 600, 300]},\n  {\"symbol\": \"Valve\", \"bbox\": [650, 250, 680, 290]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [650, 350, 680, 390]},\n  {\"symbol\": \"Valve\", \"bbox\": [650, 390, 680, 430]},\n  {\"symbol\": \"Valve\", \"bbox\": [750, 350, 780, 390]},\n  {\"symbol\": \"Valve\", \"bbox\": [750, 390, 780, 430]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 352,
+   "seconds": 31.0,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    130,
+    100,
+    180,
+    140
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    130,
+    160,
+    180,
+    200
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    130,
+    260,
+    180,
+    300
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    250,
+    150,
+    350,
+    250
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    450,
+    200,
+    480,
+    240
+   ]
+  },
+  {
+   "symbol": "Tank",
+   "bbox": [
+    500,
+    100,
+    600,
+    300
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    650,
+    250,
+    680,
+    290
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    650,
+    350,
+    680,
+    390
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    650,
+    390,
+    680,
+    430
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    750,
+    350,
+    780,
+    390
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    750,
+    390,
+    780,
+    430
+   ]
+  }
+ ]
+}

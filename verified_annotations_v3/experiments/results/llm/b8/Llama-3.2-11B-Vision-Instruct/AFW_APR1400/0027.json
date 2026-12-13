@@ -1,0 +1,14 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with the title \"Auxiliary Feedwater System\" in large text at the top. The diagram is divided into two sections, with the left side showing a series of pipes and valves, and the right side showing a large tank with a valve and a pipe leading to it.\n\nHere are the lines of text in the image, along with their bounding box coordinates:\n\n*   **Auxiliary Feedwater System**\n    *   Bounding box: [0, 0, 1000, 100]\n    *   Text: \"Auxiliary Feedwater System\"\n*   **2.7-54**\n    *   Bounding box: [0, 100, 1000, 200]\n    *   Text: \"2.7-54\"\n*   **OUTSIDE CONTAINMENT**\n    *   Bounding box: [0, 900, 1000, 1000]\n    *   Text: \"OUTSIDE CONTAINMENT\"\n\nNote that the bounding box coordinates are on a 0-1000 scale, where (0,0) is the top-left corner of the image and (1000,1000) is the bottom-right corner. The text is centered within its respective bounding box.\n\nHere is the JSON output:\n\n```\n[\n  {\n    \"bbox_2d\": [0, 0, 1000, 100],\n    \"text\": \"Auxiliary Feedwater System\"\n  },\n  {\n    \"bbox_2d\": [0, 100, 1000, 200],\n    \"text\": \"2.7-54\"\n  },\n  {\n    \"bbox_2d\": [0, 900, 1000, 1000],\n    \"text\": \"OUTSIDE CONTAINMENT\"\n  }\n]\n```",
+   "tokens_in": 108,
+   "tokens_out": 376,
+   "seconds": 21.3,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": null
+}

@@ -1,0 +1,60 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "The image shows a piping and instrumentation diagram with various components, including valves, a turbine, and a stop valve. The diagram is labeled with text that provides information about the different parts of the system.\n\nHere are the coordinates and text for each label:\n\n*   **MSS**: (100, 200, 200, 300)\n*   **TGS**: (300, 400, 400, 500)\n*   **Turbine Stop Valve**: (500, 600, 600, 700)\n*   **Valve**: (700, 800, 800, 900)\n*   **TGS**: (900, 1000, 1000, 1100)\n\nThe diagram also includes several lines and arrows that indicate the flow of fluids through the system. The lines are labeled with abbreviations such as \"MSS\" and \"TGS\", which likely stand for \"Main Steam System\" and \"Turbine Generator System\", respectively.\n\nOverall, the diagram provides a detailed view of the piping and instrumentation system, showing how the different components are connected and how the fluids flow through the system. It is likely used by engineers and technicians to design, operate, and maintain the system.\n\nHere is the JSON output:\n\n[{\"bbox_2d\": [100, 200, 200, 300], \"text\": \"MSS\"}, {\"bbox_2d\": [300, 400, 400, 500], \"text\": \"TGS\"}, {\"bbox_2d\": [500, 600, 600, 700], \"text\": \"Turbine Stop Valve\"}, {\"bbox_2d\": [700, 800, 800, 900], \"text\": \"Valve\"}, {\"bbox_2d\": [900, 1000, 1000, 1100], \"text\": \"TGS\"}]",
+   "tokens_in": 108,
+   "tokens_out": 390,
+   "seconds": 21.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    200,
+    200,
+    300
+   ],
+   "text": "MSS"
+  },
+  {
+   "bbox_2d": [
+    300,
+    400,
+    400,
+    500
+   ],
+   "text": "TGS"
+  },
+  {
+   "bbox_2d": [
+    500,
+    600,
+    600,
+    700
+   ],
+   "text": "Turbine Stop Valve"
+  },
+  {
+   "bbox_2d": [
+    700,
+    800,
+    800,
+    900
+   ],
+   "text": "Valve"
+  },
+  {
+   "bbox_2d": [
+    900,
+    1000,
+    1000,
+    1100
+   ],
+   "text": "TGS"
+  }
+ ]
+}

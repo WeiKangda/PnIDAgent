@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [100, 100, 200, 150], \"text\": \"ONDENSATE PUMP A\"},\n    {\"bbox_2d\": [100, 160, 200, 210], \"text\": \"W BOOSTER A, C\"},\n    {\"bbox_2d\": [100, 220, 200, 270], \"text\": \"W PUMP A, C, E\"},\n    {\"bbox_2d\": [250, 100, 350, 150], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [250, 160, 350, 210], \"text\": \"TR\"},\n    {\"bbox_2d\": [250, 220, 350, 270], \"text\": \"480V LC\"},\n    {\"bbox_2d\": [250, 280, 350, 330], \"text\": \"MCC\"},\n    {\"bbox_2d\": [450, 100, 550, 150], \"text\": \"CENTRAL\"},\n    {\"bbox_2d\": [450, 160, 550, 210], \"text\": \"CHILLER 01, 02\"},\n    {\"bbox_2d\": [450, 220, 550, 270], \"text\": \"CENTRAL\"},\n    {\"bbox_2d\": [450, 280, 550, 330], \"text\": \"WATER PUMP 1\"},\n    {\"bbox_2d\": [100, 700, 200, 750], \"text\": \"NON-CLASS 1E\"}\n]\n```\n\nNote: The bounding box coordinates are approximations based on the visual layout of the text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 516,
+   "seconds": 26.1,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    100,
+    100,
+    200,
+    150
+   ],
+   "text": "ONDENSATE PUMP A"
+  },
+  {
+   "bbox_2d": [
+    100,
+    160,
+    200,
+    210
+   ],
+   "text": "W BOOSTER A, C"
+  },
+  {
+   "bbox_2d": [
+    100,
+    220,
+    200,
+    270
+   ],
+   "text": "W PUMP A, C, E"
+  },
+  {
+   "bbox_2d": [
+    250,
+    100,
+    350,
+    150
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    250,
+    160,
+    350,
+    210
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    250,
+    220,
+    350,
+    270
+   ],
+   "text": "480V LC"
+  },
+  {
+   "bbox_2d": [
+    250,
+    280,
+    350,
+    330
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    450,
+    100,
+    550,
+    150
+   ],
+   "text": "CENTRAL"
+  },
+  {
+   "bbox_2d": [
+    450,
+    160,
+    550,
+    210
+   ],
+   "text": "CHILLER 01, 02"
+  },
+  {
+   "bbox_2d": [
+    450,
+    220,
+    550,
+    270
+   ],
+   "text": "CENTRAL"
+  },
+  {
+   "bbox_2d": [
+    450,
+    280,
+    550,
+    330
+   ],
+   "text": "WATER PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    100,
+    700,
+    200,
+    750
+   ],
+   "text": "NON-CLASS 1E"
+  }
+ ]
+}

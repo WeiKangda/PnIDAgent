@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"gate valve\", \"bbox\": [121, 66, 161, 100]},\n  {\"symbol\": \"gate valve\", \"bbox\": [187, 66, 227, 100]},\n  {\"symbol\": \"gate valve\", \"bbox\": [253, 66, 293, 100]},\n  {\"symbol\": \"gate valve\", \"bbox\": [319, 66, 359, 100]},\n  {\"symbol\": \"gate valve\", \"bbox\": [385, 66, 425, 100]},\n  {\"symbol\": \"ball valve\", \"bbox\": [52, 156, 102, 206]},\n  {\"symbol\": \"gate valve\", \"bbox\": [763, 823, 803, 863]},\n  {\"symbol\": \"gate valve\", \"bbox\": [839, 823, 879, 863]},\n  {\"symbol\": \"pump\", \"bbox\": [856, 256, 956, 406]},\n  {\"symbol\": \"check valve\", \"bbox\": [856, 456, 956, 506]},\n  {\"symbol\": \"gate valve\", \"bbox\": [763, 763, 803, 803]},\n  {\"symbol\": \"gate valve\", \"bbox\": [839, 763, 879, 803]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 386,
+   "seconds": 35.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    121,
+    66,
+    161,
+    100
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    187,
+    66,
+    227,
+    100
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    253,
+    66,
+    293,
+    100
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    319,
+    66,
+    359,
+    100
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    385,
+    66,
+    425,
+    100
+   ]
+  },
+  {
+   "symbol": "ball valve",
+   "bbox": [
+    52,
+    156,
+    102,
+    206
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    763,
+    823,
+    803,
+    863
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    839,
+    823,
+    879,
+    863
+   ]
+  },
+  {
+   "symbol": "pump",
+   "bbox": [
+    856,
+    256,
+    956,
+    406
+   ]
+  },
+  {
+   "symbol": "check valve",
+   "bbox": [
+    856,
+    456,
+    956,
+    506
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    763,
+    763,
+    803,
+    803
+   ]
+  },
+  {
+   "symbol": "gate valve",
+   "bbox": [
+    839,
+    763,
+    879,
+    803
+   ]
+  }
+ ]
+}

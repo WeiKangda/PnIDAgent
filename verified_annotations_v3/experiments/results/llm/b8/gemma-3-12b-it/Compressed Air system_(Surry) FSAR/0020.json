@@ -1,0 +1,96 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"bbox_2d\": [138, 136, 266, 186], \"text\": \"Filter/Dryer\"},\n  {\"bbox_2d\": [383, 136, 486, 186], \"text\": \"Unit Service Air\"},\n  {\"bbox_2d\": [383, 202, 486, 242], \"text\": \"Receiver\"},\n  {\"bbox_2d\": [588, 136, 666, 186], \"text\": \"To CP Bldg\"},\n  {\"bbox_2d\": [138, 436, 266, 486], \"text\": \"Unit 2\"},\n  {\"bbox_2d\": [138, 486, 266, 526], \"text\": \"Instrument Air\"},\n  {\"bbox_2d\": [138, 526, 266, 566], \"text\": \"compressor\"},\n  {\"bbox_2d\": [300, 526, 330, 566], \"text\": \"M\"},\n  {\"bbox_2d\": [383, 526, 486, 566], \"text\": \"A\"}\n]\n```",
+   "tokens_in": 371,
+   "tokens_out": 326,
+   "seconds": 29.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    138,
+    136,
+    266,
+    186
+   ],
+   "text": "Filter/Dryer"
+  },
+  {
+   "bbox_2d": [
+    383,
+    136,
+    486,
+    186
+   ],
+   "text": "Unit Service Air"
+  },
+  {
+   "bbox_2d": [
+    383,
+    202,
+    486,
+    242
+   ],
+   "text": "Receiver"
+  },
+  {
+   "bbox_2d": [
+    588,
+    136,
+    666,
+    186
+   ],
+   "text": "To CP Bldg"
+  },
+  {
+   "bbox_2d": [
+    138,
+    436,
+    266,
+    486
+   ],
+   "text": "Unit 2"
+  },
+  {
+   "bbox_2d": [
+    138,
+    486,
+    266,
+    526
+   ],
+   "text": "Instrument Air"
+  },
+  {
+   "bbox_2d": [
+    138,
+    526,
+    266,
+    566
+   ],
+   "text": "compressor"
+  },
+  {
+   "bbox_2d": [
+    300,
+    526,
+    330,
+    566
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    383,
+    526,
+    486,
+    566
+   ],
+   "text": "A"
+  }
+ ]
+}

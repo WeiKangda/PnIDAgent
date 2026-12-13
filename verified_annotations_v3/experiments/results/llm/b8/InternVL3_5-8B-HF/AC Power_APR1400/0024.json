@@ -1,0 +1,231 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\"bbox_2d\": [10, 10, 150, 30], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [10, 40, 150, 60], \"text\": \"TR\"},\n    {\"bbox_2d\": [10, 70, 150, 90], \"text\": \"HTRS\"},\n    {\"bbox_2d\": [10, 100, 150, 120], \"text\": \"JP\"},\n    {\"bbox_2d\": [10, 130, 150, 150], \"text\": \"CLASS 1E\"},\n    {\"bbox_2d\": [10, 160, 150, 180], \"text\": \"S1E\"},\n    {\"bbox_2d\": [10, 190, 150, 210], \"text\": \"SWITCHYARD\"},\n    {\"bbox_2d\": [10, 220, 150, 240], \"text\": \"H\"},\n    {\"bbox_2d\": [10, 250, 150, 270], \"text\": \"MCC\"},\n    {\"bbox_2d\": [10, 280, 150, 300], \"text\": \"1C, 2C, 3C, 4C\"},\n    {\"bbox_2d\": [10, 310, 150, 330], \"text\": \"LC 1C\"},\n    {\"bbox_2d\": [10, 340, 150, 360], \"text\": \"480V\"},\n    {\"bbox_2d\": [10, 370, 150, 390], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [10, 400, 150, 420], \"text\": \"TR\"},\n    {\"bbox_2d\": [200, 10, 250, 30], \"text\": \"CS PUMP 1\"},\n    {\"bbox_2d\": [200, 40, 250, 60], \"text\": \"SI PUMP 3\"},\n    {\"bbox_2d\": [200, 70, 250, 90], \"text\": \"ESW PUMP 2A\"},\n    {\"bbox_2d\": [200, 100, 250, 120], \"text\": \"CCW PUMP 2A\"},\n    {\"bbox_2d\": [200, 130, 250, 150], \"text\": \"ESS CHILLER 02A\"},\n    {\"bbox_2d\": [200, 160, 250, 180], \"text\": \"COOLING TOWER\"},\n    {\"bbox_2d\": [200, 190, 250, 210], \"text\": \"FAN 2A\"},\n    {\"bbox_2d\": [200, 220, 250, 240], \"text\": \"M\"},\n    {\"bbox_2d\": [200, 250, 250, 270], \"text\": \"4160-480V\"},\n    {\"bbox_2d\": [200, 280, 250, 300], \"text\": \"TR\"}\n]\n```\n\nThese coordinates are approximations based on the visible text in the image. Adjustments may be needed for precise alignment.",
+   "tokens_in": 370,
+   "tokens_out": 916,
+   "seconds": 35.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    10,
+    10,
+    150,
+    30
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    10,
+    40,
+    150,
+    60
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    10,
+    70,
+    150,
+    90
+   ],
+   "text": "HTRS"
+  },
+  {
+   "bbox_2d": [
+    10,
+    100,
+    150,
+    120
+   ],
+   "text": "JP"
+  },
+  {
+   "bbox_2d": [
+    10,
+    130,
+    150,
+    150
+   ],
+   "text": "CLASS 1E"
+  },
+  {
+   "bbox_2d": [
+    10,
+    160,
+    150,
+    180
+   ],
+   "text": "S1E"
+  },
+  {
+   "bbox_2d": [
+    10,
+    190,
+    150,
+    210
+   ],
+   "text": "SWITCHYARD"
+  },
+  {
+   "bbox_2d": [
+    10,
+    220,
+    150,
+    240
+   ],
+   "text": "H"
+  },
+  {
+   "bbox_2d": [
+    10,
+    250,
+    150,
+    270
+   ],
+   "text": "MCC"
+  },
+  {
+   "bbox_2d": [
+    10,
+    280,
+    150,
+    300
+   ],
+   "text": "1C, 2C, 3C, 4C"
+  },
+  {
+   "bbox_2d": [
+    10,
+    310,
+    150,
+    330
+   ],
+   "text": "LC 1C"
+  },
+  {
+   "bbox_2d": [
+    10,
+    340,
+    150,
+    360
+   ],
+   "text": "480V"
+  },
+  {
+   "bbox_2d": [
+    10,
+    370,
+    150,
+    390
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    10,
+    400,
+    150,
+    420
+   ],
+   "text": "TR"
+  },
+  {
+   "bbox_2d": [
+    200,
+    10,
+    250,
+    30
+   ],
+   "text": "CS PUMP 1"
+  },
+  {
+   "bbox_2d": [
+    200,
+    40,
+    250,
+    60
+   ],
+   "text": "SI PUMP 3"
+  },
+  {
+   "bbox_2d": [
+    200,
+    70,
+    250,
+    90
+   ],
+   "text": "ESW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    200,
+    100,
+    250,
+    120
+   ],
+   "text": "CCW PUMP 2A"
+  },
+  {
+   "bbox_2d": [
+    200,
+    130,
+    250,
+    150
+   ],
+   "text": "ESS CHILLER 02A"
+  },
+  {
+   "bbox_2d": [
+    200,
+    160,
+    250,
+    180
+   ],
+   "text": "COOLING TOWER"
+  },
+  {
+   "bbox_2d": [
+    200,
+    190,
+    250,
+    210
+   ],
+   "text": "FAN 2A"
+  },
+  {
+   "bbox_2d": [
+    200,
+    220,
+    250,
+    240
+   ],
+   "text": "M"
+  },
+  {
+   "bbox_2d": [
+    200,
+    250,
+    250,
+    270
+   ],
+   "text": "4160-480V"
+  },
+  {
+   "bbox_2d": [
+    200,
+    280,
+    250,
+    300
+   ],
+   "text": "TR"
+  }
+ ]
+}

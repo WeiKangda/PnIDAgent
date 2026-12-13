@@ -1,0 +1,24 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here is the JSON output with the bounding box coordinates and text for each line of text in the provided Piping and Instrumentation Diagram (P&ID):\n\n```json\n[\n    {\n        \"bbox_2d\": [350, 150, 650, 200],\n        \"text\": \"Condensate Polisher Skids\"\n    }\n]\n```\n\nThis output assumes the text \"Condensate Polisher Skids\" is centrally located in the image, with approximate bounding box coordinates. Adjust the coordinates as needed based on precise measurements.",
+   "tokens_in": 370,
+   "tokens_out": 120,
+   "seconds": 4.8,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    350,
+    150,
+    650,
+    200
+   ],
+   "text": "Condensate Polisher Skids"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "prompt": "Locate every line of text in this piping and instrumentation diagram (labels, tags, notes, vertical text too) and read it, output the bbox coordinates and the text in JSON format: [{\"bbox_2d\": [x1, y1, x2, y2], \"text\": \"...\"}] The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "Here's the JSON output containing the bounding box coordinates and the text extracted from the image:\n\n```json\n[\n  {\"bbox_2d\": [130, 130, 250, 150], \"text\": \"FCV-101\"},\n  {\"bbox_2d\": [600, 130, 710, 150], \"text\": \"FCV-102\"},\n  {\"bbox_2d\": [130, 230, 250, 250], \"text\": \"PR-101\"},\n  {\"bbox_2d\": [600, 230, 710, 250], \"text\": \"PR-102\"},\n  {\"bbox_2d\": [130, 330, 250, 350], \"text\": \"PT-101\"},\n  {\"bbox_2d\": [600, 330, 710, 350], \"text\": \"PT-102\"},\n  {\"bbox_2d\": [130, 430, 250, 450], \"text\": \"TT-101\"},\n  {\"bbox_2d\": [600, 430, 710, 450], \"text\": \"TT-102\"},\n  {\"bbox_2d\": [130, 530, 250, 550], \"text\": \"LT-101\"},\n  {\"bbox_2d\": [600, 530, 710, 550], \"text\": \"LT-102\"},\n  {\"bbox_2d\": [130, 630, 250, 650], \"text\": \"CO-101\"},\n  {\"bbox_2d\": [600, 630, 710, 650], \"text\": \"CO-102\"}\n]\n```\n\n**Note:**\n\n*   The coordinates are approximate due to the image quality and potential distortions.\n*   I've tried to identify all visible text elements.",
+   "tokens_in": 371,
+   "tokens_out": 521,
+   "seconds": 48.2,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "bbox_2d": [
+    130,
+    130,
+    250,
+    150
+   ],
+   "text": "FCV-101"
+  },
+  {
+   "bbox_2d": [
+    600,
+    130,
+    710,
+    150
+   ],
+   "text": "FCV-102"
+  },
+  {
+   "bbox_2d": [
+    130,
+    230,
+    250,
+    250
+   ],
+   "text": "PR-101"
+  },
+  {
+   "bbox_2d": [
+    600,
+    230,
+    710,
+    250
+   ],
+   "text": "PR-102"
+  },
+  {
+   "bbox_2d": [
+    130,
+    330,
+    250,
+    350
+   ],
+   "text": "PT-101"
+  },
+  {
+   "bbox_2d": [
+    600,
+    330,
+    710,
+    350
+   ],
+   "text": "PT-102"
+  },
+  {
+   "bbox_2d": [
+    130,
+    430,
+    250,
+    450
+   ],
+   "text": "TT-101"
+  },
+  {
+   "bbox_2d": [
+    600,
+    430,
+    710,
+    450
+   ],
+   "text": "TT-102"
+  },
+  {
+   "bbox_2d": [
+    130,
+    530,
+    250,
+    550
+   ],
+   "text": "LT-101"
+  },
+  {
+   "bbox_2d": [
+    600,
+    530,
+    710,
+    550
+   ],
+   "text": "LT-102"
+  },
+  {
+   "bbox_2d": [
+    130,
+    630,
+    250,
+    650
+   ],
+   "text": "CO-101"
+  },
+  {
+   "bbox_2d": [
+    600,
+    630,
+    710,
+    650
+   ],
+   "text": "CO-102"
+  }
+ ]
+}

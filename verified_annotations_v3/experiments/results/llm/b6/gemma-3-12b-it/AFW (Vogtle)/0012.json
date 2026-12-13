@@ -1,0 +1,447 @@
+{
+ "prompt": "Locate every symbol in this piping and instrumentation diagram (valves, check valves, pumps, tanks, heat exchangers, instruments, reducers, flanges and other equipment symbols; not text and not lines), output the bbox coordinates in JSON format. The coordinates are on a 0-1000 scale of this image (0,0 is the top left corner, 1000,1000 the bottom right).",
+ "n_images": 1,
+ "tries": [
+  {
+   "response": "```json\n[\n  {\"symbol\": \"Valve\", \"bbox\": [20, 100, 50, 130]},\n  {\"symbol\": \"Valve\", \"bbox\": [20, 220, 50, 250]},\n  {\"symbol\": \"Valve\", \"bbox\": [20, 340, 50, 370]},\n  {\"symbol\": \"Valve\", \"bbox\": [20, 460, 50, 490]},\n  {\"symbol\": \"Valve\", \"bbox\": [20, 580, 50, 610]},\n  {\"symbol\": \"Valve\", \"bbox\": [20, 700, 50, 730]},\n  {\"symbol\": \"Valve\", \"bbox\": [20, 820, 50, 850]},\n  {\"symbol\": \"Valve\", \"bbox\": [20, 940, 50, 970]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 100, 180, 130]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 220, 180, 250]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 340, 180, 370]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 460, 180, 490]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 580, 180, 610]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 700, 180, 730]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 820, 180, 850]},\n  {\"symbol\": \"Valve\", \"bbox\": [150, 940, 180, 970]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [200, 100, 230, 130]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [200, 220, 230, 250]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [200, 340, 230, 370]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [200, 460, 230, 490]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [200, 580, 230, 610]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [200, 700, 230, 730]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [200, 820, 230, 850]},\n  {\"symbol\": \"Check Valve\", \"bbox\": [200, 940, 230, 970]},\n  {\"symbol\": \"Pump\", \"bbox\": [300, 100, 350, 180]},\n  {\"symbol\": \"Pump\", \"bbox\": [300, 220, 350, 290]},\n  {\"symbol\": \"Pump\", \"bbox\": [300, 340, 350, 410]},\n  {\"symbol\": \"Pump\", \"bbox\": [300, 460, 350, 530]},\n  {\"symbol\": \"Pump\", \"bbox\": [300, 580, 350, 650]},\n  {\"symbol\": \"Pump\", \"bbox\": [300, 700, 350, 770]},\n  {\"symbol\": \"Pump\", \"bbox\": [300, 820, 350, 890]},\n  {\"symbol\": \"Pump\", \"bbox\": [300, 940, 350, 1010]},\n  {\"symbol\": \"Flange\", \"bbox\": [400, 100, 430, 130]},\n  {\"symbol\": \"Flange\", \"bbox\": [400, 220, 430, 250]},\n  {\"symbol\": \"Flange\", \"bbox\": [400, 340, 430, 370]},\n  {\"symbol\": \"Flange\", \"bbox\": [400, 460, 430, 490]},\n  {\"symbol\": \"Flange\", \"bbox\": [400, 580, 430, 610]},\n  {\"symbol\": \"Flange\", \"bbox\": [400, 700, 430, 730]},\n  {\"symbol\": \"Flange\", \"bbox\": [400, 820, 430, 850]},\n  {\"symbol\": \"Flange\", \"bbox\": [400, 940, 430, 970]},\n  {\"symbol\": \"LC\", \"bbox\": [500, 100, 530, 130]},\n  {\"symbol\": \"LC\", \"bbox\": [500, 220, 530, 250]},\n  {\"symbol\": \"LC\", \"bbox\": [500, 340, 530, 370]},\n  {\"symbol\": \"LC\", \"bbox\": [500, 460, 530, 490]},\n  {\"symbol\": \"LC\", \"bbox\": [500, 580, 530, 610]},\n  {\"symbol\": \"LC\", \"bbox\": [500, 700, 530, 730]},\n  {\"symbol\": \"LC\", \"bbox\": [500, 820, 530, 850]},\n  {\"symbol\": \"LC\", \"bbox\": [500, 940, 530, 970]}\n]\n```",
+   "tokens_in": 357,
+   "tokens_out": 1498,
+   "seconds": 145.9,
+   "stopped_loop": false
+  }
+ ],
+ "parsed": [
+  {
+   "symbol": "Valve",
+   "bbox": [
+    20,
+    100,
+    50,
+    130
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    20,
+    220,
+    50,
+    250
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    20,
+    340,
+    50,
+    370
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    20,
+    460,
+    50,
+    490
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    20,
+    580,
+    50,
+    610
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    20,
+    700,
+    50,
+    730
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    20,
+    820,
+    50,
+    850
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    20,
+    940,
+    50,
+    970
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    100,
+    180,
+    130
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    220,
+    180,
+    250
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    340,
+    180,
+    370
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    460,
+    180,
+    490
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    580,
+    180,
+    610
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    700,
+    180,
+    730
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    820,
+    180,
+    850
+   ]
+  },
+  {
+   "symbol": "Valve",
+   "bbox": [
+    150,
+    940,
+    180,
+    970
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    200,
+    100,
+    230,
+    130
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    200,
+    220,
+    230,
+    250
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    200,
+    340,
+    230,
+    370
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    200,
+    460,
+    230,
+    490
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    200,
+    580,
+    230,
+    610
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    200,
+    700,
+    230,
+    730
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    200,
+    820,
+    230,
+    850
+   ]
+  },
+  {
+   "symbol": "Check Valve",
+   "bbox": [
+    200,
+    940,
+    230,
+    970
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    300,
+    100,
+    350,
+    180
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    300,
+    220,
+    350,
+    290
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    300,
+    340,
+    350,
+    410
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    300,
+    460,
+    350,
+    530
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    300,
+    580,
+    350,
+    650
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    300,
+    700,
+    350,
+    770
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    300,
+    820,
+    350,
+    890
+   ]
+  },
+  {
+   "symbol": "Pump",
+   "bbox": [
+    300,
+    940,
+    350,
+    1010
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    400,
+    100,
+    430,
+    130
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    400,
+    220,
+    430,
+    250
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    400,
+    340,
+    430,
+    370
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    400,
+    460,
+    430,
+    490
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    400,
+    580,
+    430,
+    610
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    400,
+    700,
+    430,
+    730
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    400,
+    820,
+    430,
+    850
+   ]
+  },
+  {
+   "symbol": "Flange",
+   "bbox": [
+    400,
+    940,
+    430,
+    970
+   ]
+  },
+  {
+   "symbol": "LC",
+   "bbox": [
+    500,
+    100,
+    530,
+    130
+   ]
+  },
+  {
+   "symbol": "LC",
+   "bbox": [
+    500,
+    220,
+    530,
+    250
+   ]
+  },
+  {
+   "symbol": "LC",
+   "bbox": [
+    500,
+    340,
+    530,
+    370
+   ]
+  },
+  {
+   "symbol": "LC",
+   "bbox": [
+    500,
+    460,
+    530,
+    490
+   ]
+  },
+  {
+   "symbol": "LC",
+   "bbox": [
+    500,
+    580,
+    530,
+    610
+   ]
+  },
+  {
+   "symbol": "LC",
+   "bbox": [
+    500,
+    700,
+    530,
+    730
+   ]
+  },
+  {
+   "symbol": "LC",
+   "bbox": [
+    500,
+    820,
+    530,
+    850
+   ]
+  },
+  {
+   "symbol": "LC",
+   "bbox": [
+    500,
+    940,
+    530,
+    970
+   ]
+  }
+ ]
+}
