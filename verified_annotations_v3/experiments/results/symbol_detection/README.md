@@ -210,6 +210,24 @@ learning rate for 40 epochs (the tile view of the candidate pool) scores 0.783 o
 chosen on the training pages (0.733 out of fold); from COCO for 100 epochs, 0.877 (training epochs and learning rate
 differ as well).
 
+## Three seeds of each detector (added 14 December 2026)
+
+Every model trained again with seeds 1 and 2 (`BASE_SEED` in `baselines_det.py`; seed 0 is the run above): the four
+fold models and the model on all 40 training pages, the selection chosen again on the training pages out of fold. For
+the third-version symbol detector each seed uses the Faster R-CNN models of that seed as its first stage
+(`fr_views.py`, `rel_prep_full.py fr` with `BASE_SEED` -> `rel_data_frs_s<seed>`) and the re-scorer is trained with
+`REL_SEED` of that seed (tags `v3_frs0_seed1`, `v3_frs0_seed2`; `frs_light.py`, `export_selection_ext.py
+frs0_light_seed<seed>`). The three runs are scored separately (no averaging of models). Test pages, pooled F1:
+
+| Detector | Seed 0 | Seed 1 | Seed 2 | Pooled F1, mean +- std | P / R (mean) | Macro F1, mean +- std | Training F1 (out of fold), mean +- std |
+|---|---|---|---|---|---|---|---|
+| Faster R-CNN (`fasterrcnn_r50fpn_coco[_s<seed>]_oofsel`) | 0.840 | 0.849 | 0.840 | 0.843 +- 0.005 | 0.875 / 0.815 | 0.873 +- 0.005 | 0.868 +- 0.003 |
+| YOLO11x (`yolo11x_coco[_s<seed>]_oofsel`) | 0.842 | 0.821 | 0.816 | 0.827 +- 0.014 | 0.833 / 0.820 | 0.873 +- 0.006 | 0.864 +- 0.020 |
+| Third version (`rescorer_frs0_light[_seed<seed>]`) | **0.880** | **0.869** | **0.871** | **0.873 +- 0.006** | 0.947 / 0.810 | **0.897 +- 0.008** | **0.877 +- 0.002** |
+
+The weakest seed of the third version (0.869) is above the best seed of Faster R-CNN (0.849); the gain is precision.
+Seed 0 of the third version, used in the other tables, is the best of its three runs. Standard deviations with n - 1.
+
 ## Ablation of the re-scorer's pipe and text tokens (added 7 December 2026)
 
 The re-scorer of task 1 retrained without its pipe tokens, without its text tokens, or without both (`rel_model2.py`
