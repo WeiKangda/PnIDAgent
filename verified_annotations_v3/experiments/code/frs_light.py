@@ -7,7 +7,7 @@ training pages. The other pages keep their predictions. Added on 7 December 2026
   python frs_light.py <tag> <gpu>   -> WORK/rel_runs/<tag>_light_fold<k>.npy, <tag>_light_foldfull.npy
 Environment of rel_model2.py with REL_DATA=rel_data_frs REL_FOLDS=det4 (and REL_DETDIR/REL_DETDIM for a tag with det).
 """
-import glob, json, sys
+import glob, json, os, sys
 import cv2, numpy as np, torch
 import cfg, contrast, pipe_seg as ps, rel_model2 as M
 import rescore_pool as rp
@@ -16,7 +16,7 @@ from structure import segments
 from crop_cnn import crop
 from rel_prep import one2one
 from selfsim import CACHE, gt_of
-from baselines_det import frcnn_model, frcnn_predict_page, FOLDS4
+from baselines_det import frcnn_model, frcnn_predict_page, FOLDS4, SUF      # SUF: BASE_SEED models
 
 tag, gpu = sys.argv[1:3]; dev = f"cuda:{gpu}"; R = M.OUTD
 sp = json.load(open(cfg.SPLIT)); F4 = M.V1.folds5(); FP = json.load(open(cfg.FOLDS_PIPE))
@@ -41,7 +41,7 @@ def redo(n, model):
     g = M.page_img(n); g2, k = contrast.normalize(g)
     if k is None: return None
     g2 = np.round(g2).astype(np.uint8); H, W = g.shape; train = n in sp["A_train"]
-    fr = frcnn_model(pretrained=False).to(dev); fr.load_state_dict(torch.load(f"{cfg.WORK}/runs/baseline_frcnn_{who[n]}/model.pt", map_location=dev)); fr.eval()
+    fr = frcnn_model(pretrained=False).to(dev); fr.load_state_dict(torch.load(f"{cfg.WORK}/runs/baseline_frcnn_{who[n]}{SUF}/model.pt", map_location=dev)); fr.eval()
     v = views(fr, cv2.cvtColor(g2, cv2.COLOR_GRAY2BGR))
     B, V = build_pool({**v, "big4": BIGA[n] if train else BIGB[n], "tile4": TILE[n]})
     un = ps.UNet().to(dev); un.load_state_dict(torch.load(f"{cfg.WORK}/" + (f"pipe_seg/unet_{next(f for f in FP if n not in FP[f])}.pt" if train else "pipe_seg_v1A40/unet_A.pt"), map_location=dev)); un.eval()
@@ -49,7 +49,7 @@ def redo(n, model):
     Hs, Vs, _ = segments(g2, 3300 / max(H, W), ink=prob >= 128)
     L = np.concatenate([np.column_stack([Hs[:, 0], Hs[:, 2] - Hs[:, 3] / 2, Hs[:, 1], Hs[:, 2] + Hs[:, 3] / 2, np.zeros(len(Hs))]),
                         np.column_stack([Vs[:, 2] - Vs[:, 3] / 2, Vs[:, 0], Vs[:, 2] + Vs[:, 3] / 2, Vs[:, 1], np.ones(len(Vs))])]) if len(Hs) + len(Vs) else np.zeros((0, 5))
-    z = dict(np.load(f"{cfg.WORK}/rel_data_frs/{n}.npz")); G = z["G"]
+    z = dict(np.load(f"{M.V1.DATA}/{n}.npz")); G = z["G"]
     y, tgt, has = one2one(B, G)
     z.update(B=np.asarray(B, float).reshape(-1, 4), V=V, crops=np.array([(crop(g2, b)[0] * 255).astype(np.uint8) for b in B]) if len(B) else np.zeros((0, 64, 64), np.uint8),
              y=y, tgt=tgt, has=has, L=L, ly=np.full(len(L), -1, np.float32))
@@ -58,7 +58,8 @@ def redo(n, model):
 
 
 def load_model(path):
-    m = M.PRT2(use_det=False, nview=7).to(dev); m.load_state_dict(torch.load(path, map_location=dev)); return m
+    fl = os.environ.get("REL_FLAGS", "").split(",")      # REL_FLAGS=noline,notext: a re-scorer trained without these tokens
+    m = M.PRT2(use_det=False, nview=7, use_line="noline" not in fl, use_text="notext" not in fl).to(dev); m.load_state_dict(torch.load(path, map_location=dev)); return m
 
 
 if __name__ == "__main__":

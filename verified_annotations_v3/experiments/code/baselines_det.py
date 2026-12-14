@@ -31,6 +31,7 @@ from tile_predict import origins, merge, EDGE
 W_ = cfg.WORK; RES = os.path.join(cfg.RELEASE, "experiments", "results", "symbol_detection")
 DS = {"35": f"{W_}/datasets/tile_base35", "40": f"{W_}/datasets/tile_A", **{f"F{k}": f"{W_}/datasets/tile_F{k}" for k in range(4)}}   # F<k>: all training pages but fold k
 FOLDS4 = json.load(open(cfg.FOLDS_DET))
+SEED = int(os.environ.get("BASE_SEED", 0)); SUF = f"_s{SEED}" if SEED else ""    # BASE_SEED: a repeated run with another seed (names get _s<seed>)
 NAME = {"frcnn": "fasterrcnn_r50fpn_coco", "yolo": "yolo11x_coco", "frcnnlight": "fasterrcnn_r50fpn_coco_light"}   # frcnnlight: light-line pages re-predicted on the page darkened by contrast.py
 
 
@@ -46,7 +47,7 @@ def frcnn_model(pretrained=True):
 
 def frcnn_train(ds, dev, out, epochs=24, bs=8):
     import torch
-    random.seed(0); torch.manual_seed(0)
+    random.seed(SEED); torch.manual_seed(SEED)
     items = []
     for f in sorted(glob.glob(f"{ds}/images/train/*.png")):
         lab = f.replace("/images/", "/labels/")[:-4] + ".txt"
@@ -99,7 +100,7 @@ def yolo_train(ds, dev, out_name, epochs=100):
     from ultralytics import YOLO
     os.chdir(W_)
     m = YOLO("yolo11x.pt")
-    m.train(data=f"{ds}/data.yaml", imgsz=T, epochs=epochs, batch=8, device=dev, patience=1000, single_cls=True, seed=0, deterministic=True,
+    m.train(data=f"{ds}/data.yaml", imgsz=T, epochs=epochs, batch=8, device=dev, patience=1000, single_cls=True, seed=SEED, deterministic=True,
             fliplr=0.5, flipud=0.5, degrees=0, hsv_h=0, hsv_s=0, hsv_v=0.2, workers=6, project=f"{W_}/runs", name=out_name, exist_ok=True, verbose=False, plots=False)
     print("YOLO_DONE", out_name, flush=True)
 
@@ -112,14 +113,14 @@ def predict(kind, n_train, gpu):
     dev = f"cuda:{gpu}"; pages = pages_for(n_train); out = {}
     if kind == "frcnn":
         import torch
-        m = frcnn_model(pretrained=False).to(dev); m.load_state_dict(torch.load(f"{W_}/runs/baseline_frcnn_{n_train}/model.pt", map_location=dev)); m.eval()
+        m = frcnn_model(pretrained=False).to(dev); m.load_state_dict(torch.load(f"{W_}/runs/baseline_frcnn_{n_train}{SUF}/model.pt", map_location=dev)); m.eval()
         for n in pages: out[n] = frcnn_predict_page(m, f"{cfg.IMG}/{n}.png", dev)
     else:
         from ultralytics import YOLO
         from tile_predict import predict_page
-        m = YOLO(f"{W_}/runs/baseline_yolo_{n_train}/weights/last.pt")
+        m = YOLO(f"{W_}/runs/baseline_yolo_{n_train}{SUF}/weights/last.pt")
         for n in pages: out[n] = predict_page(m, f"{cfg.IMG}/{n}.png", gpu)
-    os.makedirs(f"{W_}/baselines", exist_ok=True); json.dump(out, open(f"{W_}/baselines/{kind}_{n_train}.json", "w"))
+    os.makedirs(f"{W_}/baselines", exist_ok=True); json.dump(out, open(f"{W_}/baselines/{kind}_{n_train}{SUF}.json", "w"))
     print("PREDICT_DONE", kind, n_train, len(out), flush=True)
 
 
@@ -157,8 +158,8 @@ def export4(kind):
     from selfsim import f1 as f1s, gt_of
     from rescore_pool import select
     oof = {}
-    for k in FOLDS4: oof.update(json.load(open(f"{W_}/baselines/{kind}_{k}.json")))
-    test = json.load(open(f"{W_}/baselines/{kind}_40.json")); assert len(oof) == 40 and len(test) == 25
+    for k in FOLDS4: oof.update(json.load(open(f"{W_}/baselines/{kind}_{k}{SUF}.json")))
+    test = json.load(open(f"{W_}/baselines/{kind}_40{SUF}.json")); assert len(oof) == 40 and len(test) == 25
     G = {n: gt_of(n, *cv2.imread(f"{cfg.IMG}/{n}.png", 0).shape[::-1]) for n in oof}
     def sel(b, g):
         b = np.asarray(b, float).reshape(-1, 5); return select([list(x) for x in b[:, :4]], b[:, 4], *g)
@@ -174,12 +175,12 @@ def export4(kind):
     for n in sorted(test):
         b = np.asarray(test[n], float).reshape(-1, 5); keep = sel(test[n], g)
         out[short(n)] = [[round(float(v), 1) for v in x[:4]] + [round(float(x[4]), 4)] for x in b if any(np.allclose(x[:4], k[:4]) for k in keep)] if len(keep) else []
-    json.dump({**meta, "pages": out}, open(f"{RES}/test_predictions_{NAME[kind]}_oofsel.json", "w"))
+    json.dump({**meta, "pages": out}, open(f"{RES}/test_predictions_{NAME[kind]}{SUF}_oofsel.json", "w"))
     oo = {}
     for n in sorted(oof):
         b = np.asarray(oof[n], float).reshape(-1, 5); keep = sel(oof[n], g)
         oo[short(n)] = [[round(float(v), 1) for v in x[:4]] + [round(float(x[4]), 4)] for x in b if any(np.allclose(x[:4], k[:4]) for k in keep)] if len(keep) else []
-    json.dump({**meta, "pages": oo}, open(f"{RES}/oof_predictions_{NAME[kind]}_oofsel.json", "w"))
+    json.dump({**meta, "pages": oo}, open(f"{RES}/oof_predictions_{NAME[kind]}{SUF}_oofsel.json", "w"))
     print(kind, "selection", g, "training pages out of fold F1", round(acc[i], 4))
 
 
@@ -187,8 +188,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "data": make("base35", [n for n in sp["A_train"] if n not in VAL], VAL)
     elif a[0] == "train":
-        if a[1] == "frcnn": frcnn_train(DS[a[2]], f"cuda:{a[3]}", f"{W_}/runs/baseline_frcnn_{a[2]}")
-        else: yolo_train(DS[a[2]], int(a[3]), f"baseline_yolo_{a[2]}")
+        if a[1] == "frcnn": frcnn_train(DS[a[2]], f"cuda:{a[3]}", f"{W_}/runs/baseline_frcnn_{a[2]}{SUF}")
+        else: yolo_train(DS[a[2]], int(a[3]), f"baseline_yolo_{a[2]}{SUF}")
     elif a[0] == "predict": predict(a[1], a[2], int(a[3]))
     elif a[0] == "export": export(a[1])
     elif a[0] == "export4": export4(a[1])

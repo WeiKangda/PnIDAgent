@@ -22,8 +22,9 @@ from structure import segments
 from crop_cnn import crop
 from rel_prep import one2one
 FT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ("ft", "fr") else None      # source of the five base views
-OUT = f"{cfg.WORK}/rel_data_{ {'ft': 'ft40', 'fr': 'frs', None: 'pipe40'}[FT] }"; os.makedirs(OUT, exist_ok=True)
-V5 = {"ft": "ft5", "fr": "fr5", None: "soup5"}[FT]
+SUF = f"_s{os.environ['BASE_SEED']}" if os.environ.get("BASE_SEED", "0") != "0" and FT == "fr" else ""   # Faster R-CNN views of another seed
+OUT = f"{cfg.WORK}/rel_data_{ {'ft': 'ft40', 'fr': 'frs', None: 'pipe40'}[FT] }{SUF}"; os.makedirs(OUT, exist_ok=True)
+V5 = {"ft": "ft5", "fr": "fr5", None: "soup5"}[FT] + SUF
 D = json.load(open(f"{CACHE}/{V5}.json")); T = json.load(open(f"{CACHE}/{V5}_tta.json"))
 BIGA = json.load(open(f"{CACHE}/big4.json"))
 BIG = json.load(open(f"{CACHE}/big_B40.json")); TILE = json.load(open(f"{CACHE}/tile4.json"))

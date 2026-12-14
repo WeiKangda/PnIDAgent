@@ -10,13 +10,13 @@ import json, sys
 import cv2, numpy as np, torch
 import cfg
 from selfsim import CACHE, sp
-from baselines_det import frcnn_model, frcnn_predict_page, FOLDS4
+from baselines_det import frcnn_model, frcnn_predict_page, FOLDS4, SUF      # SUF: BASE_SEED models
 
 dev = f"cuda:{sys.argv[1]}"
 who = {n: k for k, v in FOLDS4.items() for n in v}; who.update({n: "40" for n in sp["B_test"]})
 models = {}
 for k in ("40", *FOLDS4):
-    m = frcnn_model(pretrained=False).to(dev); m.load_state_dict(torch.load(f"{cfg.WORK}/runs/baseline_frcnn_{k}/model.pt", map_location=dev)); m.eval(); models[k] = m
+    m = frcnn_model(pretrained=False).to(dev); m.load_state_dict(torch.load(f"{cfg.WORK}/runs/baseline_frcnn_{k}{SUF}/model.pt", map_location=dev)); m.eval(); models[k] = m
 base, tta = {}, {}
 for n in sp["A_train"] + sp["B_test"]:
     m = models[who[n]]; im = cv2.imread(f"{cfg.IMG}/{n}.png"); H, W = im.shape[:2]; tta[n] = {}
@@ -31,4 +31,4 @@ for n in sp["A_train"] + sp["B_test"]:
         if tag == "base": base[n] = dets
         else: tta[n][tag] = dets
     print(n[7:50], who[n], len(base[n]), flush=True)
-json.dump(base, open(f"{CACHE}/fr5.json", "w")); json.dump(tta, open(f"{CACHE}/fr5_tta.json", "w")); print("FR_VIEWS_DONE", len(base))
+json.dump(base, open(f"{CACHE}/fr5{SUF}.json", "w")); json.dump(tta, open(f"{CACHE}/fr5{SUF}_tta.json", "w")); print("FR_VIEWS_DONE", len(base))

@@ -223,7 +223,21 @@ task 1 chosen on its own training pages out of fold (first grid, `export_selecti
 | without text tokens (`rescorer_abl_notext`) | 0.797 | 0.950 | 0.797 | 0.849 |
 | without both (`rescorer_abl_nolt`) | 0.779 | 0.959 | 0.761 | 0.828 |
 
-The pipe tokens add nothing measurable once the text tokens are there; the text tokens add about 0.01; the two
+On the third version (`rescorer_frs0_light`: Faster R-CNN candidates, one model on all 40 training pages, 4 folds for
+the selection, light-line correction; added 13 December 2026; tags `v3_frs0_noline`, `v3_frs0_notext`, `v3_frs0_nolt`,
+`frs_light.py` with `REL_FLAGS`), test pages, pooled F1 (P / R) and macro F1:
+
+| Re-scorer | Training F1 (out of fold) | Test pooled F1 | Test P / R (pooled) | Test macro F1 |
+|---|---|---|---|---|
+| all tokens (`rescorer_frs0_light`) | **0.879** | **0.880** | 0.957 / 0.815 | **0.906** |
+| without pipe tokens (`rescorer_frs0_noline_light`) | 0.867 | 0.857 | 0.950 / 0.781 | 0.873 |
+| without text tokens (`rescorer_frs0_notext_light`) | 0.856 | 0.865 | 0.956 / 0.791 | 0.887 |
+| without both (`rescorer_frs0_nolt_light`) | 0.860 | 0.864 | 0.958 / 0.787 | 0.884 |
+
+Here both kinds of tokens help: the full model is best on the training and the test pages (0.012 to 0.023), mostly
+through recall; the three reduced settings are within 0.01 of each other.
+
+On the re-scorer of task 1 (soup5 candidates): the pipe tokens add nothing measurable once the text tokens are there; the text tokens add about 0.01; the two
 together about 0.03 (the context is partly redundant). Retrained with other folds or seeds, the re-scorer moved by up
 to about 0.03 in the runs above, so the differences of 0.01 are within that range.
 
