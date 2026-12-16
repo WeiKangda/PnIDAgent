@@ -27,6 +27,26 @@ TTA_N = int(os.environ.get("PIPE_TTA", 1))    # 1: no test-time augmentation; 2,
 FOLDS = json.load(open(cfg.FOLDS_DET if FOLD4 else cfg.FOLDS_PIPE))
 
 
+CLD = float(os.environ.get("PIPE_CLDICE", 0))     # PIPE_CLDICE=w: add w x the clDice loss (soft skeletons, Shit et al. 2021) for connected lines
+
+
+def soft_skel(x, it=5):
+    """Soft skeleton of a probability map (B, H, W) by iterated min / max pooling (clDice)."""
+    x = x.unsqueeze(1)
+    ero = lambda a: torch.min(-Fn.max_pool2d(-a, (3, 1), 1, (1, 0)), -Fn.max_pool2d(-a, (1, 3), 1, (0, 1)))
+    opn = lambda a: Fn.max_pool2d(ero(a), 3, 1, 1)
+    sk = Fn.relu(x - opn(x))
+    for _ in range(it):
+        x = ero(x); d = Fn.relu(x - opn(x)); sk = sk + Fn.relu(d - sk * d)
+    return sk.squeeze(1)
+
+
+def cldice(p, y):
+    sp, sy = soft_skel(p), soft_skel(y)
+    tprec = ((sp * y).sum() + 1) / (sp.sum() + 1); tsens = ((sy * p).sum() + 1) / (sy.sum() + 1)
+    return 1 - 2 * tprec * tsens / (tprec + tsens)
+
+
 class UNet(nn.Module):
     def __init__(s):
         super().__init__(); r = torchvision.models.resnet34(weights="IMAGENET1K_V1") if ENC == "34" else torchvision.models.resnet18(weights="IMAGENET1K_V1")
@@ -128,6 +148,7 @@ def train(name, dev):
         x = torch.tensor(np.array(xs), device=dev); y = torch.tensor(np.array(ys), device=dev); w = torch.tensor(np.array(ws), device=dev)
         z = m(x); zp = z[:, 0] if JCT else z
         loss = (Fn.binary_cross_entropy_with_logits(zp, y, reduction="none") * w).sum() / w.sum().clamp(min=1)
+        if CLD: loss = loss + CLD * cldice(torch.sigmoid(zp) * w, y)
         if JCT:
             h = torch.tensor(np.array(hs), device=dev)
             loss = loss + (Fn.binary_cross_entropy_with_logits(z[:, 1:], h, reduction="none") * (1 + 50 * h)).mean()

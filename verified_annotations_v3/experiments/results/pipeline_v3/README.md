@@ -88,6 +88,15 @@ hardest (CCWS_APR1400 717 pairs, pair F1 0.475; RCS-POSRV 453, 0.273; AC Power 3
 the 4,004 pairs; median page 99 pairs). VLM baseline B3 (reference symbols marked on the page), best model
 InternVL3.5-8B: pair F1 pooled 0.184, macro 0.262; the third-version assembler on the reference symbols: 0.775 / 0.854.
 
+## Where the symbol-pair errors come from (training pages, out of fold; 14 December 2026)
+
+Of the 3,233 reference symbol pairs of the training pages, the third version finds 2,328. Missed pairs: 454 have a symbol
+that was not detected; 252 have both symbols but no path between them (only 10 of these could be closed by a straight
+inked link from a loose line end; the rest lack a whole piece of line); 199 are joined only through another symbol (175
+of them through real symbols, mostly valves: a parallel or bypass line is missing). Extra pairs (582): 369 have a false
+symbol; 141 skip a reference symbol in between (76 not detected, 65 detected but bypassed); 72 join symbols that the
+reference does not connect. About 55 % of the pair errors come from the symbols.
+
 ## Ablation of the third version (test pages)
 
 One step left out at test time, everything else (including the graph classifier) unchanged; scored like the third
@@ -163,6 +172,7 @@ ends on the 40 training pages and left the edge F1 unchanged (0.670); not used.
 | The graph classifier trained on the dangling edges of four line variants pooled | edge F1 0.700 -> 0.699 | not run |
 | The ResNet34 U-Net trained for 20000 iterations instead of 10000 (`pipe_seg_r34L`) | before the graph classifier: edge F1 0.670 -> 0.672, pair F1 0.695 -> 0.708; after it (the full pipeline): edge F1 0.694 -> 0.690 | edge F1 0.735 -> 0.724, pair F1 0.730 -> 0.736, lines 0.845 -> 0.843 |
 | The pipe U-Net pretrained on the external PID2Graph pages (762 pages: the 12 real OPEN100 pages, Dataset PID 500 and PID2Graph Synthetic 250, their solid links drawn as pipe targets by `ext_pipes.py`; `pipe_seg.py train ext`, 10000 iterations), then fine-tuned on the training pages as `pipe_seg_r34` (640 px tiles, 10000 iterations; `PIPE_INIT`) | lines 0.822 -> 0.803; edge F1 after the graph classifier and the degree-2 merge 0.714 -> 0.697, pair F1 0.709 -> 0.712 (third version, 1024 px U-Net: 0.717 / 0.722); not used | not run |
+| The pipe U-Net trained with the clDice loss added (soft skeletons, `PIPE_CLDICE` 0.5 / 1.0; otherwise the third-version recipe) | lines 0.820 -> 0.822 / 0.821; edge F1 after the graph classifier and the degree-2 merge 0.717 -> 0.719 / 0.706, pair F1 0.722 -> 0.718 / 0.712; not used | not run |
 
 ## Commands (from `experiments/code/`)
 
