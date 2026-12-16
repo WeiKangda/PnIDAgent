@@ -57,6 +57,37 @@ candidates, the relational re-scorer beats Faster R-CNN on the training pages (0
 pages (0.886 against 0.879; with the light-line correction on both, 0.906 against 0.895), with far fewer false
 positives (65 against 238). Faster R-CNN features in the re-scorer (`rescorer_frs`, flag `det`) did not help (0.872).
 
+## Update of 16 December 2026: ConvNeXt-Tiny pipe U-Net (`results/pipeline_v3_cnxt/`)
+
+The pipe U-Net is chosen on the training pages by the end-to-end edge F1 (the rule used for the earlier U-Net steps).
+Candidates, all with the third-version recipe (page position, 1024 px tiles, batch 4, 12000 iterations, rotated tiles,
+4 folds + all 40 pages), training pages out of fold, after the graph classifier and the degree-2 merge:
+
+| Pipe U-Net encoder | Lines F1 | Edge F1 | Pair F1 |
+|---|---|---|---|
+| ResNet34 (third version) | 0.820 | 0.717 | 0.722 |
+| ResNet34 + clDice 0.5 | 0.822 | 0.719 | 0.718 |
+| ResNet34 + clDice 1.0 | 0.821 | 0.706 | 0.712 |
+| ResNet50 (`PIPE_ENC=50`) | 0.809 | 0.709 | 0.705 |
+| **ConvNeXt-Tiny (`PIPE_ENC=cnxt`)** | **0.829** | **0.725** | 0.716 |
+
+ConvNeXt-Tiny has the highest edge F1 and is used (the clDice run, also above the ResNet34 one on the edge F1, was at
+first set aside because of its lower pair F1; under the rule the choice among all candidates is ConvNeXt-Tiny). The
+graph classifier was trained again on its training lines (threshold 0.3 chosen out of fold; `contract`). Test pages,
+once:
+
+| | Lines P / R / F1 (pooled) | Edge P / R / F1 (pooled) | Pair P / R / F1 (pooled) | Reference symbols: edge / pair F1 |
+|---|---|---|---|---|
+| ResNet34 pipe U-Net | 0.847 / 0.868 / 0.846 (0.829) | 0.757 / 0.701 / **0.724** (0.669) | 0.827 / 0.689 / 0.730 (0.614) | 0.774 / 0.854 |
+| ConvNeXt-Tiny pipe U-Net | 0.866 / 0.880 / **0.861** (0.839) | 0.740 / 0.701 / 0.716 (0.667) | 0.819 / 0.700 / **0.734** (0.611) | **0.788 / 0.863** |
+
+The lines are better (also with the reference symbols); the end-to-end edge F1 is 0.008 lower and the pair F1 0.004
+higher, both within the run-to-run variation. The ablations above were made with the ResNet34 pipe U-Net.
+
+  PIPE_TAG=_cnxtT PIPE_ENC=cnxt PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_COORD=1 PIPE_T=1024 PIPE_BS=4 PIPE_IT=12000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
+  LINES_UNET=pipe_seg_cnxtT JCT_MAPS=pipe_seg_jct python graph_clean.py train <graph symbols, training> <traced training lines> WORK/graph_clean/rescorer_frs0_light_graph_cnxtT_jct_bt.pkl   (then "contract": True -> ..._c.pkl)
+  LINES_UNET=pipe_seg_cnxtT PIPE_COORD=1 PIPE_ENC=cnxt JCT_MAPS=pipe_seg_jct BRANCH_TRACE=pipe_seg_jct GRAPH_CLEAN=..._c.pkl python pipeline.py --test-pages --v2 --light --symbols <graph symbols, test> --out ../results/pipeline_v3_cnxt
+
 ## Pooled scores
 
 Next to the macro average over the 25 test pages (each page counts once), the pooled score sums TP, FP and FN over all
@@ -172,7 +203,7 @@ ends on the 40 training pages and left the edge F1 unchanged (0.670); not used.
 | The graph classifier trained on the dangling edges of four line variants pooled | edge F1 0.700 -> 0.699 | not run |
 | The ResNet34 U-Net trained for 20000 iterations instead of 10000 (`pipe_seg_r34L`) | before the graph classifier: edge F1 0.670 -> 0.672, pair F1 0.695 -> 0.708; after it (the full pipeline): edge F1 0.694 -> 0.690 | edge F1 0.735 -> 0.724, pair F1 0.730 -> 0.736, lines 0.845 -> 0.843 |
 | The pipe U-Net pretrained on the external PID2Graph pages (762 pages: the 12 real OPEN100 pages, Dataset PID 500 and PID2Graph Synthetic 250, their solid links drawn as pipe targets by `ext_pipes.py`; `pipe_seg.py train ext`, 10000 iterations), then fine-tuned on the training pages as `pipe_seg_r34` (640 px tiles, 10000 iterations; `PIPE_INIT`) | lines 0.822 -> 0.803; edge F1 after the graph classifier and the degree-2 merge 0.714 -> 0.697, pair F1 0.709 -> 0.712 (third version, 1024 px U-Net: 0.717 / 0.722); not used | not run |
-| The pipe U-Net trained with the clDice loss added (soft skeletons, `PIPE_CLDICE` 0.5 / 1.0; otherwise the third-version recipe) | lines 0.820 -> 0.822 / 0.821; edge F1 after the graph classifier and the degree-2 merge 0.717 -> 0.719 / 0.706, pair F1 0.722 -> 0.718 / 0.712; not used | not run |
+| The pipe U-Net trained with the clDice loss added (soft skeletons, `PIPE_CLDICE` 0.5 / 1.0; otherwise the third-version recipe) | lines 0.820 -> 0.822 / 0.821; edge F1 after the graph classifier and the degree-2 merge 0.717 -> 0.719 / 0.706, pair F1 0.722 -> 0.718 / 0.712; below ConvNeXt-Tiny (see the update of 16 December) | not run |
 
 ## Commands (from `experiments/code/`)
 

@@ -19,7 +19,7 @@ ROTAUG = os.environ.get("PIPE_ROTAUG") == "1"     # also rotate half of the trai
 FOLD4 = os.environ.get("PIPE_FOLDS") == "4"
 COORD = os.environ.get("PIPE_COORD") == "1"   # input channels 2 and 3: the pixel's position on the page (x / W, y / H) instead of copies of the ink
 TT, IT_ = int(os.environ.get("PIPE_T", 512)), int(os.environ.get("PIPE_IT", 4000))     # training tile size and iterations
-ENC = os.environ.get("PIPE_ENC", "18")      # ResNet encoder depth: 18 or 34 (same channel widths)
+ENC = os.environ.get("PIPE_ENC", "18")      # encoder: ResNet 18, 34 or 50, or cnxt (ConvNeXt-Tiny)
 JCT = os.environ.get("PIPE_JCT") == "1"      # three more output maps: line ends, branch junctions (3+ links) and the points where a
 NOUT = 4 if JCT else 1                       # pipe meets a symbol, from the reference graphs (topology_verified/<page>.json); Gaussian targets
 TTA = [(0, False), (0, True), (2, False), (2, True), (1, False), (1, True), (3, False), (3, True)]
@@ -49,13 +49,20 @@ def cldice(p, y):
 
 class UNet(nn.Module):
     def __init__(s):
-        super().__init__(); r = torchvision.models.resnet34(weights="IMAGENET1K_V1") if ENC == "34" else torchvision.models.resnet18(weights="IMAGENET1K_V1")
-        s.l0 = nn.Sequential(r.conv1, r.bn1, r.relu); s.l1 = nn.Sequential(r.maxpool, r.layer1); s.l2, s.l3, s.l4 = r.layer2, r.layer3, r.layer4
+        super().__init__()
         def up(i, o): return nn.Sequential(nn.Conv2d(i, o, 3, padding=1), nn.BatchNorm2d(o), nn.ReLU(inplace=True), nn.Conv2d(o, o, 3, padding=1), nn.BatchNorm2d(o), nn.ReLU(inplace=True))
-        s.d3, s.d2, s.d1, s.d0 = up(512 + 256, 256), up(256 + 128, 128), up(128 + 64, 64), up(64 + 64, 32)
+        if ENC == "cnxt":            # ConvNeXt-Tiny encoder (strides 4-32) and a small stride-2 stem for the finest skip
+            f = torchvision.models.convnext_tiny(weights="IMAGENET1K_V1").features
+            s.l0 = nn.Sequential(nn.Conv2d(3, 64, 3, 2, 1), nn.BatchNorm2d(64), nn.ReLU(inplace=True), nn.Conv2d(64, 64, 3, 1, 1), nn.BatchNorm2d(64), nn.ReLU(inplace=True))
+            s.l1, s.l2, s.l3, s.l4 = f[0:2], f[2:4], f[4:6], f[6:8]; C = (64, 96, 192, 384, 768)
+        else:
+            r = {"50": lambda: torchvision.models.resnet50(weights="IMAGENET1K_V2"), "34": lambda: torchvision.models.resnet34(weights="IMAGENET1K_V1")}.get(ENC, lambda: torchvision.models.resnet18(weights="IMAGENET1K_V1"))()
+            s.l0 = nn.Sequential(r.conv1, r.bn1, r.relu); s.l1 = nn.Sequential(r.maxpool, r.layer1); s.l2, s.l3, s.l4 = r.layer2, r.layer3, r.layer4
+            C = (64, 256, 512, 1024, 2048) if ENC == "50" else (64, 64, 128, 256, 512)
+        s.d3, s.d2, s.d1, s.d0 = up(C[4] + C[3], 256), up(256 + C[2], 128), up(128 + C[1], 64), up(64 + C[0], 32)
         s.head = nn.Sequential(nn.Conv2d(32 + 1, 16, 3, padding=1), nn.ReLU(inplace=True), nn.Conv2d(16, NOUT, 1))
     def forward(s, x):
-        x0 = s.l0(x); x1 = s.l1(x0); x2 = s.l2(x1); x3 = s.l3(x2); x4 = s.l4(x3)
+        x0 = s.l0(x); x1 = s.l1(x if ENC == "cnxt" else x0); x2 = s.l2(x1); x3 = s.l3(x2); x4 = s.l4(x3)
         u = lambda a, b: torch.cat([Fn.interpolate(a, size=b.shape[-2:], mode="bilinear", align_corners=False), b], 1)
         y = s.d3(u(x4, x3)); y = s.d2(u(y, x2)); y = s.d1(u(y, x1)); y = s.d0(u(y, x0))
         y = Fn.interpolate(y, size=x.shape[-2:], mode="bilinear", align_corners=False)
