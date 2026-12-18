@@ -255,6 +255,17 @@ the selection, light-line correction; added 13 December 2026; tags `v3_frs0_noli
 Here both kinds of tokens help: the full model is best on the training and the test pages (0.012 to 0.023), mostly
 through recall; the three reduced settings are within 0.01 of each other.
 
+The crop encoder (18 December 2026; tags `v3_frs0_nopre`, `v3_frs0_cn`; `REL_CNN=cnxt` in `rel_model.py`):
+
+| Re-scorer crop encoder | Training F1 (out of fold) | Test pooled F1 | Test P / R (pooled) | Test macro F1 |
+|---|---|---|---|---|
+| ResNet18 pretrained on P&ID crops with weak labels (`wpre`, third version) | **0.879** | **0.880** | 0.957 / 0.815 | **0.906** |
+| ResNet18, ImageNet weights only | 0.844 | 0.865 | 0.964 / 0.785 | 0.881 |
+| ConvNeXt-Tiny, ImageNet weights only | 0.830 | 0.851 | 0.947 / 0.773 | 0.873 |
+
+The weakly supervised pretraining on P&ID crops (`pretrain_cnn.py`, no human label) is worth 0.035 on the training pages
+and 0.015 on the test pages; a larger ImageNet encoder does not replace it.
+
 On the re-scorer of task 1 (soup5 candidates): the pipe tokens add nothing measurable once the text tokens are there; the text tokens add about 0.01; the two
 together about 0.03 (the context is partly redundant). Retrained with other folds or seeds, the re-scorer moved by up
 to about 0.03 in the runs above, so the differences of 0.01 are within that range.

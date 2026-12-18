@@ -58,9 +58,13 @@ class PRT(nn.Module):
         super().__init__(); s.use_line, s.use_text, s.use_cnn, s.use_det = use_line, use_text, use_cnn, use_det
         D = int(os.environ.get("REL_DETDIM", 3840))   # feature size of REL_DETDIR (1024: Faster R-CNN box head, fr_feats.py)
         if use_det: s.det_in = nn.Sequential(nn.LayerNorm(D), nn.Dropout(0.2), nn.Linear(D, d), nn.GELU())
+        CW = 512
         if use_cnn:
-            r = torchvision.models.resnet18(weights="IMAGENET1K_V1"); r.fc = nn.Identity(); s.cnn = r
-        s.cand = nn.Sequential(nn.Linear((512 if use_cnn else 0) + (d if use_det else 0) + nview + 5, d), nn.GELU(), nn.Linear(d, d))
+            if os.environ.get("REL_CNN") == "cnxt":       # REL_CNN=cnxt: ConvNeXt-Tiny crop encoder (ImageNet weights) instead of ResNet18
+                r = torchvision.models.convnext_tiny(weights="IMAGENET1K_V1"); r.classifier[2] = nn.Identity(); s.cnn = r; CW = 768
+            else:
+                r = torchvision.models.resnet18(weights="IMAGENET1K_V1"); r.fc = nn.Identity(); s.cnn = r
+        s.cand = nn.Sequential(nn.Linear((CW if use_cnn else 0) + (d if use_det else 0) + nview + 5, d), nn.GELU(), nn.Linear(d, d))
         s.line = nn.Sequential(nn.Linear(5, d), nn.GELU(), nn.Linear(d, d)); s.text = nn.Sequential(nn.Linear(7, d), nn.GELU(), nn.Linear(d, d))
         s.typ = nn.Embedding(3, d); s.rel = nn.Sequential(nn.Linear(8, 32), nn.GELU(), nn.Linear(32, H * L)); s.H, s.L = H, L
         s.layers = nn.ModuleList([Layer(d, H) for _ in range(L)])
