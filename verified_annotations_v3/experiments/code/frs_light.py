@@ -44,7 +44,8 @@ def redo(n, model):
     fr = frcnn_model(pretrained=False).to(dev); fr.load_state_dict(torch.load(f"{cfg.WORK}/runs/baseline_frcnn_{who[n]}{SUF}/model.pt", map_location=dev)); fr.eval()
     v = views(fr, cv2.cvtColor(g2, cv2.COLOR_GRAY2BGR))
     B, V = build_pool({**v, "big4": BIGA[n] if train else BIGB[n], "tile4": TILE[n]})
-    un = ps.UNet().to(dev); un.load_state_dict(torch.load(f"{cfg.WORK}/" + (f"pipe_seg/unet_{next(f for f in FP if n not in FP[f])}.pt" if train else "pipe_seg_v1A40/unet_A.pt"), map_location=dev)); un.eval()
+    FU = os.environ.get("FRS_UNET")      # FRS_UNET=<pipe U-Net dir in WORK> with 4-fold models unet_-F<k>.pt / unet_A.pt (its PIPE_ENC set): the pipe tokens of rel_prep_pipe2.py
+    un = ps.UNet().to(dev); un.load_state_dict(torch.load(f"{cfg.WORK}/" + ((f"{FU}/unet_-{who[n]}.pt" if train else f"{FU}/unet_A.pt") if FU else (f"pipe_seg/unet_{next(f for f in FP if n not in FP[f])}.pt" if train else "pipe_seg_v1A40/unet_A.pt")), map_location=dev)); un.eval()
     prob = (np.clip(ps.infer(un, g2, dev), 0, 1) * 255 * (g2 < 160)).astype(np.uint8)
     Hs, Vs, _ = segments(g2, 3300 / max(H, W), ink=prob >= 128)
     L = np.concatenate([np.column_stack([Hs[:, 0], Hs[:, 2] - Hs[:, 3] / 2, Hs[:, 1], Hs[:, 2] + Hs[:, 3] / 2, np.zeros(len(Hs))]),

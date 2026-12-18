@@ -88,6 +88,31 @@ higher, both within the run-to-run variation. The ablations above were made with
   LINES_UNET=pipe_seg_cnxtT JCT_MAPS=pipe_seg_jct python graph_clean.py train <graph symbols, training> <traced training lines> WORK/graph_clean/rescorer_frs0_light_graph_cnxtT_jct_bt.pkl   (then "contract": True -> ..._c.pkl)
   LINES_UNET=pipe_seg_cnxtT PIPE_COORD=1 PIPE_ENC=cnxt JCT_MAPS=pipe_seg_jct BRANCH_TRACE=pipe_seg_jct GRAPH_CLEAN=..._c.pkl python pipeline.py --test-pages --v2 --light --symbols <graph symbols, test> --out ../results/pipeline_v3_cnxt
 
+## Update of 18 December 2026: ConvNeXt-Tiny junction U-Net (`results/pipeline_v3_jctC/`)
+
+Two more candidates, training pages out of fold with the ConvNeXt pipe U-Net (edge / pair F1 after the graph classifier
+and the degree-2 merge; `contract_cv.py`, now in `code/`):
+
+| Change | Training symbols F1 | Edge F1 | Pair F1 | Used |
+|---|---|---|---|---|
+| none (16 December version) | 0.879 | 0.725 | 0.716 | - |
+| junction U-Net with a ConvNeXt-Tiny encoder (`PIPE_TAG=_jctC PIPE_JCT=1 PIPE_ENC=cnxt`, 640 px, 10000 iterations; branch tracing and graph-classifier features from its maps) | 0.879 | **0.730** | **0.721** | yes |
+| re-scorer pipe tokens from the ConvNeXt pipe U-Net (`rel_prep_pipe2.py`, `frs_light.py` with `FRS_UNET`; tag `v3_frs0_cx`) | 0.838 | 0.712 | 0.696 | no |
+
+The graph classifier was trained again with the new junction maps (threshold 0.2 chosen out of fold; `contract`). Test
+pages, once:
+
+| | Lines P / R / F1 (pooled) | Edge P / R / F1 (pooled) | Pair P / R / F1 (pooled) | Reference symbols: edge / pair F1 |
+|---|---|---|---|---|
+| ResNet34 pipe and junction U-Nets | 0.847 / 0.868 / 0.846 (0.829) | 0.757 / 0.701 / **0.724** (**0.669**) | 0.827 / 0.689 / 0.730 (**0.614**) | 0.774 / 0.854 |
+| ConvNeXt pipe U-Net | 0.866 / 0.880 / 0.861 (0.839) | 0.740 / 0.701 / 0.716 (0.667) | 0.819 / 0.700 / 0.734 (0.611) | 0.788 / 0.863 |
+| ConvNeXt pipe and junction U-Nets | 0.867 / 0.881 / **0.862** (**0.840**) | 0.740 / 0.697 / 0.714 (0.668) | 0.826 / 0.702 / **0.736** (**0.614**) | **0.790 / 0.866** |
+
+  PIPE_TAG=_jctC PIPE_JCT=1 PIPE_ENC=cnxt PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_COORD=1 PIPE_T=640 PIPE_IT=10000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
+  python branch_trace.py pipe_seg_jctC <training lines> <graph symbols, training> <traced training lines> train 0.5 20
+  LINES_UNET=pipe_seg_cnxtT JCT_MAPS=pipe_seg_jctC python graph_clean.py train <graph symbols, training> <traced training lines> WORK/graph_clean/rescorer_frs0_light_graph_cnxtT_jctC_bt.pkl   (then "contract": True)
+  LINES_UNET=pipe_seg_cnxtT PIPE_COORD=1 PIPE_ENC=cnxt JCT_MAPS=pipe_seg_jctC BRANCH_TRACE=pipe_seg_jctC GRAPH_CLEAN=..._c.pkl python pipeline.py --test-pages --v2 --light --symbols <graph symbols, test> --out ../results/pipeline_v3_jctC
+
 ## Pooled scores
 
 Next to the macro average over the 25 test pages (each page counts once), the pooled score sums TP, FP and FN over all
