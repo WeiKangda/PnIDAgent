@@ -113,7 +113,7 @@ pages, once:
   LINES_UNET=pipe_seg_cnxtT JCT_MAPS=pipe_seg_jctC python graph_clean.py train <graph symbols, training> <traced training lines> WORK/graph_clean/rescorer_frs0_light_graph_cnxtT_jctC_bt.pkl   (then "contract": True)
   LINES_UNET=pipe_seg_cnxtT PIPE_COORD=1 PIPE_ENC=cnxt JCT_MAPS=pipe_seg_jctC BRANCH_TRACE=pipe_seg_jctC GRAPH_CLEAN=..._c.pkl python pipeline.py --test-pages --v2 --light --symbols <graph symbols, test> --out ../results/pipeline_v3_jctC
 
-## Update of 19 December 2026: ConvNeXt-Small pipe U-Net (`results/pipeline_v3_cnxs/`), the current best
+## Update of 19 December 2026: ConvNeXt-Small pipe U-Net (`results/pipeline_v3_cnxs/`)
 
 Training pages out of fold (edge / pair F1 after the graph classifier and the degree-2 merge; lines F1):
 
@@ -138,6 +138,20 @@ Test pages, once:
   PIPE_TAG=_cnxsT PIPE_ENC=cnxs PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_COORD=1 PIPE_T=1024 PIPE_BS=4 PIPE_IT=12000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
   LINES_UNET=pipe_seg_cnxsT JCT_MAPS=pipe_seg_jctC python graph_clean.py train <graph symbols, training> <traced training lines> WORK/graph_clean/rescorer_frs0_light_graph_cnxsT_jctC_bt.pkl   (then "contract": True)
   LINES_UNET=pipe_seg_cnxsT PIPE_COORD=1 PIPE_ENC=cnxs JCT_MAPS=pipe_seg_jctC BRANCH_TRACE=pipe_seg_jctC GRAPH_CLEAN=..._c.pkl python pipeline.py --test-pages --v2 --light --symbols <graph symbols, test> --out ../results/pipeline_v3_cnxs
+
+## Update of 20 December 2026: ConvNeXt-Small junction U-Net (`results/pipeline_v3_jctS/`), the current best
+
+With the ConvNeXt-Small pipe U-Net, training pages out of fold: junction U-Net ConvNeXt-Tiny 640 px edge / pair F1
+0.738 / 0.721, ConvNeXt-Tiny 1024 px 0.734 / 0.721, **ConvNeXt-Small 640 px (`PIPE_TAG=_jctS PIPE_JCT=1 PIPE_ENC=cnxs`)
+0.742 / 0.720**, used (graph classifier trained again, threshold 0.15). Test pages, once:
+
+| | Lines P / R / F1 (pooled) | Edge P / R / F1 (pooled) | Pair P / R / F1 (pooled) | Reference symbols: edge / pair F1 |
+|---|---|---|---|---|
+| ConvNeXt-Small pipe, ConvNeXt-Tiny junction U-Net | 0.878 / 0.879 / **0.866** (**0.844**) | 0.761 / 0.715 / 0.734 (0.674) | 0.842 / 0.698 / 0.740 (0.622) | **0.799 / 0.868** |
+| **ConvNeXt-Small pipe and junction U-Nets** | 0.879 / 0.876 / 0.865 (0.843) | 0.762 / 0.718 / **0.735** (**0.676**) | 0.845 / 0.699 / **0.741** (**0.624**) | 0.799 / 0.863 |
+
+  PIPE_TAG=_jctS PIPE_JCT=1 PIPE_ENC=cnxs PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_COORD=1 PIPE_T=640 PIPE_IT=10000 python pipe_seg.py train <-F0..-F3|A> 0; ... predict 0
+  then as on 19 December with JCT_MAPS=pipe_seg_jctC replaced by pipe_seg_jctS (branch tracing, graph classifier rescorer_frs0_light_graph_cnxsT_jctS_bt.pkl, pipeline --out ../results/pipeline_v3_jctS)
 
 ## 19 December 2026: re-scorer with a ResNet50 crop encoder (`results/pipeline_v3_r50/`), not used
 
