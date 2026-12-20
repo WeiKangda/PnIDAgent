@@ -62,6 +62,8 @@ class PRT(nn.Module):
         if use_cnn:
             if os.environ.get("REL_CNN") == "cnxt":       # REL_CNN=cnxt: ConvNeXt-Tiny crop encoder (ImageNet weights) instead of ResNet18
                 r = torchvision.models.convnext_tiny(weights="IMAGENET1K_V1"); r.classifier[2] = nn.Identity(); s.cnn = r; CW = 768
+            elif os.environ.get("REL_CNN") == "r50":      # REL_CNN=r50: ResNet50 (with wpre: REL_PRE=<weights of pretrain_cnn.py PRE_ARCH=resnet50>)
+                r = torchvision.models.resnet50(weights="IMAGENET1K_V1"); r.fc = nn.Identity(); s.cnn = r; CW = 2048
             else:
                 r = torchvision.models.resnet18(weights="IMAGENET1K_V1"); r.fc = nn.Identity(); s.cnn = r
         s.cand = nn.Sequential(nn.Linear((CW if use_cnn else 0) + (d if use_det else 0) + nview + 5, d), nn.GELU(), nn.Linear(d, d))

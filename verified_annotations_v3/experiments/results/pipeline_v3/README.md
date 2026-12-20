@@ -139,6 +139,23 @@ Test pages, once:
   LINES_UNET=pipe_seg_cnxsT JCT_MAPS=pipe_seg_jctC python graph_clean.py train <graph symbols, training> <traced training lines> WORK/graph_clean/rescorer_frs0_light_graph_cnxsT_jctC_bt.pkl   (then "contract": True)
   LINES_UNET=pipe_seg_cnxsT PIPE_COORD=1 PIPE_ENC=cnxs JCT_MAPS=pipe_seg_jctC BRANCH_TRACE=pipe_seg_jctC GRAPH_CLEAN=..._c.pkl python pipeline.py --test-pages --v2 --light --symbols <graph symbols, test> --out ../results/pipeline_v3_cnxs
 
+## 19 December 2026: re-scorer with a ResNet50 crop encoder (`results/pipeline_v3_r50/`), pending a decision
+
+The ResNet50 crop encoder pretrained on P&ID crops with weak labels (`pretrain_cnn.py` with `PRE_ARCH=resnet50`,
+`PRE_OUT=cnn_weakpre_r50`; re-scorer `REL_CNN=r50 REL_PRE=cnn_weakpre_r50`, tag `v3_frs0_r50`) against the ResNet18 one,
+with the ConvNeXt-Small pipe and ConvNeXt-Tiny junction U-Nets; the graph operating point of each chosen on the training
+pages by the edge F1 (ResNet50: score 0.05, overlap IoU 0.5, containment 0.8):
+
+| Re-scorer crop encoder | Training symbols F1 | Training edge / pair F1 | Test symbols pooled / macro F1 | Test class F1 | Test lines F1 | Test edge F1 (pooled) | Test pair F1 (pooled) |
+|---|---|---|---|---|---|---|---|
+| ResNet18 (current) | 0.879 | **0.738** / 0.721 | **0.880 / 0.906** | **0.678** | **0.866** | **0.734** (0.674) | **0.740** (0.622) |
+| ResNet50 | **0.895** | 0.731 / **0.728** | 0.876 / 0.895 | 0.672 | 0.865 | 0.715 (0.656) | 0.718 (0.608) |
+
+On the training pages the ResNet50 re-scorer is better on the symbols and the pair F1 and worse on the edge F1; on the
+test pages it is worse on every score. Which re-scorer is used is left to the authors (the re-scorer had been chosen by
+the symbol F1, the graph parts by the edge F1). `classify_preds.py` (new) adds the classes of the classifier to a symbol
+prediction file; it reproduces the third-version class F1 (0.678).
+
 ## Pooled scores
 
 Next to the macro average over the 25 test pages (each page counts once), the pooled score sums TP, FP and FN over all
