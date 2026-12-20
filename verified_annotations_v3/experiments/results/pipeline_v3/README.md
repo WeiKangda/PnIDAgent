@@ -139,7 +139,7 @@ Test pages, once:
   LINES_UNET=pipe_seg_cnxsT JCT_MAPS=pipe_seg_jctC python graph_clean.py train <graph symbols, training> <traced training lines> WORK/graph_clean/rescorer_frs0_light_graph_cnxsT_jctC_bt.pkl   (then "contract": True)
   LINES_UNET=pipe_seg_cnxsT PIPE_COORD=1 PIPE_ENC=cnxs JCT_MAPS=pipe_seg_jctC BRANCH_TRACE=pipe_seg_jctC GRAPH_CLEAN=..._c.pkl python pipeline.py --test-pages --v2 --light --symbols <graph symbols, test> --out ../results/pipeline_v3_cnxs
 
-## 19 December 2026: re-scorer with a ResNet50 crop encoder (`results/pipeline_v3_r50/`), pending a decision
+## 19 December 2026: re-scorer with a ResNet50 crop encoder (`results/pipeline_v3_r50/`), not used
 
 The ResNet50 crop encoder pretrained on P&ID crops with weak labels (`pretrain_cnn.py` with `PRE_ARCH=resnet50`,
 `PRE_OUT=cnn_weakpre_r50`; re-scorer `REL_CNN=r50 REL_PRE=cnn_weakpre_r50`, tag `v3_frs0_r50`) against the ResNet18 one,
@@ -152,8 +152,9 @@ pages by the edge F1 (ResNet50: score 0.05, overlap IoU 0.5, containment 0.8):
 | ResNet50 | **0.895** | 0.731 / **0.728** | 0.876 / 0.895 | 0.672 | 0.865 | 0.715 (0.656) | 0.718 (0.608) |
 
 On the training pages the ResNet50 re-scorer is better on the symbols and the pair F1 and worse on the edge F1; on the
-test pages it is worse on every score. Which re-scorer is used is left to the authors (the re-scorer had been chosen by
-the symbol F1, the graph parts by the edge F1). `classify_preds.py` (new) adds the classes of the classifier to a symbol
+test pages it is worse on every score. The ResNet18 re-scorer is kept. This decision was made by the authors after the
+test scores were seen (the re-scorer had been chosen by the symbol F1, the graph parts by the edge F1, and on the training
+pages the two graph scores disagree); it is reported here for that reason. `classify_preds.py` (new) adds the classes of the classifier to a symbol
 prediction file; it reproduces the third-version class F1 (0.678).
 
 ## Pooled scores
