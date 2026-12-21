@@ -4,11 +4,16 @@ A class for every one of the 3493 symbol boxes of [`../labels/`](../labels/) (sa
 operator of valves, dampers and pumps, the normal position of valves and dampers, the fault-tree component type, and
 whether the component is typically modeled in a PRA.
 
-**Status: reviewed.** The classes were labeled by eye page by page, checked class by class and by independent
-reviewers, and then refined to the classes below. The 479 boxes that needed a person's decision (`review.xlsx`,
-[Review](#review)) were decided on 8 December 2026: the decisions were proposed with Claude Code from crops of the
-drawings and approved by the author; 30 field changes on 26 boxes, listed in `review_decisions.csv`. 52 rows are
-marked `uncertain = yes` (drawn ambiguously, no legend on their page).
+**Status: reviewed; final review in progress.** The classes were labeled by eye page by page, checked class by class and
+by independent reviewers, and then refined to the classes below. The 479 boxes that needed a person's decision
+(`review.xlsx`, [Review](#review)) were decided on 8 December 2026: the decisions were proposed with Claude Code from
+crops of the drawings and approved by the author; 30 field changes on 26 boxes, listed in `review_decisions.csv`. 52 rows
+are marked `uncertain = yes` (drawn ambiguously, no legend on their page). The final review
+([`../final_review/`](../final_review/), prepared on 7 December before these changes) asks again about 123 of the 479
+(356 were decided by eye beforehand, [`../final_review/code/prechecked.csv`](../final_review/code/prechecked.csv)), among
+them the 52 uncertain ones, and about 52 valves labeled open whose body is drawn shaded; 55 valves labeled open but drawn
+solid black are set to normally closed there (not yet applied to the data). Where the final review differs, its decision
+counts.
 
 **Start here: [index.md](index.md)**, one overview image per page with every box, its id and its class.
 **To check the classes themselves**, see [Classes](#classes) below: one picture per class with the legend symbols it
@@ -463,7 +468,9 @@ without a fault-tree role have no type.
 
 ## Review
 
-`review.xlsx`: a README sheet, the class list, and one sheet per decision, every row with a crop of the box on its
+The final review in [`../final_review/`](../final_review/) asks about 123 of these boxes and 52 valves drawn shaded,
+with larger images, the seven plain crossings and a look over every page; the fans and the valves and dampers drawn solid
+black were decided by eye beforehand (`../final_review/code/prechecked.csv`). `review.xlsx` here is its first version: a README sheet, the class list, and one sheet per decision, every row with a crop of the box on its
 drawing (red frame = the box), the proposal and empty columns for the decision:
 
 | sheet | boxes | decision | changed |
@@ -492,8 +499,8 @@ legend symbol predate the review.
 - `class_reference/<CLASS>.png`, `class_reference/actuator_<ACTUATOR>.png`, `class_reference/overview.png`: the images of
   [Classes](#classes) and [Actuators](#actuators).
 - `overlay/<page>.jpg`, `index.md`: one overview per page.
-- `review.xlsx`: the review workbook; `review_decisions.csv`: the changes it led to (page, box_id, field, current,
-  corrected, sheet, reason).
+- `review.xlsx`: the first review workbook; `review_decisions.csv`: the changes it led to (page, box_id, field, current,
+  corrected, sheet, reason). The final review is in `../final_review/`.
 - `code/`: `derive_classes.py` (the classes, normal positions and the files above from the earlier class labels and the
   legend links), `update_legend_classes.py` (the classes in `../legend_library/derived/`), `make_class_reference.py`
   (`class_reference/`), `render_overlays.py` (`overlay/`, `index.md`), `make_review.py` (`review.xlsx`),

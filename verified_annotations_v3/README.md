@@ -14,7 +14,12 @@ five layers:
 
 **Status:** boxes, lines, text and connectivity are verified. The symbol classes are reviewed: the 479 boxes that needed
 a person's decision ([`symbol_classes/review.xlsx`](symbol_classes/README.md#review)) were decided on 8 December 2026
-(30 field changes, `symbol_classes/review_decisions.csv`).
+(30 field changes, `symbol_classes/review_decisions.csv`). A final review by the author is in progress in
+[`final_review/`](final_review/) (prepared on 7 December, before these changes were applied): 356 of the 479 were
+decided by eye beforehand ([`final_review/code/prechecked.csv`](final_review/code/prechecked.csv)), the other 123 are in
+its workbook, with 52 more valves labeled open whose body is drawn shaded; the same check found 55 valves labeled open
+but drawn solid black, which it sets to normally closed (not yet applied to the data). Where the final review differs,
+its decision counts.
 
 ## Numbers
 
