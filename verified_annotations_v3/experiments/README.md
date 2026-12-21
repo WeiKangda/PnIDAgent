@@ -115,6 +115,9 @@ pipes the pipeline did not see. With it, line F1 rises from 0.737 to 0.842 and e
 ### 7. Review of the symbol classes
 
 Part of the final review: [`final_review/review.xlsx`](../final_review/review.xlsx). Nothing to do here.
+Done before the final review was set up: the 490 rows of `../symbol_classes/review.xlsx` were decided on 8 December 2026
+and applied (30 field changes on 26 boxes, `../symbol_classes/review_decisions.csv`, `../symbol_classes/code/apply_review.py`);
+the final review counts where it differs.
 
 ### 8. Seven plain crossings
 
@@ -122,6 +125,8 @@ Seven crossings on the pages of the Davis-Besse reliability analysis are drawn w
 them as connected. Part of the final review: sheet `crossings` of
 [`final_review/review.xlsx`](../final_review/review.xlsx) (images in [`review/crossings/`](review/crossings/)). Nothing
 to do here.
+Answered before the final review was set up: all seven connected from the function of the system, reasons in
+[`review/crossings.md`](review/crossings.md); the final review counts where it differs.
 
 ### 9. Baseline with an open-weight vision-language model
 
