@@ -6,6 +6,7 @@ training pages. The other pages keep their predictions. Added on 7 December 2026
 
   python frs_light.py <tag> <gpu>   -> WORK/rel_runs/<tag>_light_fold<k>.npy, <tag>_light_foldfull.npy
 Environment of rel_model2.py with REL_DATA=rel_data_frs REL_FOLDS=det4 (and REL_DETDIR/REL_DETDIM for a tag with det).
+Single-detector ablation: REL_ONLY=1 REL_NVIEW=5 (only the five views), with VIEW_DET=yolo for the YOLO11x views.
 """
 import glob, json, os, sys
 import cv2, numpy as np, torch
@@ -20,7 +21,8 @@ from baselines_det import frcnn_model, frcnn_predict_page, FOLDS4, SUF      # SU
 
 tag, gpu = sys.argv[1:3]; dev = f"cuda:{gpu}"; R = M.OUTD
 sp = json.load(open(cfg.SPLIT)); F4 = M.V1.folds5(); FP = json.load(open(cfg.FOLDS_PIPE))
-rp.VIEWS[:] = ["base", "s1.25", "s0.8", "flipx", "flipy", "big4", "tile4"]
+ONLY = os.environ.get("REL_ONLY") == "1"; YOLO_ = os.environ.get("VIEW_DET") == "yolo"
+rp.VIEWS[:] = ["base", "s1.25", "s0.8", "flipx", "flipy"] + ([] if ONLY else ["big4", "tile4"])
 BIGA = json.load(open(f"{CACHE}/big4.json")); BIGB = json.load(open(f"{CACHE}/big_B40.json")); TILE = json.load(open(f"{CACHE}/tile4.json"))
 who = {n: k for k, v in FOLDS4.items() for n in v}; who.update({n: "40" for n in sp["B_test"]})
 
@@ -30,7 +32,11 @@ def views(m, im):
     for t, s, fl in (("base", 1.0, None), ("s1.25", 1.25, None), ("s0.8", 0.8, None), ("flipx", 1.0, 1), ("flipy", 1.0, 0)):
         x = cv2.flip(im, fl) if fl is not None else im
         if s != 1.0: x = cv2.resize(x, (round(W * s), round(H * s)), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
-        bx = np.asarray(frcnn_predict_page(m, x, dev), float).reshape(-1, 5); bx[:, :4] /= s
+        if YOLO_:
+            from tile_predict import predict_page
+            bx = np.asarray(predict_page(m, x, int(gpu)), float).reshape(-1, 5)
+        else: bx = np.asarray(frcnn_predict_page(m, x, dev), float).reshape(-1, 5)
+        bx[:, :4] /= s
         if fl == 1: bx[:, [0, 2]] = W - bx[:, [2, 0]]
         if fl == 0: bx[:, [1, 3]] = H - bx[:, [3, 1]]
         out[t] = bx.tolist()
@@ -41,9 +47,13 @@ def redo(n, model):
     g = M.page_img(n); g2, k = contrast.normalize(g)
     if k is None: return None
     g2 = np.round(g2).astype(np.uint8); H, W = g.shape; train = n in sp["A_train"]
-    fr = frcnn_model(pretrained=False).to(dev); fr.load_state_dict(torch.load(f"{cfg.WORK}/runs/baseline_frcnn_{who[n]}{SUF}/model.pt", map_location=dev)); fr.eval()
+    if YOLO_:
+        from ultralytics import YOLO
+        fr = YOLO(f"{cfg.WORK}/runs/baseline_yolo_{who[n]}{SUF}/weights/last.pt")
+    else:
+        fr = frcnn_model(pretrained=False).to(dev); fr.load_state_dict(torch.load(f"{cfg.WORK}/runs/baseline_frcnn_{who[n]}{SUF}/model.pt", map_location=dev)); fr.eval()
     v = views(fr, cv2.cvtColor(g2, cv2.COLOR_GRAY2BGR))
-    B, V = build_pool({**v, "big4": BIGA[n] if train else BIGB[n], "tile4": TILE[n]})
+    B, V = build_pool(v if ONLY else {**v, "big4": BIGA[n] if train else BIGB[n], "tile4": TILE[n]})
     FU = os.environ.get("FRS_UNET")      # FRS_UNET=<pipe U-Net dir in WORK> with 4-fold models unet_-F<k>.pt / unet_A.pt (its PIPE_ENC set): the pipe tokens of rel_prep_pipe2.py
     un = ps.UNet().to(dev); un.load_state_dict(torch.load(f"{cfg.WORK}/" + ((f"{FU}/unet_-{who[n]}.pt" if train else f"{FU}/unet_A.pt") if FU else (f"pipe_seg/unet_{next(f for f in FP if n not in FP[f])}.pt" if train else "pipe_seg_v1A40/unet_A.pt")), map_location=dev)); un.eval()
     prob = (np.clip(ps.infer(un, g2, dev), 0, 1) * 255 * (g2 < 160)).astype(np.uint8)
@@ -60,7 +70,7 @@ def redo(n, model):
 
 def load_model(path):
     fl = os.environ.get("REL_FLAGS", "").split(",")      # REL_FLAGS=noline,notext: a re-scorer trained without these tokens
-    m = M.PRT2(use_det=False, nview=7, use_line="noline" not in fl, use_text="notext" not in fl).to(dev); m.load_state_dict(torch.load(path, map_location=dev)); return m
+    m = M.PRT2(use_det=False, nview=int(os.environ.get("REL_NVIEW", 7)), use_line="noline" not in fl, use_text="notext" not in fl).to(dev); m.load_state_dict(torch.load(path, map_location=dev)); return m
 
 
 if __name__ == "__main__":

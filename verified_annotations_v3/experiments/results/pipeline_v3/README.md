@@ -290,6 +290,43 @@ ends on the 40 training pages and left the edge F1 unchanged (0.670); not used.
 | Symbol recall for the graph (16 December 2026). Training pages, out of fold: the graph symbols (score >= 0.02) find 1,498 of 1,610 reference symbols (93 %); of the 112 lost, 53 are scored high (median 0.99, refined box IoU 0.95) but removed by the duplicate removal next to an overlapping real symbol (Davis-Besse valves, HVAC dampers), 39 score below 0.02, 15 have no candidate with IoU >= 0.5, 5 no candidate at all. Re-chosen selection for the graph (score 0.02 / 0.05, overlap IoU 0.3 / 0.4 / 0.5 / 0.7, containment 0.8 / none; adding back boxes scored >= 0.6 to 0.98 that the duplicate removal dropped) | best edge / pair F1 0.726 / 0.715 against 0.725 / 0.716 (score 0.02, IoU 0.3, containment 0.8); kept | not run; on the test pages 258 of the 1,768 reference symbols are missed, 121 of them on AC Power (an electrical one-line drawing, a kind no training page has) |
 | Tried on 20 December 2026 with the ConvNeXt-Small pipe and junction U-Nets (training pages, out of fold; current symbols F1 0.879, edge / pair F1 0.742 / 0.720; a re-scorer change counted only if both the symbols F1 and the edge F1 rise): re-scorer with a P&ID-pretrained ResNet34 crop encoder (`REL_CNN=r34`; symbols 0.875, best edge F1 over the graph selections 0.738); re-scorer with 6 Transformer layers (`REL_L=6`; 0.849, 0.725); branch tracing re-tuned (TAU 0.3 / 0.5 / 0.7, MINLEN 20 / 40; the current 0.5 / 20 stays best); the junction-map crossing rule (`XC_JCT`, XC_TAU 0.5 to 0.8; edge F1 at most 0.737) | not used | not run |
 
+## Candidate sources of the re-scorer and a learned step 9 (added 20 December 2026)
+
+The third-version re-scorer takes its candidates from three detectors: the five views of Faster R-CNN, the large-equipment
+YOLO11s and the tile YOLO11x; their boxes are pooled and the re-scorer scores the pooled candidates with the seven view
+scores. Strictly this is a stacked ensemble at the candidate level, while the standard detectors compared are single
+detectors. Two single-detector versions were trained with the same recipe (4 fold models + 1 on all 40 training pages,
+light-line re-prediction, the selection and the graph operating point chosen on the training pages out of fold, the graph
+classifier trained on its own training symbols, the current ConvNeXt-Small pipe and junction U-Nets):
+`REL_ONLY=1 REL_NVIEW=5` in `rel_prep_full.py` / `frs_light.py`, `VIEW_DET=yolo` in `fr_views.py` / `frs_light.py` for the
+five views of the YOLO11x baseline (COCO, 40 training pages, the same 4 folds). Symbols: pooled / macro F1.
+
+| Candidates | Training symbols | Training edge / pair F1 | Test symbols | Test edge F1 (macro / pooled) | Test pair F1 (macro / pooled) | Test lines | Test class / fault-tree type F1 (macro / pooled) |
+|---|---|---|---|---|---|---|---|
+| Three detectors (current, `rescorer_frs0_light`) | 0.910 / 0.879 | 0.742 / 0.720 | 0.880 / 0.906 | 0.735 / 0.676 | 0.741 / 0.624 | 0.865 | 0.678 / 0.677, 0.671 / 0.693 |
+| Faster R-CNN only (`rescorer_frsF_light`, `pipeline_v3_frsF`) | 0.880 / 0.857 | 0.701 / 0.669 | 0.872 / 0.895 | 0.748 / 0.686 | 0.755 / 0.626 | 0.867 | 0.673 / 0.675, 0.668 / 0.694 |
+| YOLO11x only (`rescorer_yvsF_light`, `pipeline_v3_yvsF`) | **0.924 / 0.905** | **0.754 / 0.753** | **0.887 / 0.909** | 0.720 / 0.654 | 0.738 / 0.598 | 0.867 | **0.689 / 0.698, 0.681 / 0.713** |
+
+On the training pages the YOLO11x-only version is better in both the symbols F1 and the edge F1 (the rule for a re-scorer
+change), and it uses one detector. On the test pages its symbols are better and its edge F1 lower. The Faster R-CNN-only
+version is lower on the training pages. Its first stage alone: YOLO11x 0.842 pooled on the test pages, so the re-scorer
+adds 0.045 (Faster R-CNN 0.840 -> 0.872 with the Faster R-CNN-only re-scorer).
+
+Learned step 9 without the assembler rules (`pairs_learned.py`): for each graph symbol, minimum-cost paths over the 4x
+max-pooled pipe probability map to the other symbols (other boxes blocked), the 6 or 12 cheapest targets as candidate
+pairs, 26 measurements along the path (cost, gaps, turns, turns at four-way pipe points without a junction, the junction
+U-Net's values, symbol scores and sizes, cost ranks), a gradient-boosting classifier trained out of fold on the 4
+detector folds, threshold on the training pair F1. Only symbol pairs (no junctions, so no edge F1).
+
+| Step 9 | Candidate recall (matched reference pairs in the candidates, training) | Training pair F1 | Test pair F1 |
+|---|---|---|---|
+| Rule-based assembler + graph classifier (current) | - | **0.720** | **0.741** |
+| Learned pairs, 6 targets per symbol | 2,267 / 2,779 | 0.603 | 0.553 |
+| Learned pairs, 12 targets, four-way-point turns | 2,563 / 2,779 | 0.602 | 0.545 |
+
+The learned version is 0.12 lower on the training pages; more candidates did not help, the classifier cannot separate the
+paths. Not used.
+
 ## Commands (from `experiments/code/`)
 
 ```

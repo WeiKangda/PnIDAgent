@@ -25,7 +25,7 @@ def merge(dets, thr=0.5, ct=0.8):
 
 
 def predict_page(m, path, dev, rot=False):
-    im = cv2.imread(path); H, W = im.shape[:2]; tiles, org = [], []
+    im = cv2.imread(path) if isinstance(path, str) else path; H, W = im.shape[:2]; tiles, org = [], []   # a path or a BGR image
     for y0 in origins(H):
         for x0 in origins(W):
             t = im[y0:y0 + T, x0:x0 + T]

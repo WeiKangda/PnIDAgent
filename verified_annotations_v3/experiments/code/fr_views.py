@@ -5,8 +5,10 @@ it (detectors_4folds.json, baseline_frcnn_F<k>), a test page from the model trai
 Added on 7 December 2026, after the standard detectors had been scored on the test pages; reported apart.
 
   python fr_views.py <gpu>     -> selfsim_cache/fr5.json (page view) and fr5_tta.json (the other four)
+  VIEW_DET=yolo python fr_views.py <gpu>   -> yv5.json, yv5_tta.json: the same five views from the YOLO11x baseline
+                                              (baseline_yolo_F<k> / baseline_yolo_40), for the single-detector ablation
 """
-import json, sys
+import json, os, sys
 import cv2, numpy as np, torch
 import cfg
 from selfsim import CACHE, sp
@@ -14,9 +16,15 @@ from baselines_det import frcnn_model, frcnn_predict_page, FOLDS4, SUF      # SU
 
 dev = f"cuda:{sys.argv[1]}"
 who = {n: k for k, v in FOLDS4.items() for n in v}; who.update({n: "40" for n in sp["B_test"]})
-models = {}
+YOLO_ = os.environ.get("VIEW_DET") == "yolo"; models = {}
 for k in ("40", *FOLDS4):
+    if YOLO_:
+        from ultralytics import YOLO
+        models[k] = YOLO(f"{cfg.WORK}/runs/baseline_yolo_{k}{SUF}/weights/last.pt"); continue
     m = frcnn_model(pretrained=False).to(dev); m.load_state_dict(torch.load(f"{cfg.WORK}/runs/baseline_frcnn_{k}{SUF}/model.pt", map_location=dev)); m.eval(); models[k] = m
+if YOLO_:
+    from tile_predict import predict_page
+    frcnn_predict_page = lambda m, x, d: predict_page(m, x, int(sys.argv[1]))
 base, tta = {}, {}
 for n in sp["A_train"] + sp["B_test"]:
     m = models[who[n]]; im = cv2.imread(f"{cfg.IMG}/{n}.png"); H, W = im.shape[:2]; tta[n] = {}
@@ -31,4 +39,5 @@ for n in sp["A_train"] + sp["B_test"]:
         if tag == "base": base[n] = dets
         else: tta[n][tag] = dets
     print(n[7:50], who[n], len(base[n]), flush=True)
-json.dump(base, open(f"{CACHE}/fr5{SUF}.json", "w")); json.dump(tta, open(f"{CACHE}/fr5{SUF}_tta.json", "w")); print("FR_VIEWS_DONE", len(base))
+V5 = "yv5" if YOLO_ else "fr5"
+json.dump(base, open(f"{CACHE}/{V5}{SUF}.json", "w")); json.dump(tta, open(f"{CACHE}/{V5}{SUF}_tta.json", "w")); print("FR_VIEWS_DONE", V5, len(base))
