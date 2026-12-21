@@ -312,6 +312,35 @@ change), and it uses one detector. On the test pages its symbols are better and 
 version is lower on the training pages. Its first stage alone: YOLO11x 0.842 pooled on the test pages, so the re-scorer
 adds 0.045 (Faster R-CNN 0.840 -> 0.872 with the Faster R-CNN-only re-scorer).
 
+**Adopted on 20 December 2026** (the training-page rule; decided with the author): the official third version now uses
+the YOLO11x-only candidates (`rescorer_yvsF_light`, test pipeline `../pipeline_v3_yvsF/`; symbol output at score 0.02,
+duplicate IoU 0.3, containment 0.6; graph symbols 0.02 / 0.3 / 0.8; graph classifier threshold 0.3), so every component
+is a single model. Test pages: symbols pooled 0.887 (P 0.897, R 0.877), macro 0.909; lines 0.867 (pooled 0.846);
+edge F1 0.720 (pooled 0.654); pair F1 0.738 (pooled 0.598); class F1 0.689 / 0.698, fault-tree type 0.681 / 0.713.
+Reference symbols with its lines: edge 0.800, pair 0.866; its graph symbols with reference lines (no graph classifier):
+edge 0.791, pair 0.819. Training pages: symbols 0.905 (macro), lines 0.842, edge / pair 0.754 / 0.753.
+
+Three seeds (seed s: the YOLO11x baseline models of seed s give the views, `REL_SEED=s`; tags `v3_yvsF_seed1/2`,
+`rescorer_yvsF_light_seed<s>`): test pooled 0.887 / 0.868 / 0.890, **0.882 +- 0.012** (macro 0.906 +- 0.004; training
+macro 0.888 +- 0.016), against Faster R-CNN 0.843 +- 0.005 and YOLO11x 0.827 +- 0.014.
+
+Ablations of the official version (each retrained, its selection chosen on the training pages out of fold):
+
+| Setting | Test pooled F1 | P | R | Training F1 (macro) |
+|---|---|---|---|---|
+| Full (`rescorer_yvsF_light`) | 0.887 | 0.897 | 0.877 | **0.905** |
+| First stage alone: YOLO11x with the light-line correction (`yolo11x_coco_light_oofsel`, `light_baseline.py`) | 0.841 | 0.849 | 0.833 | 0.868 |
+| Without the light-line correction (`rescorer_yvsF`) | 0.881 | 0.890 | 0.873 | 0.904 |
+| Without pipe tokens (`rescorer_yvsFnoline_light`) | 0.878 | 0.965 | 0.805 | 0.882 |
+| Without text tokens (`rescorer_yvsFnotext_light`) | 0.867 | 0.895 | 0.841 | 0.891 |
+| Without both (`rescorer_yvsFnolt_light`) | 0.865 | 0.908 | 0.826 | 0.886 |
+| Crop encoder without the P&ID pretraining (`rescorer_yvsFnopre_light`) | 0.858 | 0.908 | 0.814 | 0.879 |
+| ConvNeXt-Tiny crop encoder, ImageNet only (`rescorer_yvsFcn_light`) | 0.888 | 0.932 | 0.848 | 0.897 |
+
+The ConvNeXt-Tiny encoder equals the full model on the test pages but is lower on the training pages, so the ResNet18
+with the P&ID pretraining stays. The connectivity ablations, the pair-error breakdown and the recall study above were
+made on earlier third-version components and were not repeated.
+
 Learned step 9 without the assembler rules (`pairs_learned.py`): for each graph symbol, minimum-cost paths over the 4x
 max-pooled pipe probability map to the other symbols (other boxes blocked), the 6 or 12 cheapest targets as candidate
 pairs, 26 measurements along the path (cost, gaps, turns, turns at four-way pipe points without a junction, the junction

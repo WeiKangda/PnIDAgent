@@ -32,7 +32,7 @@ W_ = cfg.WORK; RES = os.path.join(cfg.RELEASE, "experiments", "results", "symbol
 DS = {"35": f"{W_}/datasets/tile_base35", "40": f"{W_}/datasets/tile_A", **{f"F{k}": f"{W_}/datasets/tile_F{k}" for k in range(4)}}   # F<k>: all training pages but fold k
 FOLDS4 = json.load(open(cfg.FOLDS_DET))
 SEED = int(os.environ.get("BASE_SEED", 0)); SUF = f"_s{SEED}" if SEED else ""    # BASE_SEED: a repeated run with another seed (names get _s<seed>)
-NAME = {"frcnn": "fasterrcnn_r50fpn_coco", "yolo": "yolo11x_coco", "frcnnlight": "fasterrcnn_r50fpn_coco_light"}   # frcnnlight: light-line pages re-predicted on the page darkened by contrast.py
+NAME = {"frcnn": "fasterrcnn_r50fpn_coco", "yolo": "yolo11x_coco", "frcnnlight": "fasterrcnn_r50fpn_coco_light", "yololight": "yolo11x_coco_light"}   # frcnnlight: light-line pages re-predicted on the page darkened by contrast.py
 
 
 # ---------------- Faster R-CNN ----------------
