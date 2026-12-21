@@ -15,6 +15,8 @@ from lines_vec import vectorize
 
 THR, LMM, DTHR, DMIN, PRUNE_D, PRUNE_LEN = 20, 25, 64, 40, 15, 120
 THR = int(os.environ.get("LINES_THR", THR))     # LINES_THR: another threshold, e.g. 40 for the averaged maps of PIPE_TTA=8
+LMM, DTHR, DMIN = (int(os.environ.get(k, v)) for k, v in (("LINES_LMM", LMM), ("LINES_DTHR", DTHR), ("LINES_DMIN", DMIN)))   # re-chosen on the training pages
+PRUNE_D, PRUNE_LEN = (int(os.environ.get(k, v)) for k, v in (("LINES_PRUNE_D", PRUNE_D), ("LINES_PRUNE_LEN", PRUNE_LEN)))
 
 
 def _segdist(p, s):

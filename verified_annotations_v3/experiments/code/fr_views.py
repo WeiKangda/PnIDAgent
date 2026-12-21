@@ -17,6 +17,7 @@ from baselines_det import frcnn_model, frcnn_predict_page, FOLDS4, SUF      # SU
 dev = f"cuda:{sys.argv[1]}"
 who = {n: k for k, v in FOLDS4.items() for n in v}; who.update({n: "40" for n in sp["B_test"]})
 YOLO_ = os.environ.get("VIEW_DET") == "yolo"; models = {}
+EXTRA = [float(x) for x in os.environ.get("VIEW_EXTRA", "").split(",") if x]   # VIEW_EXTRA=0.5,0.33: more down-scaled views of the same model (large equipment)
 for k in ("40", *FOLDS4):
     if YOLO_:
         from ultralytics import YOLO
@@ -28,7 +29,7 @@ if YOLO_:
 base, tta = {}, {}
 for n in sp["A_train"] + sp["B_test"]:
     m = models[who[n]]; im = cv2.imread(f"{cfg.IMG}/{n}.png"); H, W = im.shape[:2]; tta[n] = {}
-    for tag, s, fl in (("base", 1.0, None), ("s1.25", 1.25, None), ("s0.8", 0.8, None), ("flipx", 1.0, 1), ("flipy", 1.0, 0)):
+    for tag, s, fl in (("base", 1.0, None), ("s1.25", 1.25, None), ("s0.8", 0.8, None), ("flipx", 1.0, 1), ("flipy", 1.0, 0), *((f"s{e:g}", e, None) for e in EXTRA)):
         x = cv2.flip(im, fl) if fl is not None else im
         if s != 1.0: x = cv2.resize(x, (round(W * s), round(H * s)), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
         bx = np.asarray(frcnn_predict_page(m, x, dev), float).reshape(-1, 5)
@@ -39,5 +40,5 @@ for n in sp["A_train"] + sp["B_test"]:
         if tag == "base": base[n] = dets
         else: tta[n][tag] = dets
     print(n[7:50], who[n], len(base[n]), flush=True)
-V5 = "yv5" if YOLO_ else "fr5"
+V5 = (f"yv{5 + len(EXTRA)}" if YOLO_ else "fr5")
 json.dump(base, open(f"{CACHE}/{V5}{SUF}.json", "w")); json.dump(tta, open(f"{CACHE}/{V5}{SUF}_tta.json", "w")); print("FR_VIEWS_DONE", V5, len(base))

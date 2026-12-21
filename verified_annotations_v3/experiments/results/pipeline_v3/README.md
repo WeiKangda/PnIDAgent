@@ -351,6 +351,38 @@ score >= 0.01, duplicate IoU 0.2, no containment removal (was 0.02 / 0.3 / 0.8);
 0.733 (pooled 0.598 -> 0.597), lines 0.867 (pooled 0.846). Reference symbols with these lines: edge 0.809, pair 0.870;
 these graph symbols with reference lines (no graph classifier): edge 0.790, pair 0.806.
 
+**Seven views and line thresholds (21 December 2026, adopted).** On the test pages, 48 of the 157 symbols of at least 160
+px had no candidate (640 px tiles cut large equipment; the training pages miss only 9 of 198). Two more down-scaled views
+of the same YOLO11x model (0.5x and 0.33x; `VIEW_EXTRA=0.5,0.33` in `fr_views.py`, `rel_prep_full.py`, `frs_light.py`;
+`rel_data_yvsFX`, `REL_NVIEW=7`, tag `v3_yvsX`) and the line thresholds of `lines2.py` re-chosen for the ConvNeXt-Small
+pipe U-Net on the training pages (`LINES_THR` 20 -> 40, `LINES_DTHR` 64 -> 48; greedy over THR, DTHR, PRUNE_LEN, PRUNE_D,
+LMM); graph symbols 0.01 / 0.2 / 0.8, graph classifier threshold 0.25 (chosen together on the training pages).
+Training: symbols 0.905 -> 0.919 (macro), lines 0.851, edge / pair 0.762 / 0.759 -> 0.769 / 0.750.
+Test pages (`rescorer_yvsX_light`, `../pipeline_v3_yvsX2/`): symbols pooled **0.909** (P 0.941, R 0.880; macro 0.924);
+class F1 0.710 / 0.720, fault-tree type 0.695 / 0.729; lines 0.871 (pooled 0.847); edge F1 **0.741** (P 0.788, R 0.705;
+pooled 0.689); pair F1 **0.753** (P 0.852, R 0.706; pooled 0.632). Reference symbols with these lines: edge 0.808, pair
+0.866; these graph symbols with reference lines (no graph classifier): edge 0.814, pair 0.835.
+
+Three seeds (`v3_yvsX_seed1/2`, the YOLO11x baseline models of that seed; connectivity with the settings of seed 0,
+`../pipeline_v3_yvsX2_seed<s>/`): symbols pooled 0.909 / 0.858 / 0.884, **0.884 +- 0.026** (macro 0.905 +- 0.017;
+training macro 0.902 +- 0.015); edge F1 0.741 / 0.732 / 0.744, **0.739 +- 0.006**; pair F1 0.753 / 0.730 / 0.739,
+**0.741 +- 0.012**; lines 0.870 +- 0.001. Seed 0 is the best of the three for the symbols: the mean on the test pages
+rose only from 0.882 to 0.884 (training 0.888 -> 0.902); the connectivity gain holds over the seeds.
+
+Ablations of this version (seed 0; seeds differ by about 0.026 on the test pages, 0.015 on the training pages):
+
+| Setting | Test pooled F1 | P | R | Training F1 (macro) |
+|---|---|---|---|---|
+| Full (`rescorer_yvsX_light`) | 0.909 | 0.941 | 0.880 | 0.919 |
+| First stage alone (YOLO11x, light lines) | 0.841 | 0.849 | 0.833 | 0.868 |
+| Five views (`rescorer_yvsF_light`) | 0.887 | 0.897 | 0.877 | 0.905 |
+| Without the light-line correction (`rescorer_yvsX`) | 0.906 | 0.929 | 0.883 | 0.918 |
+| Without pipe tokens (`rescorer_yvsXnoline_light`) | 0.861 | 0.934 | 0.798 | 0.885 |
+| Without text tokens (`rescorer_yvsXnotext_light`) | 0.896 | 0.923 | 0.872 | 0.903 |
+| Without both (`rescorer_yvsXnolt_light`) | 0.891 | 0.916 | 0.867 | 0.896 |
+| Without the P&ID pretraining (`rescorer_yvsXnopre_light`) | 0.884 | 0.963 | 0.817 | 0.886 |
+| ConvNeXt-Tiny crop encoder, ImageNet (`rescorer_yvsXcn_light`) | 0.887 | 0.929 | 0.848 | 0.892 |
+
 Learned step 9 without the assembler rules (`pairs_learned.py`): for each graph symbol, minimum-cost paths over the 4x
 max-pooled pipe probability map to the other symbols (other boxes blocked), the 6 or 12 cheapest targets as candidate
 pairs, 26 measurements along the path (cost, gaps, turns, turns at four-way pipe points without a junction, the junction

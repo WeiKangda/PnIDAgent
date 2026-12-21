@@ -22,14 +22,15 @@ from baselines_det import frcnn_model, frcnn_predict_page, FOLDS4, SUF      # SU
 tag, gpu = sys.argv[1:3]; dev = f"cuda:{gpu}"; R = M.OUTD
 sp = json.load(open(cfg.SPLIT)); F4 = M.V1.folds5(); FP = json.load(open(cfg.FOLDS_PIPE))
 ONLY = os.environ.get("REL_ONLY") == "1"; YOLO_ = os.environ.get("VIEW_DET") == "yolo"
-rp.VIEWS[:] = ["base", "s1.25", "s0.8", "flipx", "flipy"] + ([] if ONLY else ["big4", "tile4"])
+EXTRA = [float(x) for x in os.environ.get("VIEW_EXTRA", "").split(",") if x]   # VIEW_EXTRA=0.5,0.33: more down-scaled views of the same model (large equipment)
+rp.VIEWS[:] = ["base", "s1.25", "s0.8", "flipx", "flipy"] + [f"s{e:g}" for e in EXTRA] + ([] if ONLY else ["big4", "tile4"])
 BIGA = json.load(open(f"{CACHE}/big4.json")); BIGB = json.load(open(f"{CACHE}/big_B40.json")); TILE = json.load(open(f"{CACHE}/tile4.json"))
 who = {n: k for k, v in FOLDS4.items() for n in v}; who.update({n: "40" for n in sp["B_test"]})
 
 
 def views(m, im):
     H, W = im.shape[:2]; out = {}
-    for t, s, fl in (("base", 1.0, None), ("s1.25", 1.25, None), ("s0.8", 0.8, None), ("flipx", 1.0, 1), ("flipy", 1.0, 0)):
+    for t, s, fl in (("base", 1.0, None), ("s1.25", 1.25, None), ("s0.8", 0.8, None), ("flipx", 1.0, 1), ("flipy", 1.0, 0), *((f"s{e:g}", e, None) for e in EXTRA)):
         x = cv2.flip(im, fl) if fl is not None else im
         if s != 1.0: x = cv2.resize(x, (round(W * s), round(H * s)), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
         if YOLO_:

@@ -27,9 +27,10 @@ from crop_cnn import crop
 from rel_prep import one2one
 FT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ("ft", "fr", "yv") else None      # source of the five base views
 ONLY = os.environ.get("REL_ONLY") == "1"
+EXTRA = [float(x) for x in os.environ.get("VIEW_EXTRA", "").split(",") if x]   # VIEW_EXTRA=0.5,0.33: more down-scaled views of the same model (large equipment)
 SUF = f"_s{os.environ['BASE_SEED']}" if os.environ.get("BASE_SEED", "0") != "0" and FT in ("fr", "yv") else ""   # Faster R-CNN views of another seed
-OUT = f"{cfg.WORK}/rel_data_{ {'ft': 'ft40', 'fr': 'frs', 'yv': 'yvs', None: 'pipe40'}[FT] }{'F' if ONLY else ''}{SUF}"; os.makedirs(OUT, exist_ok=True)
-V5 = {"ft": "ft5", "fr": "fr5", "yv": "yv5", None: "soup5"}[FT] + SUF
+OUT = f"{cfg.WORK}/rel_data_{ {'ft': 'ft40', 'fr': 'frs', 'yv': 'yvs', None: 'pipe40'}[FT] }{'F' if ONLY else ''}{'X' if EXTRA else ''}{SUF}"; os.makedirs(OUT, exist_ok=True)
+V5 = {"ft": "ft5", "fr": "fr5", "yv": f"yv{5 + len(EXTRA)}", None: "soup5"}[FT] + SUF
 D = json.load(open(f"{CACHE}/{V5}.json")); T = json.load(open(f"{CACHE}/{V5}_tta.json"))
 BIGA = json.load(open(f"{CACHE}/big4.json"))
 BIG = json.load(open(f"{CACHE}/big_B40.json")); TILE = json.load(open(f"{CACHE}/tile4.json"))
@@ -59,7 +60,7 @@ def work(n):
 
 
 if __name__ == "__main__":
-    rp.VIEWS[:] = ["base", "s1.25", "s0.8", "flipx", "flipy"] + ([] if ONLY else ["big4", "tile4"])
+    rp.VIEWS[:] = ["base", "s1.25", "s0.8", "flipx", "flipy"] + [f"s{e:g}" for e in EXTRA] + ([] if ONLY else ["big4", "tile4"])
     assert set(BIG) >= set(sp["B_test"])
     with Pool(20) as p: r = p.map(work, sp["A_train"] + sp["B_test"])
     print("test-page candidates:", sum(r))
