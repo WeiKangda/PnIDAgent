@@ -35,6 +35,7 @@ C = json.load(open(os.environ.get("PNID_CONFIG", os.path.join(HERE, "config.json
 TAG = C.get("rescorer_tag", "v3_prt2cv_se")
 TAGS_V2 = C.get("rescorer_tags_v2", [TAG]); SEL_V2 = C.get("rescorer_selection_v2", TAG)
 LINES_UNET = os.environ.get("LINES_UNET", "pipe_seg_rot4")   # folder (in WORK) of the U-Net the --v2 lines come from (pipe_seg_r34: PIPE_COORD=1 PIPE_ENC=34)
+TOPO_KW = {k: int(v) for k, v in (x.split("=") for x in os.environ.get("TOPO_KW", "").split(",") if x)}   # TOPO_KW="tol=14,pad=8": topo.build snapping tolerances (default 12, 8), chosen on the training pages
 GRAPH_CLEAN = os.environ.get("GRAPH_CLEAN")   # model file of graph_clean.py, applied to the graph (third version)
 BRANCH_TRACE = os.environ.get("BRANCH_TRACE")   # folder (in WORK) of junction maps: missing branch lines traced by branch_trace.py (third version)
 CAPTION_DIST = 100.0          # a text line is a caption of the nearest symbol within this distance (px), as digitize_pnid.py
@@ -129,7 +130,7 @@ def graph(g, name, syms, segs, v2=False):
     v2: the X crossings decided by xcross.py."""
     H, W = g.shape
     S = [(tuple(int(round(v)) for v in s), "solid") for s in segs]; sy = [(i, tuple(int(round(v)) for v in s[:4])) for i, s in enumerate(syms)]
-    nodes, edges, crossings, _, _, paths = topo.build(S, sy, g, decisions=xcross.decisions(S, sy, g, jmap=xcross.jmap_of(name, g.shape)) if v2 else None)
+    nodes, edges, crossings, _, _, paths = topo.build(S, sy, g, **TOPO_KW, decisions=xcross.decisions(S, sy, g, jmap=xcross.jmap_of(name, g.shape), **TOPO_KW) if v2 else None)
     if GRAPH_CLEAN:                       # graph_clean.py: drop the dangling edges its model rejects
         import graph_clean, pickle
         Mc = pickle.load(open(GRAPH_CLEAN, "rb")); d2 = graph_clean.degree2(edges)
@@ -196,7 +197,7 @@ def main():
             else: segs = pipe_lines(g, cv2.imread(f"{cfg.WORK}/pipe_seg/{n}.png", 0))
             if a.v2 and BRANCH_TRACE:
                 import branch_trace
-                segs = branch_trace.repair(segs, [b[:4] for b in syms], cv2.imread(f"{cfg.WORK}/{BRANCH_TRACE}/{n}_jct.png"), g)[0]
+                segs = branch_trace.repair(segs, [b[:4] for b in syms], cv2.imread(f"{cfg.WORK}/{BRANCH_TRACE}/{n}_jct.png"), g, tau=float(os.environ.get("BT_TAU", branch_trace.TAU)), minlen=float(os.environ.get("BT_MINLEN", branch_trace.MINLEN)))[0]   # BT_TAU / BT_MINLEN chosen on the training pages
             if k is not None: print(n, "light-line page, k =", k, flush=True)
             G = graph(g, n, syms, segs, a.v2); llm = graph_llm(G, text, categories(f"{cfg.IMG}/{n}.png", syms, text))
             write(a.out, n, text, segs, syms, G, llm); print(n, len(text), "text,", len(segs), "lines,", len(syms), "symbols,", len(G["links"]), "links", flush=True)

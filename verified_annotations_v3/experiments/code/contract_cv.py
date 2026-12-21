@@ -41,7 +41,13 @@ if __name__ == "__main__":
         tr = [n for n in pages if n not in pg and len(F[n][0])]
         m = GC.model().fit(np.concatenate([F[n][0] for n in tr]), np.concatenate([Y[n] for n in tr]))
         for n in pg: P[n] = m.predict_proba(F[n][0])[:, 1] if len(F[n][0]) else np.zeros(0)
-    thr = 0.2; C = {}
+    for t_ in [float(x) for x in os.environ.get("CV_THRS", "").split(",") if x]:   # CV_THRS=0.1,0.2,...: graph-classifier thresholds with the degree-2 merge
+        Ct = {}
+        for n, (nd, ed, sy) in Gr.items():
+            bad = {k[0] for k, q in zip(F[n][1], P[n]) if q < t_}; Ct[n] = (nd, [e for i, e in enumerate(ed) if i not in bad], sy)
+        od = {n: collections.Counter(x for u, v, *_ in ed for x in (u, v)) for n, (nd, ed, sy) in Gr.items()}
+        print(f"threshold {t_} with the degree-2 merge", scores(ds, {n: (*contract(nd, ed, lambda k, n=n: od[n][k] != 2), sy) for n, (nd, ed, sy) in Ct.items()}), flush=True)
+    thr = float(os.environ.get("CV_THR", 0.2)); C = {}
     for n, (nd, ed, sy) in Gr.items():
         bad = {k[0] for k, q in zip(F[n][1], P[n]) if q < thr}; C[n] = (nd, [e for i, e in enumerate(ed) if i not in bad], sy)
     print("no contraction (cleaned out of fold)", scores(ds, C), flush=True)

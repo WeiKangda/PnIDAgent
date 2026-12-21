@@ -341,6 +341,16 @@ The ConvNeXt-Tiny encoder equals the full model on the test pages but is lower o
 with the P&ID pretraining stays. The connectivity ablations, the pair-error breakdown and the recall study above were
 made on earlier third-version components and were not repeated.
 
+**Graph parameters re-tuned on the training pages (20 December 2026, adopted).** Greedy search out of fold
+(`contract_cv.py` edge F1, ties by pair F1, about 140 settings; the training scores carry the selection): graph symbols
+score >= 0.01, duplicate IoU 0.2, no containment removal (was 0.02 / 0.3 / 0.8); `topo.build` snapping `tol=10, pad=10`
+(was 12 / 8; `TOPO_KW` in `graph_clean.py`, `pipeline.py`, `eval/score.py`); branch tracing unchanged (0.5 / 20;
+`BT_TAU` / `BT_MINLEN` in `pipeline.py`); graph classifier threshold 0.3 with the degree-2 merge (`CV_THRS` in
+`contract_cv.py`). Training edge / pair F1 0.754 / 0.753 -> 0.762 / 0.759. Test pages once (`../pipeline_v3_yvsF2/`,
+`rescorer_yvsF_light_graph2`): edge F1 0.720 -> **0.725** (P 0.766, R 0.693; pooled 0.654 -> 0.663), pair F1 0.738 ->
+0.733 (pooled 0.598 -> 0.597), lines 0.867 (pooled 0.846). Reference symbols with these lines: edge 0.809, pair 0.870;
+these graph symbols with reference lines (no graph classifier): edge 0.790, pair 0.806.
+
 Learned step 9 without the assembler rules (`pairs_learned.py`): for each graph symbol, minimum-cost paths over the 4x
 max-pooled pipe probability map to the other symbols (other boxes blocked), the 6 or 12 cheapest targets as candidate
 pairs, 26 measurements along the path (cost, gaps, turns, turns at four-way pipe points without a junction, the junction

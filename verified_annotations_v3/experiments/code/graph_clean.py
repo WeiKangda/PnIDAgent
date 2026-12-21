@@ -36,6 +36,7 @@ def boxd(x, y, b):
 
 
 MAPS = os.environ.get("LINES_UNET", "pipe_seg_rot4")
+TOPO_KW = {k: int(v) for k, v in (x.split("=") for x in os.environ.get("TOPO_KW", "").split(",") if x)}   # TOPO_KW="tol=14,pad=8": topo.build snapping tolerances (default 12, 8), chosen on the training pages
 
 
 def feats(n, nodes, edges, syms, g, scores=None):
@@ -141,7 +142,7 @@ def build(args):
     ds = S.Dataset(cfg.RELEASE); topo, up, bc = ds.code(); X = S.xcross_mod(ds)
     pr = S.find_page(S.load_symbol_preds(symf), n) or []; syms = [(i, tuple(int(round(v)) for v in p["box"])) for i, p in enumerate(pr)]; sc = {i: p["score"] for i, p in enumerate(pr)}
     segs = S.load_lines(S.find_file(lines, n, "lines.json")); Sg = [(s, "solid") for s in segs]; g = contrast.normalize(ds.gray(n))[0]
-    nodes, edges, *_ = topo.build(Sg, syms, g, decisions=X.decisions(Sg, syms, g, jmap=X.jmap_of(n, g.shape)))
+    nodes, edges, *_ = topo.build(Sg, syms, g, **TOPO_KW, decisions=X.decisions(Sg, syms, g, jmap=X.jmap_of(n, g.shape), **TOPO_KW))
     F = feats(n, nodes, edges, syms, g, sc)
     return n, (nodes, edges, syms), F, labels(ds, n, nodes, edges, syms, F[1])
 
