@@ -383,6 +383,24 @@ Ablations of this version (seed 0; seeds differ by about 0.026 on the test pages
 | Without the P&ID pretraining (`rescorer_yvsXnopre_light`) | 0.884 | 0.963 | 0.817 | 0.886 |
 | ConvNeXt-Tiny crop encoder, ImageNet (`rescorer_yvsXcn_light`) | 0.887 | 0.929 | 0.848 | 0.892 |
 
+**End-to-end baselines with the components of the official version (21 December 2026, `cmp53.py` in WORK).** The
+symbols of Faster R-CNN and of YOLO11x (COCO, 40 training pages, light-line pages re-predicted; raw predictions of
+`WORK/baselines/<kind>light_<k>.json`) put into the same pipeline (ConvNeXt-Small pipe and junction U-Nets, lines 40 / 48,
+branch tracing, `tol=10, pad=10`, xcross, the graph classifier retrained on the detector's own training symbols, degree-2
+merge). Each detector's graph-symbol score threshold and graph-classifier threshold were chosen on the training pages out
+of fold by the edge F1 (Faster R-CNN 0.6 / 0.1, training edge 0.724; YOLO11x 0.2 / 0.2, 0.720; ours 0.769). Test pages
+once (`../pipeline_v3_baseline_{frcnn,yolo}/`, symbols `../symbol_detection/*_predictions_baseline_<kind>light_graph.json`):
+
+| Symbols from | Edge P / R / F1 (pooled) | Pair P / R / F1 (pooled) | Lines F1 |
+|---|---|---|---|
+| Ours (official, seed 0) | 0.788 / 0.705 / **0.741** (0.689) | 0.852 / 0.706 / **0.753** (0.632) | 0.871 |
+| Ours, three seeds | 0.739 +- 0.006 | 0.741 +- 0.012 | 0.870 |
+| Faster R-CNN | 0.773 / 0.701 / 0.731 (0.670) | 0.835 / 0.669 / 0.720 (0.601) | 0.868 |
+| YOLO11x | 0.736 / 0.674 / 0.701 (0.643) | 0.768 / 0.657 / 0.695 (0.568) | 0.871 |
+
+These replace the earlier Faster R-CNN row (edge 0.709, older pipe U-Net and graph classifier). The baselines were run
+with seed 0 only.
+
 Learned step 9 without the assembler rules (`pairs_learned.py`): for each graph symbol, minimum-cost paths over the 4x
 max-pooled pipe probability map to the other symbols (other boxes blocked), the 6 or 12 cheapest targets as candidate
 pairs, 26 measurements along the path (cost, gaps, turns, turns at four-way pipe points without a junction, the junction
