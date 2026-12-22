@@ -2,6 +2,7 @@
 (topo.build) and the language-model JSON of the graph.
 
   python pipeline.py --image page.png --out DIR [--gpu 0]     one page image, every model (entry point, task 5)
+  python pipeline.py --image page.png --out DIR --v3            the official third version (21 December 2026), below
   python pipeline.py --test-pages --out DIR                     task 4: the 25 test pages, from the outputs of tasks 1 and 3
   add --v2 for the second version (all its choices made on the training pages; README "Second version"):
     symbols  the re-scorers of every tag in config "rescorer_tags_v2" (5 folds each, mean), selection of
@@ -11,6 +12,15 @@
     graph    topo.build with the X-crossing decisions of xcross.py (stricter dot test)
   add --light as well for the light-line correction of contrast.py (added after the test pages were scored; pages
   with light, thin pipe lines are darkened before the U-Net, the line extraction and the graph; symbols unchanged)
+
+--v3 (with --image): light-line correction (contrast.py); symbols: the 7 views (page, x1.25, x0.8, flips, x0.5, x0.33)
+of the YOLO11x model on all 40 training pages (WORK/runs/baseline_yolo_40), pooled and re-scored by the re-scorer on all
+40 training pages (WORK/rel_runs/v3_yvsX_foldfull.pt; pipe tokens from WORK/pipe_seg_v1A40/unet_A.pt), graph symbols at
+score 0.01 / IoU 0.2 / containment 0.8, symbol output at 0.03 / 0.3 / 0.6 (symbol_detection.json); lines: lines2.py at
+40 / 48 on the ConvNeXt-Small pipe U-Net (WORK/pipe_seg_cnxsT/unet_A.pt) and branch tracing on the ConvNeXt-Small
+junction U-Net (WORK/pipe_seg_jctS/unet_A.pt); graph: topo.build at tol 10 / pad 10 with xcross.py, the graph classifier
+WORK/graph_clean/rescorer_yvsX_light_graph2_cnxsT_jctS_bt_c.pkl (threshold 0.25) and the degree-2 merge. Its maps are
+written to WORK/_image_maps/. Test pages: results/pipeline_v3_yvsX2 (same models and settings).
 
 Writes per page DIR/<page>/: text.json, lines.json, symbols.json, graph.json, graph_llm.json (formats in
 experiments/README.md, task 4). Models and paths come from cfg.py / config.json (keys below); for --image:
@@ -27,6 +37,12 @@ import cfg
 # the settings of the final re-scorer; rel_model2.py reads them when it is imported
 os.environ.update(REL_STAGEEMB="1", REL_CVCROP="1", REL_CASC="avg_first", REL_DATA="rel_data_pipe")
 HERE = os.path.dirname(os.path.abspath(__file__))
+V3 = "--v3" in sys.argv and "--image" in sys.argv
+if V3:   # the official third version: settings chosen on the training pages (results/pipeline_v3/README.md), read at import
+    for _k, _v in {"LINES_THR": "40", "LINES_DTHR": "48", "TOPO_KW": "tol=10,pad=10", "PIPE_COORD": "1", "PIPE_ENC": "cnxs",
+                   "GRAPH_CLEAN": f"{cfg.WORK}/graph_clean/rescorer_yvsX_light_graph2_cnxsT_jctS_bt_c.pkl",
+                   "LINES_UNET": "_image_maps", "JCT_MAPS": "_image_maps", "BRANCH_TRACE": "_image_maps"}.items():
+        os.environ.setdefault(_k, _v)
 TOPO = os.path.join(cfg.RELEASE, "topology_verified", "code"); sys.path.insert(0, TOPO)
 import topo, build_connectivity as bc                                      # noqa: E402
 from structure import segments                                             # noqa: E402
@@ -124,6 +140,61 @@ def symbol_boxes(image, g, text_raw, prob, dev, tags=(TAG,), sel=TAG):
     return [[round(float(v), 1) for v in b[idx[i]]] + [round(float(p[idx[i]]), 4)] for i in sorted(keep, key=lambda i: -p[idx[i]])]
 
 
+V3_VIEWS = (("base", 1.0, None), ("s1.25", 1.25, None), ("s0.8", 0.8, None), ("flipx", 1.0, 1), ("flipy", 1.0, 0), ("s0.5", 0.5, None), ("s0.33", 0.33, None))
+
+
+def symbols_v3(im, g, text_raw, pm, dev, gpu, light):
+    """Third version: candidates from the 7 views of one YOLO11x model, re-scored by v3_yvsX (as fr_views.py,
+    rel_prep_full.py yv, rel_model2.py and frs_light.py with VIEW_EXTRA=0.5,0.33). im: BGR page, g: gray page (the
+    darkened one on a light-line page), pm: pipe mask of the first-version U-Net. -> (graph symbols, symbol output)."""
+    import torch
+    from ultralytics import YOLO
+    import rescore_pool as rp, tile_predict as tp, rel_model2 as M2
+    from crop_cnn import crop
+    H, W = g.shape; m = YOLO(f"{cfg.WORK}/runs/baseline_yolo_40/weights/last.pt"); views = {}
+    for tag, s, fl in V3_VIEWS:
+        x = cv2.flip(im, fl) if fl is not None else im
+        if s != 1.0: x = cv2.resize(x, (round(W * s), round(H * s)), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
+        bx = np.asarray(tp.predict_page(m, x, int(gpu) if str(gpu).isdigit() else gpu), float).reshape(-1, 5); bx[:, :4] /= s
+        if fl == 1: bx[:, [0, 2]] = W - bx[:, [2, 0]]
+        if fl == 0: bx[:, [1, 3]] = H - bx[:, [3, 1]]
+        views[tag] = bx.tolist() if light else [[round(float(v), 2) for v in b] for b in bx]      # frs_light.py / fr_views.py
+    rp.VIEWS[:] = [t for t, _, _ in V3_VIEWS]
+    B, V = rp.build_pool(views)
+    crops = np.array([(crop(g, b)[0] * 255).astype(np.uint8) for b in B]) if len(B) else np.zeros((0, 64, 64), np.uint8)
+    Hs, Vs, _ = segments(g, 3300 / max(H, W), ink=pm)
+    L = np.concatenate([np.column_stack([Hs[:, 0], Hs[:, 2] - Hs[:, 3] / 2, Hs[:, 1], Hs[:, 2] + Hs[:, 3] / 2, np.zeros(len(Hs))]),
+                        np.column_stack([Vs[:, 2] - Vs[:, 3] / 2, Vs[:, 0], Vs[:, 2] + Vs[:, 3] / 2, Vs[:, 1], np.ones(len(Vs))])]) if len(Hs) + len(Vs) else np.zeros((0, 5))
+    TX = np.array([t["box"] + [sum(ch.isalnum() for ch in t["text"]), sum(ch.isdigit() for ch in t["text"])] for t in text_raw if t["score"] >= 0.5], float).reshape(-1, 6)
+    nB = len(B)
+    z = {"B": np.asarray(B, float).reshape(-1, 4), "V": V, "crops": crops, "y": np.zeros(nB, np.float32), "tgt": np.zeros((nB, 4), np.float32),
+         "has": np.zeros(nB, np.float32), "L": L, "ly": np.full(len(L), -1, np.float32), "TX": TX, "G": np.zeros((0, 4)), "WH": np.array([W, H])}
+    model = M2.PRT2(use_det=False, nview=len(V3_VIEWS), use_line=True, use_text=True).to(dev)
+    model.load_state_dict(torch.load(f"{cfg.WORK}/rel_runs/v3_yvsX_foldfull.pt", map_location=dev))
+    s, rb = M2.predict(model, z, g, dev, 2); rb = np.asarray(rb, float).reshape(-1, 4); s = np.asarray(s, float)
+    sc = {tuple(np.round(b, 3)): float(v) for b, v in zip(rb, s)}
+    graph_syms = [[round(float(v), 1) for v in b] + [round(sc[tuple(np.round(b, 3))], 4)] for b in rp.select([list(b) for b in rb], s, 0.01, 0.2, 0.8)]
+    idx = np.where(s >= 0.03)[0]; k = rp.nms([list(rb[i]) for i in idx], s[idx], 0.3, 0.6)
+    out = [[round(float(v), 1) for v in rb[idx[i]]] + [round(float(s[idx[i]]), 4)] for i in sorted(k, key=lambda i: -s[idx[i]])]
+    return graph_syms, out
+
+
+def maps_v3(image, g, gl, k, name, dev, gpu):
+    """The U-Net maps of the third version for one page: pipe probability (ConvNeXt-Small) of the page for the graph
+    classifier and of the darkened page for the lines, the junction maps, and the first-version pipe mask for the
+    re-scorer's pipe tokens. The page maps go to WORK/_image_maps/ where graph_clean.py and branch tracing read them."""
+    D = f"{cfg.WORK}/_image_maps"; os.makedirs(D, exist_ok=True); tmp = tempfile.mkdtemp()
+    p_page = unet_prob(g, dev, ("pipe_seg_cnxsT/unet_A.pt",)); cv2.imwrite(f"{D}/{name}.png", p_page)
+    p_lines = p_page if k is None else unet_prob(gl, dev, ("pipe_seg_cnxsT/unet_A.pt",))
+    env = dict(os.environ, PIPE_JCT="1"); cv2.imwrite(f"{tmp}/g.png", g)
+    subprocess.run([sys.executable, os.path.join(HERE, "unet_map.py"), f"{tmp}/g.png", "pipe_seg_jctS/unet_A.pt", f"{tmp}/j.png", str(gpu)], env=env, check=True)
+    shutil.copy(f"{tmp}/j_jct.png", f"{D}/{name}_jct.png")
+    g1 = g if k is None else np.round(gl).astype(np.uint8); cv2.imwrite(f"{tmp}/g1.png", g1)
+    env1 = {e: v for e, v in os.environ.items() if not e.startswith("PIPE_")}
+    subprocess.run([sys.executable, os.path.join(HERE, "unet_map.py"), f"{tmp}/g1.png", "pipe_seg_v1A40/unet_A.pt", f"{tmp}/v1.png", str(gpu)], env=env1, check=True)
+    return p_lines, cv2.imread(f"{D}/{name}_jct.png"), cv2.imread(f"{tmp}/v1.png", 0) >= 128, g1
+
+
 # ---------------- graph ----------------
 def graph(g, name, syms, segs, v2=False):
     """topo.build on the predicted symbols and lines (no manual edits), in the format of topology_verified/<page>.json.
@@ -183,7 +254,7 @@ def write(out, name, text, segs, syms, G, llm):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--image"); ap.add_argument("--test-pages", action="store_true")
-    ap.add_argument("--out", required=True); ap.add_argument("--gpu", default="0"); ap.add_argument("--v2", action="store_true"); ap.add_argument("--light", action="store_true")
+    ap.add_argument("--out", required=True); ap.add_argument("--gpu", default="0"); ap.add_argument("--v2", action="store_true"); ap.add_argument("--light", action="store_true"); ap.add_argument("--v3", action="store_true")
     ap.add_argument("--symbols", help="--test-pages: another symbol prediction file (e.g. a baseline detector), used for the lines' pruning and the graph"); a = ap.parse_args()
     if a.test_pages:
         sp = json.load(open(cfg.SPLIT)); R = os.path.join(cfg.RELEASE, "experiments", "results")
@@ -204,6 +275,18 @@ def main():
         return
     name = os.path.splitext(os.path.basename(a.image))[0]; dev = f"cuda:{a.gpu}" if a.gpu.isdigit() else a.gpu
     g = cv2.imread(a.image, 0); raw = run_ocr(a.image, name); text = text_items(raw)
+    if a.v3:
+        import branch_trace
+        gl, k = contrast.normalize(g)
+        p_lines, J, pm, g1 = maps_v3(a.image, g, gl, k, name, dev, a.gpu)
+        im = cv2.imread(a.image) if k is None else cv2.cvtColor(g1, cv2.COLOR_GRAY2BGR)
+        syms, det = symbols_v3(im, g1, raw, pm, dev, a.gpu, k is not None)
+        segs = [[round(v, 1) for v in s] for s in lines2.pipe_lines(gl, p_lines, syms)]
+        segs = branch_trace.repair(segs, [b[:4] for b in syms], J, gl, tau=float(os.environ.get("BT_TAU", branch_trace.TAU)), minlen=float(os.environ.get("BT_MINLEN", branch_trace.MINLEN)))[0]
+        G = graph(gl, name, syms, segs, True); cats = categories(a.image, syms, text); llm = graph_llm(G, text, cats)
+        write(a.out, name, text, segs, syms, G, llm)
+        json.dump({"symbols": det, "selection": "score >= 0.03, duplicate IoU 0.3, containment 0.6"}, open(os.path.join(a.out, name, "symbol_detection.json"), "w"))
+        print(name, "light-line page" if k is not None else "", len(text), "text,", len(segs), "lines,", len(syms), "graph symbols,", len(det), "output symbols,", len(G["links"]), "links"); return
     prob = unet_prob(g, dev)
     if a.v2 and a.light: gl, k = contrast.normalize(g)
     else: gl, k = g, None

@@ -14,9 +14,26 @@ file), read by [`cfg.py`](cfg.py). Set `PNID_CONFIG` to use another config file.
 
 ## Weights
 
-Release assets of this repository (`v3-experiments` release); put them where `config.json` points:
+Release `v3-experiments` of this repository holds the models of the official third version (21 December 2026, see
+[`../results/pipeline_v3/README.md`](../results/pipeline_v3/README.md)), with `SHA256SUMS`. Put each file at the place in
+the right column (`WORK` is the `work` folder of `config.json`); `A` is the model on all 40 training pages (used for the
+test pages and for new pages), `F0`..`F3` the models of the 4 detector folds (out-of-fold results of the training pages).
 
-| Asset | What | Config key / place |
+| Asset | What | Place |
+|---|---|---|
+| `yolo11x_{A,F0..F3}.pt` | YOLO11x (COCO-pretrained) on 640 px tiles of the training pages: the first stage (7 views) | `WORK/runs/baseline_yolo_{40,F<k>}/weights/last.pt` |
+| `rescorer_v3_{A,F0..F3}.pt` | relational re-scorer on the 7-view candidates (tag `v3_yvsX`) | `WORK/rel_runs/v3_yvsX_fold{full,<k>}.pt` |
+| `crop_encoder_pretrained.pt` | ResNet18 crop encoder pretrained on P&ID crops without labels (training only) | config `crop_encoder_weights` |
+| `pipe_unet_v1_A.pt` | first-version pipe U-Net: the re-scorer's pipe tokens | `WORK/pipe_seg_v1A40/unet_A.pt` |
+| `pipe_unet_cnxs_{A,F0..F3}.pt` | ConvNeXt-Small pipe U-Net with page position (`PIPE_COORD=1 PIPE_ENC=cnxs`) | `WORK/pipe_seg_cnxsT/unet_{A,-F<k>}.pt` |
+| `junction_unet_cnxs_{A,F0..F3}.pt` | ConvNeXt-Small junction U-Net (`PIPE_JCT=1`, same inputs) | `WORK/pipe_seg_jctS/unet_{A,-F<k>}.pt` |
+| `graph_classifier_v3.pkl` | graph classifier of the dangling edges (threshold 0.25, degree-2 merge) | `WORK/graph_clean/rescorer_yvsX_light_graph2_cnxsT_jctS_bt_c.pkl` |
+| `symbol_classifier_convnext.pt` | ConvNeXt-Tiny symbol classifier on the training pages (classes, actuators) | config `classifier_weights` |
+
+PP-OCRv5 downloads its own models. The weights of the first and second versions and of the other experiments listed
+below were not uploaded (they are not needed for the official version); they can be shared on request.
+
+| Earlier asset (not uploaded) | What | Config key / place |
 |---|---|---|
 | `soup5.pt` | base detector (YOLO11x weight average) | `soup5_weights` |
 | `crop_encoder_pretrained.pt` | crop encoder pretrained without labels | `crop_encoder_weights` |
@@ -33,6 +50,20 @@ Release assets of this repository (`v3-experiments` release); put them where `co
 | `pipe_probability_maps_v2.zip` | second version: probability of the rotated-tile U-Nets (training pages out of fold, 2 and 4 folds; test pages from model `A`) | - |
 
 ## Entry point
+
+```
+python pipeline.py --image page.png --out DIR --v3 [--gpu 0]
+```
+
+runs the official third version on one page image (weights above): PP-OCRv5 text; the light-line correction; the 7
+views of YOLO11x re-scored by the relational re-scorer (graph symbols at score 0.01, symbol output at 0.03 in
+`symbol_detection.json`); the ConvNeXt-Small pipe and junction U-Nets (maps written to `WORK/_image_maps/`), the pipe
+segments of `lines2.py` (thresholds 40 / 48) with branch tracing; the graph of `topo.build` (tol 10, pad 10) with
+`xcross.py`, the graph classifier and the degree-2 merge; classes from the symbol classifier. On the test pages it gives
+the files of [`../results/pipeline_v3_yvsX2/`](../results/pipeline_v3_yvsX2/) (checked on two pages, one with light
+lines: the same symbols, segments and links). About one minute per page on one RTX 3090.
+
+The first version, without `--v3`:
 
 ```
 python pipeline.py --image page.png --out DIR [--gpu 0]
