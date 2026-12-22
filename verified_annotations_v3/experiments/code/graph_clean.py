@@ -134,7 +134,10 @@ def clean(n, nodes, edges, syms, g, M, scores=None):
 
 def model():
     from sklearn.ensemble import HistGradientBoostingClassifier
-    return HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=20, l2_regularization=1.0, random_state=0)
+    kw = dict(max_iter=200, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=20, l2_regularization=1.0)   # GC_PARAMS="max_iter=400,...": re-chosen on the training pages
+    for x in os.environ.get("GC_PARAMS", "").split(","):
+        if x: k, v = x.split("="); kw[k] = float(v) if "." in v else int(v)
+    return HistGradientBoostingClassifier(**kw, random_state=0)
 
 
 def build(args):

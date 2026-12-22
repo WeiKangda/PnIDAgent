@@ -168,6 +168,8 @@ def train_fold(k, dev, tag, flags):
     PW = {n: pipe_touch(n, Z[n]["B"]) for n in tr} if PIPEW > 0 else {}
     opt = torch.optim.AdamW([{"params": cnn_p, "lr": 2e-4}, {"params": rest, "lr": 4e-4}], weight_decay=1e-4)
     sch = torch.optim.lr_scheduler.OneCycleLR(opt, [2e-4, 4e-4], total_steps=steps, pct_start=0.08); t0 = time.time()
+    EMA = float(os.environ.get("REL_EMA", 0))   # REL_EMA=0.998: exponential moving average of the weights of this one model, used at the end
+    import copy; ema = copy.deepcopy(model).eval() if EMA else None
     for ep in range(EP):
         model.train(); tot = 0
         for n in random.sample(tr, len(tr)):
@@ -179,7 +181,12 @@ def train_fold(k, dev, tag, flags):
                     if lm.any(): loss = loss + 0.3 * Fn.binary_cross_entropy_with_logits(l[lm], P["ly"][lm])
                 Bc = refine(Bc, r.clamp(-1, 1)).detach()
             opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sch.step(); tot += loss.item()
+            if ema is not None:
+                with torch.no_grad():
+                    for pe, pm in zip(ema.parameters(), model.parameters()): pe.mul_(EMA).add_(pm.detach(), alpha=1 - EMA)
+                    for be, bm in zip(ema.buffers(), model.buffers()): be.copy_(bm)
         if ep % 10 == 9 or ep == EP - 1: print(f"[fold {k}] ep {ep + 1}/{EP} loss {tot / len(tr):.4f} {time.time() - t0:.0f}s", flush=True)
+    if ema is not None: model = ema
     torch.save(model.state_dict(), f"{OUTD}/{tag}_fold{k}.pt")
     res = {n: predict(model, Z[n], IM[n], dev, ST) for n in te + test_pages}
     np.save(f"{OUTD}/{tag}_fold{k}.npy", res, allow_pickle=True); print(f"FOLD_DONE {k}", flush=True)

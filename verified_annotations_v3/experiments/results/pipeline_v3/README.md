@@ -401,6 +401,12 @@ once (`../pipeline_v3_baseline_{frcnn,yolo}/`, symbols `../symbol_detection/*_pr
 These replace the earlier Faster R-CNN row (edge 0.709, older pipe U-Net and graph classifier). The baselines were run
 with seed 0 only.
 
+Tried on 22 December 2026, not used (training pages, three seeds where noted): an exponential moving average of the
+re-scorer's weights during training (`REL_EMA=0.998`, one model; tags `v3_yvsXe[_seed1/2]`): training symbols F1 (macro)
+0.902 -> 0.899 and edge F1 0.744 -> 0.727 (3-seed means), test pages 0.884 +- 0.026 -> 0.894 +- 0.014 (pooled), not used
+because the training pages decide; the graph classifier's hyper-parameters (`GC_PARAMS`, 12 settings): training edge F1
+0.769 -> at most 0.770, within noise.
+
 Learned step 9 without the assembler rules (`pairs_learned.py`): for each graph symbol, minimum-cost paths over the 4x
 max-pooled pipe probability map to the other symbols (other boxes blocked), the 6 or 12 cheapest targets as candidate
 pairs, 26 measurements along the path (cost, gaps, turns, turns at four-way pipe points without a junction, the junction
