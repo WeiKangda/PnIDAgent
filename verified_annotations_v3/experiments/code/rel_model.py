@@ -97,9 +97,9 @@ class PRT(nn.Module):
 
 
 # ---------------- Data -> tensors (with augmentation) ----------------
-def make_mask(B):
-    w, h = B[:, 2] - B[:, 0], B[:, 3] - B[:, 1]; L = 1.5 * np.maximum(w, h) + 8; k = 64 / L
-    xs = np.arange(64) + 0.5; mx = (np.abs(xs[None] - 32) <= (w * k / 2)[:, None]); my = (np.abs(xs[None] - 32) <= (h * k / 2)[:, None])
+def make_mask(B, S=64):
+    w, h = B[:, 2] - B[:, 0], B[:, 3] - B[:, 1]; L = 1.5 * np.maximum(w, h) + 8; k = S / L
+    xs = np.arange(S) + 0.5; mx = (np.abs(xs[None] - S / 2) <= (w * k / 2)[:, None]); my = (np.abs(xs[None] - S / 2) <= (h * k / 2)[:, None])
     return (my[:, :, None] & mx[:, None, :]).astype(np.float32)
 
 

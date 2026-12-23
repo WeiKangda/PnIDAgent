@@ -41,9 +41,10 @@ CVCROP = os.environ.get("REL_CVCROP") == "1"     # diagnostic: on-the-fly croppi
 
 def cv_crops(g, B):
     from crop_cnn import crop as _crop
-    Bn = B.detach().cpu().numpy(); a = np.array([_crop(g, b)[0] for b in Bn]) if len(Bn) else np.zeros((0, 64, 64), np.float32)
+    from crop_cnn import S as _S
+    Bn = B.detach().cpu().numpy(); a = np.array([_crop(g, b)[0] for b in Bn]) if len(Bn) else np.zeros((0, _S, _S), np.float32)
     a = torch.tensor((a * 255).astype(np.uint8).astype(np.float32) / 255, device=B.device)
-    return torch.stack([a, torch.tensor(V1.make_mask(Bn), device=B.device), a], 1)
+    return torch.stack([a, torch.tensor(V1.make_mask(Bn, _S), device=B.device), a], 1)
 
 
 STAGE_EMB = os.environ.get("REL_STAGEEMB") == "1"     # cascade: stage embedding + halved refinement in pass 2 (Cascade R-CNN style)
@@ -89,7 +90,7 @@ def build(z, img_np, dev, aug=False):
     cr = z["crops"].astype(np.float32) / 255
     if fx: cr = cr[:, :, ::-1]
     if fy: cr = cr[:, ::-1, :]
-    img0 = np.stack([cr, V1.make_mask(B), cr], 1)[keep]
+    img0 = np.stack([cr, V1.make_mask(B, cr.shape[-1]), cr], 1)[keep]
     P = {"g_np": np.ascontiguousarray(((1 - ink) * 255).astype(np.uint8)), "img0": t(img0), "V": t(z["V"][keep]), "L": t(L[lk]), "TX": t(TX[tk]), "sc": 3300 / max(W, H), "S": float(max(W, H)), "ly": t(z["ly"][lk]),
          "det": t(z["det"][keep]) if "det" in z else None, "keep": keep}
     return P, t(B[keep]), t(ink)[None, None], G
@@ -112,6 +113,8 @@ def pipe_touch(n, B):
 
 def stage_loss(c, r, B, G, dev, cw=None):
     y, tgt, has = one2one(B.detach().cpu().numpy(), G); w = np.ones(len(y), np.float32) if cw is None else 1 + PIPEW * cw
+    SW = float(os.environ.get("REL_SIZEW", 0))   # REL_SIZEW=2: weight 1 + SW for candidates whose long side is >= 160 px (large equipment)
+    if SW: Bn = B.detach().cpu().numpy(); w = w * (1 + SW * (np.maximum(Bn[:, 2] - Bn[:, 0], Bn[:, 3] - Bn[:, 1]) >= 160))
     y, tgt, has, w = (torch.tensor(a, device=dev) for a in (y, tgt, has, w))
     loss = Fn.binary_cross_entropy_with_logits(c, y, weight=w, pos_weight=torch.tensor(2.0, device=dev)); m = has > 0
     if m.any(): loss = loss + 2 * Fn.smooth_l1_loss(r[m], V1.deltas(B[m], tgt[m]), beta=0.05)

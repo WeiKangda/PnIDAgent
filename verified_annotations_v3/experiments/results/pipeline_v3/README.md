@@ -410,6 +410,12 @@ Test-time flips of single models, no training (22 December 2026), not used: the 
 (`REL_TTA=4`, `repredict_tta.py`, tag `v3_yvsXt`): training symbols 0.919 -> 0.915, edge 0.769 -> 0.765; the pipe U-Net
 with the 8 rotations / flips of each window (`PIPE_TTA=8`, maps in `WORK/pipe_seg_cnxsTtta`), line thresholds 30 to 80
 re-chosen: training edge F1 at most 0.763.
+Re-scorer training aimed at large equipment (22-23 December 2026, three seeds): a size-weighted loss (`REL_SIZEW=2`:
+weight 3 for candidates with a long side of at least 160 px; tags `v3_yvsXw[_seed1/2]`): training symbols 0.902 ->
+0.903, edge 0.744 -> 0.758 (3-seed means; the edge gain is mostly seed 2), test pages symbols 0.886 +- 0.017, edge 0.736
++- 0.002, pair 0.739 +- 0.002 (official 0.884 / 0.739 / 0.741); the differences are within the seed variation (training
+edge F1 differs by about 0.03 between seeds), so the official version was kept. 96 px crops (`CNN_S=96`, `v3_yvsXc`, two
+seeds): training symbols 0.888 / 0.891, edge 0.725 / 0.740, lower; not used.
 
 Learned step 9 without the assembler rules (`pairs_learned.py`): for each graph symbol, minimum-cost paths over the 4x
 max-pooled pipe probability map to the other symbols (other boxes blocked), the 6 or 12 cheapest targets as candidate
