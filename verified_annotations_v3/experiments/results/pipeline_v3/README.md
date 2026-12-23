@@ -406,6 +406,10 @@ re-scorer's weights during training (`REL_EMA=0.998`, one model; tags `v3_yvsXe[
 0.902 -> 0.899 and edge F1 0.744 -> 0.727 (3-seed means), test pages 0.884 +- 0.026 -> 0.894 +- 0.014 (pooled), not used
 because the training pages decide; the graph classifier's hyper-parameters (`GC_PARAMS`, 12 settings): training edge F1
 0.769 -> at most 0.770, within noise.
+Test-time flips of single models, no training (22 December 2026), not used: the re-scorer with up-down flips as well
+(`REL_TTA=4`, `repredict_tta.py`, tag `v3_yvsXt`): training symbols 0.919 -> 0.915, edge 0.769 -> 0.765; the pipe U-Net
+with the 8 rotations / flips of each window (`PIPE_TTA=8`, maps in `WORK/pipe_seg_cnxsTtta`), line thresholds 30 to 80
+re-chosen: training edge F1 at most 0.763.
 
 Learned step 9 without the assembler rules (`pairs_learned.py`): for each graph symbol, minimum-cost paths over the 4x
 max-pooled pipe probability map to the other symbols (other boxes blocked), the 6 or 12 cheapest targets as candidate

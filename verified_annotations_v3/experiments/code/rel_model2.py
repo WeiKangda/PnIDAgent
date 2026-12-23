@@ -129,14 +129,20 @@ def refine(B, r):
 @torch.no_grad()
 def predict(model, z, img_np, dev, stages):
     model.eval(); outs = []
-    for fx in (False, True):
+    flips = [(False, False), (True, False)] + ([(False, True), (True, True)] if int(os.environ.get("REL_TTA", 2)) >= 4 else [])   # REL_TTA=4: up-down flips as well
+    for fx, fy in flips:
         P, B, img, _ = build(z, img_np, dev)
-        W = float(z["WH"][0])
+        W, H = float(z["WH"][0]), float(z["WH"][1])
         if fx:   # flipped pass: flip boxes / page ink / full-page grayscale for OpenCV / precomputed crops all together
             B = torch.stack([W - B[:, 2], B[:, 1], W - B[:, 0], B[:, 3]], 1); img = img.flip(3)
             P = dict(P); P["g_np"] = np.ascontiguousarray(P["g_np"][:, ::-1]); P["img0"] = P["img0"].flip(3)
             for k in ("L", "TX"):
                 if len(P[k]): P[k] = torch.cat([torch.stack([W - P[k][:, 2], P[k][:, 1], W - P[k][:, 0], P[k][:, 3]], 1), P[k][:, 4:]], 1)
+        if fy:   # the same up-down
+            B = torch.stack([B[:, 0], H - B[:, 3], B[:, 2], H - B[:, 1]], 1); img = img.flip(2)
+            P = dict(P); P["g_np"] = np.ascontiguousarray(P["g_np"][::-1, :]); P["img0"] = P["img0"].flip(2)
+            for k in ("L", "TX"):
+                if len(P[k]): P[k] = torch.cat([torch.stack([P[k][:, 0], H - P[k][:, 3], P[k][:, 2], H - P[k][:, 1]], 1), P[k][:, 4:]], 1)
         Bc = B; ps, bs = [], []
         for st in range(stages):
             c, r, _ = model.tokens_forward(P, Bc, img, first=(st == 0), stage=st); Bc = refine(Bc, r.clamp(-1, 1)); ps.append(torch.sigmoid(c)); bs.append(Bc)
@@ -144,6 +150,7 @@ def predict(model, z, img_np, dev, stages):
         mode = os.environ.get("REL_CASC", "last")
         p = ps[-1] if mode in ("last", "last_first") else torch.stack(ps).mean(0); Bo = bs[0] if mode in ("avg_first", "last_first") else bs[-1]
         if fx: Bo = torch.stack([W - Bo[:, 2], Bo[:, 1], W - Bo[:, 0], Bo[:, 3]], 1)
+        if fy: Bo = torch.stack([Bo[:, 0], H - Bo[:, 3], Bo[:, 2], H - Bo[:, 1]], 1)
         outs.append((p.cpu().numpy(), Bo.cpu().numpy()))
     return np.mean([o[0] for o in outs], 0), np.mean([o[1] for o in outs], 0)
 
