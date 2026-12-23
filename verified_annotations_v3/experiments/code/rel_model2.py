@@ -50,10 +50,14 @@ def cv_crops(g, B):
 STAGE_EMB = os.environ.get("REL_STAGEEMB") == "1"     # cascade: stage embedding + halved refinement in pass 2 (Cascade R-CNN style)
 
 
+CLSW = float(os.environ.get("REL_CLSW", 0))   # REL_CLSW=0.5: auxiliary task, the symbol class of every candidate matched to an annotation (training pages only)
+
+
 class PRT2(V1.PRT):
     def __init__(s, *a, **kw):
         super().__init__(*a, **kw)
         if STAGE_EMB: s.stage_emb = nn.Embedding(3, 256)
+        if CLSW: s.cls = nn.Linear(256, 64)
 
     def tokens_forward(s, P, B, img, first=False, stage=0):
         P = dict(P); P["B"] = B
@@ -109,6 +113,25 @@ def pipe_touch(n, B):
     for i, b in enumerate(B):
         out[i] = float(np.any((x1 >= b[0] - 3) & (x0 <= b[2] + 3) & (y1 >= b[1] - 3) & (y0 <= b[3] + 3)))
     return out
+
+
+def page_classes(n):
+    """Class index (order of symbol_classes/classes.csv) of every annotation box of the page, in the order of G (box_id)."""
+    import csv
+    root = os.path.join(cfg.RELEASE, "symbol_classes"); names = [r["class"] for r in csv.DictReader(open(f"{root}/classes.csv"))]
+    rows = {int(r["box_id"]): names.index(r["class"]) for r in csv.DictReader(open(f"{root}/symbol_classes.csv")) if r["page"] in (n, n[7:])}
+    return np.array([rows[i] for i in range(len(rows))], np.int64)
+
+
+def class_loss(model, B, G, cls, dev):
+    """Cross-entropy of the class head on the candidates with IoU >= 0.5 to an annotation box."""
+    Bn = B.detach().cpu().numpy()
+    if not len(Bn) or not len(G): return 0
+    from rescore_pool import iou_mat
+    io = iou_mat(Bn, np.asarray(G, float).reshape(-1, 4))[0]; j = io.argmax(1); ok = io.max(1) >= 0.5
+    if not ok.any(): return 0
+    logits = model.cls(model._last_xc[torch.tensor(ok, device=dev)])
+    return Fn.cross_entropy(logits, torch.tensor(cls[j[ok]], device=dev))
 
 
 def stage_loss(c, r, B, G, dev, cw=None):
@@ -176,6 +199,7 @@ def train_fold(k, dev, tag, flags):
     cnn_p = [p for n_, p in model.named_parameters() if n_.startswith("cnn.")]; rest = [p for n_, p in model.named_parameters() if not n_.startswith("cnn.")]
     EP = int(os.environ.get("REL_EP", 60)); steps = EP * len(tr)
     PW = {n: pipe_touch(n, Z[n]["B"]) for n in tr} if PIPEW > 0 else {}
+    CL = {n: page_classes(n) for n in tr} if CLSW else {}
     opt = torch.optim.AdamW([{"params": cnn_p, "lr": 2e-4}, {"params": rest, "lr": 4e-4}], weight_decay=1e-4)
     sch = torch.optim.lr_scheduler.OneCycleLR(opt, [2e-4, 4e-4], total_steps=steps, pct_start=0.08); t0 = time.time()
     EMA = float(os.environ.get("REL_EMA", 0))   # REL_EMA=0.998: exponential moving average of the weights of this one model, used at the end
@@ -186,6 +210,7 @@ def train_fold(k, dev, tag, flags):
             P, B, img, G = build(Z[n], IM[n], dev, aug=True); loss = 0; Bc = B
             for st in range(ST):
                 c, r, l = model.tokens_forward(P, Bc, img, first=(st == 0), stage=st); loss = loss + stage_loss(c, r, Bc, G, dev, PW[n][P["keep"]] if n in PW else None)
+                if CLSW: loss = loss + CLSW * class_loss(model, Bc, G, CL[n], dev)
                 if st == 0 and l is not None:
                     lm = P["ly"] >= 0
                     if lm.any(): loss = loss + 0.3 * Fn.binary_cross_entropy_with_logits(l[lm], P["ly"][lm])

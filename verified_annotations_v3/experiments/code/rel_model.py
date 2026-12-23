@@ -92,7 +92,7 @@ class PRT(nn.Module):
         x = torch.cat(toks); bx = torch.cat(boxes); nc, nl = len(B), (len(P["L"]) if s.use_line else 0)
         bias = s.rel(pair_feats(bx, sc)).permute(2, 0, 1)        # (H*L) x N x N
         for i, layer in enumerate(s.layers): x = layer(x, bias[i * s.H:(i + 1) * s.H])
-        xc = x[:nc]; xl = x[nc:nc + nl]
+        xc = x[:nc]; xl = x[nc:nc + nl]; s._last_xc = xc        # kept for the auxiliary class head of rel_model2.py (REL_CLSW)
         return s.out_c(xc).squeeze(1), s.out_r(xc), (s.out_l(xl).squeeze(1) if nl else None)
 
 
