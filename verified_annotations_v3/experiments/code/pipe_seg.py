@@ -16,6 +16,32 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from selfsim import SRC, sp
 LV = cfg.LINES; TAG = os.environ.get("PIPE_TAG", ""); OUT = f"{cfg.WORK}/pipe_seg{TAG}"; os.makedirs(OUT, exist_ok=True)
 ROTAUG = os.environ.get("PIPE_ROTAUG") == "1"     # also rotate half of the training tiles by a random angle in [-45, 45] degrees
+APPAUG = os.environ.get("PIPE_AUG") == "1"        # appearance augmentation of the training tiles: scale, ink darkness, blur, noise (23 December 2026)
+
+
+def app_aug(a, c, cx, cy, hm, T):
+    """Random scale (zoom in 1-1.4 or out 0.75-1 with a white border), ink darkness (lighter or darker strokes), slight blur
+    and noise; the ink mask is recomputed from the new tile and the pipe target kept on the ink."""
+    if random.random() < 0.5:
+        sc = random.uniform(0.75, 1.4)
+        if sc >= 1:
+            q = int(round(T / sc)); o0, o1 = random.randint(0, T - q), random.randint(0, T - q)
+            rs = lambda v, it: cv2.resize(np.ascontiguousarray(v[o0:o0 + q, o1:o1 + q]), (T, T), interpolation=it)
+            a, c, cx, cy, hm = rs(a, cv2.INTER_LINEAR), rs(c.astype(np.uint8), cv2.INTER_NEAREST), rs(cx, cv2.INTER_LINEAR), rs(cy, cv2.INTER_LINEAR), rs(hm, cv2.INTER_LINEAR)
+        else:
+            q = int(round(T * sc)); o0, o1 = (T - q) // 2, (T - q) // 2
+            def ps(v, it, fill):
+                out = np.full((T, T) + v.shape[2:], fill, v.dtype); out[o0:o0 + q, o1:o1 + q] = cv2.resize(np.ascontiguousarray(v), (q, q), interpolation=it).reshape((q, q) + v.shape[2:]); return out
+            cxs, cys = cv2.resize(np.ascontiguousarray(cx), (q, q)), cv2.resize(np.ascontiguousarray(cy), (q, q))
+            a, c, hm = ps(a, cv2.INTER_AREA, 255), ps(c.astype(np.uint8), cv2.INTER_NEAREST, 0), ps(hm, cv2.INTER_AREA, 0)
+            cx = cv2.copyMakeBorder(cxs, o0, T - q - o0, o1, T - q - o1, cv2.BORDER_REPLICATE); cy = cv2.copyMakeBorder(cys, o0, T - q - o0, o1, T - q - o1, cv2.BORDER_REPLICATE)
+        if hm.ndim == 2: hm = hm[:, :, None]
+    a = a.astype(np.float32)
+    if random.random() < 0.5: a = 255 - (255 - a) * random.uniform(0.7, 1.2)          # lighter or darker strokes
+    if random.random() < 0.3: a = cv2.GaussianBlur(a, (0, 0), random.uniform(0.3, 1.0))
+    if random.random() < 0.3: a = a + np.random.normal(0, random.uniform(2, 8), a.shape)
+    a = np.clip(a, 0, 255).astype(np.uint8); b = (a < 160).astype(np.uint8)
+    return a, b, (c.astype(bool) & b.astype(bool)), cx.astype(np.float32), cy.astype(np.float32), hm.astype(np.float32)
 FOLD4 = os.environ.get("PIPE_FOLDS") == "4"
 COORD = os.environ.get("PIPE_COORD") == "1"   # input channels 2 and 3: the pixel's position on the page (x / W, y / H) instead of copies of the ink
 TT, IT_ = int(os.environ.get("PIPE_T", 512)), int(os.environ.get("PIPE_IT", 4000))     # training tile size and iterations
@@ -150,6 +176,7 @@ def train(name, dev):
                 b = (a < 160).astype(np.uint8); c = c & b
             k = random.randint(0, 3); a, b, c, cx, cy, hm = (np.rot90(v, k) for v in (a, b, c, cx, cy, hm))
             if random.random() < 0.5: a, b, c, cx, cy, hm = (v[:, ::-1] for v in (a, b, c, cx, cy, hm))
+            if APPAUG: a, b, c, cx, cy, hm = app_aug(*(np.ascontiguousarray(v) for v in (a, c, cx, cy, hm)), T)
             hs.append(np.ascontiguousarray(hm.transpose(2, 0, 1)))
             xs.append(to_in(np.ascontiguousarray(a), np.ascontiguousarray(cx), np.ascontiguousarray(cy))); ys.append(c.astype(np.float32)); ws.append(b.astype(np.float32))
         x = torch.tensor(np.array(xs), device=dev); y = torch.tensor(np.array(ys), device=dev); w = torch.tensor(np.array(ws), device=dev)

@@ -419,6 +419,9 @@ seeds): training symbols 0.888 / 0.891, edge 0.725 / 0.740, lower; not used.
 An auxiliary class head on the re-scorer's candidate tokens (`REL_CLSW=0.5`: cross-entropy over the 63 classes of the
 training pages for candidates with IoU >= 0.5; tags `v3_yvsXk[_seed1/2]`, 23 December 2026): training symbols 0.902 ->
 0.897, edge 0.744 -> 0.745 (3-seed means), test symbols 0.884 -> 0.870; not used.
+The ConvNeXt-Small pipe U-Net retrained with appearance augmentation (`PIPE_AUG=1`: random scale, ink darkness, blur
+and noise of the training tiles; otherwise the official recipe, 4 folds + A, `WORK/pipe_seg_cnxsTaug`), line thresholds
+re-chosen over 8 settings: training lines F1 0.851 -> 0.852 to 0.859, edge F1 0.769 -> at most 0.761; not used.
 
 Learned step 9 without the assembler rules (`pairs_learned.py`): for each graph symbol, minimum-cost paths over the 4x
 max-pooled pipe probability map to the other symbols (other boxes blocked), the 6 or 12 cheapest targets as candidate
