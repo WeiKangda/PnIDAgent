@@ -53,6 +53,19 @@ class Layer(nn.Module):
         return x + s.drop(s.ff(s.n2(x)))
 
 
+TXF = os.environ.get("REL_TXF") == "1"   # REL_TXF=1: 4 more text features (equipment word, tag-like, dash, upper-case share), 24 December 2026
+EQ_WORDS = ("PUMP", "TANK", "HEAT", "EXCH", "GENERATOR", "COOLER", "FILTER", "STRAINER", "TURBINE", "CONDENSER", "FAN", "CHILLER",
+            "ACCUMULATOR", "VESSEL", "DRYER", "COMPRESSOR", "MOTOR", "BREAKER", "SWGR", "SWITCHGEAR", "TRANSFORMER", "BUS", "VALVE",
+            "DAMPER", "BLOWER", "EVAPORATOR", "DEMINERALIZER", "RECEIVER", "SEPARATOR", "PRESSURIZER", "DIESEL", "BATTERY", "CHARGER", "INVERTER")
+
+
+def text_feats(t):
+    """[equipment word, tag-like (letters then digits), dash, upper-case share] of one OCR text."""
+    u = t.upper(); letters = [ch for ch in t if ch.isalpha()]
+    return [float(any(w in u for w in EQ_WORDS)), float(bool(re.search(r"[A-Z]{1,5}[- ]?\d", u))), float("-" in t),
+            (sum(ch.isupper() for ch in letters) / len(letters)) if letters else 0.0]
+
+
 class PRT(nn.Module):
     def __init__(s, nview=7, d=256, H=8, L=4, use_line=True, use_text=True, use_cnn=True, use_det=False):
         super().__init__(); s.use_line, s.use_text, s.use_cnn, s.use_det = use_line, use_text, use_cnn, use_det
@@ -70,7 +83,7 @@ class PRT(nn.Module):
             else:
                 r = torchvision.models.resnet18(weights="IMAGENET1K_V1"); r.fc = nn.Identity(); s.cnn = r
         s.cand = nn.Sequential(nn.Linear((CW if use_cnn else 0) + (d if use_det else 0) + nview + 5, d), nn.GELU(), nn.Linear(d, d))
-        s.line = nn.Sequential(nn.Linear(5, d), nn.GELU(), nn.Linear(d, d)); s.text = nn.Sequential(nn.Linear(7, d), nn.GELU(), nn.Linear(d, d))
+        s.line = nn.Sequential(nn.Linear(5, d), nn.GELU(), nn.Linear(d, d)); s.text = nn.Sequential(nn.Linear(11 if TXF else 7, d), nn.GELU(), nn.Linear(d, d))
         s.typ = nn.Embedding(3, d); s.rel = nn.Sequential(nn.Linear(8, 32), nn.GELU(), nn.Linear(32, H * L)); s.H, s.L = H, L
         s.layers = nn.ModuleList([Layer(d, H) for _ in range(L)])
         s.out_c = nn.Linear(d, 1); s.out_r = nn.Linear(d, 4); s.out_l = nn.Linear(d, 1)
@@ -88,7 +101,7 @@ class PRT(nn.Module):
         if s.use_text and len(P["TX"]):
             Tb = P["TX"][:, :4]; tw = (Tb[:, 2] - Tb[:, 0]).clamp(min=1); th = (Tb[:, 3] - Tb[:, 1]).clamp(min=1)
             toks.append(s.text(torch.stack([(Tb[:, 0] + Tb[:, 2]) / 2 / S, (Tb[:, 1] + Tb[:, 3]) / 2 / S, torch.log(tw * sc), torch.log(th * sc), torch.log(tw / th),
-                                            torch.log1p(P["TX"][:, 4]), P["TX"][:, 5] / P["TX"][:, 4].clamp(min=1)], 1)) + s.typ.weight[2]); boxes.append(Tb)
+                                            torch.log1p(P["TX"][:, 4]), P["TX"][:, 5] / P["TX"][:, 4].clamp(min=1)] + ([P["TX"][:, 6 + i] for i in range(4)] if TXF else []), 1)) + s.typ.weight[2]); boxes.append(Tb)
         x = torch.cat(toks); bx = torch.cat(boxes); nc, nl = len(B), (len(P["L"]) if s.use_line else 0)
         bias = s.rel(pair_feats(bx, sc)).permute(2, 0, 1)        # (H*L) x N x N
         for i, layer in enumerate(s.layers): x = layer(x, bias[i * s.H:(i + 1) * s.H])

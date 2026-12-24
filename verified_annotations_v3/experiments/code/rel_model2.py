@@ -183,6 +183,7 @@ def predict(model, z, img_np, dev, stages):
 
 def train_fold(k, dev, tag, flags):
     """k = "all": train on all 65 pages (A+B), predict real4 (final model)."""
+    if os.path.islink(f"{OUTD}/{tag}_fold{k}.pt"): sys.exit(f"{OUTD}/{tag}_fold{k}.pt is a link (to another tag's model); use a new tag")   # never write through a link
     sd0 = (99 if k == "all" else 77 if k == "full" else k) + 100 * int(os.environ.get("REL_SEED", 0)); torch.manual_seed(sd0); random.seed(sd0); np.random.seed(sd0)   # REL_SEED: rerun with a different random seed
     ST = int(([f.split("=")[1] for f in flags if f.startswith("stages=")] or [2])[0])
     if k == "all":

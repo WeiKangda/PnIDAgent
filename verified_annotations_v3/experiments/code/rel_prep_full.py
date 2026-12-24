@@ -26,14 +26,20 @@ from structure import segments
 from crop_cnn import crop
 from rel_prep import one2one
 FT = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ("ft", "fr", "yv") else None      # source of the five base views
-ONLY = os.environ.get("REL_ONLY") == "1"
+ONLY = os.environ.get("REL_ONLY") == "1"; TXF = os.environ.get("REL_TXF") == "1"   # REL_TXF=1: text tokens with 4 more features (rel_model.text_feats)
 EXTRA = [float(x) for x in os.environ.get("VIEW_EXTRA", "").split(",") if x]   # VIEW_EXTRA=0.5,0.33: more down-scaled views of the same model (large equipment)
 SUF = f"_s{os.environ['BASE_SEED']}" if os.environ.get("BASE_SEED", "0") != "0" and FT in ("fr", "yv") else ""   # Faster R-CNN views of another seed
-OUT = f"{cfg.WORK}/rel_data_{ {'ft': 'ft40', 'fr': 'frs', 'yv': 'yvs', None: 'pipe40'}[FT] }{'F' if ONLY else ''}{'X' if EXTRA else ''}{SUF}"; os.makedirs(OUT, exist_ok=True)
+OUT = f"{cfg.WORK}/rel_data_{ {'ft': 'ft40', 'fr': 'frs', 'yv': 'yvs', None: 'pipe40'}[FT] }{'F' if ONLY else ''}{'X' if EXTRA else ''}{'T' if TXF else ''}{SUF}"; os.makedirs(OUT, exist_ok=True)
 V5 = {"ft": "ft5", "fr": "fr5", "yv": f"yv{5 + len(EXTRA)}", None: "soup5"}[FT] + SUF
 D = json.load(open(f"{CACHE}/{V5}.json")); T = json.load(open(f"{CACHE}/{V5}_tta.json"))
 BIGA = json.load(open(f"{CACHE}/big4.json"))
 BIG = json.load(open(f"{CACHE}/big_B40.json")); TILE = json.load(open(f"{CACHE}/tile4.json"))
+
+
+def text_tokens(n):
+    from rel_model import text_feats
+    return np.array([t["box"] + [sum(ch.isalnum() for ch in t["text"]), sum(ch.isdigit() for ch in t["text"])] + text_feats(t["text"])
+                     for t in json.load(open(f"{cfg.OCR_RAW}/{n}.json")) if t["score"] >= 0.5], float).reshape(-1, 10)
 
 
 def work(n):
@@ -47,15 +53,15 @@ def work(n):
     y, tgt, has = one2one(B, G)
     if train:                                          # out-of-fold pipe tokens and labels, as rel_data_pipe
         z = np.load(f"{cfg.WORK}/rel_data_pipe/{n}.npz")
-        np.savez_compressed(f"{OUT}/{n}.npz", B=np.asarray(B, float).reshape(-1, 4), V=V, crops=crops, y=y, tgt=tgt, has=has, L=z["L"], ly=z["ly"], TX=z["TX"], G=z["G"], WH=z["WH"])
+        np.savez_compressed(f"{OUT}/{n}.npz", B=np.asarray(B, float).reshape(-1, 4), V=V, crops=crops, y=y, tgt=tgt, has=has, L=z["L"], ly=z["ly"], TX=text_tokens(n) if TXF else z["TX"], G=z["G"], WH=z["WH"])
         return len(B)
     pm = cv2.imread(f"{cfg.WORK}/pipe_seg_v1A40/{n}.png", 0) >= 128
     Hs, Vs, _ = segments(g, sc, ink=pm)
     L = np.concatenate([np.column_stack([Hs[:, 0], Hs[:, 2] - Hs[:, 3] / 2, Hs[:, 1], Hs[:, 2] + Hs[:, 3] / 2, np.zeros(len(Hs))]),
                         np.column_stack([Vs[:, 2] - Vs[:, 3] / 2, Vs[:, 0], Vs[:, 2] + Vs[:, 3] / 2, Vs[:, 1], np.ones(len(Vs))])]) if len(Hs) + len(Vs) else np.zeros((0, 5))
-    tx = [t["box"] + [sum(ch.isalnum() for ch in t["text"]), sum(ch.isdigit() for ch in t["text"])] for t in json.load(open(f"{cfg.OCR_RAW}/{n}.json")) if t["score"] >= 0.5]
+    tx = text_tokens(n) if TXF else [t["box"] + [sum(ch.isalnum() for ch in t["text"]), sum(ch.isdigit() for ch in t["text"])] for t in json.load(open(f"{cfg.OCR_RAW}/{n}.json")) if t["score"] >= 0.5]
     np.savez_compressed(f"{OUT}/{n}.npz", B=np.asarray(B, float).reshape(-1, 4), V=V, crops=crops, y=y, tgt=tgt, has=has, L=L,
-                        ly=np.full(len(L), -1, np.float32), TX=np.array(tx, float).reshape(-1, 6), G=G, WH=np.array([W, H]))
+                        ly=np.full(len(L), -1, np.float32), TX=np.array(tx, float).reshape(-1, 10 if TXF else 6), G=G, WH=np.array([W, H]))
     return len(B)
 
 
