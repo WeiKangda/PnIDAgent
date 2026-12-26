@@ -3,6 +3,10 @@
 What the experiments of the NucP&ID paper need, run on this folder: the data, the split, the tasks, the files each
 task returns and the scripts that score them.
 
+**Results and paper material:** the official third version is described in
+[`results/pipeline_v3/README.md`](results/pipeline_v3/README.md); the tables and figures of the paper, recomputed from the
+files here, are in [`paper/`](paper/README.md); the weights are in the release `v3-experiments`.
+
 Every experiment uses this folder at the git tag **`v3-freeze-2026-11-24`**. At that tag the symbol boxes, pipe lines,
 text and connectivity are final. The symbol classes may still change through the final review
 ([`final_review/`](../final_review/)); only the classification experiments depend on them, and they are run after that
