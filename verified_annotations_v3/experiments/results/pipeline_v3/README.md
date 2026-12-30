@@ -442,6 +442,46 @@ detector folds, threshold on the training pair F1. Only symbol pairs (no junctio
 The learned version is 0.12 lower on the training pages; more candidates did not help, the classifier cannot separate the
 paths. Not used.
 
+## Symbol classifier and text, 30 December 2026 (not used)
+
+The symbol classifier (ConvNeXt-Tiny, `train_classifier_train_pages.py`) was compared out of fold on the 40 training
+pages with `classifier_cv.py` (4 detector folds by document; each variant with 3 seeds): the classes of the out-of-fold
+detector boxes (`oof_predictions_rescorer_yvsX_light.json`) with the PP-OCRv5 text, scored by `eval/score.py symbols
+--classes --pages train` (class F1 and fault-tree type F1, macro over pages, as on the test pages). Caches from
+`classifier_cache.py`. The rule was the one of the re-scorer: both F1 must rise beyond the seed spread.
+
+| Classifier variant (training pages, out of fold, 3-seed mean) | Class F1 | Fault-tree type F1 | Actuator accuracy (reference boxes) |
+|---|---|---|---|
+| Official recipe, labels with the reviewed classes (128 px, reference text in training) | 0.791 +- 0.006 | 0.777 +- 0.008 | 0.911 |
+| Context words from the PP-OCRv5 text in training too | 0.792 | 0.778 | 0.913 |
+| 192 px crops | 0.785 | 0.788 | 0.922 |
+| 192 px, 60 epochs (3 seeds) | 0.788 | 0.790 | 0.923 |
+| 192 px + the matched out-of-fold detector boxes added to training (`CLS_DETAUG=1`) | 0.790 | 0.793 | 0.919 |
+| 60 epochs | 0.793 | 0.783 | 0.912 |
+| ConvNeXt-Small backbone (1 seed) | 0.777 | 0.760 | 0.914 |
+| Legend symbols repeated 4 / 8 times (`CLS_LEGREP`) | 0.781 / 0.780 | 0.778 / 0.780 | 0.910 / 0.907 |
+| Class weights (n / n_max) ^ -0.5 (`CLS_WPOW=0.5`) | 0.784 | 0.782 | 0.908 |
+| Logit adjustment in training (`CLS_LA=1`, Menon et al. 2021) | 0.22 | 0.27 | - |
+| The same model averaged over three crop margins (0.08, 0.15, 0.25; 1 seed, against 0.797 without) | 0.789 | 0.794 | - |
+
+None was used: the 192 px crops raise the actuator accuracy and the fault-tree type F1 (+0.016), but not the class F1.
+Logit adjustment collides with the label smoothing of the recipe (the smoothing targets push the raw logits of the rare
+classes up); applied after training to the saved probabilities it lowers the class accuracy too (0.877 -> 0.870 at tau
+0.25). On the test pages the 192 px + detector-box variant gives class F1 0.711 +- 0.003 and fault-tree type F1 0.708 +-
+0.005 (3 seeds), the official recipe 0.707 +- 0.003 and 0.708 +- 0.012 (seed 0, the reported model: 0.710 and 0.695;
+seeds 1 and 2 in `test_predictions_rescorer_yvsX_light_classes_clsseed{1,2}.json`).
+
+Why the classifier is weaker on the test pages (class F1 0.79 on the training pages, 0.71 on the test pages): 266 of the
+1,768 test boxes (15%) are of classes with fewer than 5 boxes on the training pages, 171 of classes with none (butterfly
+valves 92, motors 17, `OTHER` 14, pilot relief valves 12, generators 10, ...), for which only the few legend symbols
+exist. The training-page analogue (130 held-out boxes of classes with fewer than 5 boxes in the other folds) is 42%
+right, the other boxes 92%. Labelled pages with these classes would help most.
+
+Text: a correction of the PP-OCRv5 readings with the vocabulary of the reference text of the other folds (words of the
+same length within one or two substitutions, cheaper for confusions such as C/E, I/1, O/0, T/L): training read rate
+(pooled, out of fold) 0.755 without, 0.755 at best and down to 0.676 with it; the words and tags of one document do not
+carry over to another. Not used.
+
 ## Commands (from `experiments/code/`)
 
 ```
@@ -456,6 +496,8 @@ PIPE_TAG=_jct PIPE_ROTAUG=1 PIPE_FOLDS=4 PIPE_ENC=34 PIPE_COORD=1 PIPE_JCT=1 PIP
 python export_lines_v2.py WORK/pipe_seg_r34T ../results/symbol_detection/oof_predictions_rescorer_v2.json <train lines dir> train
 LINES_UNET=pipe_seg_r34T JCT_MAPS=pipe_seg_jct python graph_clean.py train ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <train lines dir> WORK/graph_clean/rescorer_frs0_light_graph_r34T_jct.pkl
 CLS_ARCH=convnext_tiny python train_classifier_train_pages.py --cache WORK/clf_cache --save WORK/classifier_train_pages_convnext.pt
+python classify_preds.py ../results/symbol_detection/test_predictions_rescorer_yvsX_light.json WORK/classifier_train_pages_convnext.pt ../results/symbol_detection/test_predictions_rescorer_yvsX_light_classes.json
+# classifier variants of 30 December: python classifier_cache.py WORK/clf_cache2_ocr192 ocr 192; CLS_ARCH=convnext_tiny CLS_DETAUG=1 python classifier_cv.py ocr192da WORK/clf_cache2_ocr192 <seed>
 python branch_trace.py pipe_seg_jct <train lines dir> ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <traced train lines dir> train 0.5 20
 LINES_UNET=pipe_seg_r34T JCT_MAPS=pipe_seg_jct python graph_clean.py train ../results/symbol_detection/oof_predictions_rescorer_frs0_light_graph.json <traced train lines dir> WORK/graph_clean/rescorer_frs0_light_graph_r34T_jct_bt.pkl
 # add "contract": True to the model file -> WORK/graph_clean/rescorer_frs0_light_graph_r34T_jct_bt_c.pkl

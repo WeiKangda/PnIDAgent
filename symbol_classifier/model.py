@@ -20,9 +20,9 @@ STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 class Net(nn.Module):
     def __init__(self, n_cls, n_act, ctx_dim, pretrained=True):
         super().__init__()
-        arch = os.environ.get("CLS_ARCH", "resnet18")     # backbone: resnet18 (default), resnet50 or convnext_tiny (ImageNet weights)
-        if arch == "convnext_tiny":
-            m = tvm.convnext_tiny(weights="DEFAULT" if pretrained else None); m.classifier = nn.Sequential(m.classifier[0], m.classifier[1]); F_ = 768
+        arch = os.environ.get("CLS_ARCH", "resnet18")     # backbone: resnet18 (default), resnet50, convnext_tiny or convnext_small (ImageNet weights)
+        if arch.startswith("convnext"):
+            m = getattr(tvm, arch)(weights="DEFAULT" if pretrained else None); F_ = m.classifier[2].in_features; m.classifier = nn.Sequential(m.classifier[0], m.classifier[1])
         else:
             m = getattr(tvm, arch)(weights="DEFAULT" if pretrained else None); F_ = m.fc.in_features; m.fc = nn.Identity()
         self.backbone, self.drop = m, nn.Dropout(0.2)

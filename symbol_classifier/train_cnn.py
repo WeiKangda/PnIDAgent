@@ -51,7 +51,10 @@ def train(ink, ctx, yc, ya, yp, n_cls, n_act, epochs=EPOCHS, seed=0, log=print):
     torch.manual_seed(seed); np.random.seed(seed)
     net = Net(n_cls, n_act, ctx.shape[1]).to(DEV)
     cnt = np.bincount(yc, minlength=n_cls).astype(float)
-    w = torch.tensor(np.where(cnt > 0, (np.maximum(cnt, 1) / cnt.max()) ** -0.25, 0.0), dtype=torch.float32, device=DEV)
+    wpow = float(os.environ.get("CLS_WPOW", "0.25"))      # class weights (n / n_max) ** -wpow
+    w = torch.tensor(np.where(cnt > 0, (np.maximum(cnt, 1) / cnt.max()) ** -wpow, 0.0), dtype=torch.float32, device=DEV)
+    tau = float(os.environ.get("CLS_LA", "0"))            # logit adjustment (Menon et al. 2021): + tau * log(prior) in training only
+    adj = torch.tensor(np.where(cnt > 0, tau * np.log(np.maximum(cnt, 1) / cnt.sum()), 0.0), dtype=torch.float32, device=DEV)   # classes without boxes: 0
     X, C = ink.to(DEV), ctx.to(DEV)
     Yc, Ya, Yp = (torch.as_tensor(v, dtype=torch.long, device=DEV) for v in (yc, ya, yp))
     opt = torch.optim.AdamW(net.parameters(), lr=LR, weight_decay=1e-4)
@@ -63,7 +66,7 @@ def train(ink, ctx, yc, ya, yp, n_cls, n_act, epochs=EPOCHS, seed=0, log=print):
             cosine_lr(opt, LR, step, total); step += 1
             keep = (torch.rand(len(b), 1, device=DEV) >= 0.3).float()          # drop the whole context of 30% of boxes
             lc, la, lp = net(to_input(augment(X[b])), C[b] * keep)
-            loss = F.cross_entropy(lc, Yc[b], weight=w, label_smoothing=0.1)
+            loss = F.cross_entropy(lc + adj, Yc[b], weight=w, label_smoothing=0.1)
             ma, mp = Ya[b] >= 0, Yp[b] >= 0
             if ma.any(): loss = loss + 0.5 * F.cross_entropy(la[ma], Ya[b][ma], label_smoothing=0.05)
             if mp.any(): loss = loss + 0.5 * F.cross_entropy(lp[mp], Yp[b][mp], label_smoothing=0.05)

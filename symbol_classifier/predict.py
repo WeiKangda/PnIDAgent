@@ -66,8 +66,7 @@ def classify(image, boxes, texts=None, model=os.path.join(HERE, "model", "symbol
     net, ck = load_model(model)
     gray = cv2.imread(image, cv2.IMREAD_GRAYSCALE)
     if gray is None: raise SystemExit(f"cannot read {image}")
-    assert ck["crop"] == CROP
-    ink = torch.from_numpy(255 - np.stack([crop(gray, b["bbox"]) for b in boxes])).float().div(255).unsqueeze(1)
+    ink = torch.from_numpy(255 - np.stack([crop(gray, b["bbox"], side=ck.get("crop", CROP)) for b in boxes])).float().div(255).unsqueeze(1)
     rows = [{"bbox": b["bbox"], "box_id": b["id"]} for b in boxes]
     ctx = context_features(rows, texts) if texts else np.zeros((len(boxes), ck["ctx_dim"]), np.float32)
     pc, pa, pp = predict_tta(net, ink, torch.from_numpy(ctx))
